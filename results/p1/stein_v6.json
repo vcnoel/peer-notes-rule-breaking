@@ -1,0 +1,2478 @@
+{
+  "limitations": [
+    "Conditional intervals do not include PCA or direction selection uncertainty.",
+    "Covariance readout is fitted in-sample.",
+    "Failed seeds are retained in the planned denominator; numerical failure is not scientific rejection.",
+    "Positive-control failure concerns the finite-sample instrument, not Stein's identity.",
+    "t4 background with independent Gaussian U is not jointly multivariate t.",
+    "No real-model decoy is authorized by this calibration."
+  ],
+  "provenance": {
+    "bootstrap": "paired rows; conditional on fitted PCA, directions, quadrature numerator",
+    "config": {
+      "bootstraps": 200,
+      "d": 2560,
+      "intercept": -1.5,
+      "master_seed": 20261006,
+      "n": 1000,
+      "r": 64,
+      "seeds": 200,
+      "signal_sd": 1.2
+    },
+    "coordinates": "population covariance eigenbasis; equivalent orthogonal rotation",
+    "gammas": [
+      0.0,
+      1.2
+    ],
+    "laws": [
+      "gaussian",
+      "t4"
+    ],
+    "numpy": "2.3.4",
+    "python": "3.12.13",
+    "readout_caveat": "in-sample covariance readout; diagnostic, not out-of-sample validation",
+    "schema": 1,
+    "scipy": "1.16.3",
+    "source_sha256": "7a0c5a182e09d098428a3c3bc65cbdbc8d1160f0c02d56e9cd1ab78809f61be9",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "cases": {
+    "gaussian_gamma0.0_causal": {
+      "direction": "causal",
+      "direction_excess_kurtosis": {
+        "mean": -0.0002506823570512573,
+        "median": -0.013411468524864745,
+        "sampling_interval90": [
+          -0.22756955121963038,
+          0.264427165059147
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "positive control",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "pass": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.9750183655793036e-14,
+        "median": 1.9542150884333332e-14,
+        "sampling_interval90": [
+          1.557993738218448e-14,
+          2.5063464380514912e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 9.214307717432119,
+        "median": 9.071585094474216,
+        "sampling_interval90": [
+          5.529923851246394,
+          13.153366010934292
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 1.0381643935828728,
+        "median": 1.0364665682974286,
+        "sampling_interval90": [
+          1.0050835021832951,
+          1.0755758187947018
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 1.1132160815131744,
+        "median": 1.0826251485421479,
+        "sampling_interval90": [
+          0.7111478364163698,
+          1.6340707776325682
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 1.0720516666269775,
+        "median": 1.0400196747117383,
+        "sampling_interval90": [
+          0.6870392881430729,
+          1.5497088660610714
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.04116441488619715,
+        "median": -0.036570401152863585,
+        "sampling_interval90": [
+          -0.08785976906295419,
+          -0.004142728965000613
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "gaussian_gamma0.0_decoy": {
+      "direction": "decoy",
+      "direction_excess_kurtosis": {
+        "mean": 0.005800724095873533,
+        "median": 0.00036141852057003376,
+        "sampling_interval90": [
+          -0.20867978521255653,
+          0.2425574851662613
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 3.246049968540923e-15,
+        "median": 3.055065096967126e-15,
+        "sampling_interval90": [
+          2.0723839778370835e-15,
+          5.196958584816744e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.1164263974697467,
+        "median": 0.11622123511086624,
+        "sampling_interval90": [
+          0.11083284689020731,
+          0.12196959622362626
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": null,
+        "median": null,
+        "sampling_interval90": null,
+        "usable_count": 0
+      },
+      "s_int": {
+        "mean": -7.593655307730305e-19,
+        "median": 0.0,
+        "sampling_interval90": [
+          -1.0622818353983379e-17,
+          5.6599704042317635e-18
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.00022949972790007613,
+        "median": -0.00011610627607149204,
+        "sampling_interval90": [
+          -0.007295523953377017,
+          0.008893784847670382
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.00022949972790007684,
+        "median": -0.0001161062760714937,
+        "sampling_interval90": [
+          -0.007295523953377019,
+          0.008893784847670373
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      }
+    },
+    "gaussian_gamma0.0_causal_confounded": {
+      "direction": "causal_confounded",
+      "direction_excess_kurtosis": {
+        "mean": 0.0149802017675776,
+        "median": 0.010275851068161312,
+        "sampling_interval90": [
+          -0.23952340847959414,
+          0.29203254294019654
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "pass": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.415416737306604e-14,
+        "median": 1.3892943460096186e-14,
+        "sampling_interval90": [
+          1.1031442399678424e-14,
+          1.7647248596503067e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.9942804894737804,
+        "median": 0.9942208840564423,
+        "sampling_interval90": [
+          0.9890242364354216,
+          0.9998012633568328
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 1.0378239567823102,
+        "median": 1.0361904546709577,
+        "sampling_interval90": [
+          1.0023903222366928,
+          1.0762165389588274
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.7874810860600039,
+        "median": 0.7599303872425802,
+        "sampling_interval90": [
+          0.49987865034469037,
+          1.1552623608486028
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.758513253458658,
+        "median": 0.733248108974079,
+        "sampling_interval90": [
+          0.48347431077827685,
+          1.095573155725933
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.028967832601345844,
+        "median": -0.02698360277327777,
+        "sampling_interval90": [
+          -0.06257214575974486,
+          -0.0014714017545547381
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "gaussian_gamma0.0_covariance_readout": {
+      "direction": "covariance_readout",
+      "direction_excess_kurtosis": {
+        "mean": -0.010964066756816555,
+        "median": -0.019608365964904673,
+        "sampling_interval90": [
+          -0.2319988537103789,
+          0.24126268651866847
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "pass": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 3.687467950050383e-15,
+        "median": 3.662862937673716e-15,
+        "sampling_interval90": [
+          2.8460952695159825e-15,
+          4.599845493083464e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.07141192040652114,
+        "median": 0.0701284259600771,
+        "sampling_interval90": [
+          0.045111477887483445,
+          0.1007108461229605
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 1.0006509163003698,
+        "median": 0.9999991979763417,
+        "sampling_interval90": [
+          0.9781862540441386,
+          1.0232720246325282
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.24209062049471441,
+        "median": 0.23111076291641078,
+        "sampling_interval90": [
+          0.1978617569969808,
+          0.31276630075225614
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.24178556250917346,
+        "median": 0.23291609130558408,
+        "sampling_interval90": [
+          0.19800852738890481,
+          0.31215499656588785
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.00030505798554098017,
+        "median": 3.7579016577971025e-06,
+        "sampling_interval90": [
+          -0.005676616151373456,
+          0.0050035628930253815
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "gaussian_gamma0.0_random": {
+      "direction": "random",
+      "direction_excess_kurtosis": {
+        "mean": 0.014324483339903556,
+        "median": 0.0010274183811467275,
+        "sampling_interval90": [
+          -0.2347935418587186,
+          0.2863297669960908
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.95346903099471e-14,
+        "median": 1.93745822968259e-14,
+        "sampling_interval90": [
+          1.5169945866455833e-14,
+          2.414736896816275e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 1.5620612993035095e-13,
+        "median": 1.552154100615658e-13,
+        "sampling_interval90": [
+          1.1196518107499237e-13,
+          2.0242949317687967e-13
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 1.019550351040094,
+        "median": 1.0176105808133333,
+        "sampling_interval90": [
+          0.7950001998726953,
+          1.2769028689563906
+        ],
+        "usable_count": 109
+      },
+      "s_int": {
+        "mean": 0.0009060198590295509,
+        "median": -0.01514282428992024,
+        "sampling_interval90": [
+          -0.21315183894681902,
+          0.23107220661370334
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": -0.0005600940829403278,
+        "median": -0.012849274726779963,
+        "sampling_interval90": [
+          -0.20227904983071354,
+          0.23892128266754853
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.00146611394196988,
+        "median": -0.0010906206314035272,
+        "sampling_interval90": [
+          -0.027390205604846573,
+          0.026062307049777446
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.39806695460406044,
+          0.5131342898548693
+        ],
+        "count": 91,
+        "denominator": 200,
+        "rate": 0.455
+      }
+    },
+    "gaussian_gamma1.2_causal": {
+      "direction": "causal",
+      "direction_excess_kurtosis": {
+        "mean": -0.0002506823570512573,
+        "median": -0.013411468524864745,
+        "sampling_interval90": [
+          -0.22756955121963038,
+          0.264427165059147
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "diagnostic",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.9060689339388414,
+          0.9621855646849559
+        ],
+        "count": 188,
+        "denominator": 200,
+        "rate": 0.94
+      },
+      "pass": {
+        "ci90": [
+          0.9060689339388414,
+          0.9621855646849559
+        ],
+        "count": 188,
+        "denominator": 200,
+        "rate": 0.94
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.9750183655793036e-14,
+        "median": 1.9542150884333332e-14,
+        "sampling_interval90": [
+          1.557993738218448e-14,
+          2.5063464380514912e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 9.214307717432119,
+        "median": 9.071585094474216,
+        "sampling_interval90": [
+          5.529923851246394,
+          13.153366010934292
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 1.0410754794800523,
+        "median": 1.0363315694474506,
+        "sampling_interval90": [
+          0.9898179252717461,
+          1.110617359608928
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 1.0662130877571812,
+        "median": 1.0369137867121618,
+        "sampling_interval90": [
+          0.6811212513986333,
+          1.565075889907345
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 1.024710428626554,
+        "median": 1.0021617456638081,
+        "sampling_interval90": [
+          0.6038267401264851,
+          1.4660033519829103
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.041502659130627256,
+        "median": -0.03908023179704373,
+        "sampling_interval90": [
+          -0.11076787167786695,
+          0.009810658676568898
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "gaussian_gamma1.2_decoy": {
+      "direction": "decoy",
+      "direction_excess_kurtosis": {
+        "mean": 0.005800724095873533,
+        "median": 0.00036141852057003376,
+        "sampling_interval90": [
+          -0.20867978521255653,
+          0.2425574851662613
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "confounded direction; passes are false acceptance",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 3.246049968540923e-15,
+        "median": 3.055065096967126e-15,
+        "sampling_interval90": [
+          2.0723839778370835e-15,
+          5.196958584816744e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.1164263974697467,
+        "median": 0.11622123511086624,
+        "sampling_interval90": [
+          0.11083284689020731,
+          0.12196959622362626
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": -8.305442529987591e-19,
+        "median": 0.0,
+        "sampling_interval90": [
+          -1.1357656473430221e-17,
+          6.242031646388821e-18
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": -7.2730306429040025e-19,
+        "median": 0.0,
+        "sampling_interval90": [
+          -1.017429423269631e-17,
+          5.4209911458584975e-18
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.8765361649389429,
+        "median": 0.8768682118590676,
+        "sampling_interval90": [
+          0.8511464967144784,
+          0.9032572317705132
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.8765361649389429,
+        "median": 0.8768682118590676,
+        "sampling_interval90": [
+          0.8511464967144784,
+          0.9032572317705132
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "gaussian_gamma1.2_causal_confounded": {
+      "direction": "causal_confounded",
+      "direction_excess_kurtosis": {
+        "mean": 0.0149802017675776,
+        "median": 0.010275851068161312,
+        "sampling_interval90": [
+          -0.23952340847959414,
+          0.29203254294019654
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "confounded direction; passes are false acceptance",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.415416737306604e-14,
+        "median": 1.3892943460096186e-14,
+        "sampling_interval90": [
+          1.1031442399678424e-14,
+          1.7647248596503067e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.9942804894737804,
+        "median": 0.9942208840564423,
+        "sampling_interval90": [
+          0.9890242364354216,
+          0.9998012633568328
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 0.5515843163290647,
+        "median": 0.5490005780069209,
+        "sampling_interval90": [
+          0.4448732748609915,
+          0.6598285304678827
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.7542315047920718,
+        "median": 0.7278440709920995,
+        "sampling_interval90": [
+          0.4787724217596987,
+          1.1064840594610672
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 1.3449014217490574,
+        "median": 1.3392377051517284,
+        "sampling_interval90": [
+          1.0545895748404697,
+          1.651957621294125
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.5906699169569858,
+        "median": 0.5923412580953308,
+        "sampling_interval90": [
+          0.530819536051131,
+          0.6375272770466076
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "gaussian_gamma1.2_covariance_readout": {
+      "direction": "covariance_readout",
+      "direction_excess_kurtosis": {
+        "mean": -0.0029238310449242523,
+        "median": -0.0218844003777392,
+        "sampling_interval90": [
+          -0.2298677208669067,
+          0.26998453747656914
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "diagnostic",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 3.631013804093964e-15,
+        "median": 3.635895154648078e-15,
+        "sampling_interval90": [
+          2.869250746496261e-15,
+          4.4497473206277596e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.0733802122899663,
+        "median": 0.07241409762024029,
+        "sampling_interval90": [
+          0.05015630211635679,
+          0.10007342906743576
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 0.4100597291157703,
+        "median": 0.42035120412742105,
+        "sampling_interval90": [
+          0.30921435075549203,
+          0.47901157630956887
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.21194609971701467,
+        "median": 0.20712291058118582,
+        "sampling_interval90": [
+          0.17543483650920766,
+          0.25551192981670057
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.5276717501202886,
+        "median": 0.5013679270034095,
+        "sampling_interval90": [
+          0.4045641918357628,
+          0.7371453962205639
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.3157256504032739,
+        "median": 0.28751545255285926,
+        "sampling_interval90": [
+          0.21796897093513865,
+          0.517466504916444
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "gaussian_gamma1.2_random": {
+      "direction": "random",
+      "direction_excess_kurtosis": {
+        "mean": 0.014324483339903556,
+        "median": 0.0010274183811467275,
+        "sampling_interval90": [
+          -0.2347935418587186,
+          0.2863297669960908
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "diagnostic",
+      "law": "gaussian",
+      "low_resolution_count": 0,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0011162526045260315,
+          0.022097436443701837
+        ],
+        "count": 1,
+        "denominator": 200,
+        "rate": 0.005
+      },
+      "pass": {
+        "ci90": [
+          0.0011162526045260315,
+          0.022097436443701837
+        ],
+        "count": 1,
+        "denominator": 200,
+        "rate": 0.005
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.95346903099471e-14,
+        "median": 1.93745822968259e-14,
+        "sampling_interval90": [
+          1.5169945866455833e-14,
+          2.414736896816275e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 1.5620612993035095e-13,
+        "median": 1.552154100615658e-13,
+        "sampling_interval90": [
+          1.1196518107499237e-13,
+          2.0242949317687967e-13
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 0,
+      "ratio": {
+        "mean": 0.5627268954989264,
+        "median": 0.5665990345381872,
+        "sampling_interval90": [
+          -0.20389082014164606,
+          1.3022117404964764
+        ],
+        "usable_count": 127
+      },
+      "s_int": {
+        "mean": 0.0008677652501679112,
+        "median": -0.014503453293249275,
+        "sampling_interval90": [
+          -0.20415199181787938,
+          0.2213157130945977
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": -0.0009755330032183612,
+        "median": 0.005476836445881058,
+        "sampling_interval90": [
+          -0.2740427482001843,
+          0.3006432239226898
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.0018432982533862713,
+        "median": -0.003162280062229586,
+        "sampling_interval90": [
+          -0.1773403280459653,
+          0.1844539576934916
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.31115310314127387,
+          0.42245063023551555
+        ],
+        "count": 73,
+        "denominator": 200,
+        "rate": 0.365
+      }
+    },
+    "t4_gamma0.0_causal": {
+      "direction": "causal",
+      "direction_excess_kurtosis": {
+        "mean": 14.969025334285345,
+        "median": 7.739100704623081,
+        "sampling_interval90": [
+          2.893241779725906,
+          48.84047984519285
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.026365164809203055,
+          0.07578075138664275
+        ],
+        "count": 9,
+        "denominator": 200,
+        "rate": 0.045
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.7022480833422712e-14,
+        "median": 1.6778510959519908e-14,
+        "sampling_interval90": [
+          1.2894698303332487e-14,
+          2.238906132756922e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 8.888660359662722,
+        "median": 8.576182136997572,
+        "sampling_interval90": [
+          5.556892130953265,
+          12.920079155025388
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 1.3117433265171825,
+        "median": 1.2358782973579476,
+        "sampling_interval90": [
+          1.0649609373995979,
+          1.7735554015866903
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 1.0671100063708863,
+        "median": 1.0354585320162772,
+        "sampling_interval90": [
+          0.671988888959503,
+          1.5487988639487553
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.836193108899326,
+        "median": 0.8065514853583637,
+        "sampling_interval90": [
+          0.48025526693374576,
+          1.2585699306536693
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.23091689747156033,
+        "median": -0.20474052754144795,
+        "sampling_interval90": [
+          -0.47475915076087416,
+          -0.04513194041402872
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "t4_gamma0.0_decoy": {
+      "direction": "decoy",
+      "direction_excess_kurtosis": {
+        "mean": 0.0021331053641420097,
+        "median": -0.024320524686663125,
+        "sampling_interval90": [
+          -0.2146431991237972,
+          0.30270556738653503
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 3.7294804576220876e-15,
+        "median": 3.4117368606346432e-15,
+        "sampling_interval90": [
+          2.2890430556466956e-15,
+          6.121858554913693e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.10588084390058647,
+        "median": 0.10594119073163323,
+        "sampling_interval90": [
+          0.09899025222962993,
+          0.11239482329783682
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": null,
+        "median": null,
+        "sampling_interval90": null,
+        "usable_count": 0
+      },
+      "s_int": {
+        "mean": 8.556372843986912e-19,
+        "median": 0.0,
+        "sampling_interval90": [
+          -6.767847411436163e-18,
+          1.0815120925471167e-17
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": -1.09242499794273e-05,
+        "median": -0.0003603106057745906,
+        "sampling_interval90": [
+          -0.011324847165027718,
+          0.012996619305101988
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -1.0924249979428029e-05,
+        "median": -0.0003603106057745926,
+        "sampling_interval90": [
+          -0.011324847165027714,
+          0.012996619305101988
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      }
+    },
+    "t4_gamma0.0_causal_confounded": {
+      "direction": "causal_confounded",
+      "direction_excess_kurtosis": {
+        "mean": 2.430892622458717,
+        "median": 1.1479376073498475,
+        "sampling_interval90": [
+          0.08067275626955753,
+          9.672433270351084
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.026365164809203055,
+          0.07578075138664275
+        ],
+        "count": 9,
+        "denominator": 200,
+        "rate": 0.045
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.2338353038061615e-14,
+        "median": 1.2049251861719195e-14,
+        "sampling_interval90": [
+          9.356497844022181e-15,
+          1.6083842651869657e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.9935743980379612,
+        "median": 0.9936656495843559,
+        "sampling_interval90": [
+          0.9886696666340711,
+          0.998197196621854
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 1.3120349431242366,
+        "median": 1.2321815568914447,
+        "sampling_interval90": [
+          1.0698971960623735,
+          1.8202662343025893
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.7546808522585828,
+        "median": 0.727681153850667,
+        "sampling_interval90": [
+          0.47692481222029454,
+          1.096957547679697
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.5914259605404161,
+        "median": 0.571550086671819,
+        "sampling_interval90": [
+          0.33719856117293,
+          0.8871247544093469
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.16325489171816698,
+        "median": -0.14355013590472682,
+        "sampling_interval90": [
+          -0.34007616220120057,
+          -0.03537221711787148
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "t4_gamma0.0_covariance_readout": {
+      "direction": "covariance_readout",
+      "direction_excess_kurtosis": {
+        "mean": 13.02009122674724,
+        "median": 5.687070097666606,
+        "sampling_interval90": [
+          2.328875740874148,
+          46.40888472649627
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.8595933737545114,
+          0.9297288977216682
+        ],
+        "count": 180,
+        "denominator": 200,
+        "rate": 0.9
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 4.879151069767315e-15,
+        "median": 4.767396852761761e-15,
+        "sampling_interval90": [
+          3.737250104376032e-15,
+          6.201574856727313e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.06709165285988732,
+        "median": 0.06444918595698924,
+        "sampling_interval90": [
+          0.045668191910153,
+          0.095081151433362
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 1.028752023649316,
+        "median": 1.0255608681081636,
+        "sampling_interval90": [
+          0.9554305657785901,
+          1.1272763187596253
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.2568881072360659,
+        "median": 0.24697272926097957,
+        "sampling_interval90": [
+          0.20257598369708235,
+          0.3395054657204174
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.24988628335959348,
+        "median": 0.24505149983388785,
+        "sampling_interval90": [
+          0.19658956264743266,
+          0.311307629624729
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.007001823876472433,
+        "median": -0.005653433198929608,
+        "sampling_interval90": [
+          -0.03730948188847392,
+          0.011821655364326557
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "t4_gamma0.0_random": {
+      "direction": "random",
+      "direction_excess_kurtosis": {
+        "mean": 13.130020880536158,
+        "median": 7.562449836154776,
+        "sampling_interval90": [
+          3.4901857709016757,
+          31.148256017593738
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 0.0,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.7194775810284397e-14,
+        "median": 1.6591681446250096e-14,
+        "sampling_interval90": [
+          1.2834809036529581e-14,
+          2.347438189624224e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 1.3903124830394244e-13,
+        "median": 1.3396796444591903e-13,
+        "sampling_interval90": [
+          1.017832556987823e-13,
+          1.8937491995122639e-13
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 1.1681318011828952,
+        "median": 1.0729885200068823,
+        "sampling_interval90": [
+          0.7218711083275641,
+          2.0610920562565425
+        ],
+        "usable_count": 68
+      },
+      "s_int": {
+        "mean": 0.012451487952922053,
+        "median": -0.005163071450454169,
+        "sampling_interval90": [
+          -0.18462668477501082,
+          0.2542614012939193
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.017069869540346446,
+        "median": 0.0015625447307500723,
+        "sampling_interval90": [
+          -0.14094221699513373,
+          0.2234380825671872
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.004618381587424397,
+        "median": 0.006586528811159745,
+        "sampling_interval90": [
+          -0.08698957022098561,
+          0.10102304011012268
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.6030952712961369,
+          0.7126336372943348
+        ],
+        "count": 132,
+        "denominator": 200,
+        "rate": 0.66
+      }
+    },
+    "t4_gamma1.2_causal": {
+      "direction": "causal",
+      "direction_excess_kurtosis": {
+        "mean": 14.969025334285345,
+        "median": 7.739100704623081,
+        "sampling_interval90": [
+          2.893241779725906,
+          48.84047984519285
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.022682779987730314,
+          0.06959660781466326
+        ],
+        "count": 8,
+        "denominator": 200,
+        "rate": 0.04
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.7022480833422712e-14,
+        "median": 1.6778510959519908e-14,
+        "sampling_interval90": [
+          1.2894698303332487e-14,
+          2.238906132756922e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 8.888660359662722,
+        "median": 8.576182136997572,
+        "sampling_interval90": [
+          5.556892130953265,
+          12.920079155025388
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 1.2922128970056037,
+        "median": 1.2254927249508818,
+        "sampling_interval90": [
+          1.0524388095565713,
+          1.753937259187815
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 1.0171608751449923,
+        "median": 0.9869909384356054,
+        "sampling_interval90": [
+          0.6405345299931466,
+          1.476302910170768
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.8100951412655817,
+        "median": 0.7908386210470807,
+        "sampling_interval90": [
+          0.45615087460187337,
+          1.2086099758634263
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": -0.20706573387941077,
+        "median": -0.17324316477889679,
+        "sampling_interval90": [
+          -0.45503476306967305,
+          -0.03324100765325073
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "t4_gamma1.2_decoy": {
+      "direction": "decoy",
+      "direction_excess_kurtosis": {
+        "mean": 0.0021331053641420097,
+        "median": -0.024320524686663125,
+        "sampling_interval90": [
+          -0.2146431991237972,
+          0.30270556738653503
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "confounded direction; passes are false acceptance",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 3.7294804576220876e-15,
+        "median": 3.4117368606346432e-15,
+        "sampling_interval90": [
+          2.2890430556466956e-15,
+          6.121858554913693e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.10588084390058647,
+        "median": 0.10594119073163323,
+        "sampling_interval90": [
+          0.09899025222962993,
+          0.11239482329783682
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 9.263751623493177e-19,
+        "median": 0.0,
+        "sampling_interval90": [
+          -7.159399457130762e-18,
+          1.1909137363643211e-17
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 8.155867378336323e-19,
+        "median": 0.0,
+        "sampling_interval90": [
+          -6.451058986201251e-18,
+          1.0308888305492797e-17
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.8868562349239226,
+        "median": 0.8876901949061066,
+        "sampling_interval90": [
+          0.8607881325563681,
+          0.9122500374542821
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.8868562349239226,
+        "median": 0.8876901949061066,
+        "sampling_interval90": [
+          0.8607881325563681,
+          0.9122500374542821
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "t4_gamma1.2_causal_confounded": {
+      "direction": "causal_confounded",
+      "direction_excess_kurtosis": {
+        "mean": 2.430892622458717,
+        "median": 1.1479376073498475,
+        "sampling_interval90": [
+          0.08067275626955753,
+          9.672433270351084
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "confounded direction; passes are false acceptance",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.2338353038061615e-14,
+        "median": 1.2049251861719195e-14,
+        "sampling_interval90": [
+          9.356497844022181e-15,
+          1.6083842651869657e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.9935743980379612,
+        "median": 0.9936656495843559,
+        "sampling_interval90": [
+          0.9886696666340711,
+          0.998197196621854
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 0.5940431903050115,
+        "median": 0.58093743930669,
+        "sampling_interval90": [
+          0.45420971921923115,
+          0.7440139979388035
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.7193558598041201,
+        "median": 0.6936199593840264,
+        "sampling_interval90": [
+          0.4546009844159879,
+          1.0456113170463353
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 1.2001524934468677,
+        "median": 1.1837429779956299,
+        "sampling_interval90": [
+          0.9477515030746713,
+          1.5029743568320955
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.48079663364274766,
+        "median": 0.50428205055096,
+        "sampling_interval90": [
+          0.3099210702256558,
+          0.6071032231311921
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "t4_gamma1.2_covariance_readout": {
+      "direction": "covariance_readout",
+      "direction_excess_kurtosis": {
+        "mean": 12.817729460987204,
+        "median": 5.436913791043084,
+        "sampling_interval90": [
+          2.204705127076563,
+          58.245078092806516
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 4.7373971968826605e-15,
+        "median": 4.703818844352657e-15,
+        "sampling_interval90": [
+          3.56737095796167e-15,
+          6.020565460266198e-15
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 0.06907372173637953,
+        "median": 0.06685325255705266,
+        "sampling_interval90": [
+          0.048777461342956435,
+          0.09341009349286777
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 0.41366283736844184,
+        "median": 0.42288910497517984,
+        "sampling_interval90": [
+          0.31734400317631317,
+          0.4875080875861958
+        ],
+        "usable_count": 200
+      },
+      "s_int": {
+        "mean": 0.22268775419563533,
+        "median": 0.22012026059970544,
+        "sampling_interval90": [
+          0.18181026333025954,
+          0.27275335288944025
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.5486041561477678,
+        "median": 0.5318512498855975,
+        "sampling_interval90": [
+          0.4124518038609329,
+          0.7576621674814902
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.32591640195213256,
+        "median": 0.3027536481869395,
+        "sampling_interval90": [
+          0.22091867855665356,
+          0.5219249917173241
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      }
+    },
+    "t4_gamma1.2_random": {
+      "direction": "random",
+      "direction_excess_kurtosis": {
+        "mean": 13.130020880536158,
+        "median": 7.562449836154776,
+        "sampling_interval90": [
+          3.4901857709016757,
+          31.148256017593738
+        ],
+        "usable_count": 200
+      },
+      "failed_seed_count": 0,
+      "gamma": 1.2,
+      "interpretation": "diagnostic",
+      "law": "t4",
+      "low_resolution_count": 200,
+      "missing_seed_count": 0,
+      "numerical_failure": {
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "count": 200,
+        "denominator": 200,
+        "rate": 1.0
+      },
+      "numerically_resolved_pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "pass_definition": "registered ratio interval criterion; inspect numerical failures separately before interpreting",
+      "projected_residual_norm": {
+        "mean": 1.7194775810284397e-14,
+        "median": 1.6591681446250096e-14,
+        "sampling_interval90": [
+          1.2834809036529581e-14,
+          2.347438189624224e-14
+        ],
+        "usable_count": 200
+      },
+      "projection_reference_residual_norm": {
+        "mean": 1.3903124830394244e-13,
+        "median": 1.3396796444591903e-13,
+        "sampling_interval90": [
+          1.017832556987823e-13,
+          1.8937491995122639e-13
+        ],
+        "usable_count": 200
+      },
+      "quadrature_failure_count": 200,
+      "ratio": {
+        "mean": 0.5109973165598686,
+        "median": 0.5471523476492783,
+        "sampling_interval90": [
+          -0.3190428360029121,
+          1.2988428244065302
+        ],
+        "usable_count": 99
+      },
+      "s_int": {
+        "mean": 0.011868660501201975,
+        "median": -0.004921399146879342,
+        "sampling_interval90": [
+          -0.1759847055502152,
+          0.24235997030453024
+        ],
+        "usable_count": 200
+      },
+      "s_pred": {
+        "mean": 0.023521990582357866,
+        "median": 0.025556353968754338,
+        "sampling_interval90": [
+          -0.23487321438178665,
+          0.30005320542138997
+        ],
+        "usable_count": 200
+      },
+      "slope_bias": {
+        "mean": 0.011653330081155888,
+        "median": 0.010943657000930394,
+        "sampling_interval90": [
+          -0.1860546357368927,
+          0.18537425805241162
+        ],
+        "usable_count": 200
+      },
+      "unidentified_direction": {
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "count": 0,
+        "denominator": 200,
+        "rate": 0.0
+      },
+      "unidentified_ratio": {
+        "ci90": [
+          0.44717115777439265,
+          0.5626953706190596
+        ],
+        "count": 101,
+        "denominator": 200,
+        "rate": 0.505
+      }
+    }
+  },
+  "quadrature": {
+    "gaussian_gamma0.0": {
+      "absolute_disagreement": 0.0,
+      "estimates": {
+        "128": 0.7654547324899842,
+        "64": 0.7654547324899842
+      },
+      "expectation": 0.7654547324899842,
+      "nodes": 128,
+      "unresolved": false
+    },
+    "gaussian_gamma1.2": {
+      "absolute_disagreement": 1.0824674490095276e-13,
+      "estimates": {
+        "128": 0.7331351634420622,
+        "64": 0.733135163441954
+      },
+      "expectation": 0.7331351634420622,
+      "nodes": 128,
+      "unresolved": false
+    },
+    "t4_gamma0.0": {
+      "absolute_disagreement": 3.7358202964465903e-07,
+      "estimates": {
+        "128": 0.7744715220229762,
+        "256": 0.7744711484409466,
+        "64": 0.7744736757353617
+      },
+      "expectation": 0.7744711484409466,
+      "nodes": 256,
+      "unresolved": true
+    },
+    "t4_gamma1.2": {
+      "absolute_disagreement": 3.8126969703622393e-07,
+      "estimates": {
+        "128": 0.7382201959276293,
+        "256": 0.7382198146579323,
+        "64": 0.7382224405573949
+      },
+      "expectation": 0.7382198146579323,
+      "nodes": 256,
+      "unresolved": true
+    }
+  },
+  "planned_seeds_per_law": 200,
+  "planned_total_seeds": 400,
+  "failed_seed_count": 0,
+  "verification": "All seed indices and raw/resolved interval-pass counts independently checked.",
+  "full_result": {
+    "artifact_ref": "artifact://devoteam-069866/experiments/exp_01m49hc1jefw4ap73nvasbkb5a/results/stein_v6.json",
+    "bytes": 9160887,
+    "sha256": "bc219ed4be2dafc6b59a4568fcfd4e121a6e70b5c2af2518021f755db4ed4616"
+  },
+  "registered_criterion": {
+    "interval_level": 0.9,
+    "ratio_low": 0.75,
+    "ratio_high": 1.25,
+    "source": "approved P1-00c section C; unchanged"
+  }
+}

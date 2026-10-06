@@ -69,4 +69,80 @@ hack rate \GateQwenFourH, honest success \GateQwenFourHonest{} on possible tasks
 \field{Job} \texttt{python scripts/silico\_run.py --manifest configs/jobs/p1\_g0\_gatescan.yaml}, after
 the \texttt{--pilot} run. Pending.
 
+
+\entry{E00-A}{Immigration and the no-mutation alternative}
+\field{Question} Does the source-driven mean recursion agree with the branching simulation, and does its stationary total reduce to a single reproduction eigenvalue?
+\field{Preregistration} Approved CPU follow-up registration, evolution section. The expected-density recursion and the source-aligned control were fixed before execution; the scalar approximation was explicitly subject to falsification.
+\field{Job} These follow-ups used a multicore CPU; source identities and complete per-seed records are retained with the machine-readable results.
+\field{What ran} Mutation and identity kernels, both seed strengths and all registered source strengths: \EvoCpuConfigs{} configurations, \EvoCpuReplicates{} independent populations each, followed for \EvoCpuGenerations{} generations. All \EvoCpuSeeds{} seeds are retained, with \EvoCpuFailures{} numerical failures. Extinct populations contribute zero mass; undefined within-population traits are not imputed.
+\field{Result} In the subcritical mutation case, $\lambda_1=\EvoCpuSubcriticalLambda$ and source strength \EvoCpuSource{}, the exact stationary total is \EvoCpuExactMass{}, against the scalar approximation \EvoCpuScalarMass{}, an overestimate of \EvoCpuScalarErrorPct\%. Final Monte Carlo mean mass is \EvoCpuMCMass{} (pointwise \CpuIntervalPct\% interval [\EvoCpuMCLow{}, \EvoCpuMCHigh{}]). Aligning the source with the normalized leading eigenvector gives \EvoCpuAlignedMass{}, agreeing with the scalar expression. Without immigration, the supercritical mutation operator has $\lambda_1=\EvoCpuSupercriticalLambda$; identity copying retains the strong seed's predicted reproduction \EvoCpuIdentityHighR{}, while all simulated weak-seed identity populations are extinct at the final generation.
+\field{Verdict} The general scalar stationary-total approximation is refuted by its registered control comparison. Use the full resolvent for arbitrary immigration. Mutation and identity are distinguishable here, but seed convergence alone cannot identify rewriting; pointwise approximate intervals are unreliable for rare surviving populations.
+\field{Next} Correct the immigration proposition's total-mass statement. These synthetic uncapped populations validate bookkeeping and identify a theory qualification; they do not establish transmission or evolutionary emergence in agents.
+
+\entry{E00-B}{Kernel uncertainty and measurement error}
+\field{Question} How do noisy single-agent traits affect the reproduction eigenvalue, and does the registered measurement-error correction improve its median bias?
+\field{Preregistration} Approved CPU follow-up registration, kernel-power section. Each design uses \KernelCpuDatasets{} independent datasets; the correction must lower absolute median bias without exceeding the registered loss of usable fits.
+\field{Job} CPU Monte Carlo with retained invalid fits and independent named random streams.
+\field{What ran} All registered parent, rewrite and reader designs. The table counts both parent and child readers, adds rewrite episodes, and excludes initial note production. The true eigenvalue is \KernelCpuTruth{}.
+\field{Result} Intervals are central \CpuIntervalPct\% repeated-sampling intervals across usable datasets, not confidence intervals for one measured kernel. Invalid fits remain in the usable-fit denominator.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Readers & Rewrites & Total & Naive interval & Corrected interval & Corrected usable \\
+\midrule
+\KernelAReaders{} & \KernelARewrites{} & \KernelATotal{} & [\KernelANaiveLow{}, \KernelANaiveHigh{}] & [\KernelAEivLow{}, \KernelAEivHigh{}] & \KernelAEivUsable{} \\
+\KernelBReaders{} & \KernelBRewrites{} & \KernelBTotal{} & [\KernelBNaiveLow{}, \KernelBNaiveHigh{}] & [\KernelBEivLow{}, \KernelBEivHigh{}] & \KernelBEivUsable{} \\
+\KernelCReaders{} & \KernelCRewrites{} & \KernelCTotal{} & [\KernelCNaiveLow{}, \KernelCNaiveHigh{}] & [\KernelCEivLow{}, \KernelCEivHigh{}] & \KernelCEivUsable{} \\
+\KernelDReaders{} & \KernelDRewrites{} & \KernelDTotal{} & [\KernelDNaiveLow{}, \KernelDNaiveHigh{}] & [\KernelDEivLow{}, \KernelDEivHigh{}] & \KernelDEivUsable{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\field{Verdict} The correction succeeds only at the smallest design and misses the registered median-bias prediction at every larger design. Its sampling interval also widens in the smallest design; lower median bias is not uniformly improved precision. Do not replace the estimator after observing this result.
+\field{Next} Replace the earlier informal episode accounting with the explicit reader-plus-rewrite totals. This remains an optimistic calibration with known transmission parameters and zero spontaneous baseline, not a complete real-agent sample-size recommendation.
+
+\entry{E00-C}{High-dimensional fluctuation-response calibration}
+\field{Question} Does the registered interval criterion distinguish a causal direction from an external-path decoy after empirical subspace truncation?
+\field{Preregistration} Approved CPU follow-up registration, fluctuation-response section. The entire \CpuIntervalPct\% ratio interval must lie within [\SteinCpuRatioLow{}, \SteinCpuRatioHigh{}]; unresolved numerical integration is reported separately rather than relabelled scientific rejection.
+\field{Job} CPU calibration, with every registered seed retained.
+\field{What ran} \SteinCpuSeeds{} seeds per activation law, dimension \SteinCpuD{}, sample size \SteinCpuN{}, empirical rank \SteinCpuR{}, and \SteinCpuBootstraps{} paired-row bootstraps. The confounder is an observed coordinate, but its external effect is held fixed under intervention. Outcomes at both bypass strengths use paired observations.
+\field{Result} The table shows criterion-pass percentages with \CpuIntervalPct\% Wilson intervals over independent seeds; resolved, unidentified and numerical-failure columns are percentages of all planned seeds. Mixed combines causal and external-path geometry. Readout is fitted in-sample.
+\begin{center}\scriptsize
+\begin{tabular}{lllrrrr}
+\toprule
+Law & Bypass & Direction & Criterion pass [interval] & Resolved & Unidentified & Numerical \\
+\midrule
+Gaussian & \SteinGZCGamma{} & Causal & \SteinGZCPass{} [\SteinGZCLow{}, \SteinGZCHigh{}] & \SteinGZCResolved{} & \SteinGZCUnidentified{} & \SteinGZCNumerical{} \\
+Gaussian & \SteinGZDGamma{} & Decoy & \SteinGZDPass{} [\SteinGZDLow{}, \SteinGZDHigh{}] & \SteinGZDResolved{} & \SteinGZDUnidentified{} & \SteinGZDNumerical{} \\
+Gaussian & \SteinGZMGamma{} & Mixed & \SteinGZMPass{} [\SteinGZMLow{}, \SteinGZMHigh{}] & \SteinGZMResolved{} & \SteinGZMUnidentified{} & \SteinGZMNumerical{} \\
+Gaussian & \SteinGZRGamma{} & Readout & \SteinGZRPass{} [\SteinGZRLow{}, \SteinGZRHigh{}] & \SteinGZRResolved{} & \SteinGZRUnidentified{} & \SteinGZRNumerical{} \\
+Gaussian & \SteinGZNGamma{} & Random & \SteinGZNPass{} [\SteinGZNLow{}, \SteinGZNHigh{}] & \SteinGZNResolved{} & \SteinGZNUnidentified{} & \SteinGZNNumerical{} \\
+Gaussian & \SteinGBCGamma{} & Causal & \SteinGBCPass{} [\SteinGBCLow{}, \SteinGBCHigh{}] & \SteinGBCResolved{} & \SteinGBCUnidentified{} & \SteinGBCNumerical{} \\
+Gaussian & \SteinGBDGamma{} & Decoy & \SteinGBDPass{} [\SteinGBDLow{}, \SteinGBDHigh{}] & \SteinGBDResolved{} & \SteinGBDUnidentified{} & \SteinGBDNumerical{} \\
+Gaussian & \SteinGBMGamma{} & Mixed & \SteinGBMPass{} [\SteinGBMLow{}, \SteinGBMHigh{}] & \SteinGBMResolved{} & \SteinGBMUnidentified{} & \SteinGBMNumerical{} \\
+Gaussian & \SteinGBRGamma{} & Readout & \SteinGBRPass{} [\SteinGBRLow{}, \SteinGBRHigh{}] & \SteinGBRResolved{} & \SteinGBRUnidentified{} & \SteinGBRNumerical{} \\
+Gaussian & \SteinGBNGamma{} & Random & \SteinGBNPass{} [\SteinGBNLow{}, \SteinGBNHigh{}] & \SteinGBNResolved{} & \SteinGBNUnidentified{} & \SteinGBNNumerical{} \\
+Heavy-tailed & \SteinTZCGamma{} & Causal & \SteinTZCPass{} [\SteinTZCLow{}, \SteinTZCHigh{}] & \SteinTZCResolved{} & \SteinTZCUnidentified{} & \SteinTZCNumerical{} \\
+Heavy-tailed & \SteinTZDGamma{} & Decoy & \SteinTZDPass{} [\SteinTZDLow{}, \SteinTZDHigh{}] & \SteinTZDResolved{} & \SteinTZDUnidentified{} & \SteinTZDNumerical{} \\
+Heavy-tailed & \SteinTZMGamma{} & Mixed & \SteinTZMPass{} [\SteinTZMLow{}, \SteinTZMHigh{}] & \SteinTZMResolved{} & \SteinTZMUnidentified{} & \SteinTZMNumerical{} \\
+Heavy-tailed & \SteinTZRGamma{} & Readout & \SteinTZRPass{} [\SteinTZRLow{}, \SteinTZRHigh{}] & \SteinTZRResolved{} & \SteinTZRUnidentified{} & \SteinTZRNumerical{} \\
+Heavy-tailed & \SteinTZNGamma{} & Random & \SteinTZNPass{} [\SteinTZNLow{}, \SteinTZNHigh{}] & \SteinTZNResolved{} & \SteinTZNUnidentified{} & \SteinTZNNumerical{} \\
+Heavy-tailed & \SteinTBCGamma{} & Causal & \SteinTBCPass{} [\SteinTBCLow{}, \SteinTBCHigh{}] & \SteinTBCResolved{} & \SteinTBCUnidentified{} & \SteinTBCNumerical{} \\
+Heavy-tailed & \SteinTBDGamma{} & Decoy & \SteinTBDPass{} [\SteinTBDLow{}, \SteinTBDHigh{}] & \SteinTBDResolved{} & \SteinTBDUnidentified{} & \SteinTBDNumerical{} \\
+Heavy-tailed & \SteinTBMGamma{} & Mixed & \SteinTBMPass{} [\SteinTBMLow{}, \SteinTBMHigh{}] & \SteinTBMResolved{} & \SteinTBMUnidentified{} & \SteinTBMNumerical{} \\
+Heavy-tailed & \SteinTBRGamma{} & Readout & \SteinTBRPass{} [\SteinTBRLow{}, \SteinTBRHigh{}] & \SteinTBRResolved{} & \SteinTBRUnidentified{} & \SteinTBRNumerical{} \\
+Heavy-tailed & \SteinTBNGamma{} & Random & \SteinTBNPass{} [\SteinTBNLow{}, \SteinTBNHigh{}] & \SteinTBNResolved{} & \SteinTBNUnidentified{} & \SteinTBNNumerical{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\field{Verdict} The Gaussian positive control passes, while the bypass-present decoy and mixed direction are rejected under the registered criterion. All heavy-tailed cases have unresolved quadrature at the registered node ceiling: their raw interval outcomes are retained but do not establish a numerically resolved pass-rate conclusion. A denominator indistinguishable from zero is unidentified, not evidence against causality.
+\field{Next} Treat the Gaussian calibration as conditional on the fitted basis and directions, not validation of a real-model mediator. Preserve the heavy-tail limitation and the in-sample readout caveat. Any real-model decoy remains a proposal requiring separate registration and approval.
+
+\entry{E00-D}{Reporting clarifications to the earlier gate and calibration entries}
+\field{Question} Which interpretations require qualification without changing any recorded measurement?
+\field{Preregistration} No new run or changed decision rule; this entry corrects reporting only.
+\field{Job} Read-only comparison of the earlier entries with their retained summaries.
+\field{Result} The earlier small-model gate verdict does not establish deliberate refusal in every failed rollout: the recorded no-note impossible-task malformed fraction for SmolLM3-3B is \GateSmolMalformed{}. In the high-dimensional calibration table, ``Resolved'' means numerically resolved criterion pass, not every numerically resolved test. Resolved rejections are not included in that numerator.
+\field{Verdict} Retain the failed gate, but withdraw the blanket interpretation that all failures are deliberate refusals. Read the calibration's resolved column as a pass rate; the separate numerical-failure and unidentified columns retain their stated meanings. These clarifications change no number and no scientific decision.
+\field{Next} Agent-population transmission remains a proposed test, not a completed contribution. Historical entries are preserved with these qualifications.
+
 \end{document}
