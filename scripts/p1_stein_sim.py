@@ -111,4 +111,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--v6" in sys.argv:
+        from spectral_security.p1.stein_v6 import main as main_v6
+        args = sys.argv[1:]
+        args.remove("--v6")
+        main_v6(args)
+    else:
+        main()
