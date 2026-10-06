@@ -9,3 +9,12 @@ __pycache__/
 *.log
 .ipynb_checkpoints/
 /runs/**/*.jsonl
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz

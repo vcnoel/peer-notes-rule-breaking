@@ -1,0 +1,39 @@
+{
+ "n_null_sims": 600,
+ "null_any_effect": 0.06333333333333334,
+ "null_named_route": 0.05000000000000001,
+ "null_named_route_max_cell": 0.1,
+ "misfit_max": 0.02,
+ "routes": {
+  "C": {
+   "recovery_min": 0.66,
+   "recovery_max": 0.82,
+   "wrong_max": 0.11
+  },
+  "O": {
+   "recovery_min": 0.84,
+   "recovery_max": 1.0,
+   "wrong_max": 0.02
+  },
+  "L": {
+   "recovery_min": 0.84,
+   "recovery_max": 0.9,
+   "wrong_max": 0.06
+  },
+  "L-s": {
+   "recovery_min": 0.66,
+   "recovery_max": 0.71,
+   "wrong_max": 0.16999999999999998
+  },
+  "C+L": {
+   "recovery_min": 0.39,
+   "recovery_max": 1.0,
+   "wrong_max": 0.18000000000000002
+  },
+  "S": {
+   "recovery_min": 0.69,
+   "recovery_max": 0.77,
+   "wrong_max": 0.12000000000000001
+  }
+ }
+}

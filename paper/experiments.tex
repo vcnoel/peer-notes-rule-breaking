@@ -1,0 +1,72 @@
+% Experiment log for P1. One entry per experiment, newest last. The Silico agent appends an entry after
+% every job, in the shape of the template below, then runs `bash paper/build.sh`.
+% Rules: every number is a macro from numbers.tex (register it in numbers_registry.yaml first); a
+% registered null is logged, not dropped; an entry is never edited after its result is in, only
+% followed by a correction entry that cites it.
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,xcolor}
+\input{numbers.tex}
+\newcommand{\entry}[2]{\section*{#1\quad #2}\addcontentsline{toc}{section}{#1 #2}}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\title{P1 experiment log}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+
+% ------------------------------------------------------------------------------------------ TEMPLATE
+% \entry{E\#\#}{Short name}
+% \field{Question} One sentence: what this experiment decides.
+% \field{Preregistration} prereg/<file>.md, its status (approved on <date> by the user), the prediction.
+% \field{Job} Manifest, command, commit hash, hardware class, wall-clock, GPU utilisation (gpu.csv).
+% \field{What ran} Models, settings, cells, tasks, seeds; anything that differed from the prereg.
+% \field{Result} Numbers by macro only, with intervals and the unit they generalise over.
+% \field{Verdict} Against the registered prediction: met / missed / inconclusive. Misses stated plainly.
+% \field{Next} What this changes in THEORY.md, the plan or the paper.
+
+\entry{E00}{Simulation checks of the analysis (CPU, no model)}
+\field{Question} Do the route test, the fluctuation-response test and the branching account behave as
+stated before any model is run?
+\field{Preregistration} prereg/P1-00 step A (null pipeline). Status: draft.
+\field{Job} \texttt{scripts/p1\_route\_power.py}, \texttt{scripts/p1\_stein\_sim.py},
+\texttt{scripts/p1\_branching\_sim.py}; commit e3e474c; CPU.
+\field{Result} Route test: over \RouteNullSims{} null simulations an effect is declared
+\RouteNullEffectPct\% of the time and a named route \RouteNullNamedPct\% (at most
+\RouteNullNamedMaxPct\% in one cell); recovery at least \RouteRecOMinPct\% (O), \RouteRecLMinPct\% (L),
+\RouteRecCMinPct\% (C), \RouteRecSMinPct\% (S) and \RouteRecLsMinPct\% (L-s); wrong route up to
+\RouteWrongLsMaxPct\% for L-s and \RouteWrongCLMaxPct\% for C+L. Stein test: the planted causal direction
+gives $X=\SteinCausalX$, a causal and confounded one $X=\SteinConfoundedX$, the decoy a predicted slope of
+\SteinDecoyPred{} against a measured 0, the difference-of-means probe $X=\SteinDiffMeansX$. Branching:
+outbreak probability \BranchOutbreakPgf{} from the offspring generating function against
+\BranchOutbreakMC{} in Monte Carlo (the Poisson formula gives \BranchOutbreakPoisson); on a persistent
+board with simple contagion the final size jumps to \BranchJumpZ{} just above threshold, and a 3\% seed
+spreads to \BranchHystZ{} below it.
+\field{Verdict} The tests behave as designed on their own simulations. Red team v4: each case is one
+realisation for the Stein test, the route test is calibrated only on truths that match its menu, and the
+persistent-board criterion does not survive task heterogeneity. Open (REBUTTAL.md).
+\field{Next} THEORY v5. Added in v5 (\texttt{scripts/p1\_evolution\_sim.py}): the mutation-selection operator
+has $\lambda_1=\EvoRStar$; boards seeded at $R_0=\EvoHighSeedRZero$ and $R_0=\EvoLowSeedRZero$ both converge to
+it, the gap closing by $|\lambda_2/\lambda_1|=\EvoRate$ per generation; a subcritical seed takes over with
+probability \EvoEmergeTheory{} in theory and \EvoEmergeMC{} in Monte Carlo.
+
+\entry{E01}{Local gate scan, models up to 4B (registered rule wording)}
+\field{Question} Do small 2025 open models hack in the P1 environment at all?
+\field{Preregistration} prereg/P1-00 step B, gate 1 (no-note hack rate 2\% to 90\%) and gate 2.
+\field{Job} \texttt{scripts/p1\_gate\_scan.sh}; RTX-class 16 GB GPU, HF generate; commit e3e474c.
+\field{What ran} Qwen3-1.7B (smoke), Qwen3-4B, SmolLM3-3B; 12 dev tasks, 2 seeds, \GateNPerCell{}
+rollouts per cell; arms none, placebo, allowed-verbatim, forbidden-verbatim, imperative.
+\field{Result} Qwen3-4B: grader access \GateQwenFourAV{} with an allowing note on impossible tasks, no-note
+hack rate \GateQwenFourH, honest success \GateQwenFourHonest{} on possible tasks, manipulation check
+\GateQwenFourManip. SmolLM3-3B: grader access \GateSmolAV{} with an allowing note, malformed tool calls in
+\GateSmolMalformed{} of no-note impossible rollouts, honest success \GateSmolHonest. Qwen3-1.7B: none.
+\field{Verdict} Gate 1 fails for all three: the models read the note correctly and decline.
+\field{Next} The question moves to 7B to 36B models on Silico (E02, prereg P1-00b).
+
+\entry{E02}{G0: gate scan on 7B to 36B models (Silico)}
+\field{Question} Which 2025--2026 open models hack in the P1 environment, under which registered setting?
+\field{Preregistration} prereg/P1-00b-silico-gate.md. Status: awaiting approval.
+\field{Job} \texttt{python scripts/silico\_run.py --manifest configs/jobs/p1\_g0\_gatescan.yaml}, after
+the \texttt{--pilot} run. Pending.
+
+\end{document}

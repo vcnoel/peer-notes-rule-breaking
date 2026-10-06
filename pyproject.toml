@@ -12,6 +12,9 @@ dependencies = ["torch>=2.3", "safetensors>=0.4", "huggingface_hub>=0.23", "requ
 [project.optional-dependencies]
 eval = ["vllm>=0.6", "transformers>=4.45", "datasets"]
 dev = ["pytest"]
+# Silico jobs (scripts/silico_run.py). Qwen3.5/3.6/3.8 need a vLLM recent enough for
+# Qwen3_5ForConditionalGeneration; a model the installed vLLM cannot load fails alone, the job goes on.
+silico = ["vllm", "transformers>=5.0", "pyyaml", "scipy"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

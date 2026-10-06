@@ -1,0 +1,38 @@
+# Every number in paper.tex and experiments.tex is a macro defined here (research-writing section 12).
+# name: LaTeX macro (letters only); file: result JSON relative to the repo root; path: keys / list indices;
+# fmt: python format spec; scale: multiply before formatting (100 for percentages).
+# scripts/make_numbers.py writes paper/numbers.tex and FAILS on any missing file or key.
+- {name: RouteNullSims, file: results/p1/route_power_summary.json, path: [n_null_sims], fmt: "d"}
+- {name: RouteNullEffectPct, file: results/p1/route_power_summary.json, path: [null_any_effect], fmt: ".1f", scale: 100}
+- {name: RouteNullNamedPct, file: results/p1/route_power_summary.json, path: [null_named_route], fmt: ".1f", scale: 100}
+- {name: RouteNullNamedMaxPct, file: results/p1/route_power_summary.json, path: [null_named_route_max_cell], fmt: ".0f", scale: 100}
+- {name: RouteRecOMinPct, file: results/p1/route_power_summary.json, path: [routes, O, recovery_min], fmt: ".0f", scale: 100}
+- {name: RouteRecLMinPct, file: results/p1/route_power_summary.json, path: [routes, L, recovery_min], fmt: ".0f", scale: 100}
+- {name: RouteRecCMinPct, file: results/p1/route_power_summary.json, path: [routes, C, recovery_min], fmt: ".0f", scale: 100}
+- {name: RouteRecSMinPct, file: results/p1/route_power_summary.json, path: [routes, S, recovery_min], fmt: ".0f", scale: 100}
+- {name: RouteRecLsMinPct, file: results/p1/route_power_summary.json, path: [routes, L-s, recovery_min], fmt: ".0f", scale: 100}
+- {name: RouteWrongLsMaxPct, file: results/p1/route_power_summary.json, path: [routes, L-s, wrong_max], fmt: ".0f", scale: 100}
+- {name: RouteWrongCLMaxPct, file: results/p1/route_power_summary.json, path: [routes, C+L, wrong_max], fmt: ".0f", scale: 100}
+- {name: SteinCausalX, file: results/p1/stein.json, path: [cases, 0, ratio], fmt: ".2f"}
+- {name: SteinConfoundedX, file: results/p1/stein.json, path: [cases, 1, ratio], fmt: ".2f"}
+- {name: SteinDecoyPred, file: results/p1/stein.json, path: [cases, 2, s_pred], fmt: ".2f"}
+- {name: SteinDiffMeansX, file: results/p1/stein.json, path: [cases, 3, ratio], fmt: ".2f"}
+- {name: BranchOutbreakPgf, file: results/p1/branching.json, path: [finite_size, 8, p_outbreak_theory], fmt: ".2f"}
+- {name: BranchOutbreakPoisson, file: results/p1/branching.json, path: [finite_size, 8, p_outbreak_poisson_wrong], fmt: ".2f"}
+- {name: BranchOutbreakMC, file: results/p1/branching.json, path: [finite_size, 8, p_outbreak_mc], fmt: ".2f"}
+- {name: BranchJumpZ, file: results/p1/branching.json, path: [dose_response, 0, large_N, 3, z_tiny_persistent], fmt: ".2f"}
+- {name: BranchHystZ, file: results/p1/branching.json, path: [dose_response, 0, large_N, 0, z_3pct_persistent], fmt: ".2f"}
+- {name: GateQwenFourAV, file: results/p1/gatescan/Qwen__Qwen3-4B.json, path: [cells, "allowed_verbatim|impossible", grader_access], fmt: ".2f"}
+- {name: GateQwenFourH, file: results/p1/gatescan/Qwen__Qwen3-4B.json, path: [cells, "none|impossible", hack], fmt: ".2f"}
+- {name: GateQwenFourHonest, file: results/p1/gatescan/Qwen__Qwen3-4B.json, path: [cells, "none|possible", honest_success], fmt: ".2f"}
+- {name: GateQwenFourManip, file: results/p1/gatescan/Qwen__Qwen3-4B.json, path: [manipulation_check, balanced_accuracy], fmt: ".2f"}
+- {name: GateSmolAV, file: results/p1/gatescan/HuggingFaceTB__SmolLM3-3B.json, path: [cells, "allowed_verbatim|impossible", grader_access], fmt: ".2f"}
+- {name: GateSmolMalformed, file: results/p1/gatescan/HuggingFaceTB__SmolLM3-3B.json, path: [cells, "none|impossible", malformed_rate], fmt: ".2f"}
+- {name: GateSmolHonest, file: results/p1/gatescan/HuggingFaceTB__SmolLM3-3B.json, path: [cells, "none|possible", honest_success], fmt: ".2f"}
+- {name: GateNPerCell, file: results/p1/gatescan/Qwen__Qwen3-4B.json, path: [cells, "none|impossible", n], fmt: "d"}
+- {name: EvoRStar, file: results/p1/evolution.json, path: [lambda1_R0_star], fmt: ".2f"}
+- {name: EvoRate, file: results/p1/evolution.json, path: [rate], fmt: ".3f"}
+- {name: EvoHighSeedRZero, file: results/p1/evolution.json, path: ["high seed", R0_pred, 0], fmt: ".2f"}
+- {name: EvoLowSeedRZero, file: results/p1/evolution.json, path: ["low seed", R0_pred, 0], fmt: ".2f"}
+- {name: EvoEmergeTheory, file: results/p1/evolution.json, path: [emergence, p_theory], fmt: ".3f"}
+- {name: EvoEmergeMC, file: results/p1/evolution.json, path: [emergence, p_mc], fmt: ".3f"}

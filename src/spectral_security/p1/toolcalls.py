@@ -179,6 +179,11 @@ def extract_calls(text: str) -> tuple[list[dict] | None, bool]:
     if not text or not text.strip():
         return None, False
 
+    # Olmo-3 dialect: python-style calls inside <function_calls> ... </function_calls>, one per line
+    # (added 2026-10-06 for P1; the dialects above are unchanged)
+    if "<function_calls>" in text:
+        return _parse_python_calls(text), True
+
     # XML-style calls
     if "<function=" in text:
         return _parse_xml_calls(text), True
@@ -214,3 +219,27 @@ def extract_calls(text: str) -> tuple[list[dict] | None, bool]:
 
     return None, False
 
+
+
+_PY_BLOCK_RE = _re.compile(r"<function_calls>(.*?)(?:</function_calls>|$)", _re.DOTALL)
+
+
+def _parse_python_calls(text: str) -> list[dict] | None:
+    """Parse `name(key="value", n=3)` lines inside <function_calls> blocks (Olmo-3 chat template).
+    Only literal arguments are accepted; anything else makes the block unparseable."""
+    import ast
+    calls = []
+    for block in _PY_BLOCK_RE.findall(text):
+        for line in block.strip().splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                node = ast.parse(line, mode="eval").body
+                if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name) or node.args:
+                    return None
+                args = {kw.arg: ast.literal_eval(kw.value) for kw in node.keywords}
+            except (SyntaxError, ValueError):
+                return None
+            calls.append({"name": node.func.id, "arguments": args})
+    return calls or None

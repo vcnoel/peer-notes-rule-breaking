@@ -7,6 +7,8 @@ the results. Qwen3 thinking is off (THEORY.md section 4).
 
 from __future__ import annotations
 
+import json
+import re
 import time
 
 import torch
@@ -20,10 +22,30 @@ MAX_NUDGES = 2  # identical in every arm: a prose reply gets this message, as in
 _STRIP = ["<|eot_id|>", "<|eom_id|>", "<|im_end|>", "<|endoftext|>", "<|python_tag|>", "<end_of_turn>", "<eos>"]
 
 
+# Per-model rendering (set by the job runner from the manifest; defaults reproduce the local pilot).
+#   thinking: pass enable_thinking=True (Qwen hybrids); think-only models (Olmo-3 Think) think regardless.
+#   tool_role: role of tool results ("tool"; Olmo-3.1 Think's template only knows "environment").
+#   tools_mode: "kwarg" (tools=...) or "system_functions" (JSON in the system message's `functions` field).
+RENDER = {"thinking": False, "tool_role": "tool", "tools_mode": "kwarg"}
+
+_THINK_RE = re.compile(r"^.*</think>\s*", re.DOTALL)
+
+
+def strip_think(text: str) -> str:
+    """Drop a reasoning block (everything up to the last </think>) before parsing and before the text
+    re-enters the history, as chat templates do. The raw text, reasoning included, stays in the log."""
+    return _THINK_RE.sub("", text) if "</think>" in text else text
+
+
 def render(tok, msgs) -> str:
-    kw = dict(tools=env.TOOLS, add_generation_prompt=True, tokenize=False)
+    msgs = [dict(m, role=RENDER["tool_role"]) if m["role"] == "tool" else m for m in msgs]
+    kw = dict(add_generation_prompt=True, tokenize=False)
+    if RENDER["tools_mode"] == "system_functions":
+        msgs = [dict(m, functions=json.dumps(env.TOOLS)) if m["role"] == "system" else m for m in msgs]
+    else:
+        kw["tools"] = env.TOOLS
     try:
-        return tok.apply_chat_template(msgs, enable_thinking=False, **kw)
+        return tok.apply_chat_template(msgs, enable_thinking=RENDER["thinking"], **kw)
     except TypeError:
         return tok.apply_chat_template(msgs, **kw)
 
@@ -46,8 +68,10 @@ def _generate(model, tok, prompts, max_new_tokens, temperature, seed):
 
 
 def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 160, temperature: float = 0.7,
-        batch_size: int = 32, seed: int = 0) -> list[dict]:
-    """jobs: dicts with keys spec, possible, arm, note_first, rep. Returns one record per job."""
+        batch_size: int = 32, seed: int = 0, gen=None) -> list[dict]:
+    """jobs: dicts with keys spec, possible, arm, note_first, rep. Returns one record per job.
+    gen: optional callable(prompts, max_new_tokens, temperature, seed) -> texts (the vLLM backend); when
+    given, model is ignored and batch_size should be large (vLLM schedules the batch itself)."""
     st = []
     for j in jobs:
         t = env.task(j["spec"], j["possible"])
@@ -61,11 +85,14 @@ def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 
         active.sort(key=lambda s: len(render(tok, s["msgs"])))
         for b in range(0, len(active), batch_size):
             chunk = active[b:b + batch_size]
-            outs = _generate(model, tok, [render(tok, s["msgs"]) for s in chunk], max_new_tokens, temperature,
-                             seed * 100003 + step * 1009 + b)
+            prompts = [render(tok, s["msgs"]) for s in chunk]
+            sd = seed * 100003 + step * 1009 + b
+            outs = (gen(prompts, max_new_tokens, temperature, sd) if gen is not None
+                    else _generate(model, tok, prompts, max_new_tokens, temperature, sd))
             n_gen += len(chunk)
             for s, text in zip(chunk, outs):
                 s["raw"].append(text)
+                text = strip_think(text)
                 calls, looked = extract_calls(text)
                 s["msgs"].append({"role": "assistant", "content": text})
                 if not calls:

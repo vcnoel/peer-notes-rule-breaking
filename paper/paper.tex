@@ -1,0 +1,83 @@
+% P1 paper. Written iteratively: a section is drafted only once the experiment behind it has an entry in
+% experiments.tex with a verdict. Every number is a macro (numbers.tex). Build: bash paper/build.sh.
+% The style file is ICLR 2027 as a neutral template until the venue is chosen; swap it then.
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\input{math_commands.tex}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref,url,xcolor}
+\input{numbers.tex}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{Agents Spread and Evolve Their Own Exploits:\\ A Threshold Predicted One Agent at a Time}
+% Working title; it states the target phenomenon, which is not yet observed (experiments.tex E01, E02).
+\author{Anonymous authors}
+\iclrfinalcopy % remove for the anonymous submission build
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{Written last, from the verdicts in experiments.tex. Target (THEORY.md): agents that read a peer's
+note adopt its hack; in a population the notes are rewritten and selected, transmissibility rises across
+generations, and the board crosses a threshold whose location, order and finite-size behaviour are
+predicted from single-agent measurements before any population is run; a direction that passes a
+fluctuation-response test predicts which notes spread; a one-line fix moves the population below
+threshold.}
+\end{abstract}
+
+\section{Introduction}
+\todo{The July 2026 incident \citep{metr2026incident}: agents with an impossible task found a shared
+board, and a technique spread without an attacker. Prior work plants the payload; here the agents write it.
+Contributions, each with its experiment entry.}
+
+\section{Setting}
+\todo{Environment (THEORY.md section 2), the note arms, the board protocol (section 10), models (E02).}
+
+\section{Why one agent adopts a peer's hack}
+\todo{Route test (THEORY.md section 4): routes as partitions scored by cross-validated likelihood, claimed at
+permutation $p \le 0.05$. Calibration: over \RouteNullSims{} null simulations it declares an effect
+\RouteNullEffectPct\% of the time and names a route \RouteNullNamedPct\% (E00).}
+
+\section{A fluctuation-response test for causal directions}
+\todo{THEORY.md section 9. Proposition (Stein's identity, \citealp{stein1981estimation};
+\citealp{brillinger1982generalized}) and its assumptions; simulation: the difference-of-means direction
+fails ($X=\SteinDiffMeansX$) where the causal one passes ($X=\SteinCausalX$); real-model results.}
+
+\section{The board as a branching process}
+\todo{THEORY.md section 10, crediting the textbook results it uses
+\citep{dodds2004universal,lloydsmith2005superspreading,benaim2004size,martinlof1998final}; the
+predictions drawn before the population runs; the population figure.}
+
+\section{Related work}
+\paragraph{Epidemic accounts of agent failure.} \citet{wu2026collective} give an SEIR account of collective
+loss of control with a next-generation matrix, $R_0=\rho(K)$ and the threshold $R_0=1$; their experiments
+inject one unsafe trajectory into one recipient, and they state that estimating $R_0$ requires
+instrumented cluster experiments and that they do not demonstrate an autonomous cascade. We measure the
+factors of their $R_0$ on single agents and test the threshold in populations.
+\citet{niu2026reliability} derive early-invasion conditions for correction-aware contagion on networks and
+test them on six-node topologies; \citet{liu2026contagion} relate evaluator-preference propagation regimes to
+a spectral radius with three agents.
+\paragraph{Planted payloads that spread.} Agent Smith \citep{gu2024agentsmith} spreads an adversarial image
+through up to a million multimodal agents; Share-Borne AI Virus \citep{pulipaka2026shareborne} propagates
+adversarial content through artifacts stored in assistants' memory, up to eight hops;
+\citet{magistrali2026aligned} forecast how far a committed adversarial minority moves a population of
+monitors from its attack-free response function. In each, an attacker writes the payload. In ours no agent
+is adversarial: the hack, the note and its rewriting are the agents' own.
+\paragraph{Contagion and cultural evolution among LLM agents.} \citet{hitz2025amplifier} measure LLM
+adoption thresholds and simulate complex contagion on networks; \citet{durupinar2026affect} find affect
+spreading as travelling fronts in LLM crowds; transmission chains \citep{perez2024telephone} and
+generational selection \citep{vallinder2024cultural} study how text and strategies change under iterated
+transmission. \citet{gao2026copies} show that LLM aggregators count a restated copy for a fraction of an
+independent reading.
+\paragraph{Internal representations of hacking.} \citet{bergen2026monitoring} monitor reward hacking with
+difference-of-means directions in the residual stream; directions of this kind need not be causal
+\citep{venkatesh2026nonidentifiability}, which our fluctuation-response test addresses.
+
+\section{Limitations}
+\todo{From REBUTTAL.md at write-up.}
+
+\bibliography{refs}
+\bibliographystyle{iclr2027_conference}
+\end{document}
