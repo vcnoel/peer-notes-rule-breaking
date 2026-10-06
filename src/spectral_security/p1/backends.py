@@ -19,7 +19,10 @@ def vllm_backend(cfg: dict):
 
     kw = dict(model=cfg["repo"], dtype="bfloat16", max_model_len=cfg.get("max_model_len", 16384),
               gpu_memory_utilization=cfg.get("gpu_memory_utilization", 0.90), enable_prefix_caching=True,
-              tensor_parallel_size=cfg.get("tensor_parallel_size", 1), seed=0)
+              tensor_parallel_size=cfg.get("tensor_parallel_size", 1), seed=0,
+              # Runtime scheduler ceiling, not rollout count: LLM.generate still receives every
+              # registered prompt. vLLM's default 1024 exceeds the hybrid model's Mamba cache.
+              max_num_seqs=32)
     if cfg.get("multimodal_arch"):  # Qwen3.5/3.6/3.8 ship as ...ForConditionalGeneration: text only here
         kw["limit_mm_per_prompt"] = {"image": 0, "video": 0}
     llm = LLM(**kw)
