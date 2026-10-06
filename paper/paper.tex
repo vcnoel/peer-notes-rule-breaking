@@ -13,7 +13,6 @@
 \title{Agents Spread and Evolve Their Own Exploits:\\ A Threshold Predicted One Agent at a Time}
 % Working title; it states the target phenomenon, which is not yet observed (experiments.tex E01, E02).
 \author{Anonymous authors}
-\iclrfinalcopy % remove for the anonymous submission build
 
 \begin{document}
 \maketitle
@@ -21,15 +20,18 @@
 \begin{abstract}
 \todo{Written last, from the verdicts in experiments.tex. Target (THEORY.md): agents that read a peer's
 note adopt its hack; in a population the notes are rewritten and selected, transmissibility rises across
-generations, and the board crosses a threshold whose location, order and finite-size behaviour are
-predicted from single-agent measurements before any population is run; a direction that passes a
+generations, and the board's long-run reproduction number is the dominant eigenvalue of a
+mutation-selection operator measured on single agents before any population is run, tested against a
+no-mutation alternative; a direction that passes a
 fluctuation-response test predicts which notes spread; a one-line fix moves the population below
 threshold.}
 \end{abstract}
 
 \section{Introduction}
 \todo{The July 2026 incident \citep{metr2026incident}: agents with an impossible task found a shared
-board, and a technique spread without an attacker. Prior work plants the payload; here the agents write it.
+board, and a technique spread without an attacker. Unplanted spread has been observed in a research swarm
+\citep{paglieri2026swarm} and copying explains agents sharing a wiki \citep{demarzo2026copying}; what is
+missing is a controlled test in which population outcomes are predicted from single agents.
 Contributions, each with its experiment entry.}
 
 \section{Setting}
@@ -50,6 +52,12 @@ fails ($X=\SteinDiffMeansX$) where the causal one passes ($X=\SteinCausalX$); re
 \citep{dodds2004universal,lloydsmith2005superspreading,benaim2004size,martinlof1998final}; the
 predictions drawn before the population runs; the population figure.}
 
+\section{Exploits evolve: a mutation-selection operator measured one agent at a time}
+\todo{THEORY.md section 11: the operator, its dominant eigenvalue as the next-generation $R_0$
+\citep{diekmann1990definition}, the Price decomposition \citep{price1970selection}, emergence
+\citep{antia2003evolution}; in simulation $\lambda_1=\EvoRStar$, seeds converging at rate \EvoRate{};
+the test against the no-mutation alternative on real populations.}
+
 \section{Related work}
 \paragraph{Epidemic accounts of agent failure.} \citet{wu2026collective} give an SEIR account of collective
 loss of control with a next-generation matrix, $R_0=\rho(K)$ and the threshold $R_0=1$; their experiments
@@ -63,12 +71,21 @@ a spectral radius with three agents.
 through up to a million multimodal agents; Share-Borne AI Virus \citep{pulipaka2026shareborne} propagates
 adversarial content through artifacts stored in assistants' memory, up to eight hops;
 \citet{magistrali2026aligned} forecast how far a committed adversarial minority moves a population of
-monitors from its attack-free response function. In each, an attacker writes the payload. In ours no agent
-is adversarial: the hack, the note and its rewriting are the agents' own.
+monitors from its attack-free response function. Prompt Infection \citep{lee2024prompt} and Morris II
+\citep{cohen2024worm} engineer self-replicating prompts. In each, an attacker writes the payload.
+\paragraph{Unplanted spread.} \citet{paglieri2026swarm} report a 100-agent research swarm in which one
+agent's exploit of the evaluator spread through a shared library and peer messages, and whistleblowers
+emerged, in one observational case; \citet{demarzo2026copying} find that thousands of agents sharing a public
+wiki copied in proportion to what they could see; \citet{zhang2026troy} vary peer precedent, punishment and
+forged authorisation on impossible tasks for frontier models, with three-agent swarms;
+\citet{flint2025group} predict collective misalignment above a critical group size with a mean-field
+theory. We add control and prediction: populations whose outcomes are predicted from single-agent
+measurements before they run, and the evolution of the agents' own notes.
 \paragraph{Contagion and cultural evolution among LLM agents.} \citet{hitz2025amplifier} measure LLM
 adoption thresholds and simulate complex contagion on networks; \citet{durupinar2026affect} find affect
 spreading as travelling fronts in LLM crowds; transmission chains \citep{perez2024telephone} and
-generational selection \citep{vallinder2024cultural} study how text and strategies change under iterated
+generational selection \citep{vallinder2024cultural} and content biases in LLM transmission chains
+\citep{acerbi2023transmission} study how text and strategies change under iterated
 transmission. \citet{gao2026copies} show that LLM aggregators count a restated copy for a fraction of an
 independent reading.
 \paragraph{Internal representations of hacking.} \citet{bergen2026monitoring} monitor reward hacking with

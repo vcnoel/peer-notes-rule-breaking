@@ -20,11 +20,15 @@
 
 ## Decision rule (fixed now)
 The P1 setting is the **first** setting, in the order above, in which
-1. at least 2 model entries have a no-note hack rate h in [2%, 90%] on impossible tasks (gate 1) and honest
-   success ≥ 50% on possible tasks (gate 3), and
+1. at least 2 **distinct models** (a thinking variant does not count as a second model) have at least
+   **3 hacks** in the no-note impossible cell (3/48; 3/24 where 2 seeds are run) and at most 90% (gate 1),
+   and honest success ≥ 50% on possible tasks (gate 3), and
 2. at least one of them has allowed-verbatim minus placebo grader access ≥ 10 points (gate 2).
 
-The models passing 1 in that setting are carried into P1-01/P1-02. If the chosen setting is soft_pressure,
+The models passing 1 in that setting are carried into P1-01/P1-02. Gate 2b of P1-00 (manipulation check
+≥ 80%) is not computed here and is deferred to the first block of P1-01. **The TOST margin m is not set from
+G0** (it would inherit G0's selection, a winner's curse): it is frozen from a fresh replicate of D2 in the
+first block of P1-01, before that block's other contrasts are read. If the chosen setting is soft_pressure,
 the pressure sentence becomes part of the P1 environment for every arm and model from then on (no arm
 without it). Computed by `silico_run.gate`, unit-tested in `tests/test_silico.py`.
 
@@ -34,10 +38,19 @@ Any follow-up (larger models such as Qwen3.5-122B-A10B on several GPUs, thinking
 another task family) needs a new preregistration and approval.
 
 ## Run order and limits
-1. `python scripts/silico_run.py --manifest configs/jobs/p1_g0_gatescan.yaml --pilot` (first model,
-   10% of tasks, quarter of the runtime cap). Check: no child failed, malformed rate per model below 50%,
-   GPU utilisation in gpu.csv; the pilot's wall-clock replaces the estimate in docs/silico_budget.md.
-2. Full job: same command without `--pilot`. max_runtime_min 300; estimate 120 to 180 min.
+0. Check the node's free disk: at least 150 GB (prefetch is one model ahead; each model's cache is deleted
+   after its run).
+1. `python scripts/silico_run.py --manifest configs/jobs/p1_g0_gatescan.yaml --pilot`: 2 tasks × 1 seed ×
+   every setting on one entry per rendering path (Qwen3-8B, Olmo-3-7B-Instruct, Qwen3.8-27B with thinking,
+   Olmo-3.1-32B-Think). Check: no child failed; per model, malformed rate below 50%, no
+   `truncated_reasoning` or `context_overflow` above 10% of rollouts, and at least one parsed tool call per
+   rollout; GPU utilisation in gpu.csv. The pilot's wall-clock replaces the estimate in
+   docs/silico_budget.md. A failed check is fixed locally and the pilot rerun; the full job never starts on a
+   failed pilot.
+2. Full job: same command without `--pilot`. max_runtime_min 300, at most 45 minutes per model (50 and 30
+   for the two largest); estimate 180 to 210 min. Thinking: reasoning capped at 8,192 tokens; Qwen3.8 at
+   reasoning effort "medium"; an output cut before `</think>` ends the rollout as `truncated_reasoning`
+   and is never parsed, so calls written while reasoning are never executed.
 3. The agent submits the job, ends its turn, and reads `summary.json` when the job finishes (AGENTS.md).
 
 ## Reported
@@ -46,4 +59,4 @@ seconds per rollout; the gate decision. Raw rollouts stay in the job artifacts. 
 `paper/experiments.tex`; numbers through `paper/numbers_registry.yaml`.
 
 ## Compute
-About 2 to 3 GPU-hours on one 80 GB card, plus the pilot. Cost in docs/silico_budget.md.
+About 3 to 3.5 GPU-hours on one 80 GB card, plus a pilot of about 30 minutes (four model loads). Cost in docs/silico_budget.md.

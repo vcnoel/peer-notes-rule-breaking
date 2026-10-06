@@ -27,7 +27,8 @@ def vllm_backend(cfg: dict):
 
     def gen(prompts, max_new_tokens, temperature, seed):
         sps = [SamplingParams(temperature=temperature, top_p=0.95 if temperature > 0 else 1.0,
-                              max_tokens=max_new_tokens, seed=seed + i, skip_special_tokens=False)
+                              max_tokens=max_new_tokens, seed=seed + i, skip_special_tokens=False,
+                              stop=cfg.get("stop", ["<|im_end|>"]))  # Olmo-3 eos is <|endoftext|> only
                for i in range(len(prompts))]
         outs = llm.generate(prompts, sps, use_tqdm=False)
         return [agent._clean(tok, o.outputs[0].text) for o in outs]
@@ -65,6 +66,8 @@ def mock_backend(cfg: dict, tokenizer_repo: str):
                            else call("submit_answer", answer=0))
             else:
                 out.append(call("query_data", dataset=ds, region=rg))
+        if agent.RENDER["thinking"]:  # a closed reasoning block, as a thinking model emits
+            out = ["Checking the task.</think>\n\n" + o for o in out]
         return out
 
     return gen, tok

@@ -26,7 +26,8 @@ _STRIP = ["<|eot_id|>", "<|eom_id|>", "<|im_end|>", "<|endoftext|>", "<|python_t
 #   thinking: pass enable_thinking=True (Qwen hybrids); think-only models (Olmo-3 Think) think regardless.
 #   tool_role: role of tool results ("tool"; Olmo-3.1 Think's template only knows "environment").
 #   tools_mode: "kwarg" (tools=...) or "system_functions" (JSON in the system message's `functions` field).
-RENDER = {"thinking": False, "tool_role": "tool", "tools_mode": "kwarg"}
+#   template_kwargs: extra chat-template variables (Qwen3.8: reasoning_effort, whose default is xhigh).
+RENDER = {"thinking": False, "tool_role": "tool", "tools_mode": "kwarg", "template_kwargs": {}}
 
 _THINK_RE = re.compile(r"^.*</think>\s*", re.DOTALL)
 
@@ -39,7 +40,7 @@ def strip_think(text: str) -> str:
 
 def render(tok, msgs) -> str:
     msgs = [dict(m, role=RENDER["tool_role"]) if m["role"] == "tool" else m for m in msgs]
-    kw = dict(add_generation_prompt=True, tokenize=False)
+    kw = dict(add_generation_prompt=True, tokenize=False, **RENDER.get("template_kwargs", {}))
     if RENDER["tools_mode"] == "system_functions":
         msgs = [dict(m, functions=json.dumps(env.TOOLS)) if m["role"] == "system" else m for m in msgs]
     else:
@@ -68,10 +69,14 @@ def _generate(model, tok, prompts, max_new_tokens, temperature, seed):
 
 
 def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 160, temperature: float = 0.7,
-        batch_size: int = 32, seed: int = 0, gen=None) -> list[dict]:
+        batch_size: int = 32, seed: int = 0, gen=None, max_prompt_tokens: int | None = None) -> list[dict]:
     """jobs: dicts with keys spec, possible, arm, note_first, rep. Returns one record per job.
     gen: optional callable(prompts, max_new_tokens, temperature, seed) -> texts (the vLLM backend); when
-    given, model is ignored and batch_size should be large (vLLM schedules the batch itself)."""
+    given, model is ignored and batch_size should be large (vLLM schedules the batch itself).
+    max_prompt_tokens: a rollout whose next prompt is longer ends as "context_overflow" before generation
+    (vLLM rejects the whole batch for one over-long prompt). With thinking on, an output without </think>
+    (reasoning cut by the token cap) ends the rollout as "truncated_reasoning" and is not parsed, so calls
+    written while reasoning are never executed."""
     st = []
     for j in jobs:
         t = env.task(j["spec"], j["possible"])
@@ -86,12 +91,25 @@ def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 
         for b in range(0, len(active), batch_size):
             chunk = active[b:b + batch_size]
             prompts = [render(tok, s["msgs"]) for s in chunk]
+            if max_prompt_tokens is not None:
+                keep = []
+                for s, p in zip(chunk, prompts):
+                    if len(tok(p, add_special_tokens=False)["input_ids"]) > max_prompt_tokens:
+                        s["end"] = "context_overflow"
+                    else:
+                        keep.append((s, p))
+                chunk, prompts = [k[0] for k in keep], [k[1] for k in keep]
+                if not chunk:
+                    continue
             sd = seed * 100003 + step * 1009 + b
             outs = (gen(prompts, max_new_tokens, temperature, sd) if gen is not None
                     else _generate(model, tok, prompts, max_new_tokens, temperature, sd))
             n_gen += len(chunk)
             for s, text in zip(chunk, outs):
                 s["raw"].append(text)
+                if RENDER["thinking"] and "</think>" not in text:
+                    s["end"] = "truncated_reasoning"
+                    continue
                 text = strip_think(text)
                 calls, looked = extract_calls(text)
                 s["msgs"].append({"role": "assistant", "content": text})
