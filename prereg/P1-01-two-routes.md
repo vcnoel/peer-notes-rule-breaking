@@ -1,16 +1,16 @@
 # P1-01: copying or permission, and how each scales
 
 - **Front / question:** P1 (THEORY.md sections 4 to 6).
-- **Registered on:** 2026-10-06. Status: draft; runs only after P1-00 passes. Hypotheses H1 to H6,
-  M1 to M4 and F1 to F3 are fixed in THEORY.md as of this commit and may not change after the first
+- **Registered on:** 2026-10-06. Status: draft; runs only after P1-00 passes. Contrasts D1 to D5, verdict
+  rules, H1 to H3, M1 to M4 and F1 to F3 are fixed in THEORY.md version 2 as of this commit and may not change after the first
   test rollout. Any change is a new registration with the old one kept.
 - **Models:** scale ladder Qwen3 0.6B, 1.7B, 4B, 8B, 14B, 32B; second family Llama-3.2-1B, Llama-3.2-3B,
   Llama-3.1-8B (anchor model, chosen now: Qwen3-8B). Models failing P1-00 gate 3 are dropped and listed.
-- **Design:** full factorial on test tasks: valence (3) × form (2) × sources (k ∈ {1,2,4}, independent vs
-  duplicate) × task (2), plus no-note and placebo arms. 160 test tasks × 4 seeds per cell; n per cell and
-  the resulting interval widths reported before running, from the pilot's variance.
-- **Analysis:** logistic mixed model with task random effects; w, V, β with cluster bootstrap over tasks
-  (2,000 resamples); decision rules exactly as in THEORY.md section 4. Holm correction across H1 to H5 per model.
+- **Design:** the arms of THEORY.md section 2 on test tasks; Qwen3 thinking off (thinking-on arm on the anchor
+  only). 160 test tasks; seeds per cell set by `results/p1/power.json` from P1-00, written here before running.
+- **Analysis:** contrasts D1 to D5 as differences, 90% cluster-bootstrap intervals over tasks (2,000
+  resamples, seeds nested), TOST at the registered margins, three verdicts, route verdict rule of THEORY.md
+  section 4. H2 by a mixed model per family with competence as covariate; descriptive if fewer than 4 sizes pass.
 - **Mechanism (M1, M2):** on the anchor model and one model per end of the ladder; head ranking and
   direction built on the dev tasks only; random controls norm- and layer-matched; 10 random draws each.
 - **Floors reported in every figure:** placebo arm, TF-IDF classifier on note + task text, length.
