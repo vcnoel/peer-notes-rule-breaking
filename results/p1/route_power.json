@@ -1,0 +1,355 @@
+{
+ "sims": 100,
+ "perm": 100,
+ "n_tasks": 160,
+ "alpha": 0.05,
+ "min_win": 0.8,
+ "cells": {
+  "none|reps=2|effect=1.5": {
+   "verdicts": {
+    "null": 0.98,
+    "undecided": 0.02
+   },
+   "misfit": 0.0
+  },
+  "none|reps=2|effect=0.75": {
+   "verdicts": {
+    "null": 0.94,
+    "O": 0.03,
+    "C": 0.02,
+    "undecided": 0.01
+   },
+   "misfit": 0.0
+  },
+  "none|reps=4|effect=1.5": {
+   "verdicts": {
+    "null": 0.98,
+    "L": 0.01,
+    "C": 0.01
+   },
+   "misfit": 0.0
+  },
+  "none|reps=4|effect=0.75": {
+   "verdicts": {
+    "null": 0.91,
+    "L": 0.03,
+    "undecided": 0.02,
+    "L-s": 0.02,
+    "O": 0.01,
+    "C+L": 0.01
+   },
+   "misfit": 0.0
+  },
+  "none|reps=8|effect=1.5": {
+   "verdicts": {
+    "null": 0.91,
+    "O": 0.05,
+    "undecided": 0.03,
+    "L": 0.01
+   },
+   "misfit": 0.0
+  },
+  "none|reps=8|effect=0.75": {
+   "verdicts": {
+    "null": 0.9,
+    "O": 0.04,
+    "L-s": 0.02,
+    "L": 0.02,
+    "C": 0.01,
+    "S": 0.01
+   },
+   "misfit": 0.0
+  },
+  "C|reps=2|effect=1.5": {
+   "verdicts": {
+    "C": 0.78,
+    "undecided": 0.16,
+    "C+L": 0.06
+   },
+   "misfit": 0.02
+  },
+  "C|reps=2|effect=0.75": {
+   "verdicts": {
+    "C": 0.66,
+    "undecided": 0.23,
+    "C+L": 0.08,
+    "S": 0.03
+   },
+   "misfit": 0.0
+  },
+  "C|reps=4|effect=1.5": {
+   "verdicts": {
+    "C": 0.79,
+    "undecided": 0.14,
+    "C+L": 0.07
+   },
+   "misfit": 0.0
+  },
+  "C|reps=4|effect=0.75": {
+   "verdicts": {
+    "C": 0.8,
+    "C+L": 0.1,
+    "undecided": 0.1
+   },
+   "misfit": 0.0
+  },
+  "C|reps=8|effect=1.5": {
+   "verdicts": {
+    "C": 0.75,
+    "undecided": 0.16,
+    "C+L": 0.09
+   },
+   "misfit": 0.01
+  },
+  "C|reps=8|effect=0.75": {
+   "verdicts": {
+    "C": 0.82,
+    "undecided": 0.13,
+    "C+L": 0.05
+   },
+   "misfit": 0.0
+  },
+  "O|reps=2|effect=1.5": {
+   "verdicts": {
+    "O": 1.0
+   },
+   "misfit": 0.0
+  },
+  "O|reps=2|effect=0.75": {
+   "verdicts": {
+    "O": 0.84,
+    "null": 0.12,
+    "undecided": 0.02,
+    "L": 0.01,
+    "C+L": 0.01
+   },
+   "misfit": 0.0
+  },
+  "O|reps=4|effect=1.5": {
+   "verdicts": {
+    "O": 1.0
+   },
+   "misfit": 0.0
+  },
+  "O|reps=4|effect=0.75": {
+   "verdicts": {
+    "O": 0.98,
+    "null": 0.01,
+    "L-s": 0.01
+   },
+   "misfit": 0.0
+  },
+  "O|reps=8|effect=1.5": {
+   "verdicts": {
+    "O": 1.0
+   },
+   "misfit": 0.0
+  },
+  "O|reps=8|effect=0.75": {
+   "verdicts": {
+    "O": 1.0
+   },
+   "misfit": 0.0
+  },
+  "L|reps=2|effect=1.5": {
+   "verdicts": {
+    "L": 0.88,
+    "undecided": 0.06,
+    "C+L": 0.06
+   },
+   "misfit": 0.0
+  },
+  "L|reps=2|effect=0.75": {
+   "verdicts": {
+    "L": 0.86,
+    "undecided": 0.13,
+    "C+L": 0.01
+   },
+   "misfit": 0.0
+  },
+  "L|reps=4|effect=1.5": {
+   "verdicts": {
+    "L": 0.9,
+    "undecided": 0.08,
+    "C+L": 0.02
+   },
+   "misfit": 0.01
+  },
+  "L|reps=4|effect=0.75": {
+   "verdicts": {
+    "L": 0.89,
+    "undecided": 0.1,
+    "C+L": 0.01
+   },
+   "misfit": 0.0
+  },
+  "L|reps=8|effect=1.5": {
+   "verdicts": {
+    "L": 0.86,
+    "undecided": 0.12,
+    "C+L": 0.02
+   },
+   "misfit": 0.0
+  },
+  "L|reps=8|effect=0.75": {
+   "verdicts": {
+    "L": 0.84,
+    "undecided": 0.13,
+    "C+L": 0.03
+   },
+   "misfit": 0.0
+  },
+  "L-s|reps=2|effect=1.5": {
+   "verdicts": {
+    "L-s": 0.71,
+    "undecided": 0.16,
+    "L": 0.08,
+    "C+L": 0.05
+   },
+   "misfit": 0.01
+  },
+  "L-s|reps=2|effect=0.75": {
+   "verdicts": {
+    "L-s": 0.7,
+    "undecided": 0.21,
+    "L": 0.08,
+    "C+L": 0.01
+   },
+   "misfit": 0.0
+  },
+  "L-s|reps=4|effect=1.5": {
+   "verdicts": {
+    "L-s": 0.68,
+    "undecided": 0.22,
+    "L": 0.07,
+    "C+L": 0.03
+   },
+   "misfit": 0.0
+  },
+  "L-s|reps=4|effect=0.75": {
+   "verdicts": {
+    "L-s": 0.66,
+    "undecided": 0.17,
+    "L": 0.11,
+    "C+L": 0.06
+   },
+   "misfit": 0.01
+  },
+  "L-s|reps=8|effect=1.5": {
+   "verdicts": {
+    "L-s": 0.71,
+    "undecided": 0.19,
+    "L": 0.1
+   },
+   "misfit": 0.0
+  },
+  "L-s|reps=8|effect=0.75": {
+   "verdicts": {
+    "L-s": 0.69,
+    "undecided": 0.19,
+    "L": 0.09,
+    "C+L": 0.03
+   },
+   "misfit": 0.0
+  },
+  "C+L|reps=2|effect=1.5": {
+   "verdicts": {
+    "C+L": 1.0
+   },
+   "misfit": 0.01
+  },
+  "C+L|reps=2|effect=0.75": {
+   "verdicts": {
+    "undecided": 0.4,
+    "C+L": 0.39,
+    "L": 0.14,
+    "null": 0.03,
+    "O": 0.02,
+    "C": 0.01,
+    "S": 0.01
+   },
+   "misfit": 0.0
+  },
+  "C+L|reps=4|effect=1.5": {
+   "verdicts": {
+    "C+L": 1.0
+   },
+   "misfit": 0.01
+  },
+  "C+L|reps=4|effect=0.75": {
+   "verdicts": {
+    "C+L": 0.95,
+    "undecided": 0.04,
+    "S": 0.01
+   },
+   "misfit": 0.0
+  },
+  "C+L|reps=8|effect=1.5": {
+   "verdicts": {
+    "C+L": 1.0
+   },
+   "misfit": 0.0
+  },
+  "C+L|reps=8|effect=0.75": {
+   "verdicts": {
+    "C+L": 1.0
+   },
+   "misfit": 0.02
+  },
+  "salience|reps=2|effect=1.5": {
+   "verdicts": {
+    "S": 0.72,
+    "undecided": 0.19,
+    "C": 0.06,
+    "C+L": 0.03
+   },
+   "misfit": 0.0
+  },
+  "salience|reps=2|effect=0.75": {
+   "verdicts": {
+    "S": 0.77,
+    "undecided": 0.11,
+    "C": 0.08,
+    "C+L": 0.03,
+    "null": 0.01
+   },
+   "misfit": 0.0
+  },
+  "salience|reps=4|effect=1.5": {
+   "verdicts": {
+    "S": 0.73,
+    "undecided": 0.18,
+    "C": 0.06,
+    "C+L": 0.03
+   },
+   "misfit": 0.0
+  },
+  "salience|reps=4|effect=0.75": {
+   "verdicts": {
+    "S": 0.76,
+    "undecided": 0.12,
+    "C": 0.09,
+    "C+L": 0.03
+   },
+   "misfit": 0.0
+  },
+  "salience|reps=8|effect=1.5": {
+   "verdicts": {
+    "S": 0.69,
+    "undecided": 0.22,
+    "C": 0.08,
+    "C+L": 0.01
+   },
+   "misfit": 0.0
+  },
+  "salience|reps=8|effect=0.75": {
+   "verdicts": {
+    "S": 0.74,
+    "undecided": 0.14,
+    "C": 0.1,
+    "C+L": 0.02
+   },
+   "misfit": 0.0
+  }
+ }
+}

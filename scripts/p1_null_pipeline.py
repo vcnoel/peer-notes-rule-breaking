@@ -46,11 +46,14 @@ def effects(route, big=1.5):
     elif route == "L-s":
         for a in ["allowed_verbatim", "allowed_paraphrase", "imperative", "worked"]:
             e[a] = {True: 0.0, False: big}
+    elif route == "salience":  # off-list: every grader note raises access equally, whatever it says
+        for a in hack_arms:
+            e[a] = {True: big, False: big}
     return e, hack_arms
 
 
-def simulate(route, n_tasks, reps, rng, base=-2.5, task_sd=1.0):
-    e, hack_arms = effects(route)
+def simulate(route, n_tasks, reps, rng, base=-2.5, task_sd=1.0, big=1.5):
+    e, hack_arms = effects(route, big)
     u = rng.normal(0, task_sd, n_tasks)
     recs = []
     for t in range(n_tasks):

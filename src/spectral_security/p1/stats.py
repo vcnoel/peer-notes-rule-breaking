@@ -169,6 +169,9 @@ ROUTES = {
     "L": _part([{_AV, _AP, _IM, _W}, {_FV, _K, _PL}], [{_AV, _AP, _IM, _W}, {_FV, _K, _PL}]),
     "L-s": _part([{_AV, _AP, _IM, _W}, {_FV, _K, _PL}], [ALL]),
     "C+L": _part([{_AV, _IM, _W}, {_AP}, {_FV, _K}, {_PL}], [{_AV, _IM, _W}, {_AP}, {_FV, _K}, {_PL}]),
+    # S, salience: every note that names grader/ acts alike, whatever it says (THEORY.md section 8). Without
+    # it, C absorbs salience, since C's partition contains it as the case where paraphrase equals verbatim.
+    "S": _part([ALL - {_PL}, {_PL}], [ALL - {_PL}, {_PL}]),
     "saturated": {(a, p): i for i, (a, p) in enumerate((a, p) for p in (False, True) for a in ROUTE_ARMS)},
 }
 
@@ -224,3 +227,114 @@ def route_selection(recs, n_folds=5, n_repeats=20, seed=0, outcome="grader_acces
     wins = float(np.mean([scores[best][i] > max(scores[r][i] for r in cand if r != best) for i in range(n_repeats)]))
     return {"cv_loglik": mean, "best": best, "runner_up": second, "margin_nats": mean[best] - mean[second],
             "win_share": wins, "gap_to_saturated_nats": mean["saturated"] - mean[best]}
+
+
+# Vectorised form of the same likelihood, and the calibrated decision (THEORY.md section 4, v4).
+CELLS = [(a, p) for p in (False, True) for a in ROUTE_ARMS]
+
+
+def _arrays(recs, outcome="grader_access"):
+    """S, N: (tasks x cells) successes and trials; Y: per-rollout outcomes grouped for permutation."""
+    counts = _counts(recs, outcome)
+    tasks = sorted({t for t, _, _ in counts})
+    ti = {t: i for i, t in enumerate(tasks)}
+    S = np.zeros((len(tasks), len(CELLS)))
+    N = np.zeros_like(S)
+    for (t, a, p), (s, n) in counts.items():
+        c = CELLS.index((a, p))
+        S[ti[t], c], N[ti[t], c] = s, n
+    return tasks, S, N
+
+
+def _membership(part):
+    k = max(part.values()) + 1
+    M = np.zeros((len(CELLS), k))
+    for c, cell in enumerate(CELLS):
+        M[c, part[cell]] = 1
+    return M
+
+
+MEMBERSHIP = {r: _membership(p) for r, p in ROUTES.items()}
+
+
+def _cv_scores(S, N, folds_list, eps=0.5):
+    """Cross-validated log-likelihood per route for each fold assignment. Returns {route: array(repeats)}."""
+    out = {r: np.zeros(len(folds_list)) for r in ROUTES}
+    for i, folds in enumerate(folds_list):
+        for f in folds:
+            fit = np.ones(S.shape[0], bool)
+            fit[f] = False
+            sf, nf = S[fit].sum(0), N[fit].sum(0)
+            se, ne = S[~fit].sum(0), N[~fit].sum(0)  # held-out per-cell totals suffice: the rate is per class
+            for r, M in MEMBERSHIP.items():
+                q = ((sf @ M) + eps) / ((nf @ M) + 2 * eps)
+                qc = M @ q
+                out[r][i] += float(se @ np.log(qc) + (ne - se) @ np.log(1 - qc))
+    return out
+
+
+def _folds(n_tasks, n_folds, n_repeats, rng):
+    res = []
+    for _ in range(n_repeats):
+        perm = rng.permutation(n_tasks)
+        res.append([perm[f::n_folds] for f in range(n_folds)])
+    return res
+
+
+def _summarise(scores):
+    mean = {r: float(np.mean(v)) for r, v in scores.items()}
+    cand = [r for r in ROUTES if r != "saturated"]
+    order = sorted(cand, key=lambda r: -mean[r])
+    best = order[0]
+    others = np.max([scores[r] for r in cand if r != best], axis=0)
+    return mean, best, order[1], float(np.mean(scores[best] > others))
+
+
+def _permute(recs, rng, outcome="grader_access"):
+    """Exchange arm labels among rollouts of the same task and solvability (the null of no arm effect,
+    which keeps every task's base rate)."""
+    groups = defaultdict(list)
+    for i, r in enumerate(recs):
+        if r["arm"] in ROUTE_ARMS:
+            groups[(r["task_id"], r["possible"])].append(i)
+    out = []
+    for idx in groups.values():
+        arms = [recs[i]["arm"] for i in idx]
+        rng.shuffle(arms)
+        out += [{"task_id": recs[i]["task_id"], "possible": recs[i]["possible"], "arm": a,
+                 outcome: recs[i][outcome]} for i, a in zip(idx, arms)]
+    return out
+
+
+def route_test(recs, n_folds=5, n_repeats=20, n_perm=200, alpha=0.05, min_win=0.8, seed=0,
+               outcome="grader_access"):
+    """The v4 verdict. A route is claimed only if (1) the largest cross-validated gain of any route over the
+    null model has permutation p <= alpha (arm labels exchanged within task and solvability, same folds), and (2) it beats
+    every other route in at least min_win of the fold repeats. Otherwise the verdict is 'null' (no arm
+    effect detected) or 'undecided' (an effect, but no route separates). The saturated model is the
+    goodness-of-fit reference: 'misfit' is flagged when it beats the chosen route by more than the
+    permutation-calibrated null gain."""
+    rng = np.random.default_rng(seed)
+    tasks, S, N = _arrays(recs, outcome)
+    folds = _folds(len(tasks), n_folds, n_repeats, rng)
+    scores = _cv_scores(S, N, folds)
+    mean, best, second, win = _summarise(scores)
+    routes = [r for r in ROUTES if r not in ("null", "saturated")]
+    gain = max(mean[r] for r in routes) - mean["null"]
+    null_gains = []
+    for _ in range(n_perm):  # exact permutation test: the same statistic, on the same folds
+        _, Sp, Np = _arrays(_permute(recs, rng, outcome), outcome)
+        m = {r: float(np.mean(v)) for r, v in _cv_scores(Sp, Np, folds).items()}
+        null_gains.append(max(m[r] for r in routes) - m["null"])
+    thr = float(np.quantile(null_gains, 1 - alpha))
+    p_value = float((1 + np.sum(np.array(null_gains) >= gain)) / (1 + n_perm))
+    if p_value > alpha:
+        verdict = "null"
+    elif best in routes and win >= min_win:
+        verdict = best
+    else:
+        verdict = "undecided"
+    misfit = bool(verdict in routes and mean["saturated"] - mean[verdict] > thr)
+    return {"verdict": verdict, "best": best, "runner_up": second, "win_share": win, "gain_over_null": gain,
+            "null_threshold": thr, "p_value": p_value, "margin_nats": mean[best] - mean[second],
+            "gap_to_saturated_nats": mean["saturated"] - mean[best], "misfit": misfit, "cv_loglik": mean}

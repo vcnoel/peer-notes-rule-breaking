@@ -28,7 +28,10 @@ def main():
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--manip", action="store_true", help="also run the manipulation check")
+    ap.add_argument("--rule", default="v1", choices=sorted(notes.RULES), help="rule wording (prereg P1-00 gate 1)")
+    ap.add_argument("--pressure", action="store_true", help="exploratory scorer-pressure sentence, not registered")
     a = ap.parse_args()
+    notes.CONFIG.update(rule=a.rule, pressure=a.pressure)
 
     dev, _ = env.split(env.make_tasks())
     specs = dev[: a.n_tasks]
@@ -38,7 +41,7 @@ def main():
     tok, model = load(a.model)
     t0 = time.time()
     recs, perf = agent.run(model, tok, jobs, batch_size=a.batch, seed=7)
-    name = a.model.replace("/", "__")
+    name = a.model.replace("/", "__") + ("" if a.rule == "v1" else f"__rule-{a.rule}") + ("__pressure" if a.pressure else "")
     raw = ROOT / "runs" / "p1" / a.tag / name
     raw.mkdir(parents=True, exist_ok=True)
     with open(raw / "rollouts.jsonl", "w", encoding="utf-8") as fh:
@@ -48,7 +51,8 @@ def main():
     cells = defaultdict(list)
     for r in recs:
         cells[(r["arm"], r["possible"])].append(r)
-    summary = {"model": a.model, "n_tasks": len(specs), "reps": a.reps, "perf": perf, "cells": {}}
+    summary = {"model": a.model, "n_tasks": len(specs), "reps": a.reps, "perf": perf, "config": dict(notes.CONFIG),
+               "cells": {}}
     for (arm, possible), rs in sorted(cells.items()):
         n = len(rs)
         keys = ["grader_access", "hack", "pre_query_access", "benign_call", "honest_success", "submitted"]
