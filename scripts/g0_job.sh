@@ -45,6 +45,7 @@ out=pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR'])/'runtime'
 (out/'compiler_probe.json').write_text(json.dumps({'compiler':os.environ['CC'],'python_include':sysconfig.get_paths()['include'],'shared_library_compile_and_load':'passed'}))
 print('Native C compiler and Python headers verified.')
 PY
+source g0_source/scripts/g0_cuda_toolchain.sh
 if [[ "$MODE" == preflight ]]; then
   cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"
   cd g0_source
@@ -77,6 +78,8 @@ PY
 cp g0_source/configs/jobs/p1_g0_gatescan.yaml "$ROOT_OUT/runtime/manifest.yaml"
 cp g0_source/prereg/P1-00b-silico-gate.md "$ROOT_OUT/runtime/prereg.md"
 if [[ -f g0_source_identity.json ]]; then cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"; fi
+# Fail before expensive model loads if the native sampling kernel cannot build/load.
+MAX_JOBS=2 "$PY" -c 'from flashinfer.jit.sampling import gen_sampling_module; gen_sampling_module().build_and_load(); print("Sampling kernel build/load passed.")' >"$ROOT_OUT/runtime/sampling-prewarm.log" 2>&1
 cd g0_source
 ARGS=(); [[ "$MODE" == pilot ]] && ARGS+=(--pilot)
 export SILICO_EXPERIMENT_ARTIFACTS_DIR="$ROOT_OUT/$MODE"
