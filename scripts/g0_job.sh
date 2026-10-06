@@ -2,8 +2,8 @@
 # Operational wrapper only: registered manifest, model settings and agent code are unchanged.
 # Delivery layout: g0_source/ (customer code), g0_environment/ (accepted pyproject + uv.lock).
 set -euo pipefail
-MODE=${1:?pilot or full required}
-[[ "$MODE" == pilot || "$MODE" == full ]] || exit 2
+MODE=${1:?preflight, pilot or full required}
+[[ "$MODE" == preflight || "$MODE" == pilot || "$MODE" == full ]] || exit 2
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT UV_PROJECT UV_WORKING_DIRECTORY UV_NO_SYNC PIP_TARGET
 : "${SILICO_EXPERIMENT_ARTIFACTS_DIR:?}"
 export SILICO_JOB_ENV_DIR=${SILICO_JOB_ENV_DIR:-$PWD/.g0-environment}
@@ -19,6 +19,13 @@ mkdir -p "$TMPDIR" "$HF_HOME" "$UV_CACHE_DIR"
 START=$(date +%s)
 finish() { local code=$?; printf '{"exit_code":%s,"command_wall_seconds":%s,"mode":"%s"}\n' "$code" "$(( $(date +%s) - START ))" "$MODE" > "$ROOT_OUT/runtime/wrapper_status.json"; }
 trap finish EXIT
+# Repair one environment defect: Triton JIT requires a native C toolchain.
+if ! command -v gcc >/dev/null 2>&1; then
+  apt-get update >"$ROOT_OUT/runtime/native-toolchain.log" 2>&1
+  apt-get install -y --no-install-recommends build-essential >>"$ROOT_OUT/runtime/native-toolchain.log" 2>&1
+fi
+export CC="$(command -v gcc)"
+"$CC" --version >"$ROOT_OUT/runtime/compiler-version.txt"
 python3 -m pip install --disable-pip-version-check --target "$SILICO_JOB_ENV_DIR/tools" uv==0.12.23 >"$ROOT_OUT/runtime/install_uv.log" 2>&1
 export UV_PROJECT_ENVIRONMENT="$SILICO_JOB_ENV_DIR/venv"
 if [[ ! -f g0_environment/uv.lock && -n ${G0_LOCK_RELATIVE_PATH:-} ]]; then
@@ -28,6 +35,30 @@ fi
 (cd g0_environment && "$SILICO_JOB_ENV_DIR/tools/bin/uv" sync --locked) >"$ROOT_OUT/runtime/sync.log" 2>&1
 cp g0_environment/uv.lock g0_environment/pyproject.toml "$ROOT_OUT/runtime/"
 PY="$SILICO_JOB_ENV_DIR/venv/bin/python"
+"$PY" - <<'PY'
+import ctypes,json,os,pathlib,subprocess,sysconfig
+root=pathlib.Path(os.environ['TMPDIR']); source=root/'compiler_probe.c'; library=root/'compiler_probe.so'
+source.write_text('#include <Python.h>\nint probe(void) { return PY_MAJOR_VERSION; }\n')
+subprocess.run([os.environ['CC'],'-shared','-fPIC','-I'+sysconfig.get_paths()['include'],str(source),'-o',str(library)],check=True)
+assert ctypes.CDLL(str(library)).probe()==3
+out=pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR'])/'runtime'
+(out/'compiler_probe.json').write_text(json.dumps({'compiler':os.environ['CC'],'python_include':sysconfig.get_paths()['include'],'shared_library_compile_and_load':'passed'}))
+print('Native C compiler and Python headers verified.')
+PY
+if [[ "$MODE" == preflight ]]; then
+  cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"
+  cd g0_source
+  PYTHONPATH=src "$PY" -m pytest -q tests >"$ROOT_OUT/runtime/tests.log" 2>&1
+  export SILICO_EXPERIMENT_ARTIFACTS_DIR="$ROOT_OUT/mock"
+  "$PY" scripts/silico_run.py --manifest configs/jobs/p1_g0_gatescan.yaml --mock --pilot >"$ROOT_OUT/runtime/mock.log" 2>&1
+  "$PY" - <<'PY'
+import json,os,pathlib
+s=json.loads((pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR'])/'status.json').read_text())
+assert all(x['status']=='ok' for x in s['models']), 'Mock child failed'
+print('Original CPU tests and all mock pilot children passed.')
+PY
+  exit 0
+fi
 "$PY" - <<'PY'
 import importlib.metadata as m,json,os,pathlib,subprocess,torch
 out=pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR'])/'runtime'
