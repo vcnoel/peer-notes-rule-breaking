@@ -8,3 +8,4 @@ __pycache__/
 /runs/*/raw/
 *.log
 .ipynb_checkpoints/
+/runs/**/*.jsonl
