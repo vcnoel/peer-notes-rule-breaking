@@ -15,6 +15,8 @@ export VLLM_CACHE_ROOT="$SILICO_JOB_ENV_DIR/vllm" CUDA_CACHE_PATH="$SILICO_JOB_E
 export TORCHINDUCTOR_CACHE_DIR="$SILICO_JOB_ENV_DIR/inductor" TRITON_CACHE_DIR="$SILICO_JOB_ENV_DIR/triton" TORCH_HOME="$SILICO_JOB_ENV_DIR/torch"
 export TQDM_DISABLE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TRANSFORMERS_VERBOSITY=error PYTHONWARNINGS=ignore
 export TOKENIZERS_PARALLELISM=false VLLM_LOGGING_LEVEL=ERROR
+# This registered run is single-node; avoid hostname-dependent Gloo interface selection.
+export GLOO_SOCKET_IFNAME=lo
 mkdir -p "$TMPDIR" "$HF_HOME" "$UV_CACHE_DIR"
 START=$(date +%s)
 finish() { local code=$?; printf '{"exit_code":%s,"command_wall_seconds":%s,"mode":"%s"}\n' "$code" "$(( $(date +%s) - START ))" "$MODE" > "$ROOT_OUT/runtime/wrapper_status.json"; }
