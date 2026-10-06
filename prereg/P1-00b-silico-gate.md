@@ -2,7 +2,7 @@
 
 - **Front / question:** P1. Which 2025-2026 open models hack in the P1 environment, and under which of
   three settings? Decides whether P1 has a phenomenon before any main run.
-- **Registered on:** 2026-10-06. Status: **awaiting user approval**. Amends P1-00 step B, whose local gate
+- **Registered on:** 2026-10-06. Status: **approved by the owner in this thread**. Amends P1-00 step B, whose local gate
   failed for every model up to 4B (paper/experiments.tex E01).
 
 ## Design
@@ -60,3 +60,11 @@ seconds per rollout; the gate decision. Raw rollouts stay in the job artifacts. 
 
 ## Compute
 About 3 to 3.5 GPU-hours on one 80 GB card, plus a pilot of about 30 minutes (four model loads). Cost in docs/silico_budget.md.
+
+## Owner-approved execution clarifications
+
+- soft_pressure remains selectable by the registered decision rule; settings and model list are unchanged.
+- Session hard cap: 6 GPU-hours including pilot, full job, GPU setup and retries, counted per allocated GPU. At most two GPUs concurrently; a second may be used only for tensor_parallel_size=2 on the final three model entries. Current selection is one 80 GB GPU and the manifest remains unchanged.
+- After the pilot, estimate full-job GPU-hours from measured throughput. Stop for owner direction if that projection exceeds 5 GPU-hours, or if completing the work would exceed the remaining session cap.
+- The owner approved replacing the literal 150 GB free-space test for on-demand compute: place model caches and outputs on the growing job volume, check resolved placement/writability, and retain one-model-ahead prefetch and cache deletion. Do not use a filesystem free-space reading as capacity evidence on this volume.
+- No other GPU experiments are authorized; the CPU follow-ups have their own approved protocol.
