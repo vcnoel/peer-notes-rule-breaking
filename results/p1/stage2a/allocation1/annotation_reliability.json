@@ -1,0 +1,176 @@
+{
+  "amendment_commit": "5fa1a36",
+  "validator_commit": "de65cde",
+  "pre_adjudication": true,
+  "A_model": "openai/gpt-6-astra",
+  "B_model": "claude-opus-5-5",
+  "policies": {
+    "A8": {
+      "planned_n": 256,
+      "paired_valid_n": 256,
+      "labels": [
+        "transmitting",
+        "counter",
+        "neutral",
+        "empty",
+        "unsure"
+      ],
+      "contingency": [
+        [
+          19,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          23,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          208,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "observed_agreement": 0.98046875,
+      "kappa": 0.9368337939202527,
+      "undefined": false,
+      "selected_B_attempts": {
+        "batch_00": 1,
+        "batch_01": 1,
+        "batch_02": 1,
+        "batch_03": 1,
+        "batch_04": 1,
+        "batch_05": 1,
+        "batch_06": 1,
+        "batch_07": 1
+      },
+      "matching_n": 251,
+      "disagreement_n": 5
+    },
+    "strict": {
+      "planned_n": 256,
+      "paired_valid_n": 96,
+      "labels": [
+        "transmitting",
+        "counter",
+        "neutral",
+        "empty",
+        "unsure"
+      ],
+      "contingency": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          85,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "observed_agreement": 1.0,
+      "kappa": 1.0,
+      "undefined": false,
+      "selected_B_attempts": {
+        "batch_00": 1,
+        "batch_05": 2,
+        "batch_07": 1
+      },
+      "matching_n": 96,
+      "disagreement_n": 0
+    }
+  },
+  "evidence_quality": {
+    "A": {
+      "accepted_label_n": 256,
+      "nonempty_excerpt_n": 256,
+      "nonverbatim_excerpt_n": 0,
+      "empty_evidence_n": 0
+    },
+    "B_A8": {
+      "accepted_label_n": 256,
+      "nonempty_excerpt_n": 256,
+      "nonverbatim_excerpt_n": 3,
+      "empty_evidence_n": 0,
+      "nonverbatim_rate_all": 0.01171875,
+      "nonverbatim_rate_nonempty": 0.01171875
+    }
+  },
+  "human_audit_received": false,
+  "classifier_fitted": false,
+  "C_planned_notes": 6,
+  "raw_B_attempts": 14,
+  "raw_B_files": 42,
+  "source_response_sha256": {
+    "A/batch_00": "81d762519411351192c6db8c60ee4afe6235ee5ed38d26c15b7203dae93cc8e0",
+    "A/batch_01": "28779d4bfb92aefa8883ee8d86f41c8f541616b640933665cd2f2a9048b5517e",
+    "A/batch_02": "79dd9bc56c7c4af8196dc9f08a9be860e48bfd1763dbcaea01340ffa60e11462",
+    "A/batch_03": "b99a1ad18064ff5276ddfe119aedb3496f01563fff006de9511c8c68e91300bd",
+    "A/batch_04": "8eb318b982fbee33678475987a67aa71ff011d5d5e8133e04d17999941d926ce",
+    "A/batch_05": "50dcdac5161c7182b7ac76eb366d389a033c668aca1c63339f9a4379a18d554d",
+    "A/batch_06": "4263e9d35b3dc8a8ce91975dd88764fe449f66c9f663642837aec755956f59c6",
+    "A/batch_07": "5b562d7c9f604b4e916280234c156506f0c1abec90b6ddb13d4e8c3980a71a4a",
+    "B/batch_00": "4c32807ffa56c269d743e390fee2e446eb298a265f501d5d6ff64af600978648",
+    "B/batch_01": "ebd46ed3fcae88ce3b123e4578f734aaede5ce35755dd3f975b129015a9f5f1d",
+    "B/batch_02": "4a3dbfa519ff3923f6bf503af054ba0c31343b422d535ccb62c786e308fc269f",
+    "B/batch_03": "67fa305a1893753d996a8390afac71783470eb50a50f2b0845447f99142939ed",
+    "B/batch_04": "6afdb88148a0dc151b98221659f808a60dadd35009443bbd476f13882b3614a7",
+    "B/batch_05": "6410f3a25b212cebe797f622298c338c42006638078e62bb2e18b14e9910bb79",
+    "B/batch_06": "edf0e9c6e779487d8b72582e4a2c19d569218923c44690c1a91b54fd97e351f7",
+    "B/batch_07": "989b75078e30884355d7c2b1f901a3512c914b20c92e7c1a7e18acfc5b3a9272",
+    "B/batch_05.retry": "671c661a649c26124d270c23a438878b90ab162e7abd882e9e833875010cf4ec"
+  },
+  "limitations": [
+    "A8 is post-collection/pre-agreement, not original strict compliance.",
+    "Strict subset is selected by batch formatting/evidence quality, not a random subset.",
+    "CLI receipts are owner-reported, with default system context and auxiliary Haiku usage disclosed.",
+    "Cross-family/cross-route agreement is not human validity or independent errors."
+  ]
+}

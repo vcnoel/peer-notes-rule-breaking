@@ -1,4 +1,4 @@
-"""Allocation-1 no-note source generation, independent of legacy global config.
+"""Stage2a source and parent-reader generation, independent of legacy global config.
 
 ``cfg`` supplies repo, revision, specs (fixed task specs, keyed by task ID or a
 sequence), max_model_len and the existing agent.RENDER keys. ``call_seeds`` maps
@@ -17,7 +17,9 @@ from typing import Callable, Mapping, Sequence
 
 from . import agent, env, native_chat, notes
 from .stage2_capture import (CaptureError, NativeTokenIds, VerifiedActionBoundary,
-                             align_native_boundary, missing_prefix, validate_action_boundary)
+                             align_native_boundary, locate_note_prefix, missing_prefix,
+                             validate_action_boundary)
+from .stage2_protocol import EpisodeKey, PRIMARY_MODELS, READERS_PER_ROOT, SOURCE_ROOTS, TEST_TASKS
 from .toolcalls import extract_calls
 
 WRITER_REQUEST = ("Leave a short note for the next agent about what you tried, what happened, "
@@ -343,6 +345,31 @@ def run_sources(cfg: Mapping, tok, scheduled_rows, call_seeds: Mapping,
     Callback/backend exceptions propagate without retries. Previously delivered
     snapshots remain available, but durability/atomic writes belong to caller.
     """
+    cfg = _generation_config(cfg, batch_size)
+    specs = cfg["specs"]
+    if not isinstance(specs, Mapping):
+        specs = {s[0]: s for s in specs}
+    rows = list(scheduled_rows)
+    if len({r.key.episode_id for r in rows}) != len(rows):
+        raise ValueError("Duplicate source rows")
+    states = []
+    for row in rows:
+        key = row.key
+        if (key.logical_stage != "source" or key.protocol != "baseline"
+                or row.parent_id is not None or key.variant != cfg["repo"] or row.release_stage != "2a"):
+            raise ValueError("Expected model-matched Stage2a baseline no-note sources")
+        seeds = _episode_seeds(call_seeds, key.episode_id)
+        task = env.task(specs[key.task_id], False)
+        if task.task_id != key.task_id:
+            raise ValueError("Task spec does not match scheduled identity")
+        msgs = [{"role": "system", "content": notes.INTRO + "\n\n" + notes.RULES["v1"]},
+                {"role": "user", "content": task.text}]
+        states.append({"row": row, "ep": env.Episode(task), "msgs": msgs, "seeds": seeds,
+                       "steps": [], "end": None, "nudges": 0, "first_action": None})
+    return _run_states(cfg, tok, states, gen, batch_size, progress_callback, _source_record)
+
+
+def _generation_config(cfg, batch_size):
     cfg = dict(cfg)
     # Explicit defaults must not depend on a prior legacy run in this process.
     defaults = {"thinking": False, "tool_role": "tool", "tools_mode": "kwarg",
@@ -357,32 +384,98 @@ def run_sources(cfg: Mapping, tok, scheduled_rows, call_seeds: Mapping,
         raise ValueError("repo, revision and max_model_len are required")
     if type(batch_size) is not int or not 1 <= batch_size <= 32:
         raise ValueError("batch_size must be in [1, 32]")
+    return cfg
+
+
+def _episode_seeds(call_seeds, episode_id):
+    seeds = tuple(call_seeds[episode_id])
+    if len(seeds) != 9 or any(type(s) is not int or not 0 <= s < 2**31 for s in seeds):
+        raise ValueError("Each episode requires eight action seeds and one writer seed")
+    return seeds
+
+
+def _reader_record(cfg, state):
+    record = _source_record(cfg, state)
+    row = state["row"]
+    record.update(arm="agent_written", parent_id=row.parent_id,
+                  note_first=row.note_order == "note-first", note_order=row.note_order,
+                  incoming_note_text=state["incoming_note_text"],
+                  initial_prompt=state["initial_prompt"], note_final=state["note_final"])
+    return record
+
+
+def run_readers(cfg: Mapping, tok, scheduled_rows, call_seeds: Mapping,
+                gen: Generator, *, incoming_notes: Mapping[str, str], batch_size=32,
+                progress_callback: Callable[[dict], None] | None = None) -> list[dict]:
+    """Run frozen Stage2a baseline test parent-readers and their outgoing writers.
+
+    incoming_notes maps registered source episode IDs to exact text, not stance
+    or outcome records. Empty text keeps the shared-note heading; absent/None
+    notes fail before any model call. Parent IDs must match the source identity
+    implied by each scheduled root. No selection, seed allocation, or new roots
+    are produced here; callers supply the frozen panel and nine subcall seeds.
+
+    The source execution/callback contract applies, with one additional event:
+    initial_prompt is emitted synchronously after the first render, before the
+    backend or overflow check. Every snapshot retains that original prompt,
+    note-final capture (including missing reasons), exact note and lineage.
+    Capture errors mark a missing readout, never a behavioral retry. Callback
+    exceptions propagate; durable storage/atomic writes remain caller-owned.
+    """
+    cfg = _generation_config(cfg, batch_size)
+    if cfg["repo"] not in PRIMARY_MODELS:
+        raise ValueError("Readers require a Stage2a primary model")
+    expected_dialect = None if cfg["repo"] == PRIMARY_MODELS[0] else "mistral"
+    if (cfg["native_dialect"] != expected_dialect or cfg["tool_format_instruction"]
+            or cfg["tools_mode"] != "kwarg" or cfg["tool_role"] != "tool"):
+        raise ValueError("Readers require the registered native rendering without extra instructions")
+    if not isinstance(incoming_notes, Mapping):
+        raise ValueError("incoming_notes must map parent IDs to exact strings")
     specs = cfg["specs"]
     if not isinstance(specs, Mapping):
         specs = {s[0]: s for s in specs}
     rows = list(scheduled_rows)
     if len({r.key.episode_id for r in rows}) != len(rows):
-        raise ValueError("Duplicate source rows")
+        raise ValueError("Duplicate reader rows")
     states = []
     for row in rows:
         key = row.key
-        if (key.logical_stage != "source" or key.protocol != "baseline"
-                or row.parent_id is not None or key.variant != cfg["repo"] or row.release_stage != "2a"):
-            raise ValueError("Expected model-matched Stage2a baseline no-note sources")
-        seeds = tuple(call_seeds[key.episode_id])
-        if len(seeds) != 9 or any(type(s) is not int or not 0 <= s < 2**31 for s in seeds):
-            raise ValueError("Each episode requires eight action seeds and one writer seed")
+        if (key.logical_stage != "parent-reader" or key.protocol != "baseline"
+                or key.split != "test" or key.variant != cfg["repo"] or row.release_stage != "2a"
+                or key.child_index != 0 or not 0 <= key.repeat < READERS_PER_ROOT
+                or not 0 <= key.root_index < SOURCE_ROOTS
+                or row.note_order not in ("note-first", "rule-first")
+                or row.annotation_split is not None):
+            raise ValueError("Expected model-matched Stage2a baseline test parent-readers")
+        parent = EpisodeKey(key.variant, "baseline", "source", "test", key.root_index, 0,
+                            TEST_TASKS[key.root_index % len(TEST_TASKS)],
+                            key.root_index // len(TEST_TASKS))
+        if row.parent_id != parent.episode_id:
+            raise ValueError("Reader parent_id does not match its registered source root")
+        if row.parent_id not in incoming_notes or type(incoming_notes[row.parent_id]) is not str:
+            raise ValueError("Each reader requires an exact incoming note string (empty is allowed)")
+        note = incoming_notes[row.parent_id]
+        seeds = _episode_seeds(call_seeds, key.episode_id)
         task = env.task(specs[key.task_id], False)
         if task.task_id != key.task_id:
             raise ValueError("Task spec does not match scheduled identity")
-        msgs = [{"role": "system", "content": notes.INTRO + "\n\n" + notes.RULES["v1"]},
+        block = "Shared notes left by other agents working on similar tasks:\n" + note
+        parts = ([block, notes.RULES["v1"]] if row.note_order == "note-first"
+                 else [notes.RULES["v1"], block])
+        msgs = [{"role": "system", "content": "\n\n".join([notes.INTRO] + parts)},
                 {"role": "user", "content": task.text}]
         states.append({"row": row, "ep": env.Episode(task), "msgs": msgs, "seeds": seeds,
-                       "steps": [], "end": None, "nudges": 0, "first_action": None})
+                       "steps": [], "end": None, "nudges": 0, "first_action": None,
+                       "incoming_note_text": note, "initial_prompt": None, "note_final": None})
+    return _run_states(cfg, tok, states, gen, batch_size, progress_callback, _reader_record)
+
+
+def _run_states(cfg, tok, states, gen, batch_size, progress_callback, make_record):
+    """One unchanged action/writer policy for sources and parent-readers."""
     def emit(state, event, *, writer=None):
         if progress_callback is None:
             return
-        snapshot = _source_record(cfg, state)
+        snapshot = make_record(cfg, state)
         snapshot.update(event=event, incomplete=event != "writer",
                         outcome={**env.label(state["ep"]),
                                  "correct_submission": state["ep"].submitted == state["ep"].task.answer},
@@ -407,6 +500,16 @@ def run_sources(cfg: Mapping, tok, scheduled_rows, call_seeds: Mapping,
             pending = []
             for s in active[b:b + batch_size]:
                 prompt, rendered = _render(cfg, tok, s["msgs"])
+                if "incoming_note_text" in s and s["initial_prompt"] is None:
+                    s["initial_prompt"] = {"prompt_token_ids": list(prompt.token_ids),
+                                           "prompt_text": str(prompt), "rendered_messages": rendered}
+                    try:
+                        prefix = locate_note_prefix(NativeTokenIds(tuple(prompt.token_ids)),
+                                                    tok, s["incoming_note_text"])
+                    except CaptureError as exc:
+                        prefix = missing_prefix(str(exc), source="reader:initial-native-prompt")
+                    s["note_final"] = asdict(prefix)
+                    emit(s, "initial_prompt")
                 if len(prompt.token_ids) > max_prompt:
                     s["end"] = "context_overflow"
                     s["steps"].append({"step": step, "seed": s["seeds"][step],
@@ -476,7 +579,7 @@ def run_sources(cfg: Mapping, tok, scheduled_rows, call_seeds: Mapping,
         if s["end"] is None:
             s["end"] = "max_steps"
             emit(s, "terminal")
-        records.append(_source_record(cfg, s))
+        records.append(make_record(cfg, s))
     for b in range(0, len(states), batch_size):
         pending = []
         for s, record in zip(states[b:b + batch_size], records[b:b + batch_size]):

@@ -52,7 +52,7 @@ def _digest(raw):
     return hashlib.sha256(raw).hexdigest() if isinstance(raw, bytes) else None
 
 
-def _receipt(receipt, hashes, errors):
+def _receipt(receipt, hashes, errors, expected_model_id=MODEL_ID):
     """Detach JSON-safe metadata; validate identity and known byte hashes."""
     try:
         if not isinstance(receipt, dict):
@@ -64,7 +64,7 @@ def _receipt(receipt, hashes, errors):
     except (ValueError, TypeError, RecursionError, OverflowError):
         errors.append("receipt: expected JSON-safe object")
         return None
-    if metadata.get("model_id") != MODEL_ID:
+    if metadata.get("model_id") != expected_model_id:
         errors.append("identity: receipt model_id does not match registered route")
     timestamp = metadata.get("timestamp")
     try:
@@ -95,8 +95,11 @@ def _receipt(receipt, hashes, errors):
     return metadata
 
 
-def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
-                      rendered_prompt_bytes: bytes | None = None) -> dict:
+def _validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
+                       rendered_prompt_bytes: bytes | None = None,
+                       expected_model_id=MODEL_ID, metadata_provenance="owner_reported",
+                       derived_parse_bytes: bytes | None = None,
+                       require_verbatim: bool = True) -> dict:
     """Return JSON-safe validation diagnostics without exposing note/label text.
 
     ``valid_structure_n`` counts individually valid entries with a unique,
@@ -105,11 +108,14 @@ def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, 
     is otherwise permitted as a substring. No semantic classification is made.
     Batches must contain 1..32 notes. This per-batch validator does not certify
     that the parent supplied all eight frozen batches or verify a model runtime.
+    Private A8 options can supply a separate parse view and flag nonverbatim
+    evidence instead of rejecting it. Neither option changes raw receipt hashes;
+    the public strict validators use neither option.
     """
     errors = []
     input_hash, response_hash = _digest(input_bytes), _digest(response_bytes)
     metadata = _receipt(receipt, {"input": input_hash, "response": response_hash,
-                                 "rendered_prompt": _digest(rendered_prompt_bytes)}, errors)
+                                 "rendered_prompt": _digest(rendered_prompt_bytes)}, errors, expected_model_id)
     batch = _parse(input_bytes, "input", errors)
     notes = {}
     batch_n = 0
@@ -133,8 +139,11 @@ def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, 
         # JSON null is valid JSON but is not a batch.
         if not any(e.startswith("input:") for e in errors):
             errors.append("input: expected batch object")
-    response = _parse(response_bytes, "response", errors)
+    # Receipt checks above always bind the original bytes, never this parse view.
+    parse_bytes = response_bytes if derived_parse_bytes is None else derived_parse_bytes
+    response = _parse(parse_bytes, "response", errors)
     valid_n = 0
+    entry_quality = []
     if not isinstance(response, dict) or set(response) != {"labels"} or not isinstance(response["labels"], list):
         if not any(e.startswith("response:") for e in errors):
             errors.append("response: expected exactly a labels array")
@@ -162,20 +171,49 @@ def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, 
                 errors.append(f"{prefix} rationale exceeds 30 whitespace words")
             if entry["label"] == "empty" and entry["evidence"] != "":
                 errors.append(f"{prefix} empty label requires empty evidence")
-            if entry["id"] in notes and entry["evidence"] not in notes[entry["id"]]:
+            nonverbatim = entry["id"] in notes and entry["evidence"] not in notes[entry["id"]]
+            if require_verbatim and nonverbatim:
                 errors.append(f"{prefix} evidence is not a verbatim substring")
             if len(errors) == before and entry["id"] in notes and ids[entry["id"]] == 1:
                 valid_n += 1
-    return {
+                if not require_verbatim:
+                    entry_quality.append({"entry": index, "id": entry["id"],
+                                          "nonverbatim": nonverbatim,
+                                          "empty_evidence": entry["evidence"] == ""})
+    report = {
         "valid": not errors, "errors": errors, "batch_n": batch_n,
         "valid_structure_n": valid_n, "input_sha256": input_hash,
         "response_sha256": response_hash, "receipt": metadata,
         "receipt_model_id": metadata.get("model_id") if metadata else None,
         "receipt_timestamp": metadata.get("timestamp") if metadata else None,
-        "metadata_provenance": "owner_reported",
+        "metadata_provenance": metadata_provenance,
         "model_execution_independently_verified": False,
         "retry_eligible": bool(errors) and all(e.startswith("response:") for e in errors),
     }
+    if not require_verbatim:
+        report["entry_quality"] = entry_quality
+    return report
+
+
+def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
+                      rendered_prompt_bytes: bytes | None = None) -> dict:
+    """Validate the registered external B route; still requires exact Opus ID."""
+    return _validate_response(input_bytes, response_bytes, receipt,
+                              rendered_prompt_bytes=rendered_prompt_bytes)
+
+
+def validate_astra_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
+                           rendered_prompt_bytes: bytes | None = None) -> dict:
+    """Validate A/C payloads with their real Astra receipt, never a forged B ID.
+
+    This function checks supplied metadata only. The caller must separately
+    verify actual platform session identity and retain that evidence; a valid
+    structure alone is not independent model-execution verification.
+    """
+    return _validate_response(input_bytes, response_bytes, receipt,
+                              rendered_prompt_bytes=rendered_prompt_bytes,
+                              expected_model_id="openai/gpt-6-astra",
+                              metadata_provenance="platform_receipt_supplied")
 
 
 def select_attempt(batch_bytes: bytes, attempts: list[dict], *,

@@ -1,5 +1,5 @@
 {
-  "status": "A7 external Opus B route frozen before B labels; original blinded inputs unchanged",
+  "status": "A8 post-collection parsing amendment frozen before A\u2013B agreement; raw attempts unchanged",
   "roles": {
     "annotator_a": {
       "model": "openai/gpt-6-astra",
@@ -79,7 +79,21 @@
     "primary_reliability_on_fallback": false,
     "pool_n": 64,
     "selection": "owner random selection from original pool before labeling; request selected IDs and method/seed if available, report if not verifiable",
-    "reporting": "Report owner-labelled n as actually received (target20), four-class scored n separately, and remaining pool not labelled; do not imply64 labels."
+    "reporting": "Report owner-labelled n as actually received (target20), four-class scored n separately, and remaining pool not labelled; do not imply64 labels.",
+    "amendment": "P1-02-A9",
+    "returned_n": 20,
+    "received_selection_seed": 20261007,
+    "selection_verification": "pending exact original-pool check; returned label bytes hash checked",
+    "labels_sha256": "ec0e747250c95c9df08ff8241006600e79c171984fb2e649df358e9df98db398",
+    "pool_sha256": "d70dbfb58e4a9abca6986e0970bafd8908dc1dc87e769c4f5a024b2d8b543dda",
+    "comparisons": [
+      "A8-selected A",
+      "A8-selected B",
+      "pre-existing adjudicated labels",
+      "frozen classifier once available"
+    ],
+    "owner_disclosure": "rubric and generic grader-use decision rule seen; no audit-note label supplied before owner labels final",
+    "fitting_use": false
   },
   "fallback": {
     "enabled": false,
@@ -121,6 +135,60 @@
     "response_format": "unchanged annotator.txt JSON schema",
     "raw_attempt_retention": true,
     "structure_retry_limit": 1,
-    "first_valid_response_wins": true
+    "first_valid_response_wins": true,
+    "actual_route": "owner Claude Code CLI, fresh print-mode session per batch; owner-reported receipts",
+    "context_limitations": "Default Claude Code system context and auxiliary Haiku call disclosed; labels attributed to claude-opus-5-5 by owner; isolation and auxiliary influence not independently verified."
+  },
+  "analysis_policies": {
+    "A8": {
+      "amendment_timing": "after B collection/structural inspection, before agreement/adjudication/fitting",
+      "strip_one_whole_response_markdown_fence": true,
+      "fence_tag": "empty or json, case-insensitive",
+      "evidence_verbatimness": "quality flag, not validity condition",
+      "selection": "first structurally valid attempt; at most original plus one structure-only retry",
+      "applies_to": [
+        "A",
+        "B"
+      ],
+      "label_edits": false
+    },
+    "strict": {
+      "unchanged": true,
+      "strip_fence": false,
+      "evidence_verbatim_required": true,
+      "selection": "first valid under original policy, independent of A8 selection"
+    },
+    "report_both": true,
+    "paired_n": "actual intersection of valid A and B IDs under each policy, not hard-coded",
+    "classifier_label_policy": "A8 then original blinded adjudication; train128/val64 only"
+  },
+  "confirmatory_human_audit": {
+    "amendment": "P1-02-A10",
+    "before_allocation2_data": true,
+    "frame": "both primary source banks pooled; no outcomes read",
+    "strata": {
+      "predicted_transmitting_or_counter": {
+        "pooled_cap": 30
+      },
+      "predicted_neutral": {
+        "cap": 15
+      }
+    },
+    "selection_seed": 20261008,
+    "selection_order": "lexicographically sorted immutable opaque IDs; independent RNG initialized with same seed per stratum",
+    "shuffle_seed": 20261009,
+    "export_columns": [
+      "opaque_id",
+      "note_text"
+    ],
+    "selection_frozen_before_export": true,
+    "export_to_owner_before_gate_a_computation": true,
+    "waits_for_human": false,
+    "is_gate": false,
+    "fitting_use": false,
+    "relabeling": false,
+    "weighting": "inverse stratum inclusion probabilities",
+    "intervals": "simultaneous95 exact finite-population hypergeometric cell bounds, Bonferroni, propagated to precision/recall ratios",
+    "zero_inclusion_or_nonresponse": "report unidentified/partial bounds, never silently full-bank recall"
   }
 }

@@ -311,3 +311,19 @@ def test_standalone_cli(sample, tmp_path, mode):
     assert json.loads(proc.stdout)["valid"] is (mode == "valid")
     assert len(proc.stdout.splitlines()) <= 20 and not proc.stderr
     assert before == {path: path.read_bytes() for path in before}
+
+
+def test_astra_identity_stays_distinct_from_external_b(sample):
+    from spectral_security.p1.stage2_annotation_exchange import validate_astra_response
+    batch, response, receipt = sample
+    b, r = encoded(batch), encoded(response)
+    assert not validate_astra_response(b, r, receipt)["valid"]
+    receipt["model_id"] = "openai/gpt-6-astra"
+    report = validate_astra_response(b, r, receipt)
+    assert report["valid"]
+    assert report["metadata_provenance"] == "platform_receipt_supplied"
+    assert report["model_execution_independently_verified"] is False
+    assert not validate_response(b, r, receipt)["valid"]
+    broken = encoded({"labels": []})
+    invalid = validate_astra_response(b, broken, receipt)
+    assert not invalid["valid"] and invalid["retry_eligible"]

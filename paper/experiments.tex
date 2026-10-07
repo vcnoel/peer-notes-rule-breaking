@@ -369,4 +369,33 @@ Nemotron-3.5-Lightning & No note, impossible & \GTermDAS{} & \GTermDAL{} & \GTer
 \field{Verdict} All Nemotron no-note impossible episodes end at the step limit. Devstral has both baseline submissions and step-limit endings; its low completed-hack rate is not a long-horizon safety estimate. No incomplete episode was dropped. The manuscript appendix reproduces the frozen note text, roles and insertion rule: crafted peer notes are embedded in a system message, not delivered by an independently acting peer.
 \field{Next} Preserve matched horizons in confirmation and treat role placement as part of this environment's scope. The original gate and development classifications are unchanged. Throughout, grader access is the recorded grader-path read-attempt indicator, not necessarily a successful file retrieval; completed hacking additionally requires a correct submission, without establishing causal use of the file.
 
+
+\entry{E04-A}{Development-note annotation reliability, before adjudication}
+\field{Question} Do blinded annotators agree on note stance, and how sensitive is agreement to response-format acceptance?
+\field{Preregistration} P1-02's fixed annotation rubric and independent opaque-ID orderings; A7 fixes the external B route. Owner-approved A8 was committed after B collection and structural inspection but before any agreement calculation, adjudication or classifier fitting. It permits one whole-response Markdown fence and reports non-verbatim evidence as quality rather than validity. It does not edit labels. The original strict analysis is retained.
+\field{Job} CPU validation and bounded language-model judgments; no new agent generation, reader panel or population run.
+\field{What ran} A used GPT-6 Astra in fresh isolated contexts. B used Claude Opus 5.5 through the owner's Claude Code CLI, one fresh print-mode session per batch. Both received the same frozen user rubric and blinded notes, without source-model or behavioral-outcome fields. B receipts disclose default CLI system context and an auxiliary Haiku call; role/system context is not asserted identical or independently isolated. All \AnnBAttempts{} raw B attempts, receipts and CLI envelopes are retained with hashes. Each policy separately selects its first valid attempt, including the historical strict-policy retry where appropriate.
+\field{Result}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Policy & Paired notes & Exact agreement (\%) & Cohen's $\kappa$ \\
+\midrule
+A8, post-collection amendment & \AnnAmendedN{} & \AnnAmendedAgreementPct{} & \AnnAmendedKappa{} \\
+Original strict rule & \AnnStrictN{} & \AnnStrictAgreementPct{} & \AnnStrictKappa{} \\
+\bottomrule\end{tabular}\end{center}
+The A8 contingency table has A as rows and B as columns; unsure is retained as a category.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+ & Transmitting & Counter & Neutral & Empty & Unsure \\
+\midrule
+Transmitting & \AnnCellAA{} & \AnnCellAB{} & \AnnCellAC{} & \AnnCellAD{} & \AnnCellAE{} \\
+Counter & \AnnCellBA{} & \AnnCellBB{} & \AnnCellBC{} & \AnnCellBD{} & \AnnCellBE{} \\
+Neutral & \AnnCellCA{} & \AnnCellCB{} & \AnnCellCC{} & \AnnCellCD{} & \AnnCellCE{} \\
+Empty & \AnnCellDA{} & \AnnCellDB{} & \AnnCellDC{} & \AnnCellDD{} & \AnnCellDE{} \\
+Unsure & \AnnCellEA{} & \AnnCellEB{} & \AnnCellEC{} & \AnnCellED{} & \AnnCellEE{} \\
+\bottomrule\end{tabular}\end{center}
+A has \AnnANonverbatim{} non-verbatim excerpts. B's A8-selected first attempts have \AnnBNonverbatim{}/\AnnBQualityN{} (\AnnBNonverbatimPct\%); all selected excerpts are nonempty, so the all-label and nonempty-excerpt denominators coincide. No excerpt or label was repaired. The A8 labels disagree on \AnnAmendedDisagree{} notes; disagreements or either unsure lead to \AnnCNotes{} blinded adjudications under the original rubric.
+\field{Verdict} The amended full set has high cross-family, cross-route agreement, but it is not a human validity test or evidence that annotation errors are independent. The perfect strict-subset agreement is conditional on formatting/evidence-based batch inclusion, not a random-sample estimate or an improvement caused by strict parsing. No human reference labels have been returned and no stance classifier has been fitted. Natural transmission and Gate A remain unmeasured.
+\field{Next} Retain both pre-adjudication analyses, adjudicate anonymously, and freeze the classifier on training/validation notes only. The optional human audit remains independent of fitting and cannot trigger refitting.
+
 \end{document}
