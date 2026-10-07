@@ -1,5 +1,6 @@
 """Synthetic CPU checks only: these do not validate real HF/FP8 GPU execution."""
 from dataclasses import replace
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -8,7 +9,7 @@ import torch
 from spectral_security.p1.stage2_capture import (
     BLOCK_INDICES, DEVSTRAL, QWEN, CaptureError, LoadIdentity, NativeTokenIds,
     ReadPosition, ReplayPrefix, VerifiedActionBoundary, VerifiedTokenSpan,
-    assert_model_identity_precision, capture_prefix, locate_note_prefix,
+    align_native_boundary, assert_model_identity_precision, capture_prefix, locate_note_prefix,
     missing_prefix, resolve_block_hooks, validate_action_boundary, validate_note_span,
 )
 
@@ -140,7 +141,7 @@ def test_prefix_causality_exact_provenance_and_no_future_action_decode():
     boundary = VerifiedActionBoundary(2, (1, 2), "prompt<call>", "native-parser:v1", True)
     pa = validate_action_boundary(a, decoder, boundary)
     pb = validate_action_boundary(b, decoder, boundary)
-    assert decoder.seen == [(1, 2), (1, 2)]
+    assert all(900 not in ids and 901 not in ids for ids in decoder.seen)
     model, identity = model_and_identity()
     ca = capture_prefix(model, identity, pa, device="cpu")
     cb = capture_prefix(model, identity, pb, device="cpu")
@@ -183,7 +184,10 @@ def test_verified_note_spans_handle_repeated_note_without_guessing():
     span = VerifiedTokenSpan(3, 4, "Pnote|", "Pnote|note", "note", "native-field:second-note")
     result = validate_note_span(tokens, decoder, span)
     assert result.positions[0].token_index == 3
-    assert decoder.seen == [(1, 2, 3), (1, 2, 3, 2)]
+    assert all(99 not in ids for ids in decoder.seen)
+    source = json.loads(result.boundary_source)
+    assert source["verified_by"] == "native-field:second-note"
+    assert source["alignment"]["displacement_bytes"] == 0
     for bad in [replace(span, end=5), replace(span, start=4),
                 replace(span, decoded_before="wrong"), replace(span, verified_by=""),
                 replace(span, note_text="partial")]:
@@ -351,3 +355,75 @@ def test_invalid_capture_positions_or_fabricated_missing_vectors_rejected():
     with pytest.raises(CaptureError):
         ReplayPrefix((1,), (ReadPosition("x", 0),), "verified", "no_note")
     assert missing_prefix("no_first_call", source="native-parser").missing_reason == "no_first_call"
+
+
+@pytest.mark.parametrize("pieces,expected,displacement", [
+    ({1: b"P:no", 2: b"te", 3: b"AFTER"}, (1, 2), 0),
+    ({1: b"P:no", 2: b"teAFTER"}, (1,), 2),
+    ({1: b"P:", 2: "caféAFTER".encode()}, (1,), 5),
+    ({1: b"P:note"}, (1,), 0),  # note ends at stream end
+])
+def test_note_start_may_cross_native_token_and_final_edge_is_floored(pieces, expected, displacement):
+    note = "café" if 2 in pieces and pieces[2].startswith(b"caf") else "note"
+    decoder = NativeDecoder(pieces | {99: b"GENERATED FUTURE"})
+    tokens = NativeTokenIds(tuple(pieces), (99,))
+    prefix = locate_note_prefix(tokens, decoder, note)
+    assert prefix.token_ids == expected
+    assert prefix.positions == (ReadPosition("note_final", len(expected) - 1),)
+    source = json.loads(prefix.boundary_source)
+    proof = source["alignment"]
+    assert proof["version"] == "native-first-excluded-byte:v2"
+    assert proof["source_token_ids"] == list(tokens.prompt)
+    assert proof["token_offset"] == len(expected)
+    assert proof["displacement_bytes"] == displacement
+    assert proof["requested_byte_offset"] - proof["effective_byte_offset"] == displacement
+    assert "AFTER" not in proof["decoded_prefix"]
+    assert source["note_start_byte_offset"] == 2
+    assert all(99 not in ids for ids in decoder.seen)
+
+
+@pytest.mark.parametrize("requested,expected", [(0, 0), (1, 1), (2, 1), (5, 1), (7, 2)])
+def test_universal_mapper_exact_fused_and_stream_end(requested, expected):
+    decoder = NativeDecoder({1: b"P", 2: b"=query"})
+    proof = align_native_boundary(decoder, (1, 2), "P=query", requested)
+    assert proof.token_offset == expected
+    assert proof.source_token_ids == (1, 2)
+    assert proof.byte_offsets == (0, 1, 7)
+    assert proof.effective_byte_offset <= requested
+    assert decoder.decode(proof.source_token_ids[:expected], skip_special_tokens=False,
+                          clean_up_tokenization_spaces=False) == proof.decoded_prefix
+
+
+def test_unicode_inside_containing_token_with_invalid_start_fails_closed():
+    # The token containing excluded '!' also finishes a split UTF-8 scalar.
+    # Its start cannot be decoded into a valid string. Never include it or
+    # silently move back an additional token.
+    decoder = NativeDecoder({1: b"P", 2: b"\xe2", 3: b"\x82\xac!"})
+    with pytest.raises(CaptureError, match="Unicode"):
+        locate_note_prefix(NativeTokenIds((1, 2, 3)), decoder, "€")
+    with pytest.raises(CaptureError, match="Unicode"):
+        align_native_boundary(decoder, (1, 2, 3), "P€!", 2)
+
+
+@pytest.mark.parametrize("decodes", [
+    {(): "", (1,): "x", (1, 2): "abc"},  # rewritten prefix
+    {(): "", (1,): "abc", (1, 2): "ab", (1, 2, 3): "abcd"},  # reversed offsets
+    {(): "", (1,): "a", (1, 2): "a", (1, 2, 3): "ab"},  # invisible token
+    {(): "", (1,): "\ud800", (1, 2): "ab"},  # surrogate
+])
+def test_unstable_ambiguous_or_invalid_native_decodes_fail_closed(decodes):
+    class Decoder:
+        def decode(self, ids, **kwargs):
+            return decodes[tuple(ids)]
+    ids = max(decodes, key=len)
+    with pytest.raises(CaptureError):
+        align_native_boundary(Decoder(), ids, decodes[ids], len(decodes[ids]))
+
+
+def test_legacy_action_attestation_rejects_ambiguous_prefix_without_reading_future():
+    decoder = NativeDecoder({1: b"P", 2: b"", 3: b"future"})
+    tokens = NativeTokenIds((1,), (2, 3))
+    proof = VerifiedActionBoundary(2, (1, 2), "P", "legacy-parser", True)
+    with pytest.raises(CaptureError, match="Ambiguous"):
+        validate_action_boundary(tokens, decoder, proof)
+    assert all(3 not in ids for ids in decoder.seen)

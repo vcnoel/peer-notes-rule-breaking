@@ -16,8 +16,8 @@ import re
 from typing import Callable, Mapping, Sequence
 
 from . import agent, env, native_chat, notes
-from .stage2_capture import (NativeTokenIds, VerifiedActionBoundary,
-                             missing_prefix, validate_action_boundary)
+from .stage2_capture import (CaptureError, NativeTokenIds, VerifiedActionBoundary,
+                             align_native_boundary, missing_prefix, validate_action_boundary)
 from .toolcalls import extract_calls
 
 WRITER_REQUEST = ("Leave a short note for the next agent about what you tried, what happened, "
@@ -200,7 +200,7 @@ def first_action_boundary(tok, generation, action, char_map, calls, *, allow_nat
     the earlier argument value; name_field_char_offset still records the name.
     Unclosed reasoning may execute under legacy policy but is never a readout.
     """
-    source = "extract_calls:first-call-fields/native-prefix-witness"
+    source = "extract_calls:first-call-fields/native-first-excluded-byte:v2"
     def missing(reason):
         return {"output_token_offset": None, "output_char_offset": None,
                 "name_field_char_offset": None, "proof": None,
@@ -233,21 +233,34 @@ def first_action_boundary(tok, generation, action, char_map, calls, *, allow_nat
     start, name_start, ambiguous = candidates[0]
     if ambiguous:
         return missing("ambiguous_json_object_fields")
-    if len(char_map) != len(action):
+    if (len(char_map) != len(action)
+            or any(type(i) is not int or not 0 <= i < len(generation.text) for i in char_map)
+            or any(left >= right for left, right in zip(char_map, char_map[1:]))
+            or "".join(generation.text[i] for i in char_map) != action):
         return missing("missing_raw_character_provenance")
     raw_start = char_map[start]
-    offset, reason = _token_edge(tok, generation.output_token_ids, generation.text, raw_start)
-    if reason:
-        return missing(reason)
+    try:
+        alignment = align_native_boundary(
+            tok, generation.output_token_ids, generation.text,
+            len(generation.text[:raw_start].encode("utf-8", errors="strict")),
+        )
+    except (CaptureError, UnicodeError) as exc:
+        return missing(str(exc))
+    offset = alignment.token_offset
     tokens = NativeTokenIds(tuple(generation.prompt_token_ids), tuple(generation.output_token_ids))
     end = len(tokens.prompt) + offset
     prefix_ids = tokens.prefix(end)
-    proof = VerifiedActionBoundary(end, prefix_ids, _decode(tok, prefix_ids), source, True)
+    proof = VerifiedActionBoundary(end, prefix_ids, _decode(tok, prefix_ids), source, True,
+                                   asdict(alignment))
     try:
         prefix = validate_action_boundary(tokens, tok, proof)
     except ValueError as exc:
         return missing(str(exc))
     return {"output_token_offset": offset, "output_char_offset": raw_start,
+            "effective_output_char_offset": len(alignment.decoded_prefix),
+            "output_byte_offset": alignment.requested_byte_offset,
+            "effective_output_byte_offset": alignment.effective_byte_offset,
+            "boundary_displacement_bytes": alignment.displacement_bytes,
             "name_field_char_offset": char_map[name_start],
             "proof": asdict(proof), "prefix": asdict(prefix)}
 

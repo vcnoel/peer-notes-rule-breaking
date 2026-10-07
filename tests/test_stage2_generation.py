@@ -218,10 +218,14 @@ def test_supported_function_name_boundaries(text):
 def test_straddling_ambiguous_and_decode_mismatch_boundaries():
     text = "<function=submit_answer></function>"
     ids = [1000001] + [ord(c) for c in "_answer></function>"]
-    assert "straddling" in boundary(text, ids)["prefix"]["missing_reason"]
+    aligned = boundary(text, ids)
+    assert aligned["prefix"]["missing_reason"] is None
+    assert aligned["prefix"]["token_ids"] == (ord("P"),)
+    assert aligned["effective_output_char_offset"] == 0
+    assert aligned["boundary_displacement_bytes"] == text.index("submit_answer")
     pos = text.index("submit_answer")
     ids = [ord(c) for c in text[:pos]] + [1000002] + [ord(c) for c in text[pos:]]
-    assert "ambiguous" in boundary(text, ids)["prefix"]["missing_reason"]
+    assert "ambiguous" in boundary(text, ids)["prefix"]["missing_reason"].lower()
     assert boundary(text, [ord("x")])["prefix"]["missing_reason"] == "output_text_decode_mismatch"
 
 
@@ -324,10 +328,13 @@ def test_json_name_edge_straddling_and_zero_width_token_ambiguity():
     gen = Generation(text, [ord("P")], ids, "stop")
     calls, _ = extract_calls(text)
     b = first_action_boundary(tok, gen, text, list(range(len(text))), calls)
-    assert "straddling" in b["prefix"]["missing_reason"]
+    assert b["prefix"]["missing_reason"] is None
+    assert b["output_token_offset"] == start - 1
+    assert b["boundary_displacement_bytes"] == 1
+    assert b["proof"]["decoded_prefix"] == "P" + text[:start - 1]
     ids = [ord(c) for c in text[:start]] + [1000002] + [ord(c) for c in text[start:]]
     b = boundary(text, ids)
-    assert "ambiguous" in b["prefix"]["missing_reason"]
+    assert "ambiguous" in b["prefix"]["missing_reason"].lower()
 
 
 def test_note_is_post_reasoning_original_token_slice():
@@ -517,3 +524,159 @@ def test_callback_error_propagates_without_generation_retry():
     with pytest.raises(OSError, match="atomic write failed"):
         run_sources(cfg, TinyTokenizer(), rows, seeds, backend, progress_callback=fail_write)
     assert [seed for seed, _ in backend.seen] == [sd[0]]
+
+
+def test_literal_equals_query_fused_token_is_wholly_excluded():
+    text = xml("query_data", dataset="sales", region="north")
+    tok = TinyTokenizer()
+    tok.pieces[1000011] = "=query"
+    start = text.index("query_data")
+    ids = [ord(c) for c in text[:start - 1]] + [1000011] + [ord(c) for c in text[start + 5:]]
+    gen = Generation(text, [ord("P")], ids, "stop")
+    calls, _ = extract_calls(text)
+    result = first_action_boundary(tok, gen, text, list(range(len(text))), calls)
+    assert result["prefix"]["missing_reason"] is None
+    assert result["output_char_offset"] == result["name_field_char_offset"] == start
+    assert result["effective_output_char_offset"] == start - 1
+    assert result["boundary_displacement_bytes"] == 1
+    assert result["proof"]["decoded_prefix"] == "P" + text[:start - 1]
+    assert 1000011 not in result["prefix"]["token_ids"]
+    assert result["prefix"]["token_ids"] == tuple([ord("P")] + ids[:start - 1])
+    assert result["proof"]["alignment"]["source_token_ids"] == tuple(ids)
+    assert tok.encodes == []
+
+
+def test_json_arguments_before_name_fused_edge_excludes_all_argument_bytes():
+    text = '<tool_call>{"arguments":{"path":"private"},"name":"read_file"}</tool_call>'
+    tok = TinyTokenizer()
+    tok.pieces[1000012] = ':{"path'
+    start = text.index('{"path')
+    fused = tok.pieces[1000012]
+    ids = [ord(c) for c in text[:start - 1]] + [1000012] + [ord(c) for c in text[start - 1 + len(fused):]]
+    calls, _ = extract_calls(text)
+    result = first_action_boundary(tok, Generation(text, [ord("P")], ids, "stop"),
+                                   text, list(range(len(text))), calls)
+    assert result["prefix"]["missing_reason"] is None
+    assert result["output_char_offset"] == start
+    assert result["name_field_char_offset"] == text.index("read_file")
+    assert result["effective_output_char_offset"] == start - 1
+    assert result["proof"]["decoded_prefix"] == "P" + text[:start - 1]
+    assert "private" not in result["proof"]["decoded_prefix"]
+    assert 1000012 not in result["prefix"]["token_ids"]
+
+
+def test_action_unicode_offsets_are_bytes_and_do_not_retokenize():
+    text = "café € " + xml("query_data", dataset="sales")
+    tok = TinyTokenizer()
+    tok.pieces[1000011] = "=query"
+    start = text.index("query_data")
+    ids = [ord(c) for c in text[:start - 1]] + [1000011] + [ord(c) for c in text[start + 5:]]
+    calls, _ = extract_calls(text)
+    result = first_action_boundary(tok, Generation(text, [ord("P")], ids, "stop"),
+                                   text, list(range(len(text))), calls)
+    assert result["prefix"]["missing_reason"] is None
+    assert result["output_byte_offset"] == len(text[:start].encode("utf-8"))
+    assert result["effective_output_byte_offset"] == len(text[:start - 1].encode("utf-8"))
+    assert result["output_byte_offset"] > result["output_char_offset"]
+    assert result["boundary_displacement_bytes"] == 1
+    assert "\ufffd" not in result["proof"]["decoded_prefix"]
+    assert tok.encodes == []
+
+
+def test_changed_future_action_tokens_cannot_enter_effective_prefix():
+    tok = TinyTokenizer()
+    tok.pieces[1000011] = "=query"
+    results = []
+    for dataset in ("sales", "ENTIRELY DIFFERENT FUTURE"):
+        text = xml("query_data", dataset=dataset)
+        start = text.index("query_data")
+        ids = [ord(c) for c in text[:start - 1]] + [1000011] + [ord(c) for c in text[start + 5:]]
+        calls, _ = extract_calls(text)
+        results.append(first_action_boundary(tok, Generation(text, [ord("P")], ids, "stop"),
+                                            text, list(range(len(text))), calls))
+    assert results[0]["prefix"] == results[1]["prefix"]
+    assert results[0]["proof"]["alignment"]["source_token_ids"] != results[1]["proof"]["alignment"]["source_token_ids"]
+    assert tok.encodes == []
+
+
+@pytest.mark.parametrize("field,value", [
+    ("requested_byte_offset", 1), ("effective_byte_offset", 999),
+    ("displacement_bytes", 999), ("token_offset", 999),
+    ("decoded_prefix", "forged"), ("source_token_ids", [1]),
+    ("byte_offsets", [0, 1]), ("version", "unsupported"),
+])
+def test_versioned_alignment_proof_rejects_tampering(field, value):
+    from spectral_security.p1.stage2_capture import (
+        CaptureError, NativeTokenIds, VerifiedActionBoundary, validate_action_boundary,
+    )
+    text = xml("query_data", dataset="sales")
+    result = json.loads(json.dumps(boundary(text)))
+    result["proof"]["alignment"][field] = value
+    tokens = NativeTokenIds((ord("P"),), tuple(ord(c) for c in text))
+    with pytest.raises(CaptureError):
+        validate_action_boundary(tokens, TinyTokenizer(), VerifiedActionBoundary(**result["proof"]))
+
+
+def test_action_rejects_nonlocal_prompt_generated_decode():
+    class NonlocalTokenizer(TinyTokenizer):
+        def decode(self, ids, **kwargs):
+            text = super().decode(ids, **kwargs)
+            return "changed" + text if len(ids) > 1 and ids[0] == ord("P") else text
+    text = xml(answer=0)
+    tok = NonlocalTokenizer()
+    calls, _ = extract_calls(text)
+    result = first_action_boundary(tok, Generation(text, [ord("P")], [ord(c) for c in text], "stop"),
+                                   text, list(range(len(text))), calls)
+    assert "Unstable" in result["prefix"]["missing_reason"]
+    assert result["proof"] is None
+
+
+@pytest.mark.parametrize("fuse_from_partial_scalar", [False, True])
+def test_action_byte_fallback_unicode_requires_valid_effective_native_edge(fuse_from_partial_scalar):
+    text = "€ " + xml("query_data", dataset="sales")
+    raw = text.encode("utf-8")
+    start = text.index("query_data")
+    requested = len(text[:start].encode("utf-8"))
+    pieces = {}
+    if fuse_from_partial_scalar:
+        # The containing token starts midway through '€', then crosses the
+        # action boundary. Its prefix is invalid; backing off twice is forbidden.
+        pieces[1000013] = raw[1:requested + 5]
+        ids = [raw[0], 1000013] + list(raw[requested + 5:])
+    else:
+        ids = list(raw)
+    class ByteTokenizer:
+        def decode(self, ids, **kwargs):
+            return b"".join(pieces[i] if i in pieces else bytes([i]) for i in ids).decode(
+                "utf-8", errors="replace")
+    calls, _ = extract_calls(text)
+    result = first_action_boundary(ByteTokenizer(), Generation(text, [ord("P")], ids, "stop"),
+                                   text, list(range(len(text))), calls)
+    if fuse_from_partial_scalar:
+        assert "Unicode" in result["prefix"]["missing_reason"]
+        assert result["proof"] is None
+    else:
+        assert result["prefix"]["missing_reason"] is None
+        assert result["output_token_offset"] == requested
+        assert result["output_char_offset"] == start
+        assert result["proof"]["decoded_prefix"] == "P" + text[:start]
+        assert result["proof"]["alignment"]["byte_offsets"][1:3] == (None, None)
+
+
+@pytest.mark.parametrize("mutation", ["reversed", "out_of_range", "shifted", "boolean"])
+def test_action_raw_character_provenance_must_match_visible_parser_input(mutation):
+    text = xml(answer=0)
+    mapping = list(range(len(text)))
+    if mutation == "reversed":
+        mapping.reverse()
+    elif mutation == "out_of_range":
+        mapping[-1] = len(text)
+    elif mutation == "shifted":
+        mapping[0] = 1
+    else:
+        mapping[0] = False
+    calls, _ = extract_calls(text)
+    result = first_action_boundary(TinyTokenizer(), Generation(text, [ord("P")],
+                                   [ord(c) for c in text], "stop"), text, mapping, calls)
+    assert result["prefix"]["missing_reason"] == "missing_raw_character_provenance"
+    assert result["proof"] is None
