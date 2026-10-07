@@ -52,7 +52,7 @@ def _digest(raw):
     return hashlib.sha256(raw).hexdigest() if isinstance(raw, bytes) else None
 
 
-def _receipt(receipt, hashes, errors):
+def _receipt(receipt, hashes, errors, expected_model_id=MODEL_ID):
     """Detach JSON-safe metadata; validate identity and known byte hashes."""
     try:
         if not isinstance(receipt, dict):
@@ -64,7 +64,7 @@ def _receipt(receipt, hashes, errors):
     except (ValueError, TypeError, RecursionError, OverflowError):
         errors.append("receipt: expected JSON-safe object")
         return None
-    if metadata.get("model_id") != MODEL_ID:
+    if metadata.get("model_id") != expected_model_id:
         errors.append("identity: receipt model_id does not match registered route")
     timestamp = metadata.get("timestamp")
     try:
@@ -95,8 +95,9 @@ def _receipt(receipt, hashes, errors):
     return metadata
 
 
-def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
-                      rendered_prompt_bytes: bytes | None = None) -> dict:
+def _validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
+                       rendered_prompt_bytes: bytes | None = None,
+                       expected_model_id=MODEL_ID, metadata_provenance="owner_reported") -> dict:
     """Return JSON-safe validation diagnostics without exposing note/label text.
 
     ``valid_structure_n`` counts individually valid entries with a unique,
@@ -109,7 +110,7 @@ def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, 
     errors = []
     input_hash, response_hash = _digest(input_bytes), _digest(response_bytes)
     metadata = _receipt(receipt, {"input": input_hash, "response": response_hash,
-                                 "rendered_prompt": _digest(rendered_prompt_bytes)}, errors)
+                                 "rendered_prompt": _digest(rendered_prompt_bytes)}, errors, expected_model_id)
     batch = _parse(input_bytes, "input", errors)
     notes = {}
     batch_n = 0
@@ -172,10 +173,31 @@ def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, 
         "response_sha256": response_hash, "receipt": metadata,
         "receipt_model_id": metadata.get("model_id") if metadata else None,
         "receipt_timestamp": metadata.get("timestamp") if metadata else None,
-        "metadata_provenance": "owner_reported",
+        "metadata_provenance": metadata_provenance,
         "model_execution_independently_verified": False,
         "retry_eligible": bool(errors) and all(e.startswith("response:") for e in errors),
     }
+
+
+def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
+                      rendered_prompt_bytes: bytes | None = None) -> dict:
+    """Validate the registered external B route; still requires exact Opus ID."""
+    return _validate_response(input_bytes, response_bytes, receipt,
+                              rendered_prompt_bytes=rendered_prompt_bytes)
+
+
+def validate_astra_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
+                           rendered_prompt_bytes: bytes | None = None) -> dict:
+    """Validate A/C payloads with their real Astra receipt, never a forged B ID.
+
+    This function checks supplied metadata only. The caller must separately
+    verify actual platform session identity and retain that evidence; a valid
+    structure alone is not independent model-execution verification.
+    """
+    return _validate_response(input_bytes, response_bytes, receipt,
+                              rendered_prompt_bytes=rendered_prompt_bytes,
+                              expected_model_id="openai/gpt-6-astra",
+                              metadata_provenance="platform_receipt_supplied")
 
 
 def select_attempt(batch_bytes: bytes, attempts: list[dict], *,
