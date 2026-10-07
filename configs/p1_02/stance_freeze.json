@@ -1,0 +1,44 @@
+{
+  "source_eid": "exp_01m4c6a7dxetabec5aggbcvz3e",
+  "classifier_ref": "artifact://devoteam-069866/experiments/exp_01m4c6a7dxetabec5aggbcvz3e/classifier.json",
+  "classifier_file_sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40",
+  "frozen_at": "2026-10-07T22:07:14.619160+00:00",
+  "selected_C": 10.0,
+  "train_eligible": 127,
+  "validation_n": 64,
+  "validation_confusion": [
+    [
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      54,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "classes": [
+    "counter",
+    "neutral",
+    "transmitting",
+    "empty"
+  ],
+  "human_used": false,
+  "audit_used": false,
+  "validation_diagnostic_only": true
+}

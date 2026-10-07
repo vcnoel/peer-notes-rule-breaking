@@ -1,0 +1,65 @@
+{
+  "allocation": "2a-confirmatory-sources-readers",
+  "source_plan": "configs/p1_02/allocation2_source_plan.json",
+  "source_plan_sha256": "c602331544ba97b3ca5e30c9f191f23608cb37d8b23006c2dfb8a68405ada37d",
+  "models": [
+    {
+      "repo": "Qwen/Qwen3.6-35B-A3B",
+      "multimodal_arch": true,
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.95,
+      "max_minutes": 30,
+      "thinking": false,
+      "max_new_tokens": 256,
+      "tool_role": "tool",
+      "tools_mode": "kwarg",
+      "revision": "995ad96eacd98c81ed38be0c5b274b04031597b0"
+    },
+    {
+      "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+      "thinking": false,
+      "max_new_tokens": 256,
+      "max_model_len": 16384,
+      "tensor_parallel_size": 1,
+      "native_dialect": "mistral",
+      "tokenizer_mode": "mistral",
+      "stop": [
+        "</s>"
+      ],
+      "limit_mm_per_prompt": {
+        "image": 0
+      },
+      "released_weight_quantization": "fp8",
+      "tool_role": "tool",
+      "tools_mode": "kwarg"
+    }
+  ],
+  "classifier_sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40",
+  "classifier_ref": "artifact://devoteam-069866/experiments/exp_01m4c6a7dxetabec5aggbcvz3e/classifier.json",
+  "classifier_path": "artifact://devoteam-069866/experiments/exp_01m4c6a7dxetabec5aggbcvz3e/classifier.json",
+  "allocation1_ref": "artifact://devoteam-069866/experiments/exp_01m4bwecvbf8drkpwhdhwbb2nb/",
+  "allocation_limit_seconds": 21600,
+  "stage2a_total_limit_seconds": 28800,
+  "prior_allocation_external_ceiling_seconds": 7200,
+  "prior_allocation_observed_seconds": 1352,
+  "cap_unused_not_transferred": true,
+  "instrumentation_policy": {
+    "amendment": "P1-02-A4",
+    "eligible_model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "eligible_revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+    "on_hf_startup_failure": "retain_native_vllm_behavior_exclude_activation_arms",
+    "replacement_checkpoint_allowed": false
+  },
+  "kernel_repair": "P1-02-A6 single Devstral preflight, native weights unchanged",
+  "gpu_lock_sha256": "db8e4f5c016751820581039793a47736ab6f1ccf5b2b71630f0e5f6431345fd1",
+  "stance_lock_sha256": "ea630feb61c2aa183a0f9a657a269ddd879851c81c134c3ccf061e32cc39fde6",
+  "gate_computation_in_job": false,
+  "expected_wall_hours": 4.5,
+  "expected_components_hours": {
+    "setup_and_model_loading": 0.6,
+    "sources_and_readers_up_to_6400": 3.0,
+    "recapture_and_capture": 0.9
+  },
+  "estimate_limitation": "Extrapolates allocation1 and G0 throughput; native HF replay cost remains uncertain; six-hour cap truncation is incomplete, not negative."
+}
