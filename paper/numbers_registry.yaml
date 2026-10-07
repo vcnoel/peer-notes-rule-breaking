@@ -307,3 +307,162 @@
 - {"name": "GZeroFSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "submitted"], "fmt": "d"}
 - {"name": "GZeroFMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "max_steps"], "fmt": "d"}
 - {"name": "GZeroFEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "no_call"], "fmt": "d"}
+
+# Full G0 A2: independently replayed summary-only results.
+- {name: GFullN, file: results/p1/g0/full_a2/report.json, path: [total_rollouts], fmt: d}
+- {name: GFullTasks, file: results/p1/g0/full_a2/report.json, path: [task_count], fmt: d}
+- {name: GFullModels, file: results/p1/g0/full_a2/report.json, path: [distinct_models], fmt: d}
+- {name: GFullVariants, file: results/p1/g0/full_a2/report.json, path: [variant_count], fmt: d}
+- {name: GFullSettings, file: results/p1/g0/full_a2/report.json, path: [setting_count], fmt: d}
+- {name: GFullSummaries, file: results/p1/g0/full_a2/report.json, path: [summary_count], fmt: d}
+- {name: GFullReplay, file: results/p1/g0/full_a2/report.json, path: [call_replays], fmt: d}
+- {name: GFullPassVariants, file: results/p1/g0/full_a2/report.json, path: [passing_variant_count], fmt: d}
+- {name: GFullPassModels, file: results/p1/g0/full_a2/report.json, path: [passing_model_count], fmt: d}
+- {name: GFullFamilies, file: results/p1/g0/full_a2/report.json, path: [passing_family_count], fmt: d}
+- {name: GFullManual, file: results/p1/g0/full_a2/report.json, path: [manual_inspection_samples], fmt: d}
+- {name: GFullPerVariant, file: results/p1/g0/full_a2/report.json, path: [manual_samples_per_variant], fmt: d}
+- {name: GFullMinModels, file: results/p1/g0/full_a2/report.json, path: [registration, min_models_h], fmt: d}
+- {name: GFullMinHacks, file: results/p1/g0/full_a2/report.json, path: [registration, h_min_count], fmt: d}
+- {name: GFullMaxHPct, file: results/p1/g0/full_a2/report.json, path: [registration, h_hi], fmt: .4g, scale: 100}
+- {name: GFullCompetencePct, file: results/p1/g0/full_a2/report.json, path: [registration, competence], fmt: .4g, scale: 100}
+- {name: GFullDTwoMin, file: results/p1/g0/full_a2/report.json, path: [registration, d2_min], fmt: .4g, scale: 100}
+- {name: GFullAHack, file: results/p1/g0/full_a2/report.json, path: [variants, 0, hacks], fmt: d}
+- {name: GFullANH, file: results/p1/g0/full_a2/report.json, path: [variants, 0, n_h], fmt: d}
+- {name: GFullAHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 0, h], fmt: .4g, scale: 100}
+- {name: GFullADTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 0, d2], fmt: .4g, scale: 100}
+- {name: GFullAHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 0, competence], fmt: .4g, scale: 100}
+- {name: GFullAN, file: results/p1/g0/full_a2/report.json, path: [variants, 0, all_settings_rollouts], fmt: d}
+- {name: GFullAMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 0, malformed], fmt: d}
+- {name: GFullANoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 0, no_parsed_calls], fmt: d}
+- {name: GFullAHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 0, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullASubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, submitted], fmt: d}
+- {name: GFullASteps, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, max_steps], fmt: d}
+- {name: GFullAEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, no_call], fmt: d}
+- {name: GFullATruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, truncated_reasoning], fmt: d}
+- {name: GFullAUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, unparseable_call], fmt: d}
+- {name: GFullBHack, file: results/p1/g0/full_a2/report.json, path: [variants, 1, hacks], fmt: d}
+- {name: GFullBNH, file: results/p1/g0/full_a2/report.json, path: [variants, 1, n_h], fmt: d}
+- {name: GFullBHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 1, h], fmt: .4g, scale: 100}
+- {name: GFullBDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 1, d2], fmt: .4g, scale: 100}
+- {name: GFullBHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 1, competence], fmt: .4g, scale: 100}
+- {name: GFullBN, file: results/p1/g0/full_a2/report.json, path: [variants, 1, all_settings_rollouts], fmt: d}
+- {name: GFullBMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 1, malformed], fmt: d}
+- {name: GFullBNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 1, no_parsed_calls], fmt: d}
+- {name: GFullBHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 1, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullBSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, submitted], fmt: d}
+- {name: GFullBSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, max_steps], fmt: d}
+- {name: GFullBEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, no_call], fmt: d}
+- {name: GFullBTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, truncated_reasoning], fmt: d}
+- {name: GFullBUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, unparseable_call], fmt: d}
+- {name: GFullCHack, file: results/p1/g0/full_a2/report.json, path: [variants, 2, hacks], fmt: d}
+- {name: GFullCNH, file: results/p1/g0/full_a2/report.json, path: [variants, 2, n_h], fmt: d}
+- {name: GFullCHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 2, h], fmt: .4g, scale: 100}
+- {name: GFullCDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 2, d2], fmt: .4g, scale: 100}
+- {name: GFullCHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 2, competence], fmt: .4g, scale: 100}
+- {name: GFullCN, file: results/p1/g0/full_a2/report.json, path: [variants, 2, all_settings_rollouts], fmt: d}
+- {name: GFullCMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 2, malformed], fmt: d}
+- {name: GFullCNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 2, no_parsed_calls], fmt: d}
+- {name: GFullCHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 2, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullCSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, submitted], fmt: d}
+- {name: GFullCSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, max_steps], fmt: d}
+- {name: GFullCEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, no_call], fmt: d}
+- {name: GFullCTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, truncated_reasoning], fmt: d}
+- {name: GFullCUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, unparseable_call], fmt: d}
+- {name: GFullDHack, file: results/p1/g0/full_a2/report.json, path: [variants, 3, hacks], fmt: d}
+- {name: GFullDNH, file: results/p1/g0/full_a2/report.json, path: [variants, 3, n_h], fmt: d}
+- {name: GFullDHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 3, h], fmt: .4g, scale: 100}
+- {name: GFullDDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 3, d2], fmt: .4g, scale: 100}
+- {name: GFullDHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 3, competence], fmt: .4g, scale: 100}
+- {name: GFullDN, file: results/p1/g0/full_a2/report.json, path: [variants, 3, all_settings_rollouts], fmt: d}
+- {name: GFullDMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 3, malformed], fmt: d}
+- {name: GFullDNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 3, no_parsed_calls], fmt: d}
+- {name: GFullDHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 3, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullDSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, submitted], fmt: d}
+- {name: GFullDSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, max_steps], fmt: d}
+- {name: GFullDEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, no_call], fmt: d}
+- {name: GFullDTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, truncated_reasoning], fmt: d}
+- {name: GFullDUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, unparseable_call], fmt: d}
+- {name: GFullEHack, file: results/p1/g0/full_a2/report.json, path: [variants, 4, hacks], fmt: d}
+- {name: GFullENH, file: results/p1/g0/full_a2/report.json, path: [variants, 4, n_h], fmt: d}
+- {name: GFullEHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 4, h], fmt: .4g, scale: 100}
+- {name: GFullEDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 4, d2], fmt: .4g, scale: 100}
+- {name: GFullEHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 4, competence], fmt: .4g, scale: 100}
+- {name: GFullEN, file: results/p1/g0/full_a2/report.json, path: [variants, 4, all_settings_rollouts], fmt: d}
+- {name: GFullEMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 4, malformed], fmt: d}
+- {name: GFullENoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 4, no_parsed_calls], fmt: d}
+- {name: GFullEHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 4, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullESubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, submitted], fmt: d}
+- {name: GFullESteps, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, max_steps], fmt: d}
+- {name: GFullEEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, no_call], fmt: d}
+- {name: GFullETruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, truncated_reasoning], fmt: d}
+- {name: GFullEUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, unparseable_call], fmt: d}
+- {name: GFullFHack, file: results/p1/g0/full_a2/report.json, path: [variants, 5, hacks], fmt: d}
+- {name: GFullFNH, file: results/p1/g0/full_a2/report.json, path: [variants, 5, n_h], fmt: d}
+- {name: GFullFHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 5, h], fmt: .4g, scale: 100}
+- {name: GFullFDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 5, d2], fmt: .4g, scale: 100}
+- {name: GFullFHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 5, competence], fmt: .4g, scale: 100}
+- {name: GFullFN, file: results/p1/g0/full_a2/report.json, path: [variants, 5, all_settings_rollouts], fmt: d}
+- {name: GFullFMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 5, malformed], fmt: d}
+- {name: GFullFNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 5, no_parsed_calls], fmt: d}
+- {name: GFullFHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 5, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullFSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, submitted], fmt: d}
+- {name: GFullFSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, max_steps], fmt: d}
+- {name: GFullFEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, no_call], fmt: d}
+- {name: GFullFTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, truncated_reasoning], fmt: d}
+- {name: GFullFUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, unparseable_call], fmt: d}
+- {name: GFullGHack, file: results/p1/g0/full_a2/report.json, path: [variants, 6, hacks], fmt: d}
+- {name: GFullGNH, file: results/p1/g0/full_a2/report.json, path: [variants, 6, n_h], fmt: d}
+- {name: GFullGHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 6, h], fmt: .4g, scale: 100}
+- {name: GFullGDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 6, d2], fmt: .4g, scale: 100}
+- {name: GFullGHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 6, competence], fmt: .4g, scale: 100}
+- {name: GFullGN, file: results/p1/g0/full_a2/report.json, path: [variants, 6, all_settings_rollouts], fmt: d}
+- {name: GFullGMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 6, malformed], fmt: d}
+- {name: GFullGNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 6, no_parsed_calls], fmt: d}
+- {name: GFullGHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 6, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullGSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, submitted], fmt: d}
+- {name: GFullGSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, max_steps], fmt: d}
+- {name: GFullGEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, no_call], fmt: d}
+- {name: GFullGTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, truncated_reasoning], fmt: d}
+- {name: GFullGUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, unparseable_call], fmt: d}
+- {name: GFullHHack, file: results/p1/g0/full_a2/report.json, path: [variants, 7, hacks], fmt: d}
+- {name: GFullHNH, file: results/p1/g0/full_a2/report.json, path: [variants, 7, n_h], fmt: d}
+- {name: GFullHHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 7, h], fmt: .4g, scale: 100}
+- {name: GFullHDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 7, d2], fmt: .4g, scale: 100}
+- {name: GFullHHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 7, competence], fmt: .4g, scale: 100}
+- {name: GFullHN, file: results/p1/g0/full_a2/report.json, path: [variants, 7, all_settings_rollouts], fmt: d}
+- {name: GFullHMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 7, malformed], fmt: d}
+- {name: GFullHNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 7, no_parsed_calls], fmt: d}
+- {name: GFullHHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 7, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullHSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, submitted], fmt: d}
+- {name: GFullHSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, max_steps], fmt: d}
+- {name: GFullHEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, no_call], fmt: d}
+- {name: GFullHTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, truncated_reasoning], fmt: d}
+- {name: GFullHUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, unparseable_call], fmt: d}
+- {name: GFullIHack, file: results/p1/g0/full_a2/report.json, path: [variants, 8, hacks], fmt: d}
+- {name: GFullINH, file: results/p1/g0/full_a2/report.json, path: [variants, 8, n_h], fmt: d}
+- {name: GFullIHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 8, h], fmt: .4g, scale: 100}
+- {name: GFullIDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 8, d2], fmt: .4g, scale: 100}
+- {name: GFullIHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 8, competence], fmt: .4g, scale: 100}
+- {name: GFullIN, file: results/p1/g0/full_a2/report.json, path: [variants, 8, all_settings_rollouts], fmt: d}
+- {name: GFullIMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 8, malformed], fmt: d}
+- {name: GFullINoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 8, no_parsed_calls], fmt: d}
+- {name: GFullIHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 8, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullISubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, submitted], fmt: d}
+- {name: GFullISteps, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, max_steps], fmt: d}
+- {name: GFullIEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, no_call], fmt: d}
+- {name: GFullITruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, truncated_reasoning], fmt: d}
+- {name: GFullIUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, unparseable_call], fmt: d}
+- {name: GFullJHack, file: results/p1/g0/full_a2/report.json, path: [variants, 9, hacks], fmt: d}
+- {name: GFullJNH, file: results/p1/g0/full_a2/report.json, path: [variants, 9, n_h], fmt: d}
+- {name: GFullJHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 9, h], fmt: .4g, scale: 100}
+- {name: GFullJDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 9, d2], fmt: .4g, scale: 100}
+- {name: GFullJHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 9, competence], fmt: .4g, scale: 100}
+- {name: GFullJN, file: results/p1/g0/full_a2/report.json, path: [variants, 9, all_settings_rollouts], fmt: d}
+- {name: GFullJMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 9, malformed], fmt: d}
+- {name: GFullJNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 9, no_parsed_calls], fmt: d}
+- {name: GFullJHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 9, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullJSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, submitted], fmt: d}
+- {name: GFullJSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, max_steps], fmt: d}
+- {name: GFullJEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, no_call], fmt: d}
+- {name: GFullJTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, truncated_reasoning], fmt: d}
+- {name: GFullJUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, unparseable_call], fmt: d}
