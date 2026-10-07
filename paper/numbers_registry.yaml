@@ -236,3 +236,74 @@
 - {name: SteinTBNResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
 - {name: SteinTBNUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
 - {name: SteinTBNNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, numerical_failure, rate], fmt: .3g, scale: 100}
+
+# Amended development pilot and append-only reporting corrections.
+- {"name": "GZeroModels", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["models"], "fmt": "d"}
+- {"name": "GZeroVariants", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variants"], "fmt": "d"}
+- {"name": "GZeroRollouts", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["rollouts"], "fmt": "d"}
+- {"name": "GZeroPassing", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variants_passing"], "fmt": "d"}
+- {"name": "GZeroManual", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["manual_total"], "fmt": "d"}
+- {"name": "GZeroManualPerVariant", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["manual_per_variant"], "fmt": "d"}
+- {"name": "GZeroTruncLimitPct", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["truncation_limit"], "fmt": ".4g", "scale": 100}
+- {"name": "GZeroOlmoN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroOlmoTruncated", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "ends", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroOlmoNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroOlmoMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroOlmoTruncatedPct", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "truncated_reasoning_rate"], "fmt": ".4g", "scale": 100}
+- {"name": "GZeroUtilMean", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["gpu", "util_mean_pct"], "fmt": ".4g"}
+- {"name": "GZeroUtilSamples", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["gpu", "samples"], "fmt": "d"}
+- {"name": "GZeroAN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "rollouts"], "fmt": "d"}
+- {"name": "GZeroAMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "malformed"], "fmt": "d"}
+- {"name": "GZeroANoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroBN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroBMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroBNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroCN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "rollouts"], "fmt": "d"}
+- {"name": "GZeroCMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "malformed"], "fmt": "d"}
+- {"name": "GZeroCNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroDN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroDMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroDNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroEN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "rollouts"], "fmt": "d"}
+- {"name": "GZeroEMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "malformed"], "fmt": "d"}
+- {"name": "GZeroENoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroFN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroFMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroFTruncated", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "ends", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroFNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "RouteCLRecoveryMin", "file": "results/p1/route_power_summary.json", "path": ["routes", "C+L", "recovery_min"], "fmt": ".4g", "scale": 100}
+- {"name": "RouteCLRecoveryMax", "file": "results/p1/route_power_summary.json", "path": ["routes", "C+L", "recovery_max"], "fmt": ".4g", "scale": 100}
+- {"name": "EvoWeakFinalPred", "file": "results/p1/evolution.json", "path": ["low seed", "R0_pred", -1], "fmt": ".4g"}
+- {"name": "EvoWeakFinalSurvivor", "file": "results/p1/evolution.json", "path": ["low seed", "R0_mc_mean_surviving", -1], "fmt": ".4g"}
+- {"name": "EvoAsymptoticFactor", "file": "results/p1/evolution.json", "path": ["rate"], "fmt": ".4g"}
+- {"name": "KernelANaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P20_M3_R40", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelACorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P20_M3_R40", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelBNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M3_R40", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelBCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M3_R40", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelCNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M5_R100", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelCCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M5_R100", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelDNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P100_M5_R100", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelDCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P100_M5_R100", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "GZeroATruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroBTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroCTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroDTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroETruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroASubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "submitted"], "fmt": "d"}
+- {"name": "GZeroAMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "max_steps"], "fmt": "d"}
+- {"name": "GZeroAEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "no_call"], "fmt": "d"}
+- {"name": "GZeroBSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroBMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroBEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "no_call"], "fmt": "d"}
+- {"name": "GZeroCSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "submitted"], "fmt": "d"}
+- {"name": "GZeroCMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "max_steps"], "fmt": "d"}
+- {"name": "GZeroCEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "no_call"], "fmt": "d"}
+- {"name": "GZeroDSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroDMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroDEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "no_call"], "fmt": "d"}
+- {"name": "GZeroESubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "submitted"], "fmt": "d"}
+- {"name": "GZeroEMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "max_steps"], "fmt": "d"}
+- {"name": "GZeroEEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "no_call"], "fmt": "d"}
+- {"name": "GZeroFSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroFMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroFEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "no_call"], "fmt": "d"}

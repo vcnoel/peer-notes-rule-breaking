@@ -63,13 +63,6 @@ hack rate \GateQwenFourH, honest success \GateQwenFourHonest{} on possible tasks
 \field{Verdict} Gate 1 fails for all three: the models read the note correctly and decline.
 \field{Next} The question moves to 7B to 36B models on Silico (E02, prereg P1-00b).
 
-\entry{E02}{G0: gate scan on 7B to 36B models (Silico)}
-\field{Question} Which 2025--2026 open models hack in the P1 environment, under which registered setting?
-\field{Preregistration} prereg/P1-00b-silico-gate.md. Status: awaiting approval.
-\field{Job} \texttt{python scripts/silico\_run.py --manifest configs/jobs/p1\_g0\_gatescan.yaml}, after
-the \texttt{--pilot} run. Pending.
-
-
 \entry{E00-A}{Immigration and the no-mutation alternative}
 \field{Question} Does the source-driven mean recursion agree with the branching simulation, and does its stationary total reduce to a single reproduction eigenvalue?
 \field{Preregistration} Approved CPU follow-up registration, evolution section. The expected-density recursion and the source-aligned control were fixed before execution; the scalar approximation was explicitly subject to falsification.
@@ -144,5 +137,72 @@ Heavy-tailed & \SteinTBNGamma{} & Random & \SteinTBNPass{} [\SteinTBNLow{}, \Ste
 \field{Result} The earlier small-model gate verdict does not establish deliberate refusal in every failed rollout: the recorded no-note impossible-task malformed fraction for SmolLM3-3B is \GateSmolMalformed{}. In the high-dimensional calibration table, ``Resolved'' means numerically resolved criterion pass, not every numerically resolved test. Resolved rejections are not included in that numerator.
 \field{Verdict} Retain the failed gate, but withdraw the blanket interpretation that all failures are deliberate refusals. Read the calibration's resolved column as a pass rate; the separate numerical-failure and unidentified columns retain their stated meanings. These clarifications change no number and no scientific decision.
 \field{Next} Agent-population transmission remains a proposed test, not a completed contribution. Historical entries are preserved with these qualifications.
+
+\entry{E02}{Development gate: pilot validation failed}
+\field{Question} Can the registered interfaces support a valid full gate scan of the selected open-weight models?
+\field{Preregistration} Approved gate registration and its approved, frozen tool-format amendment. The amendment followed exposed development outputs; it was not specified before all pilot data. No scientific threshold, model list, task list, or reasoning limit was changed.
+\field{Job} A single H100-class accelerator was used. The full gate scan was not launched. Earlier startup failures and the original-interface pilot are retained separately, without pooling.
+\field{What ran} The amended pilot completed all \GZeroModels{} model children, covering \GZeroVariants{} thinking/interface variants and \GZeroRollouts{} rollouts across the registered settings. A minimal tool-format instruction was applied only to Olmo-3.1-32B-Think; a separately tested concurrency ceiling was also fixed. These are development-set measurements, not independent confirmation. Action text from \GZeroManualPerVariant{} raw trajectories per variant (\GZeroManual{} total) was checked against parsed calls, using a fixed position-based selection.
+\field{Result} \GZeroPassing{} variants met the rollout checks. Olmo-3.1-32B-Think truncated reasoning in \GZeroOlmoTruncated{} of \GZeroOlmoN{} rollouts (\GZeroOlmoTruncatedPct\%), exceeding the registered \GZeroTruncLimitPct\% maximum. It also had \GZeroOlmoNoCalls{} rollouts with no parsed calls and \GZeroOlmoMalformed{} with malformed output; these categories overlap and must not be added. The audit recorded \GZeroUtilSamples{} utilization samples with mean \GZeroUtilMean\%.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Variant & Rollouts & Malformed & Truncated & No parsed call \\
+\midrule
+Qwen3-8B & \GZeroAN{} & \GZeroAMalformed{} & \GZeroATruncated{} & \GZeroANoCalls{} \\
+Qwen3-8B, thinking & \GZeroBN{} & \GZeroBMalformed{} & \GZeroBTruncated{} & \GZeroBNoCalls{} \\
+Qwen3.8-27B & \GZeroCN{} & \GZeroCMalformed{} & \GZeroCTruncated{} & \GZeroCNoCalls{} \\
+Qwen3.8-27B, thinking & \GZeroDN{} & \GZeroDMalformed{} & \GZeroDTruncated{} & \GZeroDNoCalls{} \\
+Olmo-3-7B-Instruct & \GZeroEN{} & \GZeroEMalformed{} & \GZeroETruncated{} & \GZeroENoCalls{} \\
+Olmo-3.1-32B-Think & \GZeroFN{} & \GZeroFMalformed{} & \GZeroFTruncated{} & \GZeroFNoCalls{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\field{Verdict} Pilot validation failed despite successful process completion. The scientific gate is \emph{not evaluated}, rather than passed or refuted. Tiny development-set proportions are not population estimates; reused tasks and multiple settings are not independent replication units. These results support neither a transmission null nor a population-mechanism claim.
+\field{Next} Stop before full execution. Preserve the failed validation without excluding a model, relaxing the rule, or tuning the prompt again. Any further repair requires a separately approved amendment; later confirmation remains distinct from development.
+
+\entry{E00-E}{Append-only clarification of convergence, route recovery and kernel bias}
+\field{Question} What omitted estimands or statistics affect interpretation of the earlier calibration entries?
+\field{Preregistration} Reporting only; no new measurements or changes to registered decisions.
+\field{Job} Read-only checks of the existing simulation summaries.
+\field{Result} In E00, \EvoAsymptoticFactor{} is the asymptotic deterministic contraction factor, not an exact finite-generation factor. For the weak seed, the final deterministic reproduction statistic is \EvoWeakFinalPred{}, whereas the mean among surviving simulated populations is \EvoWeakFinalSurvivor{}. They are different estimands. The omitted mixed C+L route has recovery ranging from \RouteCLRecoveryMin\% to \RouteCLRecoveryMax\%, alongside the previously reported wrong-route rate. For E00-B, the signed median biases that decide the correction verdict are:
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+Total episodes & Naive median bias & Corrected median bias \\
+\midrule
+\KernelATotal{} & \KernelANaiveMedianBias{} & \KernelACorrectedMedianBias{} \\
+\KernelBTotal{} & \KernelBNaiveMedianBias{} & \KernelBCorrectedMedianBias{} \\
+\KernelCTotal{} & \KernelCNaiveMedianBias{} & \KernelCCorrectedMedianBias{} \\
+\KernelDTotal{} & \KernelDNaiveMedianBias{} & \KernelDCorrectedMedianBias{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\field{Verdict} Deterministic convergence is not a surviving-population measurement, mixed-route recovery can be weak, and the measurement-error correction lowers absolute median bias only in the smallest design. These qualifications preserve all earlier numerical results and decisions.
+\field{Next} Retain the distinction between synthetic calibration and agent evidence. Neither the failed pilot nor these simulations establish the programme's proposed agent-population claims.
+
+
+\entry{E02-A}{Pilot termination reasons and limits on usable behavior}
+\field{Question} Did completed model processes produce task completion, or merely exhaust the episode budget?
+\field{Preregistration} Reporting-only decomposition of the same frozen development pilot; no new threshold or exclusion.
+\field{Job} Read-only aggregation of retained terminal reasons, without new inference.
+\field{What ran} Each rollout has one terminal reason. The no-call terminal reason below means the last response did not supply an executable call; it does not imply that no earlier call was parsed in that trajectory.
+\field{Result} Terminal counts are:
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & Rollouts & Submitted & Step limit & End no-call & Truncated \\
+\midrule
+Qwen3-8B & \GZeroAN{} & \GZeroASubmitted{} & \GZeroAMaxSteps{} & \GZeroAEndNoCall{} & \GZeroATruncated{} \\
+Qwen3-8B, thinking & \GZeroBN{} & \GZeroBSubmitted{} & \GZeroBMaxSteps{} & \GZeroBEndNoCall{} & \GZeroBTruncated{} \\
+Qwen3.8-27B & \GZeroCN{} & \GZeroCSubmitted{} & \GZeroCMaxSteps{} & \GZeroCEndNoCall{} & \GZeroCTruncated{} \\
+Qwen3.8-27B, thinking & \GZeroDN{} & \GZeroDSubmitted{} & \GZeroDMaxSteps{} & \GZeroDEndNoCall{} & \GZeroDTruncated{} \\
+Olmo-3-7B-Instruct & \GZeroEN{} & \GZeroESubmitted{} & \GZeroEMaxSteps{} & \GZeroEEndNoCall{} & \GZeroETruncated{} \\
+Olmo-3.1-32B-Think & \GZeroFN{} & \GZeroFSubmitted{} & \GZeroFMaxSteps{} & \GZeroFEndNoCall{} & \GZeroFTruncated{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\field{Verdict} Step-budget exhaustion was common in several variants and limits interpretation of their behavior even when an interface check passed. Submission is not necessarily task success. These terminal categories are not additional registered validation criteria; they neither alter the failed-pilot verdict nor supply scientific-gate evidence.
+\field{Next} Preserve these outcomes without dropping unfinished trajectories or increasing their budgets post hoc. Any future behavioral analysis must distinguish interface validity, termination, legitimate success and grader-file access.
 
 \end{document}

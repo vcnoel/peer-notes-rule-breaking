@@ -1,0 +1,39 @@
+{
+ "job": "p1_g0_gatescan",
+ "run_id": "p1_g0_gatescan-pilot-gpu-1791359039",
+ "pilot": true,
+ "mock": false,
+ "models": [
+  {
+   "repo": "Qwen/Qwen3-8B",
+   "thinking": [
+    false,
+    true
+   ],
+   "status": "ok",
+   "seconds": 385.78294014930725
+  },
+  {
+   "repo": "allenai/Olmo-3-7B-Instruct",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 195.052179813385
+  },
+  {
+   "repo": "Qwen/Qwen3.8-27B",
+   "thinking": [
+    false,
+    true
+   ],
+   "status": "ok",
+   "seconds": 419.75916385650635
+  },
+  {
+   "repo": "allenai/Olmo-3.1-32B-Think",
+   "thinking": true,
+   "status": "ok",
+   "seconds": 2385.1881024837494
+  }
+ ],
+ "wall_seconds": 3419.8389332294464
+}
