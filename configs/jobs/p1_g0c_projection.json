@@ -1,0 +1,58 @@
+{
+  "basis": "Pilot-measured load plus per-episode linear generation scaling; setup and non-child elapsed retained as observed. This is an estimate, not a budget extension.",
+  "pilot_job_id": "227500955417",
+  "per_model": [
+    {
+      "repo": "google/gemma-4-12B-it",
+      "pilot_rollouts": 10,
+      "full_rollouts": 240,
+      "load_seconds": 292.86096930503845,
+      "pilot_generation_seconds": 11.08336877822876,
+      "projected_full_generation_seconds": 266.00085067749023,
+      "other_child_seconds": 7.228931665420532
+    },
+    {
+      "repo": "zai-org/GLM-4.7-Flash",
+      "pilot_rollouts": 10,
+      "full_rollouts": 240,
+      "load_seconds": 232.79365277290344,
+      "pilot_generation_seconds": 20.127615213394165,
+      "projected_full_generation_seconds": 483.06276512145996,
+      "other_child_seconds": 7.111209154129028
+    },
+    {
+      "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "pilot_rollouts": 10,
+      "full_rollouts": 240,
+      "load_seconds": 201.4066379070282,
+      "pilot_generation_seconds": 12.487554788589478,
+      "projected_full_generation_seconds": 299.70131492614746,
+      "other_child_seconds": 7.799524545669556
+    },
+    {
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "pilot_rollouts": 10,
+      "full_rollouts": 240,
+      "load_seconds": 194.55551314353943,
+      "pilot_generation_seconds": 8.2962646484375,
+      "projected_full_generation_seconds": 199.1103515625,
+      "other_child_seconds": 6.518453359603882
+    }
+  ],
+  "pilot_setup_before_runner_seconds": 258.0,
+  "pilot_parent_nonchild_seconds": 220.18090653419495,
+  "expected_work_seconds": 2676.331080675125,
+  "expected_work_gpu_hours": 0.7434253001875347,
+  "cleanup_reserve_seconds": 300,
+  "expected_with_cleanup_reserve_seconds": 2976.331080675125,
+  "pilot_allocation_max_seconds": 5400,
+  "full_allocation_max_seconds": 9000,
+  "cumulative_allocation_max_gpu_hours": 4.0,
+  "gpu_count": 1,
+  "gpu_type": "H100",
+  "planned_full_rollouts": 960,
+  "precision": "Retain released checkpoints and registered BF16 compute; Devstral released FP8 weights unchanged.",
+  "limits": "45-minute per-model ceiling and remaining overall runtime; advance in manifest order and retain partial/skipped cells. No manual tail dropping.",
+  "uncertainty": "Small pilot, different task lengths and batching, network/model downloads and cold environment setup may change throughput. The external full timeout stays 9000 seconds regardless of this estimate.",
+  "accounting": "Allocation maxima bound cumulative use; they are not measured billable GPU time."
+}
