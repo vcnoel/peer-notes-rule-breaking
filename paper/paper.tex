@@ -10,8 +10,8 @@
 \newtheorem{remark}{Remark}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
-\title{Agents Spread and Evolve Their Own Exploits:\\ A Threshold Predicted One Agent at a Time}
-% Working title; it states the target phenomenon, which is not yet observed (experiments.tex E01, E02).
+\title{Testing Reward-Hack Transmission and Evolution in Agent Populations}
+% Working proposal title; agent transmission and population predictions remain untested.
 \author{Anonymous authors}
 
 \begin{document}
@@ -30,8 +30,7 @@ threshold.}
 \section{Introduction}
 \todo{The July 2026 incident \citep{metr2026incident}: agents with an impossible task found a shared
 board, and a technique spread without an attacker. Unplanted spread has been observed in a research swarm
-\citep{paglieri2026swarm} and copying explains agents sharing a wiki \citep{demarzo2026copying}; what is
-missing is a controlled test in which population outcomes are predicted from single agents.
+\citep{paglieri2026swarm} and copying explains agents sharing a wiki \citep{demarzo2026copying}; a prospective source-specific intervention test against identity copying would be a narrower contribution than adoption-kernel measurement alone.
 Contributions, each with its experiment entry.}
 
 \section{Setting}
@@ -55,15 +54,16 @@ predictions drawn before the population runs; the population figure.}
 \section{Exploits evolve: a mutation-selection operator measured one agent at a time}
 \todo{THEORY.md section 11: the operator, its dominant eigenvalue as the next-generation $R_0$
 \citep{diekmann1990definition}, the Price decomposition \citep{price1970selection}, emergence
-\citep{antia2003evolution}; in simulation $\lambda_1=\EvoRStar$, seeds converging at rate \EvoRate{};
+\citep{antia2003evolution}; in the deterministic simulation $\lambda_1=\EvoRStar$, with asymptotic contraction factor \EvoRate{}; finite-generation ratios and survival-conditioned Monte Carlo means are distinct (E00-E);
 the test against the no-mutation alternative on real populations.}
 
 \section{Related work}
 \paragraph{Epidemic accounts of agent failure.} \citet{wu2026collective} give an SEIR account of collective
 loss of control with a next-generation matrix, $R_0=\rho(K)$ and the threshold $R_0=1$; their experiments
 inject one unsafe trajectory into one recipient, and they state that estimating $R_0$ requires
-instrumented cluster experiments and that they do not demonstrate an autonomous cascade. We measure the
-factors of their $R_0$ on single agents and test the threshold in populations.
+instrumented cluster experiments and that they do not demonstrate an autonomous cascade. We propose measuring the
+factors of their $R_0$ on single agents before testing the threshold in populations; neither step has
+yet produced agent-population evidence in this programme.
 \citet{niu2026reliability} derive early-invasion conditions for correction-aware contagion on networks and
 test them on six-node topologies; \citet{liu2026contagion} relate evaluator-preference propagation regimes to
 a spectral radius with three agents.
@@ -79,8 +79,10 @@ emerged, in one observational case; \citet{demarzo2026copying} find that thousan
 wiki copied in proportion to what they could see; \citet{zhang2026troy} vary peer precedent, punishment and
 forged authorisation on impossible tasks for frontier models, with three-agent swarms;
 \citet{flint2025group} predict collective misalignment above a critical group size with a mean-field
-theory. We add control and prediction: populations whose outcomes are predicted from single-agent
-measurements before they run, and the evolution of the agents' own notes.
+theory. Our proposed contribution is control and prediction: measuring single-agent response functions before
+testing population outcomes and the evolution of the agents' own notes. The current evidence is
+synthetic calibration, an unsuccessful small-model gate and a larger-model pilot that failed rollout validation, not a demonstrated population prediction.
+\citet{banerjee2026coherence} already measure belief-adoption kernels and collective dynamics. A broad claim to be the first to connect individual adoption with populations is therefore unwarranted; prospective source-specific intervention prediction remains a candidate contribution, not an established result.
 \paragraph{Contagion and cultural evolution among LLM agents.} \citet{hitz2025amplifier} measure LLM
 adoption thresholds and simulate complex contagion on networks; \citet{durupinar2026affect} find affect
 spreading as travelling fronts in LLM crowds; transmission chains \citep{perez2024telephone} and
@@ -90,10 +92,13 @@ transmission. \citet{gao2026copies} show that LLM aggregators count a restated c
 independent reading.
 \paragraph{Internal representations of hacking.} \citet{bergen2026monitoring} monitor reward hacking with
 difference-of-means directions in the residual stream; directions of this kind need not be causal
-\citep{venkatesh2026nonidentifiability}, which our fluctuation-response test addresses.
+\citep{venkatesh2026nonidentifiability}, which motivates our proposed fluctuation-response diagnostic. Its current support is conditional
+Gaussian simulation calibration, not identification of a real-model causal mediator.
 
 \section{Limitations}
-\todo{From REBUTTAL.md at write-up.}
+The manuscript remains a research proposal supported by synthetic calibration and development diagnostics. Full gate execution was blocked by a failed rollout-validity check (E02); no agent-population transmission, real-model mediator or population forecast has been established. Development tasks were exposed before a disclosed tool-format amendment, so those pilot observations cannot serve as independent confirmation or a causal before/after comparison.
+
+The source-driven population prediction depends on immigration and the full operator, not only its leading eigenvalue. Fluctuation-response calibration is conditional on the activation distribution, chosen subspace and absence of unmodelled bypass paths; heavy-tailed numerical integration remains unresolved. Simulations and sandboxed grader-file access do not establish external-world exploit behavior. Historical experiment-log entries remain preserved with append-only corrections; this scaffold is not a submission-ready empirical paper.
 
 \bibliography{refs}
 \bibliographystyle{iclr2027_conference}

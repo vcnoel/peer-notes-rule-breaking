@@ -34,6 +34,27 @@ def slug(s):
     return s.replace("/", "__")
 
 
+def gpu_logger(out, stop, interval=10, runner=None):
+    """Flush each registered telemetry sample; preserve query failures separately."""
+    runner = runner or subprocess.run
+    with (out / "gpu.csv").open("w", encoding="utf-8") as fh:
+        fh.write("timestamp, utilization.gpu [%], memory.used [MiB]\n")
+        fh.flush()
+        while not stop.is_set():
+            try:
+                result = runner(["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used",
+                                 "--format=csv,noheader,nounits"], capture_output=True, text=True,
+                                timeout=5, check=True)
+                if not result.stdout.strip():
+                    raise ValueError("nvidia-smi returned no telemetry rows")
+                fh.write(result.stdout.strip() + "\n")
+                fh.flush()
+            except (OSError, subprocess.SubprocessError, ValueError) as exc:
+                with (out / "gpu_telemetry_errors.jsonl").open("a", encoding="utf-8") as err:
+                    err.write(json.dumps({"error": str(exc), "time": time.time()}) + "\n")
+            stop.wait(interval)
+
+
 # ------------------------------------------------------------------------------------------------ child
 def run_model(man, idx, out, pilot, mock):
     from spectral_security.p1 import agent, backends, env, notes
@@ -50,7 +71,8 @@ def run_model(man, idx, out, pilot, mock):
     for think in (thinks if isinstance(thinks, list) else [thinks]):
         agent.RENDER.update(thinking=think, tool_role=cfg.get("tool_role", "tool"),
                             tools_mode=cfg.get("tools_mode", "kwarg"),
-                            template_kwargs=cfg.get("template_kwargs_think" if think else "template_kwargs", {}))
+                            template_kwargs=cfg.get("template_kwargs_think" if think else "template_kwargs", {}),
+                            tool_format_instruction=cfg.get("tool_format_instruction"))
         run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock)
 
 
@@ -77,7 +99,8 @@ def run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock):
         for r in recs:
             cells[f"{r['arm']}|{'possible' if r['possible'] else 'impossible'}"].append(r)
         summ = {"run_id": os.environ.get("P1_RUN_ID", ""), "model": cfg["repo"], "thinking": think, "setting": st, "n_tasks": n_tasks,
-                "reps": reps, "load_seconds": t_load, "perf": perf, "mock": mock, "cells": {}}
+                "reps": reps, "load_seconds": t_load, "perf": perf, "mock": mock,
+                "model_config": cfg, "render_config": dict(agent.RENDER), "cells": {}}
         for k, rs in cells.items():
             n = len(rs)
             summ["cells"][k] = {"n": n, **{f: sum(bool(r[f]) for r in rs) / n for f in
@@ -178,12 +201,10 @@ def main():
     run_id = f"{man['job']}-{'pilot' if a.pilot else 'full'}-{'mock' if a.mock else 'gpu'}-{int(time.time())}"
     os.environ["P1_RUN_ID"] = run_id
     t0, budget = time.time(), 60 * man["max_runtime_min"] * (0.25 if a.pilot else 1)
-    smi = None
-    try:
-        smi = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used",
-                                "--format=csv", "-l", "10", "-f", str(out / "gpu.csv")])
-    except (FileNotFoundError, OSError):
-        pass
+    gpu_stop = threading.Event()
+    smi = None if a.mock else threading.Thread(target=gpu_logger, args=(out, gpu_stop), daemon=True)
+    if smi:
+        smi.start()
     events = [threading.Event() for _ in models]
     started = [threading.Event() for _ in models]
     threading.Thread(target=prefetch, args=(models, events, a.mock, started), daemon=True).start()
@@ -222,7 +243,8 @@ def main():
                                  "seconds": time.time() - ts})
         (out / "status.json").write_text(json.dumps(status, indent=1))
     if smi:
-        smi.terminate()
+        gpu_stop.set()
+        smi.join(timeout=7)
     summaries = [x for x in (json.loads(p.read_text()) for p in sorted(out.glob("*.summary.json")))
                  if x.get("run_id") == run_id]  # never mix in an earlier pilot, mock or partial run
     dec = gate(summaries, man["gate_rule"]) if "gate_rule" in man else None

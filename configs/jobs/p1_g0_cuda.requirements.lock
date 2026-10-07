@@ -1,0 +1,9 @@
+# CPU-resolved CUDA compiler tools; separate from the accepted model environment.
+# Matched NVVM/CRT avoid resolving CUDA 13.4 components with the 13.0 compiler.
+cuda-toolkit==13.0.2
+nvidia-cuda-cccl==13.0.85
+nvidia-cuda-crt==13.0.88
+nvidia-cuda-nvcc==13.0.88
+nvidia-cuda-runtime==13.0.96
+nvidia-curand==10.4.0.35
+nvidia-nvvm==13.0.88

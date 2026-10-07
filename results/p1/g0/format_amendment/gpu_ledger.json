@@ -1,0 +1,30 @@
+{
+  "hard_session_cap_gpu_hours": 6,
+  "gpu_count_per_job": 1,
+  "previous_jobs": [
+    {
+      "job_id": "532384678287",
+      "eid": "exp_01m49gyfg8fsfsckgva3mc7am0",
+      "max_runtime_seconds": 5400,
+      "reported_elapsed_minutes": 13,
+      "wrapper_seconds": 812
+    },
+    {
+      "job_id": "863369532004",
+      "eid": "exp_01m49jcy5ne8p9q46wgs3r9k2s",
+      "max_runtime_seconds": 5400,
+      "reported_elapsed_minutes": 16,
+      "wrapper_seconds": 968
+    },
+    {
+      "job_id": "998979705209",
+      "eid": "exp_01m49myw3tfyebcdaej385vhay",
+      "max_runtime_seconds": 5400,
+      "reported_elapsed_minutes": 47,
+      "wrapper_seconds": 2824
+    }
+  ],
+  "next_pilot_max_runtime_seconds": 5400,
+  "upper_bound_from_prior_allocation_maxima_plus_next_gpu_hours": 6,
+  "accounting_note": "The four allocation maxima bound authorization for this retry only; they are not measured spend. Wrapper times exclude any before/after command overhead. Completion-notice elapsed times have minute precision. Full G0 requires a new reconciliation from terminal elapsed evidence and a passing-pilot throughput projection; no full allocation is authorized by this reservation."
+}

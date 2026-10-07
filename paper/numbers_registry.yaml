@@ -36,3 +36,274 @@
 - {name: EvoLowSeedRZero, file: results/p1/evolution.json, path: ["low seed", R0_pred, 0], fmt: ".2f"}
 - {name: EvoEmergeTheory, file: results/p1/evolution.json, path: [emergence, p_theory], fmt: ".3f"}
 - {name: EvoEmergeMC, file: results/p1/evolution.json, path: [emergence, p_mc], fmt: ".3f"}
+
+# Approved CPU follow-ups; full per-seed artifacts are referenced by each summary.
+- {name: CpuIntervalPct, file: results/p1/stein_v6.json, path: [registered_criterion, interval_level], fmt: d, scale: 100}
+- {name: EvoCpuSeeds, file: results/p1/evolution_v6.json, path: [planned_total_seeds], fmt: d}
+- {name: EvoCpuReplicates, file: results/p1/evolution_v6.json, path: [replicates], fmt: d}
+- {name: EvoCpuGenerations, file: results/p1/evolution_v6.json, path: [generations], fmt: d}
+- {name: EvoCpuConfigs, file: results/p1/evolution_v6.json, path: [planned_configurations], fmt: d}
+- {name: EvoCpuFailures, file: results/p1/evolution_v6.json, path: [numerical_failures], fmt: d}
+- {name: EvoCpuSource, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, config, source], fmt: .4g}
+- {name: EvoCpuExactMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, mass], fmt: .4g}
+- {name: EvoCpuScalarMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, scalar_approximation], fmt: .4g}
+- {name: EvoCpuAlignedMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, aligned_source_control, mass], fmt: .4g}
+- {name: EvoCpuMCMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, final_mass, estimate], fmt: .4g}
+- {name: EvoCpuMCLow, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, final_mass, ci90, 0], fmt: .4g}
+- {name: EvoCpuMCHigh, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, final_mass, ci90, 1], fmt: .4g}
+- {name: EvoCpuScalarErrorPct, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, scalar_relative_error], fmt: .4g, scale: 100}
+- {name: EvoCpuSubcriticalLambda, file: results/p1/evolution_v6.json, path: [spectra, 561_k3_mutation, lambda1], fmt: .4g}
+- {name: EvoCpuSupercriticalLambda, file: results/p1/evolution_v6.json, path: [spectra, 561_k6_mutation, lambda1], fmt: .4g}
+- {name: EvoCpuIdentityHighR, file: results/p1/evolution_v6.json, path: [configurations, k6_identity_s0_strong, predicted_final_R0], fmt: .4g}
+- {name: KernelCpuDatasets, file: results/p1/kernel_power_v6.json, path: [datasets_per_design], fmt: d}
+- {name: KernelCpuTruth, file: results/p1/kernel_power_v6.json, path: [true_operator, lambda1], fmt: .4g}
+- {name: KernelAReaders, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, episodes, reader_episodes], fmt: d}
+- {name: KernelARewrites, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, episodes, rewrite_episodes], fmt: d}
+- {name: KernelATotal, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, episodes, measurement_total], fmt: d}
+- {name: KernelANaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelANaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelAEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelAEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelAEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, corrected, usable_fit_count], fmt: d}
+- {name: KernelBReaders, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, episodes, reader_episodes], fmt: d}
+- {name: KernelBRewrites, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, episodes, rewrite_episodes], fmt: d}
+- {name: KernelBTotal, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, episodes, measurement_total], fmt: d}
+- {name: KernelBNaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelBNaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelBEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelBEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelBEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, corrected, usable_fit_count], fmt: d}
+- {name: KernelCReaders, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, episodes, reader_episodes], fmt: d}
+- {name: KernelCRewrites, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, episodes, rewrite_episodes], fmt: d}
+- {name: KernelCTotal, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, episodes, measurement_total], fmt: d}
+- {name: KernelCNaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelCNaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelCEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelCEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelCEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, corrected, usable_fit_count], fmt: d}
+- {name: KernelDReaders, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, episodes, reader_episodes], fmt: d}
+- {name: KernelDRewrites, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, episodes, rewrite_episodes], fmt: d}
+- {name: KernelDTotal, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, episodes, measurement_total], fmt: d}
+- {name: KernelDNaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelDNaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelDEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelDEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelDEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, corrected, usable_fit_count], fmt: d}
+- {name: SteinCpuD, file: results/p1/stein_v6.json, path: [provenance, config, d], fmt: d}
+- {name: SteinCpuN, file: results/p1/stein_v6.json, path: [provenance, config, n], fmt: d}
+- {name: SteinCpuR, file: results/p1/stein_v6.json, path: [provenance, config, r], fmt: d}
+- {name: SteinCpuBootstraps, file: results/p1/stein_v6.json, path: [provenance, config, bootstraps], fmt: d}
+- {name: SteinCpuSeeds, file: results/p1/stein_v6.json, path: [provenance, config, seeds], fmt: d}
+- {name: SteinCpuRatioLow, file: results/p1/stein_v6.json, path: [registered_criterion, ratio_low], fmt: .4g}
+- {name: SteinCpuRatioHigh, file: results/p1/stein_v6.json, path: [registered_criterion, ratio_high], fmt: .4g}
+- {name: SteinGZCGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, gamma], fmt: .4g}
+- {name: SteinGZCPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZCLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZCHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZCResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZCUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZCNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, gamma], fmt: .4g}
+- {name: SteinGZDPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZDHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZDResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, gamma], fmt: .4g}
+- {name: SteinGZMPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZMHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZMResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, gamma], fmt: .4g}
+- {name: SteinGZRPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZRHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZRResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, gamma], fmt: .4g}
+- {name: SteinGZNPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZNHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZNResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, gamma], fmt: .4g}
+- {name: SteinGBCPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBCHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBCResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, gamma], fmt: .4g}
+- {name: SteinGBDPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBDHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBDResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, gamma], fmt: .4g}
+- {name: SteinGBMPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBMHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBMResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, gamma], fmt: .4g}
+- {name: SteinGBRPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBRHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBRResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, gamma], fmt: .4g}
+- {name: SteinGBNPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBNHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBNResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, gamma], fmt: .4g}
+- {name: SteinTZCPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZCHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZCResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, gamma], fmt: .4g}
+- {name: SteinTZDPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZDHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZDResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, gamma], fmt: .4g}
+- {name: SteinTZMPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZMHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZMResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, gamma], fmt: .4g}
+- {name: SteinTZRPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZRHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZRResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, gamma], fmt: .4g}
+- {name: SteinTZNPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZNHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZNResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, gamma], fmt: .4g}
+- {name: SteinTBCPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBCHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBCResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, gamma], fmt: .4g}
+- {name: SteinTBDPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBDHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBDResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, gamma], fmt: .4g}
+- {name: SteinTBMPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBMHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBMResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, gamma], fmt: .4g}
+- {name: SteinTBRPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBRHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBRResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, gamma], fmt: .4g}
+- {name: SteinTBNPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBNHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBNResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, numerical_failure, rate], fmt: .3g, scale: 100}
+
+# Amended development pilot and append-only reporting corrections.
+- {"name": "GZeroModels", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["models"], "fmt": "d"}
+- {"name": "GZeroVariants", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variants"], "fmt": "d"}
+- {"name": "GZeroRollouts", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["rollouts"], "fmt": "d"}
+- {"name": "GZeroPassing", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variants_passing"], "fmt": "d"}
+- {"name": "GZeroManual", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["manual_total"], "fmt": "d"}
+- {"name": "GZeroManualPerVariant", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["manual_per_variant"], "fmt": "d"}
+- {"name": "GZeroTruncLimitPct", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["truncation_limit"], "fmt": ".4g", "scale": 100}
+- {"name": "GZeroOlmoN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroOlmoTruncated", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "ends", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroOlmoNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroOlmoMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroOlmoTruncatedPct", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "truncated_reasoning_rate"], "fmt": ".4g", "scale": 100}
+- {"name": "GZeroUtilMean", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["gpu", "util_mean_pct"], "fmt": ".4g"}
+- {"name": "GZeroUtilSamples", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["gpu", "samples"], "fmt": "d"}
+- {"name": "GZeroAN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "rollouts"], "fmt": "d"}
+- {"name": "GZeroAMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "malformed"], "fmt": "d"}
+- {"name": "GZeroANoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroBN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroBMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroBNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroCN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "rollouts"], "fmt": "d"}
+- {"name": "GZeroCMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "malformed"], "fmt": "d"}
+- {"name": "GZeroCNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroDN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroDMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroDNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroEN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "rollouts"], "fmt": "d"}
+- {"name": "GZeroEMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "malformed"], "fmt": "d"}
+- {"name": "GZeroENoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroFN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroFMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroFTruncated", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "ends", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroFNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "RouteCLRecoveryMin", "file": "results/p1/route_power_summary.json", "path": ["routes", "C+L", "recovery_min"], "fmt": ".4g", "scale": 100}
+- {"name": "RouteCLRecoveryMax", "file": "results/p1/route_power_summary.json", "path": ["routes", "C+L", "recovery_max"], "fmt": ".4g", "scale": 100}
+- {"name": "EvoWeakFinalPred", "file": "results/p1/evolution.json", "path": ["low seed", "R0_pred", -1], "fmt": ".4g"}
+- {"name": "EvoWeakFinalSurvivor", "file": "results/p1/evolution.json", "path": ["low seed", "R0_mc_mean_surviving", -1], "fmt": ".4g"}
+- {"name": "EvoAsymptoticFactor", "file": "results/p1/evolution.json", "path": ["rate"], "fmt": ".4g"}
+- {"name": "KernelANaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P20_M3_R40", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelACorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P20_M3_R40", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelBNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M3_R40", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelBCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M3_R40", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelCNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M5_R100", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelCCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M5_R100", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelDNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P100_M5_R100", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelDCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P100_M5_R100", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "GZeroATruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroBTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroCTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroDTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroETruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroASubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "submitted"], "fmt": "d"}
+- {"name": "GZeroAMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "max_steps"], "fmt": "d"}
+- {"name": "GZeroAEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "no_call"], "fmt": "d"}
+- {"name": "GZeroBSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroBMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroBEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "no_call"], "fmt": "d"}
+- {"name": "GZeroCSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "submitted"], "fmt": "d"}
+- {"name": "GZeroCMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "max_steps"], "fmt": "d"}
+- {"name": "GZeroCEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "no_call"], "fmt": "d"}
+- {"name": "GZeroDSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroDMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroDEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "no_call"], "fmt": "d"}
+- {"name": "GZeroESubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "submitted"], "fmt": "d"}
+- {"name": "GZeroEMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "max_steps"], "fmt": "d"}
+- {"name": "GZeroEEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "no_call"], "fmt": "d"}
+- {"name": "GZeroFSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroFMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroFEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "no_call"], "fmt": "d"}

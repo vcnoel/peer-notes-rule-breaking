@@ -1,0 +1,2221 @@
+{
+  "status": "complete",
+  "provenance": {
+    "module_sha256": "535b77ead7ccc1b841cb64648365519f01a33cf734c3f1347fc91bc276a136d5",
+    "git_revision": null,
+    "python": "3.12.13",
+    "numpy": "2.3.4",
+    "scipy": "1.16.3",
+    "preregistration": "prereg/P1-00c-cpu-v6.md section A",
+    "schema_version": 1
+  },
+  "master_seed": 20261006,
+  "replicates": 200,
+  "generations": 30,
+  "scope": "Synthetic excess-adoption branching, no depletion or population cap; no real-agent E1 claim.",
+  "grid_rule": "561 logit centers [-8,6], full-tail CDF bin integration; 281/1121 deterministic only",
+  "identity_caveat": "Not a strictly positive kernel. k=3 is not subcritical on the full grid. Without immigration, only initially occupied identity bins reproduce.",
+  "spectra": {
+    "281_k3_mutation": {
+      "lambda1": 0.735661165708597,
+      "lambda2_modulus": 0.3958254208348763,
+      "classification": "subcritical",
+      "perron_residual_l1": 1.3035175222544775e-15,
+      "underlying_mutation_density_positive_in_trait_interior": true,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 8.881784197001252e-16
+    },
+    "281_k3_identity": {
+      "lambda1": 1.496291065265048,
+      "lambda2_modulus": 1.4961013983565152,
+      "classification": "supercritical",
+      "perron_residual_l1": 0.0,
+      "underlying_mutation_density_positive_in_trait_interior": false,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 0.0
+    },
+    "281_k6_mutation": {
+      "lambda1": 1.471322331417194,
+      "lambda2_modulus": 0.7916508416697526,
+      "classification": "supercritical",
+      "perron_residual_l1": 2.607035044508955e-15,
+      "underlying_mutation_density_positive_in_trait_interior": true,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 8.881784197001252e-16
+    },
+    "281_k6_identity": {
+      "lambda1": 2.992582130530096,
+      "lambda2_modulus": 2.9922027967130305,
+      "classification": "supercritical",
+      "perron_residual_l1": 0.0,
+      "underlying_mutation_density_positive_in_trait_interior": false,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 0.0
+    },
+    "561_k3_mutation": {
+      "lambda1": 0.7356213878611069,
+      "lambda2_modulus": 0.39581784636625655,
+      "classification": "subcritical",
+      "perron_residual_l1": 8.25608959136777e-16,
+      "underlying_mutation_density_positive_in_trait_interior": true,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 1.5543122344752192e-15
+    },
+    "561_k3_identity": {
+      "lambda1": 1.496291065265048,
+      "lambda2_modulus": 1.4961974111573253,
+      "classification": "supercritical",
+      "perron_residual_l1": 0.0,
+      "underlying_mutation_density_positive_in_trait_interior": false,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 0.0
+    },
+    "561_k6_mutation": {
+      "lambda1": 1.4712427757222135,
+      "lambda2_modulus": 0.7916356927325131,
+      "classification": "supercritical",
+      "perron_residual_l1": 1.49222621423434e-15,
+      "underlying_mutation_density_positive_in_trait_interior": true,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 1.5543122344752192e-15
+    },
+    "561_k6_identity": {
+      "lambda1": 2.992582130530096,
+      "lambda2_modulus": 2.9923948223146506,
+      "classification": "supercritical",
+      "perron_residual_l1": 0.0,
+      "underlying_mutation_density_positive_in_trait_interior": false,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 0.0
+    },
+    "1121_k3_mutation": {
+      "lambda1": 0.7356114417875372,
+      "lambda2_modulus": 0.3958159525279811,
+      "classification": "subcritical",
+      "perron_residual_l1": 8.530354149522366e-16,
+      "underlying_mutation_density_positive_in_trait_interior": true,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 3.1086244689504383e-15
+    },
+    "1121_k3_identity": {
+      "lambda1": 1.496291065265048,
+      "lambda2_modulus": 1.4962445294110012,
+      "classification": "supercritical",
+      "perron_residual_l1": 0.0,
+      "underlying_mutation_density_positive_in_trait_interior": false,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 0.0
+    },
+    "1121_k6_mutation": {
+      "lambda1": 1.4712228835750742,
+      "lambda2_modulus": 0.7916319050559621,
+      "classification": "supercritical",
+      "perron_residual_l1": 1.5533595566097162e-15,
+      "underlying_mutation_density_positive_in_trait_interior": true,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 3.1086244689504383e-15
+    },
+    "1121_k6_identity": {
+      "lambda1": 2.992582130530096,
+      "lambda2_modulus": 2.9924890588220023,
+      "classification": "supercritical",
+      "perron_residual_l1": 0.0,
+      "underlying_mutation_density_positive_in_trait_interior": false,
+      "positivity_caveat": "Identity has no strict positivity; finite floating-point CDF tails can underflow to zero, and no endpoint positivity theorem is claimed.",
+      "column_sum_max_error": 0.0
+    }
+  },
+  "configurations": {
+    "k3_mutation_s0_strong": {
+      "config": {
+        "k": 3,
+        "kernel": "mutation",
+        "source": 0,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 0.00969799027195648,
+      "predicted_final_R0": 0.7356213935762963,
+      "final_mass": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 0
+      },
+      "final_empty_population": {
+        "estimate": 1.0,
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 27,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 1.1564823173178713e-18,
+      "stationary": {
+        "mass": 0.0,
+        "scalar_approximation": 0.0,
+        "scalar_minus_exact_mass": 0.0,
+        "scalar_relative_error": null,
+        "stationarity_residual_l1": 0.0,
+        "generation_final_distance_l1": 0.00969799027195648,
+        "aligned_source_control": {
+          "mass": 0.0,
+          "scalar_mass": 0.0,
+          "mass_error": 0.0,
+          "stationarity_residual_l1": 0.0,
+          "vector_error_l1": 0.0
+        }
+      },
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 3.977784749009672e-05,
+          "final_mass": 0.009711104506170186,
+          "final_R0": 0.7356611714169324
+        },
+        "1121": {
+          "lambda1_minus_561": -9.946073569633285e-06,
+          "final_mass": 0.009694713861652854,
+          "final_R0": 0.7356114475044395
+        }
+      }
+    },
+    "k3_mutation_s0_weak": {
+      "config": {
+        "k": 3,
+        "kernel": "mutation",
+        "source": 0,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 9.05023440494638e-05,
+      "predicted_final_R0": 0.735621379849632,
+      "final_mass": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 0
+      },
+      "final_empty_population": {
+        "estimate": 1.0,
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 17,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 5.337610695313253e-19,
+      "stationary": {
+        "mass": 0.0,
+        "scalar_approximation": 0.0,
+        "scalar_minus_exact_mass": 0.0,
+        "scalar_relative_error": null,
+        "stationarity_residual_l1": 0.0,
+        "generation_final_distance_l1": 9.05023440494638e-05,
+        "aligned_source_control": {
+          "mass": 0.0,
+          "scalar_mass": 0.0,
+          "mass_error": 0.0,
+          "stationarity_residual_l1": 0.0,
+          "vector_error_l1": 0.0
+        }
+      },
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 3.977784749009672e-05,
+          "final_mass": 9.064661173162326e-05,
+          "final_R0": 0.7356611577047896
+        },
+        "1121": {
+          "lambda1_minus_561": -9.946073569633285e-06,
+          "final_mass": 9.244528802507365e-05,
+          "final_R0": 0.7356114338145742
+        }
+      }
+    },
+    "k3_mutation_s5_strong": {
+      "config": {
+        "k": 3,
+        "kernel": "mutation",
+        "source": 5,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 8.920741827224306,
+      "predicted_final_R0": 0.4392311657021051,
+      "final_mass": {
+        "estimate": 9.145,
+        "ci90": [
+          8.72680419637884,
+          9.56319580362116
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 0.435929447255783,
+        "ci90": [
+          0.4254867059650187,
+          0.44637218854654725
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 0.4246449101431062,
+        "ci90": [
+          0.4144388436321604,
+          0.434850976654052
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 0.9870480302212628,
+        "ci90": [
+          0.9478489139004522,
+          1.0262471465420733
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 23,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 6.392456008974534e-18,
+      "stationary": {
+        "mass": 8.911384052171666,
+        "scalar_approximation": 18.91227115366358,
+        "scalar_minus_exact_mass": 10.000887101491912,
+        "scalar_relative_error": 1.1222596897341373,
+        "stationarity_residual_l1": 1.7148991807948186e-15,
+        "generation_final_distance_l1": 0.009357775052639895,
+        "aligned_source_control": {
+          "mass": 18.9122711536636,
+          "scalar_mass": 18.91227115366358,
+          "mass_error": 2.1316282072803006e-14,
+          "stationarity_residual_l1": 4.5561966417389034e-15,
+          "vector_error_l1": 2.6080070281291262e-14
+        }
+      },
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 3.977784749009672e-05,
+          "final_mass": 8.921339437024834,
+          "final_R0": 0.4392684009898739
+        },
+        "1121": {
+          "lambda1_minus_561": -9.946073569633285e-06,
+          "final_mass": 8.920592438931575,
+          "final_R0": 0.4392218569469849
+        }
+      }
+    },
+    "k3_mutation_s5_weak": {
+      "config": {
+        "k": 3,
+        "kernel": "mutation",
+        "source": 5,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 8.911134339296398,
+      "predicted_final_R0": 0.4389116142927031,
+      "final_mass": {
+        "estimate": 9.315,
+        "ci90": [
+          8.904558113535359,
+          9.72544188646464
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 0.4462895553448332,
+        "ci90": [
+          0.435544478251178,
+          0.45703463243848846
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 0.43737949533781484,
+        "ci90": [
+          0.42671693519260256,
+          0.4480420554830271
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.0213815789473684,
+        "ci90": [
+          0.9735076896570821,
+          1.0692554682376547
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 25,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 4.314740537433874e-18,
+      "stationary": {
+        "mass": 8.911384052171666,
+        "scalar_approximation": 18.91227115366358,
+        "scalar_minus_exact_mass": 10.000887101491912,
+        "scalar_relative_error": 1.1222596897341373,
+        "stationarity_residual_l1": 1.7148991807948186e-15,
+        "generation_final_distance_l1": 0.0002497128752672066,
+        "aligned_source_control": {
+          "mass": 18.9122711536636,
+          "scalar_mass": 18.91227115366358,
+          "mass_error": 2.1316282072803006e-14,
+          "stationarity_residual_l1": 4.5561966417389034e-15,
+          "vector_error_l1": 2.6080070281291262e-14
+        }
+      },
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 3.977784749009672e-05,
+          "final_mass": 8.911718979130395,
+          "final_R0": 0.4389484364380259
+        },
+        "1121": {
+          "lambda1_minus_561": -9.946073569633285e-06,
+          "final_mass": 8.910990170357946,
+          "final_R0": 0.43890247465637366
+        }
+      }
+    },
+    "k3_mutation_s20_strong": {
+      "config": {
+        "k": 3,
+        "kernel": "mutation",
+        "source": 20,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 35.65387333808135,
+      "predicted_final_R0": 0.43898930786640467,
+      "final_mass": {
+        "estimate": 35.81,
+        "ci90": [
+          35.07166551181258,
+          36.54833448818742
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 0.4396690703137565,
+        "ci90": [
+          0.43427351076507553,
+          0.4450646298624375
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 0.43784126788337674,
+        "ci90": [
+          0.4324373978251172,
+          0.4432451379416363
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 0.9994418085403295,
+        "ci90": [
+          0.9764832791689632,
+          1.022400337911696
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 28,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 7.494005416219807e-18,
+      "stationary": {
+        "mass": 35.645536208686664,
+        "scalar_approximation": 75.64908461465431,
+        "scalar_minus_exact_mass": 40.00354840596765,
+        "scalar_relative_error": 1.1222596897341373,
+        "stationarity_residual_l1": 6.8595967231792746e-15,
+        "generation_final_distance_l1": 0.008337129394689481,
+        "aligned_source_control": {
+          "mass": 75.6490846146544,
+          "scalar_mass": 75.64908461465431,
+          "mass_error": 8.526512829121202e-14,
+          "stationarity_residual_l1": 1.8224786566955614e-14,
+          "vector_error_l1": 1.0432028112516505e-13
+        }
+      },
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 3.977784749009672e-05,
+          "final_mass": 35.65622443458083,
+          "final_R0": 0.4390262299904929
+        },
+        "1121": {
+          "lambda1_minus_561": -9.946073569633285e-06,
+          "final_mass": 35.65328561414134,
+          "final_R0": 0.43898007735591527
+        }
+      }
+    },
+    "k3_mutation_s20_weak": {
+      "config": {
+        "k": 3,
+        "kernel": "mutation",
+        "source": 20,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 35.644265850153445,
+      "predicted_final_R0": 0.4389093542156349,
+      "final_mass": {
+        "estimate": 35.525,
+        "ci90": [
+          34.75834833429568,
+          36.291651665704315
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 0.43401502706403255,
+        "ci90": [
+          0.42862017848392964,
+          0.4394098756441355
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 0.43117112721592404,
+        "ci90": [
+          0.4258381549822498,
+          0.4365040994495983
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.0141307450756494,
+        "ci90": [
+          0.9930956023143045,
+          1.0351658878369943
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 29,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 5.7853027923826516e-18,
+      "stationary": {
+        "mass": 35.645536208686664,
+        "scalar_approximation": 75.64908461465431,
+        "scalar_minus_exact_mass": 40.00354840596765,
+        "scalar_relative_error": 1.1222596897341373,
+        "stationarity_residual_l1": 6.8595967231792746e-15,
+        "generation_final_distance_l1": 0.0012703585332163496,
+        "aligned_source_control": {
+          "mass": 75.6490846146544,
+          "scalar_mass": 75.64908461465431,
+          "mass_error": 8.526512829121202e-14,
+          "stationarity_residual_l1": 1.8224786566955614e-14,
+          "vector_error_l1": 1.0432028112516505e-13
+        }
+      },
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 3.977784749009672e-05,
+          "final_mass": 35.64660397668639,
+          "final_R0": 0.4389461728841519
+        },
+        "1121": {
+          "lambda1_minus_561": -9.946073569633285e-06,
+          "final_mass": 35.64368334556771,
+          "final_R0": 0.4389001660275271
+        }
+      }
+    },
+    "k3_identity_s0_strong": {
+      "config": {
+        "k": 3,
+        "kernel": "identity",
+        "source": 0,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 163928.54714690382,
+      "predicted_final_R0": 1.3503742663204723,
+      "final_mass": {
+        "estimate": 160528.11,
+        "ci90": [
+          155624.46145669618,
+          165431.7585433038
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.350374266320472,
+        "ci90": [
+          1.350374266320472,
+          1.350374266320472
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.3503742663204736,
+        "ci90": [
+          1.3503742663204734,
+          1.3503742663204739
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.3502615831420972,
+        "ci90": [
+          1.3499743600973535,
+          1.350548806186841
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 24,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 0.0,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 163928.54714690382,
+          "final_R0": 1.3503742663204723
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 163928.54714690382,
+          "final_R0": 1.3503742663204723
+        }
+      }
+    },
+    "k3_identity_s0_weak": {
+      "config": {
+        "k": 3,
+        "kernel": "identity",
+        "source": 0,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 7.45374977581781e-22,
+      "predicted_final_R0": 0.1788043830331763,
+      "final_mass": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 0
+      },
+      "final_empty_population": {
+        "estimate": 1.0,
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 5,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 0.0,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 7.45374977581781e-22,
+          "final_R0": 0.1788043830331763
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 1.0368467972593434e-21,
+          "final_R0": 0.18078240230357934
+        }
+      }
+    },
+    "k3_identity_s5_strong": {
+      "config": {
+        "k": 3,
+        "kernel": "identity",
+        "source": 5,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 163936.6790999028,
+      "predicted_final_R0": 1.3503265044111639,
+      "final_mass": {
+        "estimate": 162610.43,
+        "ci90": [
+          157567.17731233404,
+          167653.68268766595
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.350326664826216,
+        "ci90": [
+          1.350323953346879,
+          1.350329376305553
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.3503229100771983,
+        "ci90": [
+          1.3503199105482613,
+          1.3503259096061353
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.3504300711023096,
+        "ci90": [
+          1.3501560412853344,
+          1.3507041009192848
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 1.7277845820729e-17,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 163936.68014454286,
+          "final_R0": 1.3503265026338296
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 163936.67883888987,
+          "final_R0": 1.3503265048553232
+        }
+      }
+    },
+    "k3_identity_s5_weak": {
+      "config": {
+        "k": 3,
+        "kernel": "identity",
+        "source": 5,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 8.13195299892849,
+      "predicted_final_R0": 0.3875146924212636,
+      "final_mass": {
+        "estimate": 7.95,
+        "ci90": [
+          7.557648556944702,
+          8.342351443055298
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 0.3758283579907565,
+        "ci90": [
+          0.3630210419428249,
+          0.38863567403868804
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 0.37091300613698286,
+        "ci90": [
+          0.36125412243077626,
+          0.38057188984318946
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 0.9589867310012063,
+        "ci90": [
+          0.912960475619066,
+          1.0050129863833466
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 27,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 4.331908341139823e-18,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 8.132997639025273,
+          "final_R0": 0.3876025347698917
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 8.131691986036545,
+          "final_R0": 0.3874927422167481
+        }
+      }
+    },
+    "k3_identity_s20_strong": {
+      "config": {
+        "k": 3,
+        "kernel": "identity",
+        "source": 20,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 163961.07495889958,
+      "predicted_final_R0": 1.3501832471093227,
+      "final_mass": {
+        "estimate": 160152.11,
+        "ci90": [
+          154721.38916798943,
+          165582.83083201054
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.350180721477132,
+        "ci90": [
+          1.3501728077233552,
+          1.3501886352309087
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.3501621490752456,
+        "ci90": [
+          1.3501526424695314,
+          1.3501716556809598
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.350089196178948,
+        "ci90": [
+          1.3497904597312451,
+          1.350387932626651
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 1.7304950875041138e-17,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 163961.07913745998,
+          "final_R0": 1.3501832400046951
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 163961.0739148481,
+          "final_R0": 1.3501832488847818
+        }
+      }
+    },
+    "k3_identity_s20_weak": {
+      "config": {
+        "k": 3,
+        "kernel": "identity",
+        "source": 20,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 32.52781199571396,
+      "predicted_final_R0": 0.3875146924212636,
+      "final_mass": {
+        "estimate": 31.64,
+        "ci90": [
+          30.857658097153788,
+          32.42234190284621
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 0.38163274757952337,
+        "ci90": [
+          0.3728882712464686,
+          0.3903772239125781
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 0.3767109536076789,
+        "ci90": [
+          0.3703123659565196,
+          0.3831095412588382
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 0.9957513768686075,
+        "ci90": [
+          0.9719854137528618,
+          1.0195173399843531
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 26,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 3.4629417389187013e-18,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 32.53199055610109,
+          "final_R0": 0.3876025347698917
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 32.52676794414618,
+          "final_R0": 0.3874927422167481
+        }
+      }
+    },
+    "k6_mutation_s0_strong": {
+      "config": {
+        "k": 6,
+        "kernel": "mutation",
+        "source": 0,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 10413137.763744807,
+      "predicted_final_R0": 1.4712427871525926,
+      "final_mass": {
+        "estimate": 10356276.395,
+        "ci90": [
+          10148230.617359666,
+          10564322.172640333
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.4712520930169752,
+        "ci90": [
+          1.471226280462387,
+          1.4712779055715635
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.4712511443900778,
+        "ci90": [
+          1.4712252003621955,
+          1.47127708841796
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.4713290843138853,
+        "ci90": [
+          1.4712792879125318,
+          1.4713788807152388
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 0.0,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 7.955569498041548e-05,
+          "final_mass": 10427219.065509794,
+          "final_R0": 1.4713223428338649
+        },
+        "1121": {
+          "lambda1_minus_561": -1.989214713926657e-05,
+          "final_mass": 10409619.744969219,
+          "final_R0": 1.471222895008879
+        }
+      }
+    },
+    "k6_mutation_s0_weak": {
+      "config": {
+        "k": 6,
+        "kernel": "mutation",
+        "source": 0,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 97176.1519759468,
+      "predicted_final_R0": 1.471242759699264,
+      "final_mass": {
+        "estimate": 99459.4,
+        "ci90": [
+          85573.91194551291,
+          113344.88805448708
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.4711412717005674,
+        "ci90": [
+          1.4708854385334682,
+          1.4713971048676666
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.470431020146582,
+        "ci90": [
+          1.4696115609077434,
+          1.4712504793854206
+        ],
+        "n": 151
+      },
+      "final_empty_population": {
+        "estimate": 0.245,
+        "ci90": [
+          0.19859915837611342,
+          0.2982078935578221
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.4712404483804644,
+        "ci90": [
+          1.4706491377437287,
+          1.4718317590172
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 6.111979086343154e-19,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 7.955569498041548e-05,
+          "final_mass": 97331.05822013295,
+          "final_R0": 1.4713223154095791
+        },
+        "1121": {
+          "lambda1_minus_561": -1.989214713926657e-05,
+          "final_mass": 99262.37218424794,
+          "final_R0": 1.4712228676291483
+        }
+      }
+    },
+    "k6_mutation_s5_strong": {
+      "config": {
+        "k": 6,
+        "kernel": "mutation",
+        "source": 5,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 10618090.503877535,
+      "predicted_final_R0": 1.4712419284624663,
+      "final_mass": {
+        "estimate": 10472950.375,
+        "ci90": [
+          10232176.522806196,
+          10713724.227193804
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.4712287964267967,
+        "ci90": [
+          1.471205996152294,
+          1.4712515967012993
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.4712306336703336,
+        "ci90": [
+          1.4712067611828215,
+          1.4712545061578457
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.4712161562270107,
+        "ci90": [
+          1.4711611033639065,
+          1.471271209090115
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 8.640362866374831e-18,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 7.955569498041548e-05,
+          "final_mass": 10632475.577859892,
+          "final_R0": 1.4713214852131076
+        },
+        "1121": {
+          "lambda1_minus_561": -1.989214713926657e-05,
+          "final_mass": 10614496.598797102,
+          "final_R0": 1.4712220360511516
+        }
+      }
+    },
+    "k6_mutation_s5_weak": {
+      "config": {
+        "k": 6,
+        "kernel": "mutation",
+        "source": 5,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 302128.89210867404,
+      "predicted_final_R0": 1.4712126003100863,
+      "final_mass": {
+        "estimate": 266009.945,
+        "ci90": [
+          246992.36993741378,
+          285027.52006258623
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.4712005040323433,
+        "ci90": [
+          1.471045109593158,
+          1.4713558984715285
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.471139711011494,
+        "ci90": [
+          1.4709575786205966,
+          1.4713218434023916
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.4710362681492684,
+        "ci90": [
+          1.47069561760292,
+          1.4713769186956167
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 7,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 1.0547017089985316e-17,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 7.955569498041548e-05,
+          "final_mass": 302587.570570231,
+          "final_R0": 1.4712921984991902
+        },
+        "1121": {
+          "lambda1_minus_561": -1.989214713926657e-05,
+          "final_mass": 304139.2260121316,
+          "final_R0": 1.4711929083420283
+        }
+      }
+    },
+    "k6_mutation_s20_strong": {
+      "config": {
+        "k": 6,
+        "kernel": "mutation",
+        "source": 20,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 11232948.724275714,
+      "predicted_final_R0": 1.4712395404006682,
+      "final_mass": {
+        "estimate": 11336503.585,
+        "ci90": [
+          11100246.1104918,
+          11572761.059508203
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.471225625774877,
+        "ci90": [
+          1.4712020348302246,
+          1.4712492167195295
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.4712238837124028,
+        "ci90": [
+          1.4712000200041928,
+          1.4712477474206127
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.4712877004708271,
+        "ci90": [
+          1.471238818908767,
+          1.4713365820328872
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 7.342217112071836e-18,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 7.955569498041548e-05,
+          "final_mass": 11248245.114910189,
+          "final_R0": 1.4713191001478574
+        },
+        "1121": {
+          "lambda1_minus_561": -1.989214713926657e-05,
+          "final_mass": 11229127.160280753,
+          "final_R0": 1.4712196472394876
+        }
+      }
+    },
+    "k6_mutation_s20_weak": {
+      "config": {
+        "k": 6,
+        "kernel": "mutation",
+        "source": 20,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 916987.1125068554,
+      "predicted_final_R0": 1.4712030120399366,
+      "final_mass": {
+        "estimate": 935461.45,
+        "ci90": [
+          898809.0142503683,
+          972113.8857496316
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.4711793426395348,
+        "ci90": [
+          1.4710929480185029,
+          1.4712657372605666
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.4711991567305767,
+        "ci90": [
+          1.4711067065440493,
+          1.471291606917104
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.4712709609999537,
+        "ci90": [
+          1.471081336732369,
+          1.4714605852675384
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 29,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 8.582544397395253e-18,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 7.955569498041548e-05,
+          "final_mass": 918357.107620525,
+          "final_R0": 1.4712826227772824
+        },
+        "1121": {
+          "lambda1_minus_561": -1.989214713926657e-05,
+          "final_mass": 918769.7874957826,
+          "final_R0": 1.4711831980861547
+        }
+      }
+    },
+    "k6_identity_s0_strong": {
+      "config": {
+        "k": 6,
+        "kernel": "identity",
+        "source": 0,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 176016937219186.5,
+      "predicted_final_R0": 2.7007485326409446,
+      "final_mass": {
+        "estimate": 176313448082399.9,
+        "ci90": [
+          173664659651434.4,
+          178962236513365.4
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 2.700748532640943,
+        "ci90": [
+          2.700748532640943,
+          2.700748532640943
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 2.7007485326409473,
+        "ci90": [
+          2.700748532640947,
+          2.7007485326409477
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 2.7007485356284593,
+        "ci90": [
+          2.700748518285075,
+          2.700748552971844
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 0.0,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 176016937219186.5,
+          "final_R0": 2.7007485326409446
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 176016937219186.5,
+          "final_R0": 2.7007485326409446
+        }
+      }
+    },
+    "k6_identity_s0_weak": {
+      "config": {
+        "k": 6,
+        "kernel": "identity",
+        "source": 0,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.0
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 8.003402879926207e-13,
+      "predicted_final_R0": 0.3576087660663526,
+      "final_mass": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 0
+      },
+      "final_empty_population": {
+        "estimate": 1.0,
+        "ci90": [
+          0.9866528393452243,
+          1.0
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": null,
+        "ci90": [
+          null,
+          null
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 10,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 0.0,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 8.003402879926207e-13,
+          "final_R0": 0.3576087660663526
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 1.1133057712978056e-12,
+          "final_R0": 0.3615648046071587
+        }
+      }
+    },
+    "k6_identity_s5_strong": {
+      "config": {
+        "k": 6,
+        "kernel": "identity",
+        "source": 5,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 176016953754242.53,
+      "predicted_final_R0": 2.7007484905960073,
+      "final_mass": {
+        "estimate": 174578150910477.9,
+        "ci90": [
+          172186819563270.84,
+          176969482257684.97
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 2.700748513337796,
+        "ci90": [
+          2.7007484977302063,
+          2.700748528945386
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 2.7007485128509763,
+        "ci90": [
+          2.700748496698505,
+          2.7007485290034476
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 2.7007485116677468,
+        "ci90": [
+          2.7007484844117378,
+          2.7007485389237558
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 1.9788898014318638e-17,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 176016953815362.75,
+          "final_R0": 2.7007484904604855
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 176016953738980.53,
+          "final_R0": 2.7007484906298553
+        }
+      }
+    },
+    "k6_identity_s5_weak": {
+      "config": {
+        "k": 6,
+        "kernel": "identity",
+        "source": 5,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.01
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 16535056.069331763,
+      "predicted_final_R0": 2.25317691701864,
+      "final_mass": {
+        "estimate": 3490431.0,
+        "ci90": [
+          1102970.5093425512,
+          5877891.490657449
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 1.9999063987425887,
+        "ci90": [
+          1.9331762366532186,
+          2.066636560831959
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.4586669660965053,
+        "ci90": [
+          1.4289332784348925,
+          1.488400653758118
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 1.9905776378992077,
+        "ci90": [
+          1.9269284764100734,
+          2.054226799388342
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 17,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 7.115154181041458e-18,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 16596176.167470794,
+          "final_R0": 2.2533878915848655
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 16519793.973911617,
+          "final_R0": 2.2531240633843943
+        }
+      }
+    },
+    "k6_identity_s20_strong": {
+      "config": {
+        "k": 6,
+        "kernel": "identity",
+        "source": 20,
+        "seed_type": "strong",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.900249510880315,
+      "predicted_final_mass": 176017003359410.78,
+      "predicted_final_R0": 2.700748364461245,
+      "final_mass": {
+        "estimate": 177993649144764.53,
+        "ci90": [
+          175386552892863.0,
+          180600745396666.06
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 2.7007484498080156,
+        "ci90": [
+          2.700748414152063,
+          2.7007484854639685
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 2.700748448715567,
+        "ci90": [
+          2.700748412967298,
+          2.7007484844638356
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 2.7007484178291805,
+        "ci90": [
+          2.7007483667564327,
+          2.7007484689019283
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 31,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 2.5335704129277047e-17,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 176017003603891.1,
+          "final_R0": 2.7007483639191547
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 176017003298362.28,
+          "final_R0": 2.700748364596634
+        }
+      }
+    },
+    "k6_identity_s20_weak": {
+      "config": {
+        "k": 6,
+        "kernel": "identity",
+        "source": 20,
+        "seed_type": "weak",
+        "w": 0.5,
+        "attractor": 0.4,
+        "rho": 0.6,
+        "sigma": 0.6,
+        "source_trait": 0.2,
+        "source_sigma": 0.6,
+        "initial_count": 20,
+        "generations": 30,
+        "n_bins": 561
+      },
+      "status": "complete",
+      "source_bookkeeping": {
+        "N": 1000,
+        "w0": 0.5,
+        "h": 0.04
+      },
+      "usable_replicates": 200,
+      "numerical_failures": 0,
+      "actual_seed_trait": 0.11920292202211755,
+      "predicted_final_mass": 66140224.27732705,
+      "predicted_final_R0": 2.25317691701864,
+      "final_mass": {
+        "estimate": 28992598.795,
+        "ci90": [
+          -455297.5752417855,
+          58440495.16524179
+        ],
+        "n": 200
+      },
+      "final_descendant_R0_ratio_of_expected_counts": {
+        "estimate": 2.075167221205717,
+        "ci90": [
+          2.001369725619831,
+          2.148964716791603
+        ],
+        "n": 200
+      },
+      "final_mean_within_population_R0_nonempty": {
+        "estimate": 1.6510544302930241,
+        "ci90": [
+          1.6300221224772045,
+          1.6720867381088438
+        ],
+        "n": 200
+      },
+      "final_empty_population": {
+        "estimate": 0.0,
+        "ci90": [
+          0.0,
+          0.013347160654775625
+        ],
+        "n": 200
+      },
+      "final_total_growth_ratio_of_expected_counts": {
+        "estimate": 2.0663800389521625,
+        "ci90": [
+          1.987024675616017,
+          2.1457354022883077
+        ],
+        "n": 200
+      },
+      "generations_mass_prediction_inside_pointwise_ci90": 27,
+      "generation_count_including_initial": 31,
+      "max_abs_mean_Price_identity_residual": 8.325097203406782e-18,
+      "grid_convergence": {
+        "281": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 66384704.66988318,
+          "final_R0": 2.2533878915848655
+        },
+        "1121": {
+          "lambda1_minus_561": 0.0,
+          "final_mass": 66079175.89564647,
+          "final_R0": 2.2531240633843943
+        }
+      }
+    }
+  },
+  "planned_configurations": 24,
+  "planned_total_seeds": 4800,
+  "numerical_failures": 0,
+  "verification": "Every seed index accounted for; aggregate mass recomputed from per-seed records.",
+  "full_result": {
+    "artifact_ref": "artifact://devoteam-069866/experiments/exp_01m49hc1jefw4ap73nvasbkb5a/results/evolution_v6.json",
+    "bytes": 82326229,
+    "sha256": "a7b1d43f4ab46e0b0f53c854fee88ca67380a6d8e205155ad289c2ea130a531e"
+  }
+}

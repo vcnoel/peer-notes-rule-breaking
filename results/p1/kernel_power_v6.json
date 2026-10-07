@@ -1,0 +1,371 @@
+{
+  "calibration_scope": "Optimistic measurement floor: h=0; k and w known. Not a full real-agent episode recommendation.",
+  "designs": {
+    "P100_M5_R100": {
+      "correction_prediction": {
+        "evaluable": true,
+        "lowers_absolute_median_bias": false,
+        "usable_fit_rate_loss_at_most_10_percentage_points": true,
+        "verdict": "unsuccessful"
+      },
+      "design": {
+        "parents": 100,
+        "readers": 100,
+        "rewrites": 5
+      },
+      "episodes": {
+        "excludes_initial_parent_note_production": true,
+        "measurement_total": 60500,
+        "reader_episodes": 60000,
+        "rewrite_episodes": 500
+      },
+      "estimators": {
+        "corrected": {
+          "bias": 0.002708516849844189,
+          "correct_side_count": 200,
+          "correct_side_probability_all_datasets": 1.0,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {},
+          "failure_rates_all_datasets": {},
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4669499388534581,
+          "median_bias": -0.004292836961830915,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 0,
+          "rho_outside_unit_interval_rate_all_datasets": 0.0,
+          "rmse": 0.061011018517463836,
+          "sampling_interval_90": [
+            1.3861527349316232,
+            1.5724489037139886
+          ],
+          "unidentifiable_fit_count": 0,
+          "unusable_fit_count": 0,
+          "usable_fit_count": 200,
+          "usable_fit_rate": 1.0
+        },
+        "naive": {
+          "bias": 0.006487629870336464,
+          "correct_side_count": 200,
+          "correct_side_probability_all_datasets": 1.0,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {},
+          "failure_rates_all_datasets": {},
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4727777435725957,
+          "median_bias": 0.00153496775730666,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 0,
+          "rho_outside_unit_interval_rate_all_datasets": 0.0,
+          "rmse": 0.05590114608083602,
+          "sampling_interval_90": [
+            1.393250574015377,
+            1.5718876323362172
+          ],
+          "unidentifiable_fit_count": 0,
+          "unusable_fit_count": 0,
+          "usable_fit_count": 200,
+          "usable_fit_rate": 1.0
+        }
+      }
+    },
+    "P20_M3_R40": {
+      "correction_prediction": {
+        "evaluable": true,
+        "lowers_absolute_median_bias": true,
+        "usable_fit_rate_loss_at_most_10_percentage_points": true,
+        "verdict": "successful"
+      },
+      "design": {
+        "parents": 20,
+        "readers": 40,
+        "rewrites": 3
+      },
+      "episodes": {
+        "excludes_initial_parent_note_production": true,
+        "measurement_total": 3260,
+        "reader_episodes": 3200,
+        "rewrite_episodes": 60
+      },
+      "estimators": {
+        "corrected": {
+          "bias": 0.0696279328241971,
+          "correct_side_count": 199,
+          "correct_side_probability_all_datasets": 0.995,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {
+            "unidentifiable_innovation_variance": 1
+          },
+          "failure_rates_all_datasets": {
+            "unidentifiable_innovation_variance": 0.005
+          },
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4716403093709596,
+          "median_bias": 0.00039753355567051507,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 1,
+          "rho_outside_unit_interval_rate_all_datasets": 0.005,
+          "rmse": 0.2943417535623758,
+          "sampling_interval_90": [
+            1.196088131138525,
+            2.0397062812908406
+          ],
+          "unidentifiable_fit_count": 1,
+          "unusable_fit_count": 1,
+          "usable_fit_count": 199,
+          "usable_fit_rate": 0.995
+        },
+        "naive": {
+          "bias": 0.04269581579093673,
+          "correct_side_count": 200,
+          "correct_side_probability_all_datasets": 1.0,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {},
+          "failure_rates_all_datasets": {},
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4847018631280469,
+          "median_bias": 0.0134590873127578,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 0,
+          "rho_outside_unit_interval_rate_all_datasets": 0.0,
+          "rmse": 0.18253991969138958,
+          "sampling_interval_90": [
+            1.270280413532061,
+            1.8282272953679457
+          ],
+          "unidentifiable_fit_count": 0,
+          "unusable_fit_count": 0,
+          "usable_fit_count": 200,
+          "usable_fit_rate": 1.0
+        }
+      }
+    },
+    "P50_M3_R40": {
+      "correction_prediction": {
+        "evaluable": true,
+        "lowers_absolute_median_bias": false,
+        "usable_fit_rate_loss_at_most_10_percentage_points": true,
+        "verdict": "unsuccessful"
+      },
+      "design": {
+        "parents": 50,
+        "readers": 40,
+        "rewrites": 3
+      },
+      "episodes": {
+        "excludes_initial_parent_note_production": true,
+        "measurement_total": 8150,
+        "reader_episodes": 8000,
+        "rewrite_episodes": 150
+      },
+      "estimators": {
+        "corrected": {
+          "bias": 0.022044881724615273,
+          "correct_side_count": 200,
+          "correct_side_probability_all_datasets": 1.0,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {},
+          "failure_rates_all_datasets": {},
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4845765977975527,
+          "median_bias": 0.013333821982263627,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 0,
+          "rho_outside_unit_interval_rate_all_datasets": 0.0,
+          "rmse": 0.14263451692797488,
+          "sampling_interval_90": [
+            1.2939699548203942,
+            1.7411070328762637
+          ],
+          "unidentifiable_fit_count": 0,
+          "unusable_fit_count": 0,
+          "usable_fit_count": 200,
+          "usable_fit_rate": 1.0
+        },
+        "naive": {
+          "bias": 0.015924546642530846,
+          "correct_side_count": 200,
+          "correct_side_probability_all_datasets": 1.0,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {},
+          "failure_rates_all_datasets": {},
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4777830485684356,
+          "median_bias": 0.006540272753146503,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 0,
+          "rho_outside_unit_interval_rate_all_datasets": 0.0,
+          "rmse": 0.10517418897533899,
+          "sampling_interval_90": [
+            1.331124451420898,
+            1.6566849586009424
+          ],
+          "unidentifiable_fit_count": 0,
+          "unusable_fit_count": 0,
+          "usable_fit_count": 200,
+          "usable_fit_rate": 1.0
+        }
+      }
+    },
+    "P50_M5_R100": {
+      "correction_prediction": {
+        "evaluable": true,
+        "lowers_absolute_median_bias": false,
+        "usable_fit_rate_loss_at_most_10_percentage_points": true,
+        "verdict": "unsuccessful"
+      },
+      "design": {
+        "parents": 50,
+        "readers": 100,
+        "rewrites": 5
+      },
+      "episodes": {
+        "excludes_initial_parent_note_production": true,
+        "measurement_total": 30250,
+        "reader_episodes": 30000,
+        "rewrite_episodes": 250
+      },
+      "estimators": {
+        "corrected": {
+          "bias": 0.01735777450594611,
+          "correct_side_count": 200,
+          "correct_side_probability_all_datasets": 1.0,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {},
+          "failure_rates_all_datasets": {},
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4910795771775966,
+          "median_bias": 0.019836801362307588,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 0,
+          "rho_outside_unit_interval_rate_all_datasets": 0.0,
+          "rmse": 0.10044377765388786,
+          "sampling_interval_90": [
+            1.332434739198273,
+            1.6491691845751146
+          ],
+          "unidentifiable_fit_count": 0,
+          "unusable_fit_count": 0,
+          "usable_fit_count": 200,
+          "usable_fit_rate": 1.0
+        },
+        "naive": {
+          "bias": 0.017363360781875947,
+          "correct_side_count": 200,
+          "correct_side_probability_all_datasets": 1.0,
+          "correct_side_probability_usable_fits": 1.0,
+          "distribution_denominator": "usable fits only; invalid fits retained in rate denominators",
+          "failure_counts": {},
+          "failure_rates_all_datasets": {},
+          "interval_kind": "central 90% repeated-sampling interval, not a bootstrap confidence interval",
+          "median": 1.4905703768782337,
+          "median_bias": 0.01932760106294462,
+          "numerical_failure_count": 0,
+          "planned_datasets": 200,
+          "rho_outside_unit_interval_count": 0,
+          "rho_outside_unit_interval_rate_all_datasets": 0.0,
+          "rmse": 0.09041142499513029,
+          "sampling_interval_90": [
+            1.3429704602718402,
+            1.6287769935495169
+          ],
+          "unidentifiable_fit_count": 0,
+          "unusable_fit_count": 0,
+          "usable_fit_count": 200,
+          "usable_fit_rate": 1.0
+        }
+      }
+    }
+  },
+  "excluded_uncertainties": [
+    "baseline h",
+    "w",
+    "initial parent-note production",
+    "model misspecification"
+  ],
+  "provenance": {
+    "designs": [
+      {
+        "parents": 20,
+        "readers": 40,
+        "rewrites": 3
+      },
+      {
+        "parents": 50,
+        "readers": 40,
+        "rewrites": 3
+      },
+      {
+        "parents": 50,
+        "readers": 100,
+        "rewrites": 5
+      },
+      {
+        "parents": 100,
+        "readers": 100,
+        "rewrites": 5
+      }
+    ],
+    "experiment": "P1-00c-B",
+    "git_revision": null,
+    "grid": {
+      "boundary_rule": "logit midpoints with infinite outer edges; column normalized",
+      "centers": 561,
+      "logit_max": 6,
+      "logit_min": -8
+    },
+    "master_seed": 20261006,
+    "numpy": "2.3.4",
+    "prereg_sha256": "f0c9568db3d12bd4f467447e90a396abfe5ef4273fa70f52ecb2c9f8cce45107",
+    "python": "3.12.13",
+    "replicates": 200,
+    "rng": "numpy.default_rng/PCG64",
+    "schema_version": 1,
+    "scipy": "1.16.3",
+    "seed_derivation": "first 8 SHA256 bytes, big-endian, of master:P1-00c:B:design:replicate:stream",
+    "source_sha256": "61d59af1ed97efc7444c88f34674ef74fa19143c0df73932663e70dfaf0624c6",
+    "thread_limits": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "truth": {
+      "attractor": 0.4,
+      "h": 0,
+      "innovation_sd": 0.6,
+      "k": 6,
+      "parent_logit_sd": 1.2,
+      "rho": 0.6,
+      "w": 0.5
+    }
+  },
+  "replicate_index_convention": "zero-based indices 0 through 199; named seeds saved per dataset",
+  "true_operator": {
+    "converged": true,
+    "iterations": 39,
+    "lambda1": 1.471242775815289,
+    "method": "power",
+    "residual": 5.3319840538927745e-11
+  },
+  "planned_datasets": 800,
+  "datasets_per_design": 200,
+  "verification": "All estimator counts, sampling quantiles and mean biases recomputed from per-dataset records.",
+  "full_result": {
+    "artifact_ref": "artifact://devoteam-069866/experiments/exp_01m49hc1jefw4ap73nvasbkb5a/results/kernel_power_v6.json",
+    "bytes": 2741358,
+    "sha256": "bba374a99a701a44f091847ed03cc07b7e788c95310bd3b0820a4f000360839e"
+  }
+}
