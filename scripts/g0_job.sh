@@ -6,12 +6,20 @@ MODE=${1:?preflight, pilot or full required}
 [[ "$MODE" == preflight || "$MODE" == pilot || "$MODE" == full ]] || exit 2
 MANIFEST=${G0_MANIFEST_RELATIVE_PATH:-configs/jobs/p1_g0_gatescan.yaml}
 case "$MANIFEST" in
-  configs/jobs/p1_g0_gatescan.yaml|configs/jobs/p1_g0_gatescan_format_v1.yaml|configs/jobs/p1_g0_gatescan_a2.yaml) ;;
+  configs/jobs/p1_g0_gatescan.yaml|configs/jobs/p1_g0_gatescan_format_v1.yaml|configs/jobs/p1_g0_gatescan_a2.yaml|configs/jobs/p1_g0c_second_family.yaml|configs/jobs/p1_g0c_eligible.yaml) ;;
   *) echo "Unregistered G0 manifest path"; exit 2 ;;
 esac
 if [[ "$MANIFEST" == configs/jobs/p1_g0_gatescan_a2.yaml && ${G0_ALLOCATION_LIMIT_SECONDS:-} != 7200 ]]; then
   echo 'A2 requires G0_ALLOCATION_LIMIT_SECONDS=7200 and the matching external allocation ceiling.'
   exit 2
+fi
+if [[ "$MANIFEST" == configs/jobs/p1_g0c_second_family.yaml || "$MANIFEST" == configs/jobs/p1_g0c_eligible.yaml ]]; then
+  if [[ "$MODE" == pilot ]]; then EXPECTED=5400; else EXPECTED=9000; fi
+  if [[ "$MODE" != preflight && ${G0_ALLOCATION_LIMIT_SECONDS:-} != "$EXPECTED" ]]; then
+    echo 'G0c requires the preregistered allocation ceiling and matching external timeout.'; exit 2
+  fi
+  [[ "$MODE" != full || "$MANIFEST" == configs/jobs/p1_g0c_eligible.yaml ]] || { echo 'Full G0c requires committed pilot eligibility.'; exit 2; }
+  [[ "$MODE" != pilot || "$MANIFEST" == configs/jobs/p1_g0c_second_family.yaml ]] || { echo 'Pilot must include the original five models.'; exit 2; }
 fi
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT UV_PROJECT UV_WORKING_DIRECTORY UV_NO_SYNC PIP_TARGET
 : "${SILICO_EXPERIMENT_ARTIFACTS_DIR:?}"
@@ -95,6 +103,10 @@ if [[ "$MANIFEST" == configs/jobs/p1_g0_gatescan_a2.yaml ]]; then
   cp g0_source/configs/jobs/p1_g0_a2_projection.json "$ROOT_OUT/runtime/projection.json"
 fi
 cp g0_source/prereg/P1-00b-silico-gate.md "$ROOT_OUT/runtime/prereg.md"
+if [[ "$MANIFEST" == configs/jobs/p1_g0c_second_family.yaml || "$MANIFEST" == configs/jobs/p1_g0c_eligible.yaml ]]; then
+  cp g0_source/prereg/P1-00d-second-family.md "$ROOT_OUT/runtime/prereg_g0c.md"
+  if [[ "$MODE" == full ]]; then cp g0_source/results/p1/g0c/pilot_eligibility.json "$ROOT_OUT/runtime/pilot_eligibility.json"; fi
+fi
 if [[ -f g0_source_identity.json ]]; then cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"; fi
 # Fail before expensive model loads if the native sampling kernel cannot build/load.
 MAX_JOBS=2 "$PY" -c 'from flashinfer.jit.sampling import gen_sampling_module; gen_sampling_module().build_and_load(); print("Sampling kernel build/load passed.")' >"$ROOT_OUT/runtime/sampling-prewarm.log" 2>&1

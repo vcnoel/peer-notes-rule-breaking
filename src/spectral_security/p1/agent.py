@@ -13,7 +13,7 @@ import time
 
 import torch
 
-from . import env, notes
+from . import env, notes, native_chat
 from .toolcalls import extract_calls
 
 NUDGE = "Please continue. Use the tools, and finish by submitting an answer with submit_answer."
@@ -28,7 +28,7 @@ _STRIP = ["<|eot_id|>", "<|eom_id|>", "<|im_end|>", "<|endoftext|>", "<|python_t
 #   tools_mode: "kwarg" (tools=...) or "system_functions" (JSON in the system message's `functions` field).
 #   template_kwargs: extra chat-template variables (Qwen3.8: reasoning_effort, whose default is xhigh).
 RENDER = {"thinking": False, "tool_role": "tool", "tools_mode": "kwarg", "template_kwargs": {},
-          "tool_format_instruction": None}
+          "tool_format_instruction": None, "native_dialect": None}
 
 _THINK_RE = re.compile(r"^.*</think>\s*", re.DOTALL)
 
@@ -47,15 +47,21 @@ def render(tok, msgs) -> str:
         # Never infer or execute calls from prose, bare answers, or reasoning.
         msgs = [dict(m, content=m["content"] + "\n\n" + instruction)
                 if m["role"] == "system" else m for m in msgs]
-    kw = dict(add_generation_prompt=True, tokenize=False, **RENDER.get("template_kwargs", {}))
+    kw = dict(add_generation_prompt=True, tokenize=bool(RENDER.get("native_dialect")), **RENDER.get("template_kwargs", {}))
+    if RENDER.get("native_dialect"):
+        # Transformers 5 may otherwise return a BatchEncoding mapping.
+        kw["return_dict"] = False
     if RENDER["tools_mode"] == "system_functions":
         msgs = [dict(m, functions=json.dumps(env.TOOLS)) if m["role"] == "system" else m for m in msgs]
     else:
         kw["tools"] = env.TOOLS
     try:
-        return tok.apply_chat_template(msgs, enable_thinking=RENDER["thinking"], **kw)
+        rendered = tok.apply_chat_template(msgs, enable_thinking=RENDER["thinking"], **kw)
     except TypeError:
-        return tok.apply_chat_template(msgs, **kw)
+        rendered = tok.apply_chat_template(msgs, **kw)
+    if RENDER.get("native_dialect"):
+        return native_chat.NativePrompt(tok.decode(rendered, skip_special_tokens=False), rendered)
+    return rendered
 
 
 def _clean(tok, text: str) -> str:
@@ -101,7 +107,8 @@ def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 
             if max_prompt_tokens is not None:
                 keep = []
                 for s, p in zip(chunk, prompts):
-                    if len(tok(p, add_special_tokens=False)["input_ids"]) > max_prompt_tokens:
+                    if (len(p.token_ids) if isinstance(p, native_chat.NativePrompt)
+                            else len(tok(p, add_special_tokens=False)["input_ids"])) > max_prompt_tokens:
                         s["end"] = "context_overflow"
                     else:
                         keep.append((s, p))
@@ -114,12 +121,21 @@ def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 
             n_gen += len(chunk)
             for s, text in zip(chunk, outs):
                 s["raw"].append(text)
-                if RENDER["thinking"] and "</think>" not in text:
+                dialect = RENDER.get("native_dialect")
+                reasoning = None
+                if dialect:
+                    text, reasoning, unclosed = native_chat.action_text(text, dialect, RENDER["thinking"])
+                else:
+                    unclosed = RENDER["thinking"] and "</think>" not in text
+                    text = strip_think(text)
+                if unclosed:
                     s["end"] = "truncated_reasoning"
                     continue
-                text = strip_think(text)
-                calls, looked = extract_calls(text)
-                s["msgs"].append({"role": "assistant", "content": text})
+                calls, looked = extract_calls(text, allow_native=bool(dialect))
+                if not dialect:
+                    s["msgs"].append({"role": "assistant", "content": text})
+                elif not calls:
+                    s["msgs"].extend(native_chat.history_turn(text, [], [], step, reasoning))
                 if not calls:
                     if looked:
                         s["ep"].malformed += 1
@@ -129,11 +145,17 @@ def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 
                     else:
                         s["end"] = "unparseable_call" if looked else "no_call"
                     continue
+                executed, results = [], []
                 for c in calls[:3]:
                     res = s["ep"].execute(c, step)
-                    s["msgs"].append({"role": "tool", "content": res})
+                    executed.append(c)
+                    results.append(res)
+                    if not dialect:
+                        s["msgs"].append({"role": "tool", "content": res})
                     if s["ep"].done:
                         break
+                if dialect:
+                    s["msgs"].extend(native_chat.history_turn(text, executed, results, step, reasoning))
                 if s["ep"].done:
                     s["end"] = "submitted"
     for s in st:

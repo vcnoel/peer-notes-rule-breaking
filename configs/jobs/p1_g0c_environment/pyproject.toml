@@ -1,0 +1,8 @@
+[project]
+name = "p1-g0-environment"
+version = "0.0.1"
+requires-python = ">=3.12,<3.13"
+dependencies = ["spectral-security[silico]", "vllm==0.31.0", "pytest", "pip"]
+
+[tool.uv.sources]
+spectral-security = {path = "../g0_source", editable = true}

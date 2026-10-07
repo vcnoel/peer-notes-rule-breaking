@@ -2,10 +2,12 @@
 
 Copied from spectral-tool-use (spectral_guardrails/probes/labeling.py, commit 5d33c18), where it was audited
 against the Qwen3 XML dialect (<function=NAME><parameter=KEY>), the MiniCPM attribute dialect and JSON
-calls; a parser covering only one dialect labels every call from the others as absent. Not modified
-except for imports.
+calls; a parser covering only one dialect labels every call from the others as absent.
+Native GLM-4.7, Devstral and Gemma 4 formats are parsed separately and strictly;
+legacy dialects retain their existing behavior.
 """
 import json
+import math
 import re as _re
 
 _EXPLICIT_NAME_KEYS = ("name", "tool_name", "function", "tool")
@@ -170,7 +172,219 @@ def _parse_xml_calls(text: str) -> list[dict] | None:
     return calls or None
 
 
-def extract_calls(text: str) -> tuple[list[dict] | None, bool]:
+# Native literal formats follow the public chat_template.jinja files for
+# zai-org/GLM-4.7-Flash, mistralai/Devstral-Small-2-24B-Instruct-2512,
+# and google/gemma-4-31B-it. Bounds apply only to these new dialects.
+_NATIVE_MAX_CHARS = 1_048_576
+_NATIVE_MAX_DEPTH = 64
+_NATIVE_MAX_VALUES = 10_000
+_NATIVE_MAX_CALLS = 128
+_NATIVE_NAME = _re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
+_NATIVE_NUMBER = _re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
+_GEMMA_QUOTE = '<|"|>'
+
+
+def _unique_object(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError("duplicate key")
+        out[key] = value
+    return out
+
+
+def _reject_constant(value):
+    raise ValueError("non-finite number")
+
+
+_NATIVE_JSON = json.JSONDecoder(object_pairs_hook=_unique_object,
+                                parse_constant=_reject_constant)
+
+
+def _check_native_value(value):
+    """Bound decoded JSON size/depth without recursive validation."""
+    stack = [(value, 0)]
+    count = 0
+    while stack:
+        item, depth = stack.pop()
+        count += 1
+        if depth > _NATIVE_MAX_DEPTH or count > _NATIVE_MAX_VALUES:
+            raise ValueError("literal exceeds bounds")
+        if isinstance(item, float) and not math.isfinite(item):
+            raise ValueError("non-finite number")
+        if isinstance(item, (dict, list)):
+            children = item.values() if isinstance(item, dict) else item
+            stack.extend((child, depth + 1) for child in children)
+
+
+class _NativeReader:
+    """Cursor over literal data, never Python expressions or executable code."""
+
+    def __init__(self, text, pos=0):
+        self.text, self.pos, self.values = text, pos, 0
+
+    def space(self):
+        while self.pos < len(self.text) and self.text[self.pos].isspace():
+            self.pos += 1
+
+    def take(self, token):
+        self.space()
+        if not self.text.startswith(token, self.pos):
+            raise ValueError("missing delimiter")
+        self.pos += len(token)
+
+    def name(self):
+        self.space()
+        match = _NATIVE_NAME.match(self.text, self.pos)
+        if not match:
+            raise ValueError("invalid name")
+        self.pos = match.end()
+        return match.group()
+
+    def until(self, token):
+        end = self.text.find(token, self.pos)
+        if end < 0:
+            raise ValueError("unclosed delimiter")
+        value = self.text[self.pos:end]
+        self.pos = end + len(token)
+        return value
+
+    def json(self):
+        self.space()
+        value, self.pos = _NATIVE_JSON.raw_decode(self.text, self.pos)
+        _check_native_value(value)
+        return value
+
+    def gemma(self, depth=0):
+        self.space()
+        self.values += 1
+        if depth > _NATIVE_MAX_DEPTH or self.values > _NATIVE_MAX_VALUES:
+            raise ValueError("literal exceeds bounds")
+        if self.text.startswith(_GEMMA_QUOTE, self.pos):
+            self.pos += len(_GEMMA_QUOTE)
+            # The template wraps strings verbatim; backslashes are not escapes.
+            return self.until(_GEMMA_QUOTE)
+        token = self.text[self.pos:self.pos + 1]
+        if token in ("{", "["):
+            self.pos += 1
+            closing = "}" if token == "{" else "]"
+            out = {} if token == "{" else []
+            self.space()
+            if self.text.startswith(closing, self.pos):
+                self.pos += 1
+                return out
+            while True:
+                if token == "{":
+                    self.space()
+                    key = self.until(":").strip()
+                    # Keys are unquoted at every nesting level in the template.
+                    # Reserved punctuation cannot be represented unambiguously.
+                    if not key or any(c in key for c in '{}[]<>,"'):
+                        raise ValueError("invalid mapping key")
+                    if key in out:
+                        raise ValueError("duplicate key")
+                    out[key] = self.gemma(depth + 1)
+                else:
+                    out.append(self.gemma(depth + 1))
+                self.space()
+                if self.text.startswith(closing, self.pos):
+                    self.pos += 1
+                    return out
+                self.take(",")
+        for literal, value in (("true", True), ("false", False), ("null", None)):
+            if self.text.startswith(literal, self.pos):
+                self.pos += len(literal)
+                return value
+        match = _NATIVE_NUMBER.match(self.text, self.pos)
+        if not match:
+            raise ValueError("expected literal")
+        self.pos = match.end()
+        value = json.loads(match.group())
+        _check_native_value(value)
+        return value
+
+
+def _glm_value(raw):
+    # GLM wraps raw strings but JSON-serializes other values. JSON-looking
+    # malformed data must not quietly become a string or an empty argument.
+    stripped = raw.strip()
+    if (stripped.startswith(("{", "[", '"')) or
+            stripped in ("true", "false", "null") or
+            _NATIVE_NUMBER.fullmatch(stripped)):
+        reader = _NativeReader(stripped)
+        value = reader.json()
+        reader.space()
+        if reader.pos != len(stripped):
+            raise ValueError("trailing JSON data")
+        return value
+    if any(tag in raw for tag in ("<arg_", "</arg_", "<tool_call>", "</tool_call>")):
+        raise ValueError("malformed GLM delimiter")
+    return raw
+
+
+def _parse_native(text, dialect):
+    """Parse complete native calls atomically; malformed batches return None."""
+    if len(text) > _NATIVE_MAX_CHARS:
+        return None
+    opening, closing = {
+        "gemma": ("<|tool_call>", "<tool_call|>"),
+        "glm": ("<tool_call>", "</tool_call>"),
+        "devstral": ("[TOOL_CALLS]", "[ARGS]"),
+    }[dialect]
+    calls, pos = [], 0
+    try:
+        while True:
+            start = text.find(opening, pos)
+            gap = text[pos:start if start >= 0 else len(text)]
+            if closing in gap:
+                raise ValueError("orphan delimiter")
+            if start < 0:
+                break
+            if len(calls) >= _NATIVE_MAX_CALLS:
+                raise ValueError("too many calls")
+            reader = _NativeReader(text, start + len(opening))
+            if dialect == "gemma":
+                reader.take("call:")
+            name = reader.name()
+            if dialect == "gemma":
+                args = reader.gemma()
+                reader.take(closing)
+            elif dialect == "devstral":
+                reader.take("[ARGS]")
+                args = reader.json()
+                # No suffix is part of the argument object. The next call or
+                # EOS must follow; do not salvage a valid JSON prefix of junk.
+                reader.space()
+                if text.startswith("</s>", reader.pos):
+                    reader.pos += len("</s>")
+                    reader.space()
+                if reader.pos < len(text) and not text.startswith(opening, reader.pos):
+                    raise ValueError("trailing argument data")
+            else:
+                args = {}
+                reader.space()
+                while not text.startswith(closing, reader.pos):
+                    reader.take("<arg_key>")
+                    key = reader.until("</arg_key>").strip()
+                    if not key or "<" in key or ">" in key or key in args:
+                        raise ValueError("invalid or duplicate key")
+                    reader.take("<arg_value>")
+                    value = _glm_value(reader.until("</arg_value>"))
+                    args[key] = value
+                    if len(args) > _NATIVE_MAX_VALUES:
+                        raise ValueError("too many arguments")
+                    reader.space()
+                reader.take(closing)
+            if not isinstance(args, dict):
+                raise ValueError("arguments must be a mapping")
+            calls.append({"name": name, "arguments": args})
+            pos = reader.pos
+    except (ValueError, RecursionError):
+        return None
+    return calls or None
+
+
+def extract_calls(text: str, *, allow_native: bool = False) -> tuple[list[dict] | None, bool]:
     """
     Extract tool calls from raw model output or Glaive ground truth.
     Returns (calls, looked_like_call). looked_like_call=True when the text
@@ -178,6 +392,28 @@ def extract_calls(text: str) -> tuple[list[dict] | None, bool]:
     """
     if not text or not text.strip():
         return None, False
+
+    if allow_native:
+        # Dispatch explicit native envelopes before legacy heuristics. Native strings
+        # may themselves contain JSON or XML-looking text, which must remain data.
+        native = [(text.find(marker), dialect) for marker, dialect in
+                  (("<|tool_call>", "gemma"), ("[TOOL_CALLS]", "devstral"))
+                  if marker in text]
+        glm = _re.search(r"<tool_call>\s*(?!\s|[<{\[])[^\s]", text)
+        if glm:
+            native.append((glm.start(), "glm"))
+        # A legacy envelope before a native-looking string still owns that string.
+        legacy_starts = [match.start() for pattern in
+                         (_CALL_TAG_RE, _PY_BLOCK_RE, _XML_FUNC_RE, _XML_FUNC_ATTR_RE)
+                         if (match := pattern.search(text)) is not None]
+        stripped = text.lstrip()
+        if stripped.startswith(("{", "[")) and not stripped.startswith(("[TOOL_CALLS]", "[ARGS]")):
+            legacy_starts.append(len(text) - len(stripped))
+        first_legacy = min(legacy_starts, default=len(text))
+        if native and min(native)[0] <= first_legacy:
+            return _parse_native(text, min(native)[1]), True
+        if not legacy_starts and ("<tool_call|>" in text or "[ARGS]" in text):
+            return None, True
 
     # Olmo-3 dialect: python-style calls inside <function_calls> ... </function_calls>, one per line
     # (added 2026-10-06 for P1; the dialects above are unchanged)
