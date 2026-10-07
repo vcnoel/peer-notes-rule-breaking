@@ -41,7 +41,7 @@
   ],
   "proposed_hard_cap_gpu_hours": 80,
   "n_h100": 1,
-  "n_jobs": 3,
+  "n_jobs": 4,
   "limitations": [
     "Action-only throughput excludes loads, outgoing notes, hook replay and steering.",
     "Future board prediction inventory has 25 conditions plus placebo counterparts; no Phase 3 allocation authorized.",
@@ -63,5 +63,7 @@
   "release_rules": {
     "2b": "Gate A at least one primary; report/build/review before next allocation",
     "2c": "Per-primary Gate B paired m=2 baseline-minus-placebo 90% lower bound >=0.10; report/build/review first"
-  }
+  },
+  "stage2a_gpu_allocations": 2,
+  "stage2a_allocation_note": "Owner approved dev generation/capture then CPU annotation then confirmatory generation/capture, cumulative8GPUh; no new episodes."
 }

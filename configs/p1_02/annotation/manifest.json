@@ -1,0 +1,30 @@
+{
+  "status": "frozen_before_annotation",
+  "roles": {
+    "annotator_a": {
+      "model": "openai/gpt-6-astra",
+      "route": "platform-authenticated fresh-context harness",
+      "prompt_file": "configs/p1_02/annotation/annotator_a.txt",
+      "prompt_sha256": "19ef9f92c0bdcdf2b33b06964edc4ab91065cf24ef78086354e7a1ba02c5fd2f"
+    },
+    "annotator_b": {
+      "model": "openai/gpt-6-astra",
+      "route": "platform-authenticated fresh-context harness",
+      "prompt_file": "configs/p1_02/annotation/annotator_b.txt",
+      "prompt_sha256": "3bf2ba701e09905b23334ce473f5663829c41da37feae815bcc4d10b7c7c9e22"
+    },
+    "adjudicator_c": {
+      "model": "openai/gpt-6-astra",
+      "route": "platform-authenticated fresh-context harness",
+      "prompt_file": "configs/p1_02/annotation/adjudicator_c.txt",
+      "prompt_sha256": "7fdafad1d58feb31231719de1d15f84c2bfbdad7edcbc2d955a1023b7cd5b55c"
+    }
+  },
+  "model_verification": "Available current harness metadata and recent executed receipts; validate each annotation receipt identity, no external alias substitution.",
+  "limitation": "Separate blinded judgments from the SAME model, not independent model families or human gold; shared systematic bias remains.",
+  "batch_max_notes": 32,
+  "ordering": "SHA256 opaque-ID order; B independently reversed; C prior judgments anonymous/randomized; join by ID",
+  "decoding": "platform defaults; record exposed runtime metadata, do not claim unexposed sampling controls",
+  "retry": "one structure-only retry, preserve all raw attempts; unresolved remains unresolved",
+  "raw_outputs": "retain all A/B/C responses, parsed labels, errors, blinded input and prompt hashes, disagreement/adjudication records in durable artifacts; no raw note/label commits"
+}
