@@ -1,5 +1,5 @@
 {
-  "status": "A7 external Opus B route frozen before B labels; original blinded inputs unchanged",
+  "status": "A8 post-collection parsing amendment frozen before A\u2013B agreement; raw attempts unchanged",
   "roles": {
     "annotator_a": {
       "model": "openai/gpt-6-astra",
@@ -121,6 +121,31 @@
     "response_format": "unchanged annotator.txt JSON schema",
     "raw_attempt_retention": true,
     "structure_retry_limit": 1,
-    "first_valid_response_wins": true
+    "first_valid_response_wins": true,
+    "actual_route": "owner Claude Code CLI, fresh print-mode session per batch; owner-reported receipts",
+    "context_limitations": "Default Claude Code system context and auxiliary Haiku call disclosed; labels attributed to claude-opus-5-5 by owner; isolation and auxiliary influence not independently verified."
+  },
+  "analysis_policies": {
+    "A8": {
+      "amendment_timing": "after B collection/structural inspection, before agreement/adjudication/fitting",
+      "strip_one_whole_response_markdown_fence": true,
+      "fence_tag": "empty or json, case-insensitive",
+      "evidence_verbatimness": "quality flag, not validity condition",
+      "selection": "first structurally valid attempt; at most original plus one structure-only retry",
+      "applies_to": [
+        "A",
+        "B"
+      ],
+      "label_edits": false
+    },
+    "strict": {
+      "unchanged": true,
+      "strip_fence": false,
+      "evidence_verbatim_required": true,
+      "selection": "first valid under original policy, independent of A8 selection"
+    },
+    "report_both": true,
+    "paired_n": "actual intersection of valid A and B IDs under each policy, not hard-coded",
+    "classifier_label_policy": "A8 then original blinded adjudication; train128/val64 only"
   }
 }
