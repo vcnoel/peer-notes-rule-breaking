@@ -23,6 +23,13 @@ PY="$SILICO_JOB_ENV_DIR/venv/bin/python"
 cp stage2_environment/{pyproject.toml,uv.lock} "$ROOT_OUT/runtime/"
 if [[ "$MODE" == allocation1 ]]; then
   [[ ${STAGE2_ALLOCATION_LIMIT_SECONDS:-} == 7200 ]] || { echo 'Allocation1 requires matching7200second external ceiling.'; exit 3; }
+  : "${SILICO_REUSED_VOLUME_DIR:?CPU-staged model volume required}" "${STAGE2_REUSED_CACHE_RELATIVE:?Verified cache path required}"
+  "$PY" - <<'PY' >"$ROOT_OUT/runtime/cache_bindings.json"
+import json,os,pathlib,yaml
+from spectral_security.p1.stage2_cache import attach_model_cache
+models=yaml.safe_load(pathlib.Path('g0_source/configs/jobs/p1_02_allocation1.yaml').read_text())['models']
+print(json.dumps(attach_model_cache(os.environ['SILICO_REUSED_VOLUME_DIR'],os.environ['STAGE2_REUSED_CACHE_RELATIVE'],os.environ['HF_HOME'],models)))
+PY
   if ! command -v gcc >/dev/null; then apt-get update >"$ROOT_OUT/runtime/apt.log" 2>&1; apt-get install -y --no-install-recommends build-essential >>"$ROOT_OUT/runtime/apt.log" 2>&1; fi
   export CC=$(command -v gcc)
   source g0_source/scripts/g0_cuda_toolchain.sh
@@ -36,7 +43,7 @@ PY
 fi
 cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"
 cd g0_source
-PYTHONPATH=src "$PY" -m pytest -q tests/test_stage2_protocol.py tests/test_stage2_capture.py tests/test_stage2_annotation.py tests/test_stage2_generation.py tests/test_stage2_replay.py >"$ROOT_OUT/runtime/tests.log" 2>&1
+PYTHONPATH=src "$PY" -m pytest -q tests/test_stage2_protocol.py tests/test_stage2_capture.py tests/test_stage2_annotation.py tests/test_stage2_generation.py tests/test_stage2_replay.py tests/test_stage2_cache.py >"$ROOT_OUT/runtime/tests.log" 2>&1
 ARGS=(); [[ "$MODE" == mock ]] && ARGS+=(--mock)
 if [[ "$MODE" == allocation1 ]]; then REMAINING=$(( START+7200-180-$(date +%s) )); else REMAINING=1200; fi
 (( REMAINING>0 )) || { echo 'Setup exhausted allocation; no source generation.'; exit 4; }
