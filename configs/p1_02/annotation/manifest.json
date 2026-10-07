@@ -1,5 +1,5 @@
 {
-  "status": "requested_identities_and_prompts_frozen_before_annotation; B_route_pending_verification",
+  "status": "prompts_and_preferred_and_fallback_rules_frozen_before_annotation; inputs_pending",
   "roles": {
     "annotator_a": {
       "model": "openai/gpt-6-astra",
@@ -11,7 +11,7 @@
     },
     "annotator_b": {
       "model": null,
-      "route": "pending exact-model route verification; no substitution",
+      "route": "owner switches thread to Claude Fable 5.1; verify session identity, fresh contexts, unchanged committed inputs; registered deadline fallback only",
       "prompt_file": "configs/p1_02/annotation/annotator.txt",
       "prompt_sha256": "19ef9f92c0bdcdf2b33b06964edc4ab91065cf24ef78086354e7a1ba02c5fd2f",
       "requested_model_name": "Claude Fable 5.1",
@@ -26,7 +26,7 @@
       "identity_verified": true
     }
   },
-  "model_verification": "A/C runtime model metadata verified as openai/gpt-6-astra. Current research-subagent routes inherit the session model and ignore call-level overrides, so no Fable 5.1 route is established. Verify all actual annotation receipt identities before accepting labels; never substitute a different model.",
+  "model_verification": "Verify actual session identity after owner model switch and actual fresh-context execution receipts; no guessed Claude alias/ignored override. Registered Astra fallback only after fixed 24-hour deadline, selected before semantic-label inspection. Allocation1 is independent.",
   "limitation": "Cross-family agreement is reliability evidence, not proof of independent errors or human validity. Human audit labels are an independent reference, not training labels.",
   "batch_max_notes": 32,
   "ordering": "Fresh contexts; independent opaque-ID ordering for A/B; C sees both judgments with identity removed and order randomized; join by ID.",
@@ -74,6 +74,31 @@
     "matrix": "human true label rows versus frozen classifier prediction columns",
     "missing_or_unsure": "report explicitly, outside four-class confusion denominator",
     "pending": "do not substitute model consensus or block classifier freeze; report missing sensitivity",
-    "refit_after_audit": false
-  }
+    "refit_after_audit": false,
+    "primary_reliability_on_fallback": true
+  },
+  "fallback": {
+    "deadline_hours": 24,
+    "clock_starts": "notes_ready_at: first durable validated complete blinded-input bundle, UTC timestamp and hashes recorded with owner notification",
+    "preferred": "Claude Fable 5.1",
+    "fallback_model": "openai/gpt-6-astra",
+    "selection_basis": "route identity and complete response availability by deadline only; no semantic labels, agreement or outcomes",
+    "partial_preferred": "retain separately; no mixing or selective replacement",
+    "paper_limitation": "single-family annotation and shared model bias",
+    "primary_reliability_if_used": "owner human-reference 64-note audit",
+    "kappa_if_used": "within-family pre-adjudication agreement",
+    "allocation_1_waits_for_annotation": false
+  },
+  "run_fields_required": [
+    "notes_ready_at",
+    "blinded_input_hashes",
+    "owner_notification_at",
+    "B_session_model",
+    "B_route_selected",
+    "B_route_decision_at",
+    "B_route_timing_evidence",
+    "actual_receipt_models",
+    "classifier_sha256",
+    "classifier_frozen_at"
+  ]
 }
