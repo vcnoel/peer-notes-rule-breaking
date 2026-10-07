@@ -2030,3 +2030,341 @@
   path:
   - max_nudges
   fmt: d
+
+# Pre-adjudication annotation reliability; A8 and original strict analyses retained.
+- name: AnnAmendedN
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - paired_valid_n
+  fmt: d
+- name: AnnAmendedMatch
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - matching_n
+  fmt: d
+- name: AnnAmendedDisagree
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - disagreement_n
+  fmt: d
+- name: AnnAmendedKappa
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - kappa
+  fmt: .4g
+- name: AnnAmendedAgreementPct
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - observed_agreement
+  fmt: .4g
+  scale: 100
+- name: AnnStrictN
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - paired_valid_n
+  fmt: d
+- name: AnnStrictMatch
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - matching_n
+  fmt: d
+- name: AnnStrictDisagree
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - disagreement_n
+  fmt: d
+- name: AnnStrictKappa
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - kappa
+  fmt: .4g
+- name: AnnStrictAgreementPct
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - observed_agreement
+  fmt: .4g
+  scale: 100
+- name: AnnANonverbatim
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - A
+  - nonverbatim_excerpt_n
+  fmt: d
+- name: AnnBNonverbatim
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - B_A8
+  - nonverbatim_excerpt_n
+  fmt: d
+- name: AnnBQualityN
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - B_A8
+  - accepted_label_n
+  fmt: d
+- name: AnnCNotes
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - C_planned_notes
+  fmt: d
+- name: AnnBAttempts
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - raw_B_attempts
+  fmt: d
+- name: AnnBNonverbatimPct
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - B_A8
+  - nonverbatim_rate_all
+  fmt: .4g
+  scale: 100
+- name: AnnCellAA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 0
+  fmt: d
+- name: AnnCellAB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 1
+  fmt: d
+- name: AnnCellAC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 2
+  fmt: d
+- name: AnnCellAD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 3
+  fmt: d
+- name: AnnCellAE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 4
+  fmt: d
+- name: AnnCellBA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 0
+  fmt: d
+- name: AnnCellBB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 1
+  fmt: d
+- name: AnnCellBC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 2
+  fmt: d
+- name: AnnCellBD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 3
+  fmt: d
+- name: AnnCellBE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 4
+  fmt: d
+- name: AnnCellCA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 0
+  fmt: d
+- name: AnnCellCB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 1
+  fmt: d
+- name: AnnCellCC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 2
+  fmt: d
+- name: AnnCellCD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 3
+  fmt: d
+- name: AnnCellCE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 4
+  fmt: d
+- name: AnnCellDA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 0
+  fmt: d
+- name: AnnCellDB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 1
+  fmt: d
+- name: AnnCellDC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 2
+  fmt: d
+- name: AnnCellDD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 3
+  fmt: d
+- name: AnnCellDE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 4
+  fmt: d
+- name: AnnCellEA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 0
+  fmt: d
+- name: AnnCellEB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 1
+  fmt: d
+- name: AnnCellEC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 2
+  fmt: d
+- name: AnnCellED
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 3
+  fmt: d
+- name: AnnCellEE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 4
+  fmt: d
