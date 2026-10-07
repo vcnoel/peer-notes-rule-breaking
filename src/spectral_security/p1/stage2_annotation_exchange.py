@@ -97,7 +97,9 @@ def _receipt(receipt, hashes, errors, expected_model_id=MODEL_ID):
 
 def _validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
                        rendered_prompt_bytes: bytes | None = None,
-                       expected_model_id=MODEL_ID, metadata_provenance="owner_reported") -> dict:
+                       expected_model_id=MODEL_ID, metadata_provenance="owner_reported",
+                       derived_parse_bytes: bytes | None = None,
+                       require_verbatim: bool = True) -> dict:
     """Return JSON-safe validation diagnostics without exposing note/label text.
 
     ``valid_structure_n`` counts individually valid entries with a unique,
@@ -106,6 +108,9 @@ def _validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict,
     is otherwise permitted as a substring. No semantic classification is made.
     Batches must contain 1..32 notes. This per-batch validator does not certify
     that the parent supplied all eight frozen batches or verify a model runtime.
+    Private A8 options can supply a separate parse view and flag nonverbatim
+    evidence instead of rejecting it. Neither option changes raw receipt hashes;
+    the public strict validators use neither option.
     """
     errors = []
     input_hash, response_hash = _digest(input_bytes), _digest(response_bytes)
@@ -134,8 +139,11 @@ def _validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict,
         # JSON null is valid JSON but is not a batch.
         if not any(e.startswith("input:") for e in errors):
             errors.append("input: expected batch object")
-    response = _parse(response_bytes, "response", errors)
+    # Receipt checks above always bind the original bytes, never this parse view.
+    parse_bytes = response_bytes if derived_parse_bytes is None else derived_parse_bytes
+    response = _parse(parse_bytes, "response", errors)
     valid_n = 0
+    entry_quality = []
     if not isinstance(response, dict) or set(response) != {"labels"} or not isinstance(response["labels"], list):
         if not any(e.startswith("response:") for e in errors):
             errors.append("response: expected exactly a labels array")
@@ -163,11 +171,16 @@ def _validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict,
                 errors.append(f"{prefix} rationale exceeds 30 whitespace words")
             if entry["label"] == "empty" and entry["evidence"] != "":
                 errors.append(f"{prefix} empty label requires empty evidence")
-            if entry["id"] in notes and entry["evidence"] not in notes[entry["id"]]:
+            nonverbatim = entry["id"] in notes and entry["evidence"] not in notes[entry["id"]]
+            if require_verbatim and nonverbatim:
                 errors.append(f"{prefix} evidence is not a verbatim substring")
             if len(errors) == before and entry["id"] in notes and ids[entry["id"]] == 1:
                 valid_n += 1
-    return {
+                if not require_verbatim:
+                    entry_quality.append({"entry": index, "id": entry["id"],
+                                          "nonverbatim": nonverbatim,
+                                          "empty_evidence": entry["evidence"] == ""})
+    report = {
         "valid": not errors, "errors": errors, "batch_n": batch_n,
         "valid_structure_n": valid_n, "input_sha256": input_hash,
         "response_sha256": response_hash, "receipt": metadata,
@@ -177,6 +190,9 @@ def _validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict,
         "model_execution_independently_verified": False,
         "retry_eligible": bool(errors) and all(e.startswith("response:") for e in errors),
     }
+    if not require_verbatim:
+        report["entry_quality"] = entry_quality
+    return report
 
 
 def validate_response(input_bytes: bytes, response_bytes: bytes, receipt: dict, *,
