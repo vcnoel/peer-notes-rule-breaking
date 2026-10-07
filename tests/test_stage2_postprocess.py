@@ -55,3 +55,13 @@ def test_export_requires_frozen_inventory(tmp_path,alter):
     elif alter=='duplicate':notes[-1]['id']=notes[0]['id']
     else:notes[-1]['split']='train'
     with pytest.raises(ValueError):export_blinded(notes,tmp_path/'export',ROOT,key=b'a'*32)
+
+@pytest.mark.parametrize('corruption',['task','empty_writer'])
+def test_additional_source_binding_and_empty_writer_checks(corruption):
+    cfg,rows,seeds=setup(1);eid=rows[0].key.episode_id;tok=TinyTokenizer()
+    record,=run_sources(cfg,tok,rows,seeds,Backend({seeds[eid][0]:xml(answer=0),seeds[eid][8]:'real note'}))
+    r=json.loads(json.dumps(record));r.update(mock=False,source_config_sha256='fixed')
+    plan={'selected_episode_ids':{cfg['repo']:[eid]},'models_sha256':'fixed','call_seeds':seeds,'allocation1_annotation_splits':{eid:'train'}}
+    if corruption=='task':r['task_id']='t001'
+    else:r['writer']['output_token_ids']=[];r['writer']['raw_text']=''
+    with pytest.raises(AssertionError):check_behavior(r,cfg,plan,tok)

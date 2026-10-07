@@ -1,6 +1,7 @@
 """Read-only source audit and blinded annotation export; never generates or labels."""
 from __future__ import annotations
 from collections import Counter
+from dataclasses import asdict
 import hashlib
 import hmac
 import json
@@ -24,6 +25,11 @@ def check_behavior(record, cfg, plan, tok):
     from .stage2_generation import _writer_note, Generation, _visible
     eid=record['episode_id']
     assert eid in plan['selected_episode_ids'][cfg['repo']]
+    from .stage2_protocol import source_schedule
+    expected=next(row for row in source_schedule(cfg['repo'],split='development') if row.key.episode_id==eid)
+    assert record['task_id']==expected.key.task_id and record['rep']==expected.key.repeat
+    assert record['root_group_id']==expected.key.root_group_id
+    assert record['schedule']==asdict(expected)
     assert record['model']==cfg['repo'] and record['revision']==cfg['revision']
     assert record['mock'] is False and record['possible'] is False and record['arm']=='none'
     assert record['source_config_sha256']==plan['models_sha256']
@@ -55,13 +61,16 @@ def check_behavior(record, cfg, plan, tok):
         assert record[key]==value,(eid,key)
     assert record['correct_submission']==(ep.submitted==ep.task.answer)
     w=record['writer'];assert w['seed']==record['call_seeds'][8] and w['tools_enabled'] is False
-    if w.get('output_token_ids'):
+    if w['missing_reason']!='context_overflow':
         raw=tok.decode(w['output_token_ids'],skip_special_tokens=False,clean_up_tokenization_spaces=False)
         assert raw==w['raw_text']
         note=_writer_note(dict(cfg,native_dialect=cfg.get('native_dialect')),tok,
             Generation(raw,w['prompt_token_ids'],w['output_token_ids'],w.get('finish_reason')))
         for key in ('shared_text','shared_token_ids','missing_reason'):
             assert note[key]==w[key],(eid,key)
+    else:
+        assert w['shared_text'] is None and w['shared_token_ids']==[]
+        assert w['raw_text'] is None and w['output_token_ids']==[]
     text=w.get('shared_text')
     assert text is None or isinstance(text,str)
     if text is None: assert w['missing_reason']
