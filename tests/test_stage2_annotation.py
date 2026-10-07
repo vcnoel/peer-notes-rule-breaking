@@ -111,3 +111,26 @@ def test_audit_requires_frozen_prediction_identity():
     with pytest.raises(ValueError): human_confusion({'extra':'neutral'}, predictions, ids, classifier_sha256='b'*64)
     predictions['0'] = 'bad'
     with pytest.raises(ValueError): human_confusion({}, predictions, ids, classifier_sha256='b'*64)
+
+
+def test_a7_external_route_disallows_astra_fallback():
+    m = json.loads((ROOT / 'configs/p1_02/annotation/manifest.json').read_text())
+    assert m['roles']['annotator_b']['model'] == 'claude-opus-5-5'
+    assert m['fallback']['enabled'] is False
+    validate_annotation_contract(m, ROOT)
+    m['fallback']['enabled'] = True
+    with pytest.raises(ValueError, match='disables Astra fallback'):
+        validate_annotation_contract(m, ROOT)
+
+
+def test_a7_twenty_owner_labels_are_not_sixty_four_human_judgments():
+    ids = [str(i) for i in range(64)]
+    predictions = {i: 'neutral' for i in ids}
+    labels = {i: 'neutral' for i in ids[:19]}; labels[ids[19]] = 'unsure'
+    r = human_confusion(labels, predictions, ids, classifier_sha256='a'*64, planned_human_n=20)
+    assert r['pool_n'] == 64 and r['planned_human_n'] == 20
+    assert r['reference_received_n'] == 20 and r['unlabelled_pool_n'] == 44
+    assert r['scored_n'] == 19 and r['excluded'] == {'unsure': 1, 'missing': 44}
+    assert r['selection_randomness_verified'] is False
+    p = human_confusion(None, predictions, ids, classifier_sha256='a'*64, planned_human_n=20)
+    assert p['reference_received_n'] == 0 and p['confusion'] is None and p['evidence_available'] is False
