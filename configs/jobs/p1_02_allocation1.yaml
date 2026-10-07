@@ -38,3 +38,9 @@ note: first allocation two hours maximum, second six maximum; no annotation GPU 
   both sum to approved8; no cap movement betweenstages
 canonical_storage: capture safetensors transit with exact token provenance; finalize
   canonical activation store in CPU postprocessing before probes
+instrumentation_policy:
+  amendment: P1-02-A4
+  eligible_model: mistralai/Devstral-Small-2-24B-Instruct-2512
+  eligible_revision: 55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128
+  on_hf_startup_failure: retain_native_vllm_behavior_exclude_activation_arms
+  replacement_checkpoint_allowed: false

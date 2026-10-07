@@ -68,7 +68,7 @@ def replay_records(cfg,plan,records):
     return out
 
 
-def replay_component(component,cfg,plan,target,*,mock):
+def replay_component(component,cfg,plan,target,*,mock, instrumentation_policy=None, attempt_id=None):
     if component=='vllm-check': return vllm_reference_component(cfg,target,mock=mock)
     reference=json.loads((target/'vllm_reference.json').read_text())
     assert reference['mock'] is mock
@@ -87,9 +87,18 @@ def replay_component(component,cfg,plan,target,*,mock):
             assert r['first_action']['prefix']['missing_reason'] is None, 'Native mock action boundary failed'
             assert r['writer']['missing_reason'] is None, 'Native mock writer failed'
         dump(target/'capture_status.json',{'mock':True,'gpu_verified':False,'records':len(mapped),'native_boundaries_verified':True,'canonical_store_finalized':False});return
-    from .stage2_replay import load_model,preflight_model,capture_records
-    loaded=load_model({'model_id':cfg['repo'],'revision':cfg['revision'],'template_revision':cfg['revision']})
-    preflight=preflight_model(loaded,prefix,vllm_reference=reference)
+    from .stage2_replay import load_model,preflight_model,capture_records,load_kwargs
+    from .stage2_instrumentation import hf_startup
+    config={'model_id':cfg['repo'],'revision':cfg['revision'],'template_revision':cfg['revision']}
+    # Provenance/config defects are not eligible for an instrumentation fallback.
+    load_kwargs(config)
+    assert reference['model_id']==cfg['repo'] and reference['revision']==cfg['revision']
+    assert reference['source_id']==G0_REFS[cfg['repo']] and reference['top_logprobs']
+    def startup():
+        loaded=load_model(config)
+        return loaded,preflight_model(loaded,prefix,vllm_reference=reference)
+    loaded,preflight=hf_startup(startup,policy=instrumentation_policy or {},cfg=cfg,
+        component=component,target=target,attempt_id=attempt_id)
     if component=='preflight': dump(target/'preflight.json',preflight); return
     recorded=json.loads((target/'preflight.json').read_text())
     assert recorded['kind']=='stage2-gpu-preflight' and recorded['revision']==cfg['revision']

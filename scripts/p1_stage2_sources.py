@@ -5,7 +5,7 @@ Only the precommitted 256 development sources may run. GPU processes exit betwee
 engines so native allocations cannot leak across vLLM/HF. Logs go to artifacts.
 """
 from __future__ import annotations
-import argparse, dataclasses, hashlib, json, os, pathlib, subprocess, sys, time
+import argparse, dataclasses, hashlib, json, os, pathlib, subprocess, sys, time, uuid
 
 
 def dump(path, value):
@@ -86,7 +86,7 @@ def run_generate(cfg, plan, out, *, mock):
 
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--manifest',required=True); p.add_argument('--out',required=True); p.add_argument('--mock',action='store_true'); p.add_argument('--component',choices=['vllm-check','generate','preflight','capture']); p.add_argument('--model-index',type=int)
+    p=argparse.ArgumentParser(); p.add_argument('--manifest',required=True); p.add_argument('--out',required=True); p.add_argument('--mock',action='store_true'); p.add_argument('--component',choices=['vllm-check','generate','preflight','capture']); p.add_argument('--model-index',type=int); p.add_argument('--component-attempt')
     args=p.parse_args(); m=load_manifest(args.manifest); out=pathlib.Path(args.out); out.mkdir(parents=True,exist_ok=True)
     plan=json.loads(pathlib.Path(m['episode_plan']).read_text())
     if hashlib.sha256(json.dumps(m['models'],sort_keys=True).encode()).hexdigest()!=plan['models_sha256']: raise ValueError('Model configuration changed after seed freeze')
@@ -96,19 +96,52 @@ def main():
         else:
             # Exact native-token and precision checks precede any source data.
             from spectral_security.p1.stage2_runtime import replay_component
-            replay_component(args.component,cfg,plan,target,mock=args.mock)
+            from spectral_security.p1.stage2_instrumentation import ActivationUnavailable, INSTRUMENTATION_EXIT
+            try:
+                replay_component(args.component,cfg,plan,target,mock=args.mock,
+                    instrumentation_policy=m.get('instrumentation_policy',{}),attempt_id=args.component_attempt)
+            except ActivationUnavailable:
+                raise SystemExit(INSTRUMENTATION_EXIT)
         return
-    started=time.monotonic(); stages=[]
+    from spectral_security.p1.stage2_instrumentation import accepts_failure
+    started=time.monotonic(); stages=[]; excluded=[]
+    def status(complete):
+        return {'stages':stages,'complete':complete,'behavioral_complete':complete,
+                'activation_arms_excluded':list(excluded),
+                'original_activation_scope_complete':complete and not excluded,
+                'mock':args.mock,'elapsed_seconds':time.monotonic()-started}
     for i,cfg in enumerate(m['models']):
         for component in ('vllm-check','preflight','generate','capture'):
-            log=out/f'model_{i}_{component}.log'; before=time.monotonic()
-            command=[sys.executable,__file__,'--manifest',args.manifest,'--out',str(out),'--model-index',str(i),'--component',component]
+            target=out/f'model_{i}'
+            if component=='capture' and cfg['repo'] in excluded:
+                dump(target/'capture_status.json',{'mock':args.mock,'capture_complete':False,
+                    'activation_arms_excluded':True,'reason':'P1-02-A4 native-FP8 HF startup failure',
+                    'planned_episode_ids':plan['selected_episode_ids'][cfg['repo']],
+                    'captured_records':0,'canonical_store_finalized':False})
+                stages.append({'model':cfg['repo'],'component':component,'status':'instrumentation_excluded'})
+                dump(out/'status.json',status(False)); continue
+            log=out/f'model_{i}_{component}.log'; before=time.monotonic(); attempt=uuid.uuid4().hex
+            command=[sys.executable,__file__,'--manifest',args.manifest,'--out',str(out),'--model-index',str(i),
+                     '--component',component,'--component-attempt',attempt]
             if args.mock: command+=['--mock']
             with log.open('w') as stream: result=subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT)
-            stages.append({'model':cfg['repo'],'component':component,'seconds':time.monotonic()-before,'exit_code':result.returncode})
-            dump(out/'status.json',{'stages':stages,'complete':False,'mock':args.mock,'elapsed_seconds':time.monotonic()-started})
-            if result.returncode: raise SystemExit(result.returncode)
-    dump(out/'status.json',{'stages':stages,'complete':True,'mock':args.mock,'elapsed_seconds':time.monotonic()-started})
-    print(json.dumps({'complete':True,'mock':args.mock,'models':2,'episodes':256,'seconds':time.monotonic()-started}))
+            row={'model':cfg['repo'],'component':component,'seconds':time.monotonic()-before,'exit_code':result.returncode}
+            stages.append(row)
+            if result.returncode:
+                receipt_path=target/'activation_exclusion.json'
+                receipt=json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
+                if accepts_failure(m.get('instrumentation_policy',{}),cfg,component=component,
+                        returncode=result.returncode,receipt=receipt,attempt_id=attempt,mock=args.mock):
+                    excluded.append(cfg['repo']); row['status']='instrumentation_excluded'
+                    dump(target/'capture_status.json',{'mock':False,'capture_complete':False,
+                        'activation_arms_excluded':True,'reason':'P1-02-A4 native-FP8 HF startup failure',
+                        'planned_episode_ids':plan['selected_episode_ids'][cfg['repo']],
+                        'captured_records':0,'canonical_store_finalized':False})
+                else:
+                    dump(out/'status.json',status(False)); raise SystemExit(result.returncode)
+            dump(out/'status.json',status(False))
+    dump(out/'status.json',status(True))
+    print(json.dumps({'complete':True,'behavioral_complete':True,'activation_arms_excluded':excluded,
+                     'mock':args.mock,'models':2,'episodes':256,'seconds':time.monotonic()-started}))
 
 if __name__=='__main__': main()

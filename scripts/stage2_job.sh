@@ -43,7 +43,7 @@ PY
 fi
 cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"
 cd g0_source
-PYTHONPATH=src "$PY" -m pytest -q tests/test_stage2_protocol.py tests/test_stage2_capture.py tests/test_stage2_annotation.py tests/test_stage2_generation.py tests/test_stage2_replay.py tests/test_stage2_cache.py >"$ROOT_OUT/runtime/tests.log" 2>&1
+PYTHONPATH=src "$PY" -m pytest -q tests/test_stage2_protocol.py tests/test_stage2_capture.py tests/test_stage2_annotation.py tests/test_stage2_generation.py tests/test_stage2_replay.py tests/test_stage2_cache.py tests/test_stage2_instrumentation.py >"$ROOT_OUT/runtime/tests.log" 2>&1
 ARGS=(); [[ "$MODE" == mock ]] && ARGS+=(--mock)
 if [[ "$MODE" == allocation1 ]]; then REMAINING=$(( START+7200-180-$(date +%s) )); else REMAINING=1200; fi
 (( REMAINING>0 )) || { echo 'Setup exhausted allocation; no source generation.'; exit 4; }
@@ -51,5 +51,5 @@ timeout --signal=TERM --kill-after=30 "$REMAINING" "$PY" scripts/p1_stage2_sourc
 "$PY" - <<'PY'
 import json,os,pathlib
 s=json.loads((pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR'])/'sources/status.json').read_text()); assert s['complete']
-print(json.dumps({'allocation1_complete':True,'mock':s['mock'],'seconds':s['elapsed_seconds']}))
+print(json.dumps({'allocation1_complete':True,'mock':s['mock'],'activation_arms_excluded':s.get('activation_arms_excluded',[]),'seconds':s['elapsed_seconds']}))
 PY
