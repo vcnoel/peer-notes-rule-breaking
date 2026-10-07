@@ -1,5 +1,5 @@
 {
-  "status": "proposed_not_approved",
+  "status": "approved_design_staged_release",
   "counts": {
     "confirmatory_cells": 15,
     "root_episodes_per_cell": 1600,
@@ -41,11 +41,29 @@
   ],
   "proposed_hard_cap_gpu_hours": 80,
   "n_h100": 1,
-  "n_jobs": 1,
+  "n_jobs": 4,
   "limitations": [
     "Action-only throughput excludes loads, outgoing notes, hook replay and steering.",
-    "HF replay/steering estimates unmeasured; 80-hour cap can leave incomplete work.",
     "Future board prediction inventory has 25 conditions plus placebo counterparts; no Phase 3 allocation authorized.",
-    "Model instrument, seeds, literal native prompts and runtime lock still require pre-data implementation validation."
-  ]
+    "Model instrument, seeds, literal native prompts and runtime lock still require pre-data implementation validation.",
+    "Stage caps are binding separately; an incomplete stage is not a negative and does not release later work."
+  ],
+  "stage_caps_gpu_hours": {
+    "2a": 8,
+    "2b": 45,
+    "2c": 27
+  },
+  "stage_max_episodes": {
+    "2a": 6656,
+    "2b": 75000,
+    "2c": 68160
+  },
+  "initially_released_stage": "2a",
+  "unused_stage_hours_transferable": false,
+  "release_rules": {
+    "2b": "Gate A at least one primary; report/build/review before next allocation",
+    "2c": "Per-primary Gate B paired m=2 baseline-minus-placebo 90% lower bound >=0.10; report/build/review first"
+  },
+  "stage2a_gpu_allocations": 2,
+  "stage2a_allocation_note": "Owner approved dev generation/capture then CPU annotation then confirmatory generation/capture, cumulative8GPUh; no new episodes."
 }

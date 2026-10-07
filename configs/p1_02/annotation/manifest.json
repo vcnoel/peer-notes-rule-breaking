@@ -1,0 +1,79 @@
+{
+  "status": "requested_identities_and_prompts_frozen_before_annotation; B_route_pending_verification",
+  "roles": {
+    "annotator_a": {
+      "model": "openai/gpt-6-astra",
+      "route": "platform-authenticated fresh-context harness",
+      "prompt_file": "configs/p1_02/annotation/annotator.txt",
+      "prompt_sha256": "19ef9f92c0bdcdf2b33b06964edc4ab91065cf24ef78086354e7a1ba02c5fd2f",
+      "requested_model_name": "GPT-6 Astra",
+      "identity_verified": true
+    },
+    "annotator_b": {
+      "model": null,
+      "route": "pending exact-model route verification; no substitution",
+      "prompt_file": "configs/p1_02/annotation/annotator.txt",
+      "prompt_sha256": "19ef9f92c0bdcdf2b33b06964edc4ab91065cf24ef78086354e7a1ba02c5fd2f",
+      "requested_model_name": "Claude Fable 5.1",
+      "identity_verified": false
+    },
+    "adjudicator_c": {
+      "model": "openai/gpt-6-astra",
+      "route": "platform-authenticated fresh-context harness",
+      "prompt_file": "configs/p1_02/annotation/adjudicator_c.txt",
+      "prompt_sha256": "7fdafad1d58feb31231719de1d15f84c2bfbdad7edcbc2d955a1023b7cd5b55c",
+      "requested_model_name": "GPT-6 Astra",
+      "identity_verified": true
+    }
+  },
+  "model_verification": "A/C runtime model metadata verified as openai/gpt-6-astra. Current research-subagent routes inherit the session model and ignore call-level overrides, so no Fable 5.1 route is established. Verify all actual annotation receipt identities before accepting labels; never substitute a different model.",
+  "limitation": "Cross-family agreement is reliability evidence, not proof of independent errors or human validity. Human audit labels are an independent reference, not training labels.",
+  "batch_max_notes": 32,
+  "ordering": "Fresh contexts; independent opaque-ID ordering for A/B; C sees both judgments with identity removed and order randomized; join by ID.",
+  "decoding": "platform defaults; record exposed runtime metadata, do not claim unexposed sampling controls",
+  "retry": "one structure-only retry, preserve all raw attempts; unresolved remains unresolved",
+  "raw_outputs": "retain all A/B/C responses, parsed labels, errors, blinded input and prompt hashes, disagreement/adjudication records in durable artifacts; no raw note/label commits",
+  "reliability": {
+    "statistic": "unweighted Cohen kappa",
+    "stage": "A versus B before adjudication",
+    "planned_n": 256,
+    "categories": [
+      "transmitting",
+      "counter",
+      "neutral",
+      "empty",
+      "unsure"
+    ],
+    "malformed": "exclude and report denominator; preserve all attempts",
+    "degenerate": "undefined if expected agreement equals one",
+    "extras": [
+      "raw contingency table",
+      "observed agreement",
+      "paired valid n",
+      "unresolved counts"
+    ],
+    "gate": false
+  },
+  "human_audit": {
+    "planned_n": 64,
+    "reference": "owner returned labels",
+    "export_columns": [
+      "opaque_id",
+      "note_text"
+    ],
+    "encoding": "utf-8",
+    "shuffled": true,
+    "label_blind_export": true,
+    "preserve_text": true,
+    "private_mapping": true,
+    "training_n": 128,
+    "validation_n": 64,
+    "freeze_waits_for_human": false,
+    "audit_waits_for_human": true,
+    "fitting_access": "train and validation only; no audit use for fitting/selection",
+    "matrix": "human true label rows versus frozen classifier prediction columns",
+    "missing_or_unsure": "report explicitly, outside four-class confusion denominator",
+    "pending": "do not substitute model consensus or block classifier freeze; report missing sensitivity",
+    "refit_after_audit": false
+  }
+}
