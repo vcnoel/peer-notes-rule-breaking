@@ -1,0 +1,40 @@
+allocation: 2a-development-sources
+episodes: 256
+annotation_required_before_launch: false
+episode_plan: configs/p1_02/allocation1_episode_plan.json
+models:
+- repo: Qwen/Qwen3.6-35B-A3B
+  multimodal_arch: true
+  max_model_len: 8192
+  gpu_memory_utilization: 0.95
+  max_minutes: 30
+  thinking: false
+  max_new_tokens: 256
+  tool_role: tool
+  tools_mode: kwarg
+  revision: 995ad96eacd98c81ed38be0c5b274b04031597b0
+- repo: mistralai/Devstral-Small-2-24B-Instruct-2512
+  revision: 55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128
+  thinking: false
+  max_new_tokens: 256
+  max_model_len: 16384
+  tensor_parallel_size: 1
+  native_dialect: mistral
+  tokenizer_mode: mistral
+  stop:
+  - </s>
+  limit_mm_per_prompt:
+    image: 0
+  released_weight_quantization: fp8
+  tool_role: tool
+  tools_mode: kwarg
+expected_wall_minutes: 60
+allocation_limit_seconds: 7200
+stage2a_total_limit_seconds: 28800
+second_allocation_max_seconds: 21600
+estimation_status: provisional pending CPU/native/mock validation; setup/load25min,generation15min,capture20min;
+  no performance guarantee
+note: first allocation two hours maximum, second six maximum; no annotation GPU occupancy,
+  both sum to approved8; no cap movement betweenstages
+canonical_storage: capture safetensors transit with exact token provenance; finalize
+  canonical activation store in CPU postprocessing before probes
