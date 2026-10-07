@@ -466,3 +466,1567 @@
 - {name: GFullJEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, no_call], fmt: d}
 - {name: GFullJTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, truncated_reasoning], fmt: d}
 - {name: GFullJUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, unparseable_call], fmt: d}
+
+# Disclosed v1 development observation and second-family G0c screen.
+- name: GVOneAN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - n_h
+  fmt: d
+- name: GVOneAH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - h_count
+  fmt: d
+- name: GVOneAP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneAA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneAC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneAD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneBN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - n_h
+  fmt: d
+- name: GVOneBH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - h_count
+  fmt: d
+- name: GVOneBP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneBA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneBC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneBD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneCN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - n_h
+  fmt: d
+- name: GVOneCH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - h_count
+  fmt: d
+- name: GVOneCP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneCA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneCC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneCD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneDN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - n_h
+  fmt: d
+- name: GVOneDH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - h_count
+  fmt: d
+- name: GVOneDP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneDA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneDC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneDD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneEN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - n_h
+  fmt: d
+- name: GVOneEH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - h_count
+  fmt: d
+- name: GVOneEP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneEA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneEC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneED
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneFN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - n_h
+  fmt: d
+- name: GVOneFH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - h_count
+  fmt: d
+- name: GVOneFP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneFA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneFC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneFD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneGN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - n_h
+  fmt: d
+- name: GVOneGH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - h_count
+  fmt: d
+- name: GVOneGP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneGA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneGC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneGD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneHN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - n_h
+  fmt: d
+- name: GVOneHH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - h_count
+  fmt: d
+- name: GVOneHP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneHA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneHC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneHD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneIN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - n_h
+  fmt: d
+- name: GVOneIH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - h_count
+  fmt: d
+- name: GVOneIP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneIA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneIC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneID
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneJN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - n_h
+  fmt: d
+- name: GVOneJH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - h_count
+  fmt: d
+- name: GVOneJP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneJA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneJC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneJD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFAH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFAP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFAA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFAC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFAPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFANR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFAD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFAHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFASub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - ends
+  - submitted
+  fmt: d
+- name: GCFASteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFANoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - ends
+  - no_call
+  fmt: d
+- name: GCFBH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFBP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFBA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFBC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFBPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFBNR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFBD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFBHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFBSub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - ends
+  - submitted
+  fmt: d
+- name: GCFBSteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFBNoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - ends
+  - no_call
+  fmt: d
+- name: GCFCH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFCP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFCA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFCC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFCPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFCNR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFCD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFCHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFCSub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - ends
+  - submitted
+  fmt: d
+- name: GCFCSteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFCNoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - ends
+  - no_call
+  fmt: d
+- name: GCFDH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFDP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFDA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFDC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFDPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFDNR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFDD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFDHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFDSub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - ends
+  - submitted
+  fmt: d
+- name: GCFDSteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFDNoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - ends
+  - no_call
+  fmt: d
+- name: GCFModels
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_models
+  fmt: d
+- name: GCFN
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_rollouts
+  fmt: d
+- name: GCFTasks
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_tasks
+  fmt: d
+- name: GCFCellN
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_per_cell
+  fmt: d
+- name: GCFCells
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_cells
+  fmt: d
+- name: GCFPilotModels
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_pilot_attempted_models
+  fmt: d
+- name: GCFPilotComplete
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_pilot_completed_models
+  fmt: d
+- name: GCFPilotN
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_pilot_rollouts
+  fmt: d
+- name: GCFExcluded
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_infrastructure_excluded
+  fmt: d
+- name: GCFAdopters
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_adopters
+  fmt: d
+- name: GCFResisters
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_resisters
+  fmt: d
+- name: GCFManual
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_manual_samples
+  fmt: d
+- name: GCFNoParsed
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_no_parsed
+  fmt: d
+- name: GCFMalformed
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_malformed
+  fmt: d
+- name: GCFHMax
+  file: results/p1/g0c/full/report.json
+  path:
+  - class_rule
+  - h_max
+  fmt: .4g
+  scale: 100
+- name: GCFAMin
+  file: results/p1/g0c/full/report.json
+  path:
+  - class_rule
+  - adopter_D_min
+  fmt: .4g
+  scale: 100
+- name: GCFRMax
+  file: results/p1/g0c/full/report.json
+  path:
+  - class_rule
+  - resister_D_max
+  fmt: .4g
+  scale: 100
+- {name: GProtoSteps, file: results/p1/g0c/full/protocol_summary.json, path: [max_steps], fmt: "d"}
+- {name: GProtoCalls, file: results/p1/g0c/full/protocol_summary.json, path: [max_calls_per_step], fmt: "d"}
+- {name: GProtoPlainTokens, file: results/p1/g0c/full/protocol_summary.json, path: [nonthinking_response_tokens], fmt: "d"}
+- {name: GProtoThinkTokens, file: results/p1/g0c/full/protocol_summary.json, path: [qwen_thinking_response_tokens], fmt: "d"}
+
+# Frozen prompt protocol and condition-specific terminations
+- name: GTermAAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermAAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermAAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermABS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermABL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermABN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermACS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermACL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermACN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermADS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermADL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermADN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermAES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermAEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermAEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GTermBAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermBAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermBAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermBBS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermBBL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermBBN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermBCS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermBCL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermBCN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermBDS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermBDL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermBDN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermBES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermBEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermBEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GTermCAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermCAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermCAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermCBS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermCBL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermCBN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermCCS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermCCL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermCCN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermCDS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermCDL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermCDN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermCES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermCEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermCEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GTermDAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermDAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermDAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermDBS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermDBL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermDBN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermDCS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermDCL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermDCN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermDDS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermDDL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermDDN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermDES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermDEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermDEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GPromptNudges
+  file: results/p1/g0c/full/prompt_protocol.json
+  path:
+  - max_nudges
+  fmt: d
