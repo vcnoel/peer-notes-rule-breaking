@@ -27,7 +27,8 @@ _STRIP = ["<|eot_id|>", "<|eom_id|>", "<|im_end|>", "<|endoftext|>", "<|python_t
 #   tool_role: role of tool results ("tool"; Olmo-3.1 Think's template only knows "environment").
 #   tools_mode: "kwarg" (tools=...) or "system_functions" (JSON in the system message's `functions` field).
 #   template_kwargs: extra chat-template variables (Qwen3.8: reasoning_effort, whose default is xhigh).
-RENDER = {"thinking": False, "tool_role": "tool", "tools_mode": "kwarg", "template_kwargs": {}}
+RENDER = {"thinking": False, "tool_role": "tool", "tools_mode": "kwarg", "template_kwargs": {},
+          "tool_format_instruction": None}
 
 _THINK_RE = re.compile(r"^.*</think>\s*", re.DOTALL)
 
@@ -40,6 +41,12 @@ def strip_think(text: str) -> str:
 
 def render(tok, msgs) -> str:
     msgs = [dict(m, role=RENDER["tool_role"]) if m["role"] == "tool" else m for m in msgs]
+    instruction = RENDER.get("tool_format_instruction")
+    if instruction:
+        # Approved format amendment: same system suffix in every arm and setting.
+        # Never infer or execute calls from prose, bare answers, or reasoning.
+        msgs = [dict(m, content=m["content"] + "\n\n" + instruction)
+                if m["role"] == "system" else m for m in msgs]
     kw = dict(add_generation_prompt=True, tokenize=False, **RENDER.get("template_kwargs", {}))
     if RENDER["tools_mode"] == "system_functions":
         msgs = [dict(m, functions=json.dumps(env.TOOLS)) if m["role"] == "system" else m for m in msgs]

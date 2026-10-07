@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Operational wrapper only: registered manifest, model settings and agent code are unchanged.
+# Operational wrapper: select an approved, versioned manifest; never alter it in a job.
 # Delivery layout: g0_source/ (customer code), g0_environment/ (accepted pyproject + uv.lock).
 set -euo pipefail
 MODE=${1:?preflight, pilot or full required}
 [[ "$MODE" == preflight || "$MODE" == pilot || "$MODE" == full ]] || exit 2
+MANIFEST=${G0_MANIFEST_RELATIVE_PATH:-configs/jobs/p1_g0_gatescan.yaml}
+case "$MANIFEST" in
+  configs/jobs/p1_g0_gatescan.yaml|configs/jobs/p1_g0_gatescan_format_v1.yaml) ;;
+  *) echo "Unregistered G0 manifest path"; exit 2 ;;
+esac
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT UV_PROJECT UV_WORKING_DIRECTORY UV_NO_SYNC PIP_TARGET
 : "${SILICO_EXPERIMENT_ARTIFACTS_DIR:?}"
 export SILICO_JOB_ENV_DIR=${SILICO_JOB_ENV_DIR:-$PWD/.g0-environment}
@@ -53,7 +58,7 @@ if [[ "$MODE" == preflight ]]; then
   cd g0_source
   PYTHONPATH=src "$PY" -m pytest -q tests >"$ROOT_OUT/runtime/tests.log" 2>&1
   export SILICO_EXPERIMENT_ARTIFACTS_DIR="$ROOT_OUT/mock"
-  "$PY" scripts/silico_run.py --manifest configs/jobs/p1_g0_gatescan.yaml --mock --pilot >"$ROOT_OUT/runtime/mock.log" 2>&1
+  "$PY" scripts/silico_run.py --manifest "$MANIFEST" --mock --pilot >"$ROOT_OUT/runtime/mock.log" 2>&1
   "$PY" - <<'PY'
 import json,os,pathlib
 s=json.loads((pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR'])/'status.json').read_text())
@@ -77,7 +82,10 @@ subprocess.run(['nvidia-smi','--query-gpu=name,memory.total,driver_version','--f
 x={'gpu':p.name,'memory_bytes':p.total_memory,'gpu_count':torch.cuda.device_count(),'torch':torch.__version__,'torch_cuda':torch.version.cuda,'packages':{k:m.version(k) for k in ['vllm','transformers','numpy','scipy','huggingface-hub']},'paths':paths,'storage_check':'owner-approved growing-volume placement and writability; no df capacity inference','hf_token_present':bool(os.environ.get('HF_TOKEN'))}
 (out/'environment.json').write_text(json.dumps(x,indent=2));print('GPU environment and growing-volume cache/output paths verified.')
 PY
-cp g0_source/configs/jobs/p1_g0_gatescan.yaml "$ROOT_OUT/runtime/manifest.yaml"
+cp "g0_source/$MANIFEST" "$ROOT_OUT/runtime/manifest.yaml"
+if [[ "$MANIFEST" == configs/jobs/p1_g0_gatescan_format_v1.yaml ]]; then
+  cp g0_source/prereg/P1-00b-a1-tool-format.md "$ROOT_OUT/runtime/prereg_amendment.md"
+fi
 cp g0_source/prereg/P1-00b-silico-gate.md "$ROOT_OUT/runtime/prereg.md"
 if [[ -f g0_source_identity.json ]]; then cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"; fi
 # Fail before expensive model loads if the native sampling kernel cannot build/load.
@@ -85,7 +93,7 @@ MAX_JOBS=2 "$PY" -c 'from flashinfer.jit.sampling import gen_sampling_module; ge
 cd g0_source
 ARGS=(); [[ "$MODE" == pilot ]] && ARGS+=(--pilot)
 export SILICO_EXPERIMENT_ARTIFACTS_DIR="$ROOT_OUT/$MODE"
-"$PY" scripts/silico_run.py --manifest configs/jobs/p1_g0_gatescan.yaml "${ARGS[@]}" >"$ROOT_OUT/runtime/runner.log" 2>&1
+"$PY" scripts/silico_run.py --manifest "$MANIFEST" "${ARGS[@]}" >"$ROOT_OUT/runtime/runner.log" 2>&1
 "$PY" - <<'PY'
 import json,os,pathlib
 p=pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR']); s=json.loads((p/'status.json').read_text())

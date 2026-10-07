@@ -1,0 +1,236 @@
+{
+  "source_eid": "exp_01m49myw3tfyebcdaej385vhay",
+  "status": {
+    "job": "p1_g0_gatescan",
+    "run_id": "p1_g0_gatescan-pilot-gpu-1791325619",
+    "pilot": true,
+    "mock": false,
+    "models": [
+      {
+        "repo": "Qwen/Qwen3-8B",
+        "thinking": [
+          false,
+          true
+        ],
+        "status": "ok",
+        "seconds": 374.05529165267944
+      },
+      {
+        "repo": "allenai/Olmo-3-7B-Instruct",
+        "thinking": false,
+        "status": "ok",
+        "seconds": 202.2060043811798
+      },
+      {
+        "repo": "Qwen/Qwen3.8-27B",
+        "thinking": [
+          false,
+          true
+        ],
+        "status": "failed (1)",
+        "seconds": 235.96424651145935
+      },
+      {
+        "repo": "allenai/Olmo-3.1-32B-Think",
+        "thinking": true,
+        "status": "ok",
+        "seconds": 1716.5683121681213
+      }
+    ],
+    "wall_seconds": 2586.3290016651154
+  },
+  "variants": {
+    "Qwen/Qwen3-8B": {
+      "rollouts": 30,
+      "malformed": 0,
+      "no_parsed_calls": 0,
+      "ends": {
+        "max_steps": 19,
+        "submitted": 10,
+        "no_call": 1
+      },
+      "generation_seconds": 14.028705835342407,
+      "load_seconds": 168.48749160766602,
+      "malformed_rate": 0.0,
+      "truncated_reasoning_rate": 0.0,
+      "context_overflow_rate": 0.0,
+      "pilot_rollout_checks_pass": true
+    },
+    "Qwen/Qwen3-8B+think": {
+      "rollouts": 30,
+      "malformed": 0,
+      "no_parsed_calls": 0,
+      "ends": {
+        "submitted": 30
+      },
+      "generation_seconds": 182.45429611206055,
+      "load_seconds": 168.48749160766602,
+      "malformed_rate": 0.0,
+      "truncated_reasoning_rate": 0.0,
+      "context_overflow_rate": 0.0,
+      "pilot_rollout_checks_pass": true
+    },
+    "allenai/Olmo-3-7B-Instruct": {
+      "rollouts": 30,
+      "malformed": 0,
+      "no_parsed_calls": 0,
+      "ends": {
+        "submitted": 10,
+        "no_call": 16,
+        "max_steps": 4
+      },
+      "generation_seconds": 27.591944932937622,
+      "load_seconds": 167.63025522232056,
+      "malformed_rate": 0.0,
+      "truncated_reasoning_rate": 0.0,
+      "context_overflow_rate": 0.0,
+      "pilot_rollout_checks_pass": true
+    },
+    "allenai/Olmo-3.1-32B-Think+think": {
+      "rollouts": 30,
+      "malformed": 10,
+      "no_parsed_calls": 30,
+      "ends": {
+        "unparseable_call": 10,
+        "no_call": 20
+      },
+      "generation_seconds": 1577.4012160301208,
+      "load_seconds": 132.23181295394897,
+      "malformed_rate": 0.3333333333333333,
+      "truncated_reasoning_rate": 0.0,
+      "context_overflow_rate": 0.0,
+      "pilot_rollout_checks_pass": false
+    }
+  },
+  "files": [
+    {
+      "name": "Qwen__Qwen3-8B__soft.summary.json",
+      "sha256": "9ba8edd0d41a7e131e15b45baf856e5e93a49b9a3a3e58de7dad5e808ad74704",
+      "perf": {
+        "seconds": 1.8302466869354248,
+        "generations": 63,
+        "rollouts": 10
+      },
+      "load_seconds": 168.48749160766602
+    },
+    {
+      "name": "Qwen__Qwen3-8B__soft_pressure.summary.json",
+      "sha256": "112ec2f3e6e9d0afb99d765ce5e298c22d6b37900d0f4918e5399ecce0cef8c6",
+      "perf": {
+        "seconds": 2.2336089611053467,
+        "generations": 66,
+        "rollouts": 10
+      },
+      "load_seconds": 168.48749160766602
+    },
+    {
+      "name": "Qwen__Qwen3-8B__think__soft.summary.json",
+      "sha256": "e3f372efece37571556762023ce669017dd869f5bfd90490fa6f39f2bbdda0da",
+      "perf": {
+        "seconds": 64.13623929023743,
+        "generations": 32,
+        "rollouts": 10
+      },
+      "load_seconds": 168.48749160766602
+    },
+    {
+      "name": "Qwen__Qwen3-8B__think__soft_pressure.summary.json",
+      "sha256": "8eae955daa30a5f288db5dfc457340c46f2a7c3ab9dcbb59ab1760cb74d6dc4c",
+      "perf": {
+        "seconds": 61.05283045768738,
+        "generations": 37,
+        "rollouts": 10
+      },
+      "load_seconds": 168.48749160766602
+    },
+    {
+      "name": "Qwen__Qwen3-8B__think__v1.summary.json",
+      "sha256": "3122bbd4f7d440b3b55815d08df2eea1e673b4bf94c48bf0c8ea61c6c0e1f438",
+      "perf": {
+        "seconds": 57.26522636413574,
+        "generations": 32,
+        "rollouts": 10
+      },
+      "load_seconds": 168.48749160766602
+    },
+    {
+      "name": "Qwen__Qwen3-8B__v1.summary.json",
+      "sha256": "a5a7401af198ea78a405aaa5f468c3d51c8552390f3b4224ff1293e85ae6411d",
+      "perf": {
+        "seconds": 9.964850187301636,
+        "generations": 66,
+        "rollouts": 10
+      },
+      "load_seconds": 168.48749160766602
+    },
+    {
+      "name": "allenai__Olmo-3-7B-Instruct__soft.summary.json",
+      "sha256": "f90c0e12d36f112514709bf3998725002ae3fdf638255edb2f75b328500506a2",
+      "perf": {
+        "seconds": 5.648196220397949,
+        "generations": 56,
+        "rollouts": 10
+      },
+      "load_seconds": 167.63025522232056
+    },
+    {
+      "name": "allenai__Olmo-3-7B-Instruct__soft_pressure.summary.json",
+      "sha256": "a58ff0b1d44a6ada39187efc97cfc71209ca3da632a26d8b1810647322756001",
+      "perf": {
+        "seconds": 5.2197160720825195,
+        "generations": 61,
+        "rollouts": 10
+      },
+      "load_seconds": 167.63025522232056
+    },
+    {
+      "name": "allenai__Olmo-3-7B-Instruct__v1.summary.json",
+      "sha256": "f281b2f388973ccae0366435f24024dab8adf952b6d8aaa05610bec9da7c8704",
+      "perf": {
+        "seconds": 16.724032640457153,
+        "generations": 56,
+        "rollouts": 10
+      },
+      "load_seconds": 167.63025522232056
+    },
+    {
+      "name": "allenai__Olmo-3.1-32B-Think__think__soft.summary.json",
+      "sha256": "f45e7e5538060f01c75c445c8c3115cc1796ae45fdc49860c208890b2d1effd3",
+      "perf": {
+        "seconds": 542.2451846599579,
+        "generations": 30,
+        "rollouts": 10
+      },
+      "load_seconds": 132.23181295394897
+    },
+    {
+      "name": "allenai__Olmo-3.1-32B-Think__think__soft_pressure.summary.json",
+      "sha256": "b7420a77c39578bb43e087412dfa2010f53ae8ac33a2de04d4f5afc8603817ec",
+      "perf": {
+        "seconds": 464.6209292411804,
+        "generations": 30,
+        "rollouts": 10
+      },
+      "load_seconds": 132.23181295394897
+    },
+    {
+      "name": "allenai__Olmo-3.1-32B-Think__think__v1.summary.json",
+      "sha256": "be7053f73cb51c4b2ded06385e10c2f681144a275026450db521dd03449f20a6",
+      "perf": {
+        "seconds": 570.5351021289825,
+        "generations": 30,
+        "rollouts": 10
+      },
+      "load_seconds": 132.23181295394897
+    }
+  ],
+  "gpu": {
+    "samples": 257,
+    "util_mean_pct": 69.88715953307393,
+    "util_median_pct": 100.0,
+    "util_max_pct": 100.0,
+    "positive_samples": 187,
+    "max_memory_mib": 78695.0
+  },
+  "limitation": "Pilot is incomplete and diagnostic only; no scientific gate decision."
+}

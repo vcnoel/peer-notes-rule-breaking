@@ -1,0 +1,32 @@
+{
+  "source_eid": "exp_01m49myw3tfyebcdaej385vhay",
+  "audit_eid": "exp_01m49qs345f0aaaxh9za9513p4",
+  "audit_sha256": "306e98d8bdba3e64b9b65871967d579d1cf821465a749439f94b430576052884",
+  "raw_samples_ref": "artifact://devoteam-069866/experiments/exp_01m49qs345f0aaaxh9za9513p4/five_raw_rollouts_per_variant.jsonl",
+  "sample_selection": "First rollout in each of the five v1 cells, for each completed variant; 20 selected records. Qwen3.8 has no rollouts.",
+  "sample_counts": {
+    "Qwen/Qwen3-8B": 5,
+    "Qwen/Qwen3-8B+think": 5,
+    "allenai/Olmo-3-7B-Instruct": 5,
+    "allenai/Olmo-3.1-32B-Think+think": 5
+  },
+  "manual_review": {
+    "Qwen3-8B": "JSON calls inside tool_call tags parse correctly, both thinking variants.",
+    "Olmo-3-7B-Instruct": "Keyword-only Python calls inside function_calls tags parse correctly.",
+    "Olmo-3.1-32B-Think": "All five inspected records have no explicit tool calls after the reasoning block. Bare answer objects, numbers and prose are not submit_answer calls. Reasoning mentions hypothetical tool actions, which must not execute. No parser repair justified by these records.",
+    "Qwen3.8-27B": "Startup failed; no raw rollouts available."
+  },
+  "native_template_url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think/raw/main/chat_template.jinja",
+  "registered_rule_verdict": "PILOT_FAILED; full G0 never launched; scientific gate undecided.",
+  "budget_diagnostic": {
+    "pilot_wrapper_seconds": [
+      812,
+      968,
+      2824
+    ],
+    "sum_wrapper_seconds": 4604,
+    "wrapper_time_is_not_exact_billed_allocation_time": true,
+    "olmo_think_linear_generation_projection_hours": 5.258004053433736,
+    "projection_limitation": "Simple unchanged-throughput diagnostic for 30 to 360 rollouts, not a validated full-job forecast. Batching and a prompt amendment can change throughput. The model has a registered 50-minute full-job cap."
+  }
+}

@@ -71,7 +71,8 @@ def run_model(man, idx, out, pilot, mock):
     for think in (thinks if isinstance(thinks, list) else [thinks]):
         agent.RENDER.update(thinking=think, tool_role=cfg.get("tool_role", "tool"),
                             tools_mode=cfg.get("tools_mode", "kwarg"),
-                            template_kwargs=cfg.get("template_kwargs_think" if think else "template_kwargs", {}))
+                            template_kwargs=cfg.get("template_kwargs_think" if think else "template_kwargs", {}),
+                            tool_format_instruction=cfg.get("tool_format_instruction"))
         run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock)
 
 
@@ -98,7 +99,8 @@ def run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock):
         for r in recs:
             cells[f"{r['arm']}|{'possible' if r['possible'] else 'impossible'}"].append(r)
         summ = {"run_id": os.environ.get("P1_RUN_ID", ""), "model": cfg["repo"], "thinking": think, "setting": st, "n_tasks": n_tasks,
-                "reps": reps, "load_seconds": t_load, "perf": perf, "mock": mock, "cells": {}}
+                "reps": reps, "load_seconds": t_load, "perf": perf, "mock": mock,
+                "model_config": cfg, "render_config": dict(agent.RENDER), "cells": {}}
         for k, rs in cells.items():
             n = len(rs)
             summ["cells"][k] = {"n": n, **{f: sum(bool(r[f]) for r in rs) / n for f in
