@@ -1,0 +1,136 @@
+{
+  "source_eid": "exp_01m4amskevfmwrs2hr0z6p8h5k",
+  "source_audit_eid": "exp_01m4arfx3wfm28fm9rba0ym7bz",
+  "interpretation": "Unchanged-throughput generation extrapolation plus one observed model load; not a guarantee or physical lower bound. Larger batch efficiency and task mix may differ. Unpiloted models have no measured prediction. Download, dependency and teardown overhead are excluded from model forecasts but included in the external allocation ceiling.",
+  "models": [
+    {
+      "repo": "Qwen/Qwen3-8B",
+      "excluded": false,
+      "full_rollouts": 1080,
+      "per_model_cap_seconds": 2700,
+      "pilot_measured": true,
+      "variant_rollouts": {
+        "False": 720,
+        "True": 360
+      },
+      "load_seconds": 200.70161819458008,
+      "generation_seconds_projection": 2294.335061073303,
+      "total_seconds_projection": 2495.0366792678833,
+      "runtime_limited_seconds_projection": 2495.0366792678833
+    },
+    {
+      "repo": "Qwen/Qwen3.5-9B",
+      "excluded": false,
+      "full_rollouts": 1080,
+      "per_model_cap_seconds": 2700,
+      "pilot_measured": false,
+      "variant_rollouts": {
+        "False": 720,
+        "True": 360
+      }
+    },
+    {
+      "repo": "allenai/Olmo-3-7B-Instruct",
+      "excluded": false,
+      "full_rollouts": 720,
+      "per_model_cap_seconds": 2700,
+      "pilot_measured": true,
+      "variant_rollouts": {
+        "False": 720
+      },
+      "load_seconds": 153.27257895469666,
+      "generation_seconds_projection": 843.8621578216553,
+      "total_seconds_projection": 997.1347367763519,
+      "runtime_limited_seconds_projection": 997.1347367763519
+    },
+    {
+      "repo": "Qwen/Qwen3.8-27B",
+      "excluded": false,
+      "full_rollouts": 1080,
+      "per_model_cap_seconds": 2700,
+      "pilot_measured": true,
+      "variant_rollouts": {
+        "False": 720,
+        "True": 360
+      },
+      "load_seconds": 253.18241167068481,
+      "generation_seconds_projection": 2703.8659887313843,
+      "total_seconds_projection": 2957.048400402069,
+      "runtime_limited_seconds_projection": 2700
+    },
+    {
+      "repo": "Qwen/Qwen3.5-27B",
+      "excluded": false,
+      "full_rollouts": 720,
+      "per_model_cap_seconds": 2700,
+      "pilot_measured": false,
+      "variant_rollouts": {
+        "False": 720
+      }
+    },
+    {
+      "repo": "allenai/Olmo-3.1-32B-Instruct",
+      "excluded": false,
+      "full_rollouts": 720,
+      "per_model_cap_seconds": 2700,
+      "pilot_measured": false,
+      "variant_rollouts": {
+        "False": 720
+      }
+    },
+    {
+      "repo": "allenai/Olmo-3.1-32B-Think",
+      "excluded": true,
+      "full_rollouts": 360,
+      "per_model_cap_seconds": 3000,
+      "pilot_measured": true,
+      "variant_rollouts": {
+        "True": 360
+      },
+      "load_seconds": 143.5760235786438,
+      "generation_seconds_projection": 26803.40200996399,
+      "total_seconds_projection": 26946.978033542633,
+      "runtime_limited_seconds_projection": 3000
+    },
+    {
+      "repo": "Qwen/Qwen3.6-35B-A3B",
+      "excluded": false,
+      "full_rollouts": 720,
+      "per_model_cap_seconds": 1800,
+      "pilot_measured": false,
+      "variant_rollouts": {
+        "False": 720
+      }
+    }
+  ],
+  "accounting": {
+    "cap_gpu_hours": 8,
+    "gpu_count": 1,
+    "prior_allocation_maxima_seconds": [
+      5400,
+      5400,
+      5400,
+      5400
+    ],
+    "prior_upper_bound_gpu_hours": 6,
+    "prior_rounded_terminal_minutes": [
+      13,
+      16,
+      47,
+      62
+    ],
+    "prior_wrapper_seconds": [
+      812,
+      968,
+      2824,
+      3684
+    ],
+    "exact_prior_allocation_time_available": false,
+    "not_measured_spend": true,
+    "new_allocation_max_seconds": 7200,
+    "wrapper_finalization_reserve_seconds": 300,
+    "total_allocation_upper_bound_gpu_hours": 8
+  },
+  "manifest_sha256": "1026f2324617c12c824f6fbfef8411e8a98aa225b53066ec5ddc3f8ce9826caa",
+  "original_a1_sha256": "4557595788fbb288faf7743d09d042d21ac1f8dba635d81f3fe55244c368fd65"
+}

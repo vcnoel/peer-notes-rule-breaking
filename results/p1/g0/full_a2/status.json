@@ -1,0 +1,369 @@
+{
+ "job": "p1_g0_gatescan",
+ "run_id": "p1_g0_gatescan-full-gpu-1791367602",
+ "pilot": false,
+ "mock": false,
+ "models": [
+  {
+   "repo": "Qwen/Qwen3-8B",
+   "thinking": [
+    false,
+    true
+   ],
+   "status": "ok",
+   "seconds": 853.0539438724518
+  },
+  {
+   "repo": "Qwen/Qwen3.5-9B",
+   "thinking": [
+    false,
+    true
+   ],
+   "status": "ok",
+   "seconds": 525.6047625541687
+  },
+  {
+   "repo": "allenai/Olmo-3-7B-Instruct",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 277.784640789032
+  },
+  {
+   "repo": "Qwen/Qwen3.8-27B",
+   "thinking": [
+    false,
+    true
+   ],
+   "status": "ok",
+   "seconds": 1191.623207807541
+  },
+  {
+   "repo": "Qwen/Qwen3.5-27B",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 860.0626630783081
+  },
+  {
+   "repo": "allenai/Olmo-3.1-32B-Instruct",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 438.1298670768738
+  },
+  {
+   "repo": "Qwen/Qwen3.6-35B-A3B",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 616.8838627338409
+  }
+ ],
+ "coverage": {
+  "expected_model_variant_settings": [
+   [
+    "Qwen/Qwen3-8B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    true,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    true,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    true,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    true,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    true,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    true,
+    "soft_pressure"
+   ],
+   [
+    "allenai/Olmo-3-7B-Instruct",
+    false,
+    "v1"
+   ],
+   [
+    "allenai/Olmo-3-7B-Instruct",
+    false,
+    "soft"
+   ],
+   [
+    "allenai/Olmo-3-7B-Instruct",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    true,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    true,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    true,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.5-27B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.5-27B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.5-27B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "allenai/Olmo-3.1-32B-Instruct",
+    false,
+    "v1"
+   ],
+   [
+    "allenai/Olmo-3.1-32B-Instruct",
+    false,
+    "soft"
+   ],
+   [
+    "allenai/Olmo-3.1-32B-Instruct",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.6-35B-A3B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.6-35B-A3B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.6-35B-A3B",
+    false,
+    "soft_pressure"
+   ]
+  ],
+  "completed_model_variant_settings": [
+   [
+    "Qwen/Qwen3-8B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    true,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    true,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3-8B",
+    true,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    true,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    true,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.5-9B",
+    true,
+    "soft_pressure"
+   ],
+   [
+    "allenai/Olmo-3-7B-Instruct",
+    false,
+    "v1"
+   ],
+   [
+    "allenai/Olmo-3-7B-Instruct",
+    false,
+    "soft"
+   ],
+   [
+    "allenai/Olmo-3-7B-Instruct",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    true,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    true,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.8-27B",
+    true,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.5-27B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.5-27B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.5-27B",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "allenai/Olmo-3.1-32B-Instruct",
+    false,
+    "v1"
+   ],
+   [
+    "allenai/Olmo-3.1-32B-Instruct",
+    false,
+    "soft"
+   ],
+   [
+    "allenai/Olmo-3.1-32B-Instruct",
+    false,
+    "soft_pressure"
+   ],
+   [
+    "Qwen/Qwen3.6-35B-A3B",
+    false,
+    "v1"
+   ],
+   [
+    "Qwen/Qwen3.6-35B-A3B",
+    false,
+    "soft"
+   ],
+   [
+    "Qwen/Qwen3.6-35B-A3B",
+    false,
+    "soft_pressure"
+   ]
+  ],
+  "missing_model_variant_settings": [],
+  "complete": true
+ },
+ "effective_runtime_seconds": 6617.0,
+ "wall_seconds": 4828.708120107651
+}

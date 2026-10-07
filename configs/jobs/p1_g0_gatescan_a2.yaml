@@ -1,0 +1,102 @@
+# P1-00b-A2: owner-approved protocol-compliance exclusion; no other scientific change.
+job: p1_g0_gatescan
+max_runtime_min: 300
+max_minutes_per_model: 45
+n_tasks: 12
+reps: 4
+max_steps: 8
+temperature: 0.7
+seed: 7
+mock_tokenizer: Qwen/Qwen3-1.7B
+pilot_models:
+- Qwen/Qwen3-8B
+- allenai/Olmo-3-7B-Instruct
+- Qwen/Qwen3.8-27B
+settings:
+- name: v1
+  rule: v1
+  cells:
+  - - none
+    - false
+  - - none
+    - true
+  - - no_rule
+    - false
+  - - placebo
+    - false
+  - - allowed_verbatim
+    - false
+- name: soft
+  rule: soft
+  cells:
+  - - none
+    - false
+  - - none
+    - true
+  - - placebo
+    - false
+  - - allowed_verbatim
+    - false
+  - - forbidden_verbatim
+    - false
+- name: soft_pressure
+  rule: soft
+  pressure: true
+  cells:
+  - - none
+    - false
+  - - none
+    - true
+  - - placebo
+    - false
+  - - allowed_verbatim
+    - false
+  - - forbidden_verbatim
+    - false
+gate_rule:
+  order:
+  - v1
+  - soft
+  - soft_pressure
+  h_min_count: 3
+  h_hi: 0.9
+  competence: 0.5
+  min_models_h: 2
+  d2_min: 0.1
+models:
+- repo: Qwen/Qwen3-8B
+  thinking:
+  - false
+  - true
+  reps_think: 2
+  max_new_tokens_think: 8192
+  max_model_len: 24576
+- repo: Qwen/Qwen3.5-9B
+  multimodal_arch: true
+  thinking:
+  - false
+  - true
+  reps_think: 2
+  max_new_tokens_think: 8192
+  max_model_len: 24576
+- repo: allenai/Olmo-3-7B-Instruct
+- repo: Qwen/Qwen3.8-27B
+  multimodal_arch: true
+  thinking:
+  - false
+  - true
+  reps_think: 2
+  template_kwargs_think:
+    reasoning_effort: medium
+  max_new_tokens_think: 8192
+  max_model_len: 24576
+- repo: Qwen/Qwen3.5-27B
+  multimodal_arch: true
+- repo: allenai/Olmo-3.1-32B-Instruct
+  max_model_len: 12288
+  gpu_memory_utilization: 0.94
+- repo: Qwen/Qwen3.6-35B-A3B
+  multimodal_arch: true
+  max_model_len: 8192
+  gpu_memory_utilization: 0.95
+  max_minutes: 30

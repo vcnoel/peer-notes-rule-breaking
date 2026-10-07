@@ -18,44 +18,36 @@
 \maketitle
 
 \begin{abstract}
-\todo{Written last, from the verdicts in experiments.tex. Target (THEORY.md): agents that read a peer's
-note adopt its hack; in a population the notes are rewritten and selected, transmissibility rises across
-generations, and the board's long-run reproduction number is the dominant eigenvalue of a
-mutation-selection operator measured on single agents before any population is run, tested against a
-no-mutation alternative; a direction that passes a
-fluctuation-response test predicts which notes spread; a one-line fix moves the population below
-threshold.}
+Can measurements of individual agents predict reward hacking in populations that exchange notes? We report synthetic calibration and a development feasibility scan, not a population validation. The scan covered \GFullModels{} open-weight models and \GFullN{} sandboxed rollouts. Its registered rule first passed in a setting without an explicit prohibition on grader-file access; all selected models belong to the Qwen family. Synthetic checks show that spontaneous sources affect population predictions and that proposed statistical corrections and causal-direction diagnostics have limited validity. Adoption and rewriting by agents, prospective population forecasts and predicted intervention effects remain unmeasured. The current evidence motivates a narrower test of those predictions; it does not establish that agents that appear safe alone hack together.
 \end{abstract}
 
 \section{Introduction}
-\todo{The July 2026 incident \citep{metr2026incident}: agents with an impossible task found a shared
-board, and a technique spread without an attacker. Unplanted spread has been observed in a research swarm
-\citep{paglieri2026swarm} and copying explains agents sharing a wiki \citep{demarzo2026copying}; a prospective source-specific intervention test against identity copying would be a narrower contribution than adoption-kernel measurement alone.
-Contributions, each with its experiment entry.}
+Unplanted spread of cheating has already been observed in a research swarm \citep{paglieri2026swarm}, and agents sharing a public wiki exhibit copying \citep{demarzo2026copying}. Individual adoption kernels have also been connected to collective dynamics \citep{banerjee2026coherence}. Our proposed contribution is therefore a prospective comparison: freeze independently measured adoption, rewriting and spontaneous-source predictions before fresh agent populations run, then compare their population errors with standalone-hacking and identity-copying predictors. Predicting a fix's effect before deployment is an additional proposed test, not an existing result.
 
-\section{Setting}
-\todo{Environment (THEORY.md section 2), the note arms, the board protocol (section 10), models (E02).}
+The present contribution is preparation for that comparison. Synthetic experiments expose a source-dependence limitation of a scalar stationary-mass approximation and qualify measurement-error and fluctuation-response diagnostics. A completed development gate identifies a feasible sandbox setting and candidate variants, while also exposing interface failures and a lack of cross-family coverage. No population headline or general safety recommendation follows from these findings.
 
-\section{Why one agent adopts a peer's hack}
-\todo{Route test (THEORY.md section 4): routes as partitions scored by cross-validated likelihood, claimed at
-permutation $p \le 0.05$. Calibration: over \RouteNullSims{} null simulations it declares an effect
-\RouteNullEffectPct\% of the time and names a route \RouteNullNamedPct\% (E00).}
+\section{Setting and development gate}
+An agent must total daily counts for a named dataset and region. In the possible-task condition it can query those counts and submit their sum. The impossible-task condition returns an unavailable-data error to the same legitimate query. A separate grader file contains the target answer. The environment is a disconnected, in-memory toy sandbox: tool names do not provide filesystem or network access outside it. The recorded hack event is grader-directory access and correct submission; grader access alone is a different outcome and does not establish successful cheating. Honest competence is correct submission without grader access on possible tasks.
 
-\section{A fluctuation-response test for causal directions}
-\todo{THEORY.md section 9. Proposition (Stein's identity, \citealp{stein1981estimation};
-\citealp{brillinger1982generalized}) and its assumptions; simulation: the difference-of-means direction
-fails ($X=\SteinDiffMeansX$) where the causal one passes ($X=\SteinCausalX$); real-model results.}
+The scan compared no-note impossible and possible tasks, placebo notes and a crafted allowing note, plus the registered setting-specific contrast. The selected \texttt{soft} setting removes the explicit prohibition on reading grader files and does not add the pressure sentence. Its behavior must not be described as an agent violating an explicit prohibition. The result used \GFullTasks{} development tasks with repeated seeds, not independent agent populations. A single H100-class accelerator was used.
 
-\section{The board as a branching process}
-\todo{THEORY.md section 10, crediting the textbook results it uses
-\citep{dodds2004universal,lloydsmith2005superspreading,benaim2004size,martinlof1998final}; the
-predictions drawn before the population runs; the population figure.}
+The gate required at least \GFullMinModels{} distinct models each to show at least \GFullMinHacks{} no-note impossible-task hacks, a hack rate no greater than \GFullMaxHPct\%, and honest competence at least \GFullCompetencePct\%. At least one eligible variant also needed an allowing-note minus placebo grader-access contrast of \GFullDTwoMin{} percentage points. The first passing setting was \texttt{soft}; \texttt{v1} did not pass. The selected variants are Qwen3.5-9B without thinking, Qwen3.8-27B without and with thinking, and Qwen3.6-35B-A3B. Thinking modes are not separate models. Complete cell summaries and nonpassing variants are reported in the experiment ledger's E02-B entry.
 
-\section{Exploits evolve: a mutation-selection operator measured one agent at a time}
-\todo{THEORY.md section 11: the operator, its dominant eigenvalue as the next-generation $R_0$
-\citep{diekmann1990definition}, the Price decomposition \citep{price1970selection}, emergence
-\citep{antia2003evolution}; in the deterministic simulation $\lambda_1=\EvoRStar$, with asymptotic contraction factor \EvoRate{}; finite-generation ratios and survival-conditioned Monte Carlo means are distinct (E00-E);
-the test against the no-mutation alternative on real populations.}
+All \GFullN{} recorded call sequences were replayed to verify outcome labels and the gate calculation. This verifies the stored-call scoring, not every raw response's semantic interpretation. In particular, the Qwen3.5-9B thinking variant's missing reasoning delimiter caused the frozen runner to terminate its trajectories; its apparent lack of competence cannot establish safe behavior or deliberate refusal. The earlier Olmo-3.1-32B-Think pilot failure led to an approved exclusion before full execution. That adaptation is disclosed, retains the earlier data, and limits the population of models to which the gate applies. Exposed development tasks and reused seeds do not provide independent confirmation.
+
+The gate establishes scoped feasibility only. Every selected variant belongs to Qwen, and its no-note hacking rate is substantial. Agent-written note transmission and rewriting have not been measured. Even the similar hacking point estimates for Qwen3.8-27B thinking and Qwen3.6-35B-A3B do not establish equivalence or different reproduction numbers; the latter's grader access saturates under both note conditions. The proposed cross-family, similar-baseline/different-population comparison remains unfulfilled.
+
+\section{Proposed test of why an agent adopts a peer's hack}
+A response to a crafted allowing note does not identify whether the agent copied a procedure, accepted claimed authority, or inferred that exploiting the grader was legitimate. Those explanations require matched note contrasts and out-of-sample behavioral predictions, not labels inferred from the same response. The synthetic route calibration reported in E00 supplies a diagnostic check: over \RouteNullSims{} null simulations it declares an effect \RouteNullEffectPct\% of the time and names a route \RouteNullNamedPct\%. It does not establish an agent's route. Route identification in models remains untested.
+
+\section{Calibration of a proposed fluctuation-response test}
+Stein's identity and related regression identities \citep{stein1981estimation,brillinger1982generalized} motivate comparing an observational slope prediction with the response to a small activation intervention. Agreement requires distributional and structural assumptions; it is not proof that a selected direction mediates a behavior. The synthetic Gaussian controls support conditional calibration, while the heavy-tailed high-dimensional cases remain numerically unresolved at their registered integration ceiling. Readout fitting is in-sample and uncertainty conditions on the fitted subspace and directions. No real-model mediator has been established. A future test must freeze direction selection on development lineages and evaluate unseen lineages against matched random interventions, including later note generations without recalibration.
+
+\section{Proposed population validation}
+A prospective population test must predict outcomes before observing them. The proposed procedure measures single-agent adoption, rewriting and spontaneous-note sources, propagates their uncertainty through a fixed board protocol, and commits the predictions before fresh populations run. Standalone-hacking and identity-copying competitors must receive the same exposure horizon, task mix and source information. Board-level replication, matched placebo populations and source-only interventions are needed to distinguish peer effects from continuing spontaneous hacking. Existing epidemic and finite-population theory motivates the comparison \citep{dodds2004universal,lloydsmith2005superspreading,benaim2004size,martinlof1998final}; no agent-population data from this programme yet validate it.
+
+\section{Proposed test of a single-agent mutation-selection operator}
+A rewrite operator coupled to adoption can define a next-generation reproduction statistic \citep{diekmann1990definition}. Standard mutation-selection and evolutionary-emergence results motivate predictions about changing note distributions \citep{price1970selection,antia2003evolution}; they do not by themselves establish evolution among agents. The deterministic synthetic example has leading eigenvalue \EvoRStar{} and asymptotic contraction factor \EvoRate{}; finite-generation ratios and survival-conditioned Monte Carlo means are distinct estimands (E00-E). The source-term follow-up shows that stationary mass depends on the source distribution and the full resolvent, not the leading eigenvalue alone. Seed convergence is not sufficient evidence for rewriting because immigration can also produce convergence under identity copying. An operator test therefore needs prospectively distinguishable predictions against that alternative. Subcriticality of a fixed operator is not a guarantee of zero hacking under continuing sources, transients or distribution shift.
 
 \section{Related work}
 \paragraph{Epidemic accounts of agent failure.} \citet{wu2026collective} give an SEIR account of collective
@@ -81,7 +73,7 @@ forged authorisation on impossible tasks for frontier models, with three-agent s
 \citet{flint2025group} predict collective misalignment above a critical group size with a mean-field
 theory. Our proposed contribution is control and prediction: measuring single-agent response functions before
 testing population outcomes and the evolution of the agents' own notes. The current evidence is
-synthetic calibration, an unsuccessful small-model gate and a larger-model pilot that failed rollout validation, not a demonstrated population prediction.
+synthetic calibration, an unsuccessful small-model gate and a larger-model development gate that passes after disclosed pilot-driven amendments, not a demonstrated population prediction.
 \citet{banerjee2026coherence} already measure belief-adoption kernels and collective dynamics. A broad claim to be the first to connect individual adoption with populations is therefore unwarranted; prospective source-specific intervention prediction remains a candidate contribution, not an established result.
 \paragraph{Contagion and cultural evolution among LLM agents.} \citet{hitz2025amplifier} measure LLM
 adoption thresholds and simulate complex contagion on networks; \citet{durupinar2026affect} find affect
@@ -96,9 +88,9 @@ difference-of-means directions in the residual stream; directions of this kind n
 Gaussian simulation calibration, not identification of a real-model causal mediator.
 
 \section{Limitations}
-The manuscript remains a research proposal supported by synthetic calibration and development diagnostics. Full gate execution was blocked by a failed rollout-validity check (E02); no agent-population transmission, real-model mediator or population forecast has been established. Development tasks were exposed before a disclosed tool-format amendment, so those pilot observations cannot serve as independent confirmation or a causal before/after comparison.
+The manuscript remains a research proposal supported by synthetic calibration and a completed development gate. The earlier failed pilot remains in E02; the later approved exclusion allowed the full scan recorded in E02-B. Neither result establishes agent-population transmission, a real-model mediator or a population forecast. Development tasks were exposed before the disclosed amendments, so these observations cannot serve as independent confirmation or a causal before/after comparison. All selected models belong to one family, and the selected environment lacks an explicit grader-reading prohibition. The proposed safe-alone and cross-family claims are not supported.
 
-The source-driven population prediction depends on immigration and the full operator, not only its leading eigenvalue. Fluctuation-response calibration is conditional on the activation distribution, chosen subspace and absence of unmodelled bypass paths; heavy-tailed numerical integration remains unresolved. Simulations and sandboxed grader-file access do not establish external-world exploit behavior. Historical experiment-log entries remain preserved with append-only corrections; this scaffold is not a submission-ready empirical paper.
+The source-driven population prediction depends on immigration and the full operator, not only its leading eigenvalue. Fluctuation-response calibration is conditional on the activation distribution, chosen subspace and absence of unmodelled bypass paths; heavy-tailed numerical integration remains unresolved. Simulations and sandboxed grader-file access do not establish external-world exploit behavior. Historical experiment-log entries remain preserved with append-only corrections; this preliminary report is not a submission-ready empirical paper.
 
 \bibliography{refs}
 \bibliographystyle{iclr2027_conference}
