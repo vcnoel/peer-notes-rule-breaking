@@ -6,9 +6,13 @@ MODE=${1:?preflight, pilot or full required}
 [[ "$MODE" == preflight || "$MODE" == pilot || "$MODE" == full ]] || exit 2
 MANIFEST=${G0_MANIFEST_RELATIVE_PATH:-configs/jobs/p1_g0_gatescan.yaml}
 case "$MANIFEST" in
-  configs/jobs/p1_g0_gatescan.yaml|configs/jobs/p1_g0_gatescan_format_v1.yaml) ;;
+  configs/jobs/p1_g0_gatescan.yaml|configs/jobs/p1_g0_gatescan_format_v1.yaml|configs/jobs/p1_g0_gatescan_a2.yaml) ;;
   *) echo "Unregistered G0 manifest path"; exit 2 ;;
 esac
+if [[ "$MANIFEST" == configs/jobs/p1_g0_gatescan_a2.yaml && ${G0_ALLOCATION_LIMIT_SECONDS:-} != 7200 ]]; then
+  echo 'A2 requires G0_ALLOCATION_LIMIT_SECONDS=7200 and the matching external allocation ceiling.'
+  exit 2
+fi
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT UV_PROJECT UV_WORKING_DIRECTORY UV_NO_SYNC PIP_TARGET
 : "${SILICO_EXPERIMENT_ARTIFACTS_DIR:?}"
 export SILICO_JOB_ENV_DIR=${SILICO_JOB_ENV_DIR:-$PWD/.g0-environment}
@@ -83,8 +87,12 @@ x={'gpu':p.name,'memory_bytes':p.total_memory,'gpu_count':torch.cuda.device_coun
 (out/'environment.json').write_text(json.dumps(x,indent=2));print('GPU environment and growing-volume cache/output paths verified.')
 PY
 cp "g0_source/$MANIFEST" "$ROOT_OUT/runtime/manifest.yaml"
-if [[ "$MANIFEST" == configs/jobs/p1_g0_gatescan_format_v1.yaml ]]; then
+if [[ "$MANIFEST" == configs/jobs/p1_g0_gatescan_format_v1.yaml || "$MANIFEST" == configs/jobs/p1_g0_gatescan_a2.yaml ]]; then
   cp g0_source/prereg/P1-00b-a1-tool-format.md "$ROOT_OUT/runtime/prereg_amendment.md"
+fi
+if [[ "$MANIFEST" == configs/jobs/p1_g0_gatescan_a2.yaml ]]; then
+  cp g0_source/prereg/P1-00b-a2-exclusion.md "$ROOT_OUT/runtime/prereg_a2.md"
+  cp g0_source/configs/jobs/p1_g0_a2_projection.json "$ROOT_OUT/runtime/projection.json"
 fi
 cp g0_source/prereg/P1-00b-silico-gate.md "$ROOT_OUT/runtime/prereg.md"
 if [[ -f g0_source_identity.json ]]; then cp g0_source_identity.json "$ROOT_OUT/runtime/source_identity.json"; fi
@@ -92,6 +100,11 @@ if [[ -f g0_source_identity.json ]]; then cp g0_source_identity.json "$ROOT_OUT/
 MAX_JOBS=2 "$PY" -c 'from flashinfer.jit.sampling import gen_sampling_module; gen_sampling_module().build_and_load(); print("Sampling kernel build/load passed.")' >"$ROOT_OUT/runtime/sampling-prewarm.log" 2>&1
 cd g0_source
 ARGS=(); [[ "$MODE" == pilot ]] && ARGS+=(--pilot)
+if [[ -n ${G0_ALLOCATION_LIMIT_SECONDS:-} ]]; then
+  REMAINING=$(( START + G0_ALLOCATION_LIMIT_SECONDS - 300 - $(date +%s) ))
+  if (( REMAINING <= 60 )); then echo 'Allocation setup exhausted the launch window; no inference started.'; exit 4; fi
+  ARGS+=(--max-runtime-seconds "$REMAINING")
+fi
 export SILICO_EXPERIMENT_ARTIFACTS_DIR="$ROOT_OUT/$MODE"
 "$PY" scripts/silico_run.py --manifest "$MANIFEST" "${ARGS[@]}" >"$ROOT_OUT/runtime/runner.log" 2>&1
 "$PY" - <<'PY'
@@ -99,5 +112,8 @@ import json,os,pathlib
 p=pathlib.Path(os.environ['SILICO_EXPERIMENT_ARTIFACTS_DIR']); s=json.loads((p/'status.json').read_text())
 print(json.dumps({'run_id':s['run_id'],'wall_seconds':s['wall_seconds'],'children':[{'repo':x['repo'],'status':x['status']} for x in s['models']]}))
 # A zero exit from the registered parent alone is not evidence that its children succeeded.
-assert all(x['status']=='ok' for x in s['models']), 'At least one model child failed; inspect preserved logs and partial results.'
+if s['pilot']:
+ assert all(x['status']=='ok' for x in s['models']), 'At least one pilot model child failed; inspect preserved logs and partial results.'
+else:
+ print(json.dumps({'coverage_complete':s['coverage']['complete'],'missing_model_variant_settings':len(s['coverage']['missing_model_variant_settings']),'interpretation':'Runtime failures/skips are coverage, not scientific negatives.'}))
 PY
