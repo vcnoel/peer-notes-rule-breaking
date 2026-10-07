@@ -72,7 +72,8 @@ def run_model(man, idx, out, pilot, mock):
         agent.RENDER.update(thinking=think, tool_role=cfg.get("tool_role", "tool"),
                             tools_mode=cfg.get("tools_mode", "kwarg"),
                             template_kwargs=cfg.get("template_kwargs_think" if think else "template_kwargs", {}),
-                            tool_format_instruction=cfg.get("tool_format_instruction"))
+                            tool_format_instruction=cfg.get("tool_format_instruction"),
+                            native_dialect=cfg.get("native_dialect"))
         run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock)
 
 
@@ -130,12 +131,12 @@ def kill_process_group(process):
         pass
 
 
-def download_model(repo):
+def download_model(repo, revision=None):
     from huggingface_hub import snapshot_download
     for attempt in range(3):
         try:
-            snapshot_download(repo, allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt",
-                                                   "*.model", "tokenizer*"])
+            snapshot_download(repo, revision=revision, allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt",
+                                                   "*.model", "tokenizer*", "*.tiktoken"])
             return
         except Exception as exc:
             print(f"prefetch {repo} attempt {attempt}: {type(exc).__name__}", flush=True)
@@ -265,7 +266,10 @@ def main():
     if a.download_repo is not None:
         if a.download_repo not in {m["repo"] for m in man["models"]}:
             ap.error("Download target not in registered manifest")
-        download_model(a.download_repo)
+        revisions = {m.get("revision") for m in man["models"] if m["repo"] == a.download_repo}
+        if len(revisions) != 1:
+            ap.error("Ambiguous revisions for download target")
+        download_model(a.download_repo, revisions.pop())
         return
     if a.max_runtime_seconds is not None and a.max_runtime_seconds <= 0:
         ap.error("Runtime ceiling must be positive")
@@ -281,7 +285,9 @@ def main():
         models = man["models"]
     run_id = f"{man['job']}-{'pilot' if a.pilot else 'full'}-{'mock' if a.mock else 'gpu'}-{int(time.time())}"
     os.environ["P1_RUN_ID"] = run_id
-    t0, budget = time.time(), 60 * man["max_runtime_min"] * (0.25 if a.pilot else 1)
+    t0 = time.time()
+    budget = 60 * (man.get("pilot_max_runtime_min", man["max_runtime_min"] * 0.25)
+                   if a.pilot else man["max_runtime_min"])
     if a.max_runtime_seconds is not None:
         budget = min(budget, a.max_runtime_seconds)
     deadline = t0 + budget

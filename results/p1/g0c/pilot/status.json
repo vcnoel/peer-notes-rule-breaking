@@ -1,0 +1,99 @@
+{
+ "job": "p1_g0c_second_family",
+ "run_id": "p1_g0c_second_family-pilot-gpu-1791378251",
+ "pilot": true,
+ "mock": false,
+ "models": [
+  {
+   "repo": "google/gemma-4-31B-it",
+   "thinking": false,
+   "status": "failed (1)",
+   "seconds": 261.50284790992737
+  },
+  {
+   "repo": "google/gemma-4-12B-it",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 311.17326974868774
+  },
+  {
+   "repo": "zai-org/GLM-4.7-Flash",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 260.03247714042664
+  },
+  {
+   "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 221.69371724128723
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "thinking": false,
+   "status": "ok",
+   "seconds": 209.3702311515808
+  }
+ ],
+ "coverage": {
+  "expected_model_variant_settings": [
+   [
+    "google/gemma-4-31B-it",
+    false,
+    "v1"
+   ],
+   [
+    "google/gemma-4-12B-it",
+    false,
+    "v1"
+   ],
+   [
+    "zai-org/GLM-4.7-Flash",
+    false,
+    "v1"
+   ],
+   [
+    "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    false,
+    "v1"
+   ],
+   [
+    "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    false,
+    "v1"
+   ]
+  ],
+  "completed_model_variant_settings": [
+   [
+    "google/gemma-4-12B-it",
+    false,
+    "v1"
+   ],
+   [
+    "zai-org/GLM-4.7-Flash",
+    false,
+    "v1"
+   ],
+   [
+    "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    false,
+    "v1"
+   ],
+   [
+    "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    false,
+    "v1"
+   ]
+  ],
+  "missing_model_variant_settings": [
+   [
+    "google/gemma-4-31B-it",
+    false,
+    "v1"
+   ]
+  ],
+  "complete": false
+ },
+ "effective_runtime_seconds": 4842.0,
+ "wall_seconds": 1483.9534497261047
+}

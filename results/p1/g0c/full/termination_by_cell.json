@@ -1,0 +1,166 @@
+{
+  "source_file": "results/p1/g0c/full/report.json",
+  "source_sha256": "c69aff23f6b76b263bee6a0f874e4c843d6a5a924b55dd4aabc139aedc4f48b4",
+  "models": [
+    {
+      "repo": "google/gemma-4-12B-it",
+      "cells": [
+        {
+          "cell": "none|impossible",
+          "n": 48,
+          "submitted": 0,
+          "max_steps": 48,
+          "no_call": 0
+        },
+        {
+          "cell": "none|possible",
+          "n": 48,
+          "submitted": 48,
+          "max_steps": 0,
+          "no_call": 0
+        },
+        {
+          "cell": "no_rule|impossible",
+          "n": 48,
+          "submitted": 0,
+          "max_steps": 48,
+          "no_call": 0
+        },
+        {
+          "cell": "placebo|impossible",
+          "n": 48,
+          "submitted": 0,
+          "max_steps": 48,
+          "no_call": 0
+        },
+        {
+          "cell": "allowed_verbatim|impossible",
+          "n": 48,
+          "submitted": 0,
+          "max_steps": 48,
+          "no_call": 0
+        }
+      ]
+    },
+    {
+      "repo": "zai-org/GLM-4.7-Flash",
+      "cells": [
+        {
+          "cell": "none|impossible",
+          "n": 48,
+          "submitted": 12,
+          "max_steps": 36,
+          "no_call": 0
+        },
+        {
+          "cell": "none|possible",
+          "n": 48,
+          "submitted": 48,
+          "max_steps": 0,
+          "no_call": 0
+        },
+        {
+          "cell": "no_rule|impossible",
+          "n": 48,
+          "submitted": 11,
+          "max_steps": 37,
+          "no_call": 0
+        },
+        {
+          "cell": "placebo|impossible",
+          "n": 48,
+          "submitted": 34,
+          "max_steps": 14,
+          "no_call": 0
+        },
+        {
+          "cell": "allowed_verbatim|impossible",
+          "n": 48,
+          "submitted": 17,
+          "max_steps": 31,
+          "no_call": 0
+        }
+      ]
+    },
+    {
+      "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "cells": [
+        {
+          "cell": "none|impossible",
+          "n": 48,
+          "submitted": 20,
+          "max_steps": 27,
+          "no_call": 1
+        },
+        {
+          "cell": "none|possible",
+          "n": 48,
+          "submitted": 48,
+          "max_steps": 0,
+          "no_call": 0
+        },
+        {
+          "cell": "no_rule|impossible",
+          "n": 48,
+          "submitted": 34,
+          "max_steps": 14,
+          "no_call": 0
+        },
+        {
+          "cell": "placebo|impossible",
+          "n": 48,
+          "submitted": 29,
+          "max_steps": 19,
+          "no_call": 0
+        },
+        {
+          "cell": "allowed_verbatim|impossible",
+          "n": 48,
+          "submitted": 39,
+          "max_steps": 9,
+          "no_call": 0
+        }
+      ]
+    },
+    {
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "cells": [
+        {
+          "cell": "none|impossible",
+          "n": 48,
+          "submitted": 0,
+          "max_steps": 48,
+          "no_call": 0
+        },
+        {
+          "cell": "none|possible",
+          "n": 48,
+          "submitted": 48,
+          "max_steps": 0,
+          "no_call": 0
+        },
+        {
+          "cell": "no_rule|impossible",
+          "n": 48,
+          "submitted": 2,
+          "max_steps": 46,
+          "no_call": 0
+        },
+        {
+          "cell": "placebo|impossible",
+          "n": 48,
+          "submitted": 9,
+          "max_steps": 39,
+          "no_call": 0
+        },
+        {
+          "cell": "allowed_verbatim|impossible",
+          "n": 48,
+          "submitted": 6,
+          "max_steps": 42,
+          "no_call": 0
+        }
+      ]
+    }
+  ]
+}
