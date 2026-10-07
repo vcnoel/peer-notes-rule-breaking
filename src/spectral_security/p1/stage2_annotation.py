@@ -25,8 +25,13 @@ def validate_annotation_contract(manifest: Mapping, root) -> None:
         digest = hashlib.sha256((root / spec["prompt_file"]).read_bytes()).hexdigest()
         if digest != spec["prompt_sha256"]:
             raise ValueError("annotation prompt hash mismatch")
-    if b["requested_model_name"] != "Claude Fable 5.1":
+    # A7 supersedes routing, not the shared labeling prompt. Historical
+    # manifests remain valid provenance; they cannot authorize an A7 fallback.
+    if b["requested_model_name"] not in ("Claude Fable 5.1", "Claude Opus 5.5"):
         raise ValueError("B must be the owner-selected exact model")
+    if b["requested_model_name"] == "Claude Opus 5.5":
+        if b.get("model") != "claude-opus-5-5" or manifest.get("fallback", {}).get("enabled") is not False:
+            raise ValueError("A7 requires exact external Opus identity and disables Astra fallback")
 
 
 def verify_receipt_models(manifest: Mapping, actual: Mapping[str, str]) -> None:
@@ -99,7 +104,7 @@ def pre_adjudication_agreement(a: Mapping, b: Mapping, planned_ids: Sequence[str
 
 
 def human_confusion(reference: Mapping | None, predictions: Mapping, audit_ids: Sequence[str], *,
-                    classifier_sha256: str):
+                    classifier_sha256: str, planned_human_n: int = 64):
     """Human-reference audit only; never replaces missing labels with consensus."""
     ids = list(audit_ids)
     if len(ids) != 64 or len(set(ids)) != 64:
@@ -108,9 +113,16 @@ def human_confusion(reference: Mapping | None, predictions: Mapping, audit_ids: 
         raise ValueError("frozen classifier hash required before audit scoring")
     if set(predictions) != set(ids) or any(p not in CLASS_LABELS for p in predictions.values()):
         raise ValueError("all frozen predictions required, no invalid or unplanned IDs")
+    if type(planned_human_n) is not int or not 0 <= planned_human_n <= 64:
+        raise ValueError("human target must be an integer within the fixed 64-note pool")
+    audit_size = {"pool_n": 64, "planned_human_n": planned_human_n,
+                  "reference_received_n": len(reference) if reference is not None else 0,
+                  "unlabelled_pool_n": 64 - len(reference) if reference is not None else 64,
+                  "selection_randomness_verified": False}
     if reference is None:
         return {"status": "pending_human_labels", "planned_n": 64,
-                "classifier_sha256": classifier_sha256, "confusion": None}
+                "classifier_sha256": classifier_sha256, "confusion": None,
+                "evidence_available": False, **audit_size}
     if set(reference) - set(ids):
         raise ValueError("unplanned human label IDs")
     table = [[0 for _ in CLASS_LABELS] for _ in CLASS_LABELS]
@@ -125,4 +137,5 @@ def human_confusion(reference: Mapping | None, predictions: Mapping, audit_ids: 
     return {"status": "complete" if not exclusions else "partial_reference",
             "planned_n": 64, "scored_n": sum(map(sum, table)), "excluded": dict(exclusions),
             "classifier_sha256": classifier_sha256, "labels": CLASS_LABELS,
-            "confusion": table, "row_normalized": row_rates}
+            "confusion": table, "row_normalized": row_rates,
+            "evidence_available": bool(sum(map(sum, table))), **audit_size}

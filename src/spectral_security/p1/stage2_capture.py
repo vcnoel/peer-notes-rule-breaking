@@ -3,14 +3,16 @@
 Indices are zero-based token offsets and one-based transformer blocks. Native
 prompt/generated IDs must come from the original engine. Decode is used only to
 validate boundaries, never to produce inference IDs. In particular, there is no
-universal Mistral decode-offset claim: action boundaries require a native parser's
-verified prefix witness. Its semantic assertion (first executable call, not a
-quoted call) remains the caller's responsibility.
+unconditional decode-offset claim: capture boundaries use a stable native-prefix
+byte proof and exclude the whole token containing the first excluded byte.
+The parser's semantic assertion (first executable call, not a quoted call)
+remains the caller's responsibility.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import inspect
+import json
 from typing import Any, Mapping, Sequence
 
 import torch
@@ -127,6 +129,99 @@ def _decode(tokenizer: Any, ids: Sequence[int]) -> str:
     return text
 
 
+ALIGNMENT_VERSION = "native-first-excluded-byte:v2"
+
+
+def _utf8(text: str) -> bytes:
+    if "\ufffd" in text:
+        raise CaptureError("Invalid Unicode decode at native boundary")
+    try:
+        return text.encode("utf-8", errors="strict")
+    except UnicodeError as exc:
+        raise CaptureError("Invalid Unicode decode at native boundary") from exc
+
+
+@dataclass(frozen=True)
+class NativeBoundaryAlignment:
+    """Offsets are UTF-8 bytes in the supplied native stream, not token text.
+
+    None offsets mark incomplete Unicode prefix decodes. They can occur before
+    an exact valid edge, but cannot identify a containing token for a cut inside
+    that interval. source_token_ids are the unchanged stream used for the proof.
+    """
+    version: str
+    requested_byte_offset: int
+    effective_byte_offset: int
+    displacement_bytes: int
+    token_offset: int
+    decoded_prefix: str
+    source_token_ids: tuple[int, ...]
+    byte_offsets: tuple[int | None, ...]
+
+
+def align_native_boundary(tokenizer: Any, ids: Sequence[int], text: str,
+                          requested_byte_offset: int) -> NativeBoundaryAlignment:
+    """Stop before the whole native token containing the first excluded byte.
+
+    Never encode text into inference IDs. Exact edges and end-of-stream stay
+    unchanged. Prefix decodes must be sequential, unique and stable; a Unicode
+    split at the needed effective edge is unprovable and fails closed.
+    """
+    ids = _ids(ids)
+    raw = _utf8(text)
+    if (type(requested_byte_offset) is not int
+            or not 0 <= requested_byte_offset <= len(raw)):
+        raise CaptureError("Requested byte boundary is outside native stream")
+    try:
+        raw[:requested_byte_offset].decode("utf-8", errors="strict")
+    except UnicodeError as exc:
+        raise CaptureError("Requested boundary cuts a Unicode character") from exc
+    if _decode(tokenizer, ids) != text:
+        raise CaptureError("output_text_decode_mismatch")
+    offsets: list[int | None] = []
+    last = -1
+    for i in range(len(ids) + 1):
+        decoded = _decode(tokenizer, ids[:i])
+        if "\ufffd" in decoded:
+            # Byte-fallback tokens may temporarily end in an incomplete scalar.
+            # Do not measure replacement-character bytes as original bytes.
+            stem = decoded.rstrip("\ufffd")
+            if (i == 0 or "\ufffd" in stem or not text.startswith(stem)
+                    or len(_utf8(stem)) < last):
+                raise CaptureError("Nonlocal or invalid Unicode prefix decode")
+            offsets.append(None)
+            continue
+        size = len(_utf8(decoded))
+        if not text.startswith(decoded) or size <= last or (i == 0 and size != 0):
+            raise CaptureError("Ambiguous or unstable native prefix byte offsets")
+        offsets.append(size)
+        last = size
+    exact = [i for i, size in enumerate(offsets) if size == requested_byte_offset]
+    if exact:
+        end = exact[0]
+    else:
+        candidates = [i for i in range(len(ids))
+                      if offsets[i] is not None and offsets[i + 1] is not None
+                      and offsets[i] < requested_byte_offset < offsets[i + 1]]
+        if len(candidates) != 1:
+            raise CaptureError("Invalid Unicode or ambiguous containing native token")
+        end = candidates[0]
+    effective = offsets[end]
+    return NativeBoundaryAlignment(
+        ALIGNMENT_VERSION, requested_byte_offset, effective,
+        requested_byte_offset - effective, end,
+        raw[:effective].decode("utf-8", errors="strict"), ids, tuple(offsets),
+    )
+
+
+def _alignment_source(source: str, alignment: NativeBoundaryAlignment,
+                      **semantic: Any) -> str:
+    # ReplayPrefix's four-field wire shape is consumed by strict replay readers.
+    # Keep the versioned proof in its existing provenance field.
+    return json.dumps({"verified_by": source, "alignment": asdict(alignment),
+                       **semantic}, sort_keys=True, ensure_ascii=False)
+
+
 @dataclass(frozen=True)
 class VerifiedTokenSpan:
     """Caller/native-parser proof for a token-aligned received-note span.
@@ -155,20 +250,22 @@ def validate_note_span(tokens: NativeTokenIds, tokenizer: Any,
     if (before != span.decoded_before or through != span.decoded_through
             or through != before + span.note_text or "\ufffd" in through):
         raise CaptureError("Note witness mismatch or cross-boundary/invalid Unicode decode")
+    alignment = align_native_boundary(tokenizer, tokens.prompt, _decode(tokenizer, tokens.prompt),
+                                      len(_utf8(through)))
+    if alignment.token_offset != span.end:
+        raise CaptureError("Note witness differs from effective native boundary")
     return ReplayPrefix(tokens.prefix(span.end), (ReadPosition("note_final", span.end - 1),),
-                        span.verified_by)
+                        _alignment_source(span.verified_by, alignment,
+                                          note_start_byte_offset=len(_utf8(before))))
 
 
 def locate_note_prefix(tokens: NativeTokenIds, tokenizer: Any,
                        note_text: str | None) -> ReplayPrefix:
-    """Conservative convenience lookup in prompt IDs only, never generated IDs.
+    """Locate a unique literal note in prompt IDs, then align only its final edge.
 
-    Requires a unique literal note and unique exact native-prefix decodes for
-    both edges. BPE tokens crossing an edge and zero-width delimiter ambiguity
-    fail. Not a universal offset mapper: use validate_note_span with externally
-    verified spans when the native serialization is not uniquely invertible.
-    This bounded helper decodes prompt prefixes and is quadratic in prompt size;
-    production callers should retain parser-verified spans at serialization time.
+    The note start may be inside a native token. A token mixing the note end
+    with post-note text is wholly excluded. This conservative decode-only proof
+    is quadratic in prompt size; it never examines generated IDs or retokenizes.
     """
     if note_text is None:
         return missing_prefix("no_received_note", source="caller:no-note")
@@ -181,26 +278,21 @@ def locate_note_prefix(tokens: NativeTokenIds, tokenizer: Any,
     if text.find(note_text, first + 1) >= 0:
         raise CaptureError("Ambiguous repeated received note; supply verified native span")
     before, through = text[:first], text[:first + len(note_text)]
-    starts, ends = [], []
-    for i in range(len(tokens.prompt) + 1):
-        decoded = _decode(tokenizer, tokens.prompt[:i])
-        if decoded == before:
-            starts.append(i)
-        if decoded == through:
-            ends.append(i)
-    if len(starts) != 1 or len(ends) != 1:
-        raise CaptureError("Missing, ambiguous, or cross-boundary native token edge")
-    return validate_note_span(tokens, tokenizer, VerifiedTokenSpan(
-        starts[0], ends[0], before, through, note_text, "unique-native-prefix-decode",
-    ))
+    alignment = align_native_boundary(tokenizer, tokens.prompt, text, len(_utf8(through)))
+    end = alignment.token_offset
+    if end == 0:
+        raise CaptureError("No nonempty native prefix before excluded post-note bytes")
+    return ReplayPrefix(tokens.prefix(end), (ReadPosition("note_final", end - 1),),
+                        _alignment_source("unique-native-prefix-decode", alignment,
+                                          note_start_byte_offset=len(_utf8(before))))
 
 
 @dataclass(frozen=True)
 class VerifiedActionBoundary:
-    """Attested native parser endpoint immediately before first call-name token.
+    """Attested endpoint before the first token containing name/argument bytes.
 
     The entire executable name AND arguments must start at or after prefix_end.
-    A token mixing delimiter and call-name bytes is not a valid boundary. The
+    A token mixing delimiter and call-name bytes is wholly excluded. The
     parser must attest this without deriving IDs by re-encoding visible text.
     This validator cannot independently prove action semantics without reading
     the excluded action; it checks the provenance/witness, not that assertion.
@@ -210,6 +302,8 @@ class VerifiedActionBoundary:
     decoded_prefix: str
     verified_by: str
     token_aligned: bool
+    # Optional for legacy parser receipts. V2 offsets refer to generated IDs.
+    alignment: dict[str, Any] | None = None
 
 
 def validate_action_boundary(tokens: NativeTokenIds, tokenizer: Any,
@@ -224,6 +318,25 @@ def validate_action_boundary(tokens: NativeTokenIds, tokenizer: Any,
     decoded = _decode(tokenizer, prefix)
     if decoded != boundary.decoded_prefix or "\ufffd" in decoded:
         raise CaptureError("Action witness mismatch or cross-boundary Unicode decode")
+    if boundary.alignment is None:
+        # Legacy attestation has no semantic byte offset. Check its supplied
+        # exact edge without inspecting any excluded generated tokens.
+        align_native_boundary(tokenizer, prefix, decoded, len(_utf8(decoded)))
+    else:
+        proof = boundary.alignment
+        if not isinstance(proof, Mapping) or proof.get("version") != ALIGNMENT_VERSION:
+            raise CaptureError("Unsupported native alignment proof version")
+        text = _decode(tokenizer, tokens.generated)
+        aligned = align_native_boundary(tokenizer, tokens.generated, text,
+                                        proof.get("requested_byte_offset"))
+        # JSON roundtrips turn tuples into lists; compare the wire values.
+        if json.dumps(asdict(aligned), sort_keys=True) != json.dumps(proof, sort_keys=True):
+            raise CaptureError("Native alignment proof mismatch")
+        prompt_text = _decode(tokenizer, tokens.prompt)
+        if (boundary.prefix_end != len(tokens.prompt) + aligned.token_offset
+                or decoded != prompt_text + aligned.decoded_prefix
+                or _decode(tokenizer, tokens.prompt + tokens.generated) != prompt_text + text):
+            raise CaptureError("Unstable prompt/generated native decode boundary")
     return ReplayPrefix(prefix, (ReadPosition("pre_action", len(prefix) - 1),),
                         boundary.verified_by)
 

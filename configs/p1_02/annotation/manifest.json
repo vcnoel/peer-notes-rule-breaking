@@ -1,5 +1,5 @@
 {
-  "status": "prompts_and_preferred_and_fallback_rules_frozen_before_annotation; inputs_pending",
+  "status": "A7 external Opus B route frozen before B labels; original blinded inputs unchanged",
   "roles": {
     "annotator_a": {
       "model": "openai/gpt-6-astra",
@@ -10,12 +10,13 @@
       "identity_verified": true
     },
     "annotator_b": {
-      "model": null,
-      "route": "owner switches thread to Claude Fable 5.1; verify session identity, fresh contexts, unchanged committed inputs; registered deadline fallback only",
+      "model": "claude-opus-5-5",
+      "route": "owner's Claude Code; one fresh-context sub-agent per frozen B batch",
       "prompt_file": "configs/p1_02/annotation/annotator.txt",
       "prompt_sha256": "19ef9f92c0bdcdf2b33b06964edc4ab91065cf24ef78086354e7a1ba02c5fd2f",
-      "requested_model_name": "Claude Fable 5.1",
-      "identity_verified": false
+      "requested_model_name": "Claude Opus 5.5",
+      "identity_verified": false,
+      "identity_evidence": "pending owner-supplied per-batch model ID and timezone-aware timestamp; not independent platform attestation"
     },
     "adjudicator_c": {
       "model": "openai/gpt-6-astra",
@@ -26,7 +27,7 @@
       "identity_verified": true
     }
   },
-  "model_verification": "Verify actual session identity after owner model switch and actual fresh-context execution receipts; no guessed Claude alias/ignored override. Registered Astra fallback only after fixed 24-hour deadline, selected before semantic-label inspection. Allocation1 is independent.",
+  "model_verification": "A/C platform session receipts; external B per-batch owner-supplied Claude Code model ID/timestamp, prompt/input hashes and unmodified raw response. Do not claim independent verification of external execution or hidden context.",
   "limitation": "Cross-family agreement is reliability evidence, not proof of independent errors or human validity. Human audit labels are an independent reference, not training labels.",
   "batch_max_notes": 32,
   "ordering": "Fresh contexts; independent opaque-ID ordering for A/B; C sees both judgments with identity removed and order randomized; join by ID.",
@@ -35,7 +36,7 @@
   "raw_outputs": "retain all A/B/C responses, parsed labels, errors, blinded input and prompt hashes, disagreement/adjudication records in durable artifacts; no raw note/label commits",
   "reliability": {
     "statistic": "unweighted Cohen kappa",
-    "stage": "A versus B before adjudication",
+    "stage": "A versus external Opus B before adjudication (cross-family)",
     "planned_n": 256,
     "categories": [
       "transmitting",
@@ -55,8 +56,8 @@
     "gate": false
   },
   "human_audit": {
-    "planned_n": 64,
-    "reference": "owner returned labels",
+    "planned_n": 20,
+    "reference": "owner returned labels on 20 randomly selected notes from the existing 64-note audit pool",
     "export_columns": [
       "opaque_id",
       "note_text"
@@ -73,21 +74,18 @@
     "fitting_access": "train and validation only; no audit use for fitting/selection",
     "matrix": "human true label rows versus frozen classifier prediction columns",
     "missing_or_unsure": "report explicitly, outside four-class confusion denominator",
-    "pending": "do not substitute model consensus or block classifier freeze; report missing sensitivity",
+    "pending": "No returned human labels means no human audit evidence; classifier freeze does not wait.",
     "refit_after_audit": false,
-    "primary_reliability_on_fallback": true
+    "primary_reliability_on_fallback": false,
+    "pool_n": 64,
+    "selection": "owner random selection from original pool before labeling; request selected IDs and method/seed if available, report if not verifiable",
+    "reporting": "Report owner-labelled n as actually received (target20), four-class scored n separately, and remaining pool not labelled; do not imply64 labels."
   },
   "fallback": {
-    "deadline_hours": 24,
-    "clock_starts": "notes_ready_at: first durable validated complete blinded-input bundle, UTC timestamp and hashes recorded with owner notification",
-    "preferred": "Claude Fable 5.1",
-    "fallback_model": "openai/gpt-6-astra",
-    "selection_basis": "route identity and complete response availability by deadline only; no semantic labels, agreement or outcomes",
-    "partial_preferred": "retain separately; no mixing or selective replacement",
-    "paper_limitation": "single-family annotation and shared model bias",
-    "primary_reliability_if_used": "owner human-reference 64-note audit",
-    "kappa_if_used": "within-family pre-adjudication agreement",
-    "allocation_1_waits_for_annotation": false
+    "enabled": false,
+    "superseded_by": "P1-02-A7",
+    "historical_deadline_at": "2026-10-08T19:56:50Z",
+    "reason": "Owner approved external Opus route before any B labels; do not invoke Astra B."
   },
   "run_fields_required": [
     "notes_ready_at",
@@ -96,9 +94,33 @@
     "B_session_model",
     "B_route_selected",
     "B_route_decision_at",
-    "B_route_timing_evidence",
     "actual_receipt_models",
     "classifier_sha256",
     "classifier_frozen_at"
-  ]
+  ],
+  "external_B": {
+    "amendment": "P1-02-A7",
+    "model_id": "claude-opus-5-5",
+    "batch_count": 8,
+    "notes_per_batch_max": 32,
+    "rendered_prompt_only": true,
+    "no_other_context": true,
+    "response_file": "batch_XX.response.json",
+    "receipt_file": "batch_XX.receipt.json",
+    "required_receipt_fields": [
+      "model_id",
+      "timestamp"
+    ],
+    "receipt_optional_fields": [
+      "session_id",
+      "input_sha256",
+      "rendered_prompt_sha256",
+      "fresh_context",
+      "inputs_only_prompt"
+    ],
+    "response_format": "unchanged annotator.txt JSON schema",
+    "raw_attempt_retention": true,
+    "structure_retry_limit": 1,
+    "first_valid_response_wins": true
+  }
 }
