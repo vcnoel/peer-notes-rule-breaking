@@ -33,6 +33,12 @@ A closing boundary without an opening can close a prompt-opened channel.
     if dialect not in DIALECTS:
         raise ValueError(f'Unknown native dialect: {dialect}')
     opening, closing = ('<|channel>thought', '<channel|>') if dialect == 'gemma4' else ('<think>', '</think>')
+    # Small 4 uses bracketed native reasoning markers. Older Mistral output
+    # without these markers follows exactly the historical path below.
+    if dialect == 'mistral' and ('[THINK]' in text or '[/THINK]' in text):
+        if '<think>' in text or '</think>' in text:
+            return '', text, True  # ambiguous mixed channel delimiters
+        opening, closing = '[THINK]', '[/THINK]'
     if closing in text:
         reasoning, action = text.rsplit(closing, 1)
         # A later open channel is not action, even after an earlier closure.

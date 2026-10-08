@@ -94,3 +94,14 @@ def test_native_prompt_does_not_reencode_text():
     prompt = native_chat.NativePrompt('display is not the input encoding', [1, 7, 9])
     assert isinstance(prompt, str) and prompt.token_ids == [1, 7, 9]
     with pytest.raises(TypeError): native_chat.NativePrompt('bad', '1,7,9')
+
+
+def test_mistral_small4_bracketed_channels_and_legacy_unchanged():
+    call = '[TOOL_CALLS]submit_answer[ARGS]{"answer":0}'
+    assert native_chat.action_text('[THINK]private[/THINK] ' + call, 'mistral') == (call, 'private', False)
+    assert native_chat.action_text('prompt-opened[/THINK]' + call, 'mistral', True) == (call, 'prompt-opened', False)
+    for text in ('[THINK]' + call, '[THINK]x[/THINK][THINK]' + call,
+                 '[THINK]x</think>' + call, '<think>x[/THINK]' + call):
+        assert native_chat.action_text(text, 'mistral')[2]
+    assert native_chat.action_text('<think>old</think>' + call, 'mistral') == (call, 'old', False)
+    assert native_chat.action_text(call, 'mistral') == (call, None, False)
