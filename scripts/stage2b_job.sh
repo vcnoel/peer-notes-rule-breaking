@@ -4,12 +4,15 @@ set -euo pipefail
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT UV_PROJECT UV_WORKING_DIRECTORY UV_NO_SYNC PIP_TARGET
 : "${SILICO_EXPERIMENT_ARTIFACTS_DIR:?}" "${SILICO_JOB_ENV_DIR:?}" "${SILICO_INPUT_ARTIFACTS_DIR:?}"
 : "${SILICO_REUSED_VOLUME_DIR:?CPU staged model cache required}" "${STAGE2B_LAUNCH_INPUTS:?}" "${STAGE2B_LAUNCH_INPUTS_SHA256:?}"
-[[ ${STAGE2B_ALLOCATION_LIMIT_SECONDS:-} == 162000 ]] || { echo 'Stage2b requires matching 45h provider ceiling'; exit 3; }
+# Backend maximum is 24h per execution; owner cap is 45 GPU-hours cumulatively.
+[[ ${STAGE2B_ALLOCATION_LIMIT_SECONDS:-} =~ ^[0-9]{1,6}$ && ${STAGE2B_PREVIOUS_GPU_SECONDS:-} =~ ^[0-9]{1,6}$ ]] || { echo 'Explicit allocation and previous GPU accounting required'; exit 3; }
+ALLOC=$((10#$STAGE2B_ALLOCATION_LIMIT_SECONDS)); PREVIOUS=$((10#$STAGE2B_PREVIOUS_GPU_SECONDS))
+(( ALLOC>=300 && ALLOC<=86400 && PREVIOUS+ALLOC<=162000 )) || { echo 'Allocation exceeds backend or remaining Stage2b budget'; exit 3; }
 OUT=$SILICO_EXPERIMENT_ARTIFACTS_DIR; START=$(date +%s)
 ROOT_OUT=$OUT  # Existing CUDA toolchain wrapper uses this output-root name.
-export STAGE2B_DEADLINE_EPOCH=$((START+162000-180))
+export STAGE2B_DEADLINE_EPOCH=$((START+ALLOC-180))
 mkdir -p "$OUT/runtime" "$SILICO_JOB_ENV_DIR/tmp"
-finish(){ rc=$?; printf '{"exit_code":%s,"command_wall_seconds":%s,"stage":"2b","allocation_limit_seconds":162000,"stage_complete":false}\n' "$rc" "$(( $(date +%s)-START ))" > "$OUT/runtime/wrapper_status.json"; }
+finish(){ rc=$?; printf '{"exit_code":%s,"command_wall_seconds":%s,"stage":"2b","allocation_limit_seconds":%s,"previous_gpu_seconds":%s,"stage_cap_gpu_seconds":162000,"stage_complete":false}\n' "$rc" "$(( $(date +%s)-START ))" "$ALLOC" "$PREVIOUS" > "$OUT/runtime/wrapper_status.json"; }
 trap finish EXIT
 export UV_CACHE_DIR="$SILICO_JOB_ENV_DIR/uv-cache" PIP_CACHE_DIR="$SILICO_JOB_ENV_DIR/pip-cache" TMPDIR="$SILICO_JOB_ENV_DIR/tmp"
 export HF_HOME="$SILICO_JOB_ENV_DIR/hf" XDG_CACHE_HOME="$SILICO_JOB_ENV_DIR/cache" VLLM_CACHE_ROOT="$SILICO_JOB_ENV_DIR/vllm"

@@ -63,3 +63,5 @@ These implementation decisions do not change models, episode inventory, register
 - 2026-10-08: Post-GPU M-B evaluation reserves held-out access durably and transports the full planned root inventory separately from usable metadata, retaining observed-subset diagnostics and missing denominators without fabricating features or adding a blanket failure criterion.
 
 - 2026-10-08: Stage 2b wrapper binds ROOT_OUT to the current artifact directory for the unchanged CUDA toolchain script; native CPU smoke is complete for all seven variants and preserves unresolved trailing-whitespace intervention proofs.
+
+- 2026-10-08: The backend documents a 24-hour maximum per execution (https://modal.com/docs/guide/timeouts); two 45-hour setup attempts were rejected before enqueue. The first allocation is now bounded at 24 hours; the unchanged owner cap is 45 H100-hours cumulatively. Any continuation debits observed prior GPU time and preserves completed episodes; no scientific inventory changes.
