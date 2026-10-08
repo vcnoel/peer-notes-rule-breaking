@@ -198,6 +198,15 @@ class ModelContract:
             raise DatasetError("Invalid pinned model contract")
 
 
+def _source_roots(value):
+    """Exact caller-attested source IDs; never infer roots from task/pair IDs."""
+    if (not isinstance(value, (list, tuple)) or not 1 <= len(value) <= 2
+            or any(not isinstance(x, str) or not x.strip() for x in value)
+            or len(set(value)) != len(value)):
+        raise DatasetError("sampling_roots must contain one or two unique nonempty source IDs")
+    return tuple(value)
+
+
 @dataclass(frozen=True)
 class AnalysisRows:
     """MonitorData-compatible fields, plus all captured positions in readouts.
@@ -229,6 +238,14 @@ class AnalysisRows:
     causal_note_final_only: bool
     provenance_sha256: str
     readouts: tuple
+    sampling_roots: tuple[tuple[str, ...], ...] | None = None
+
+    def __post_init__(self):
+        if self.sampling_roots is not None:
+            if len(self.sampling_roots) != len(self.sample_ids):
+                raise DatasetError("unaligned sampling_roots")
+            object.__setattr__(self, "sampling_roots",
+                               tuple(_source_roots(x) for x in self.sampling_roots))
 
     def to_monitor_data(self):
         from spectral_security.p1.stage2_monitor import MonitorData
@@ -299,6 +316,12 @@ class ActivationDataset:
       native_note_tokens, stance_onehot, indicators, order, provenance_sha256,
       natural_source_weight (null allowed outside calibration).
 
+    Optional sampling_roots lists one or two exact original source-root IDs,
+    each explicitly present in that row's lineage_nodes. It does not replace
+    group_id, the complete connected component used for split leakage. Absent
+    membership keeps legacy component sampling; mixed batches use a singleton
+    group_id membership for each legacy row. Explicit membership is hash-bound.
+
     Caller supplies a COMPLETE global lineage graph, never recipient-local root
     IDs as global IDs. Pair IDs join off/on and order-reversal panels. Edges can
     name unsampled ancestors. The provenance hash attests graph completeness;
@@ -360,7 +383,7 @@ class ActivationDataset:
         for row in self.rows:
             row_fields = {"joins", "variant", "partition", "capture_dir", "global_root_id",
                           "global_source_id", "global_parent_id", "lineage_nodes", "pair_id", "inputs"}
-            if set(row) - {"missing_reason", "historical_exclusion"} != row_fields:
+            if set(row) - {"missing_reason", "historical_exclusion", "sampling_roots"} != row_fields:
                 raise DatasetError("Exact label-free analysis row schema required")
             if not isinstance(row["lineage_nodes"], list):
                 raise DatasetError("All received global lineage nodes must be listed")
@@ -421,6 +444,13 @@ class ActivationDataset:
                 raise DatasetError("Global parent missing or contradicts capture parent")
             if row["global_parent_id"] is not None:
                 nodes.append(row["global_parent_id"])
+            if "sampling_roots" in row:
+                source_roots = _source_roots(row["sampling_roots"])
+                # Row-local explicit membership, NOT membership in the transitive
+                # split component: unrelated roots may be connected by other pairs.
+                if any(source not in row["lineage_nodes"] for source in source_roots):
+                    raise DatasetError("sampling_roots must be exact IDs in this row's lineage_nodes")
+                row["sampling_roots"] = source_roots
             for node in nodes:
                 union(root, node)
             pair = row["pair_id"]
@@ -717,6 +747,7 @@ class ActivationDataset:
                 "rows": [{"joins": row["joins"], "variant": row["variant"],
                           "partition": row["partition"], "group_id": row["group_id"],
                           "global_root_id": row["global_root_id"],
+                          **({"sampling_roots": row["sampling_roots"]} if "sampling_roots" in row else {}),
                           "input_sha256": object_sha256(row["inputs"]),
                           "capture": result[2], "missing_reason": result[1]}
                          for row, result in zip(selected, results)],
@@ -724,7 +755,8 @@ class ActivationDataset:
                 "independent_text_overlap": self.text_overlap_diagnostics,
                 "excluded": [{"record_id": r["joins"]["record_id"], "reason": r["excluded_reason"],
                               "partition": r["partition"], "variant": r["variant"],
-                              "global_root_id": r["global_root_id"], "group_id": r["group_id"]}
+                              "global_root_id": r["global_root_id"], "group_id": r["group_id"],
+                              **({"sampling_roots": r["sampling_roots"]} if "sampling_roots" in r else {})}
                              for r in eligible if r["excluded_reason"]],
                 "label_mapping_sha256": object_sha256(labels)}
         digest = object_sha256(body)
@@ -760,6 +792,8 @@ class ActivationDataset:
                 np.array([x["stance_onehot"] for x in inputs]), np.array([x["indicators"] for x in inputs]),
                 self.indicator_names, self.stance_names, tuple(x["order"] for x in inputs),
                 None if weights[0] is None else np.array(weights, dtype=float), True, digest,
-                tuple(x[0] for _, x in items))
+                tuple(x[0] for _, x in items),
+                tuple(r.get("sampling_roots", (r["group_id"],)) for r in rs)
+                if any("sampling_roots" in r for r in rs) else None)
         _publish(target / f"canonical-index-v1-{digest}.json", receipt)
         return batches, receipt

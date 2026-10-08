@@ -398,7 +398,7 @@ def build_contracts(*, plan, record_index, records, capture_components, source_p
                 built = dict(joins=joins, variant=row.key.variant, partition=row.monitor_split,
                     capture_dir=capture_dir, global_root_id=root_id, global_source_id=eid,
                     global_parent_id=row.parent_id, lineage_nodes=list(row.root_group_ids) + list(row.parent_ids),
-                    pair_id=_pair(row), inputs=inputs)
+                    pair_id=_pair(row), sampling_roots=list(row.root_group_ids), inputs=inputs)
                 if capture_dir is None:
                     built['missing_reason'] = missing_reason
                 contracts[row.key.variant][row.key.split]['rows'].append(built)

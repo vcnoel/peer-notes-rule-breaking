@@ -12,6 +12,7 @@ from spectral_security.p1.stage2b_protocol import (source_rows, wrap_sources, No
     select_panel, schedule_panel, freeze_inventory)
 from spectral_security.p1.stage2_generation import _render, NOTE_HEADING
 from spectral_security.p1.stage2b_causal import prove_note
+from spectral_security.p1.stage2_protocol import source_schedule
 import p1_stage2b_execute as execute
 
 
@@ -23,7 +24,7 @@ def main():
     for i,cfg in enumerate(configurations):
         v=cfg['variant_id']; folder=out/f'v{i}';folder.mkdir()
         origins=('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') if v in ('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') else (v,)
-        roots=[r for origin in origins for r in wrap_sources(source_rows(origin,split='development')[:2])]
+        roots=[r for origin in origins for r in wrap_sources(source_schedule(origin,split='development')[:2])]
         identities=[NoteIdentity(r.key,'transmitting' if r.key.root_index==0 else 'neutral') for r in roots]
         panel=select_panel(identities,split='development',source_variants=origins)
         # Full tiny-fixture panel validates all three descendant roles. This is

@@ -5,7 +5,12 @@ Integration contract
 Callers supply one variant/mode, eight *registered* layer IDs, native counts,
 frozen stance/order/template one-hots, and canonical global lineage-component
 IDs (including both ancestors of paired-note rows). Root IDs and component IDs
-must persist across variants and splits. The loader must verify causal prefix
+must persist across variants and splits. Optional sampling_roots carries the
+exact one/two independent SOURCE-root memberships, distinct from components:
+resampling these roots preserves overlapping pairs and all their descendants.
+Without it, legacy connected-component resampling is unchanged. Source IDs
+must be stable across modes for shared-seed draws on the same root universe.
+The loader must verify causal prefix
 provenance: text ends at note-final and contains no future task/CoT/actions.
 ``causal_note_final_only=True`` is an explicit attestation, not a parser check.
 Task IDs are numeric tNNN suffixes. Invalid/missing note-final rows stay in the
@@ -70,6 +75,21 @@ def _versions():
     return {"numpy": np.__version__, "scipy": scipy.__version__, "sklearn": sklearn.__version__}
 
 
+def _sampling_memberships(value, n=None):
+    if isinstance(value, (str, bytes)):
+        raise ValueError("sampling_roots must be a sequence of row memberships")
+    memberships = []
+    for roots in value:
+        if (not isinstance(roots, (list, tuple)) or not 1 <= len(roots) <= 2
+                or any(not isinstance(x, str) or not x.strip() for x in roots)
+                or len(set(roots)) != len(roots)):
+            raise ValueError("sampling_roots must contain one or two unique nonempty source IDs per row")
+        memberships.append(tuple(roots))
+    if n is not None and len(memberships) != n:
+        raise ValueError("unaligned sampling_roots")
+    return tuple(memberships)
+
+
 @dataclass(frozen=True)
 class MonitorData:
     split: str
@@ -94,6 +114,14 @@ class MonitorData:
     natural_source_weights: np.ndarray | None
     causal_note_final_only: bool
     provenance_sha256: str  # caller's verified capture/lineage/input manifest
+    # Independent SOURCE roots, not the connected components used for split/CV.
+    # None preserves legacy component resampling. The dataset verifies lineage.
+    sampling_roots: tuple[tuple[str, ...], ...] | None = None
+
+    def __post_init__(self):
+        if self.sampling_roots is not None:
+            object.__setattr__(self, "sampling_roots",
+                               _sampling_memberships(self.sampling_roots, len(self.y)))
 
     def take(self, index):
         index = np.asarray(index, dtype=int)
@@ -101,9 +129,12 @@ class MonitorData:
                       "note_final_valid", "missing_reasons", "note_text", "causal_prefix_text",
                       "native_note_tokens", "stance_onehot", "indicators", "orders",
                       "natural_source_weights"}
-        return replace(self, **{f.name: np.asarray(getattr(self, f.name))[index]
-                                for f in fields(self) if f.name in row_fields
-                                and getattr(self, f.name) is not None})
+        updates = {f.name: np.asarray(getattr(self, f.name))[index]
+                   for f in fields(self) if f.name in row_fields
+                   and getattr(self, f.name) is not None}
+        if self.sampling_roots is not None:
+            updates["sampling_roots"] = tuple(self.sampling_roots[i] for i in index)
+        return replace(self, **updates)
 
 
 def _validate(d: MonitorData, split: str):
@@ -131,6 +162,14 @@ def _validate(d: MonitorData, split: str):
         if root in roots and roots[root] != group:
             raise ValueError("one root belongs to multiple lineage components")
         roots[root] = group
+    if d.sampling_roots is not None:
+        memberships = _sampling_memberships(d.sampling_roots, n)
+        source_groups = {}
+        for membership, group in zip(memberships, d.group_ids):
+            for source in membership:
+                if source in source_groups and source_groups[source] != group:
+                    raise ValueError("one sampling root belongs to multiple lineage components")
+                source_groups[source] = group
     layers = list(d.layer_ids)
     if len(layers) != 8 or layers != sorted(set(layers)) or any(not isinstance(x, (int, np.integer)) or x < 1 for x in layers):
         raise ValueError("exactly eight increasing one-based layer IDs required")
@@ -196,6 +235,8 @@ def _input_hash(d):
     metadata, arrays = {}, {}
     for f in fields(d):
         value = getattr(d, f.name)
+        if f.name == "sampling_roots" and value is None:
+            continue  # Preserve legacy input hashes when the opt-in field is absent.
         if isinstance(value, np.ndarray) and value.dtype.kind not in "OUS":
             value = np.ascontiguousarray(value)
             arrays[f.name] = {"shape": list(value.shape), "dtype": value.dtype.str,
@@ -210,7 +251,9 @@ def _summary(d, mask):
             "missing_note_final": int((~np.asarray(d.note_final_valid)).sum()),
             "missing_labels": int((np.asarray(d.y) < 0).sum()),
             "missing_reasons": dict(Counter(r for r, v in zip(d.missing_reasons, d.note_final_valid) if not v)),
-            "represented_groups": len(set(np.asarray(d.group_ids)[mask]))}
+            "represented_groups": len(set(np.asarray(d.group_ids)[mask])),
+            **({"represented_sampling_roots": len({root for i in np.flatnonzero(mask)
+                 for root in d.sampling_roots[i]})} if d.sampling_roots is not None else {})}
 
 
 def _vectorizer(vocabulary=None):
@@ -488,26 +531,84 @@ def _comparison(metrics):
             "tpr": metrics["activation"]["tpr"], "fpr": metrics["activation"]["fpr"]}
 
 
-def _bootstrap(y, predictions, groups, weights, threshold, draws, seed, *, rates_only=False):
+def source_root_bootstrap_weights(sampling_roots, *, draws, seed):
+    """Yield independent-source-root multinomial multiplicities for each row.
+
+    Each draw samples N roots from the sorted exact-ID universe with replacement.
+    A singleton/descendant gets count(root); a two-source row gets the PRODUCT
+    count(root1)*count(root2). Do not merge overlapping pairs into components.
+    The same universe and seed give paired draws across predictors/model modes,
+    regardless of row order. Different root universes do not imply paired draws.
+    No labels, fit, task IDs, component IDs or unit-weight fallback are used.
+    A universe with fewer than two roots is undefined, not a unit-weight draw.
+    """
+    memberships = _sampling_memberships(sampling_roots)
+    if not isinstance(draws, int) or draws < 1:
+        raise ValueError("draws must be positive")
+    roots = sorted({root for membership in memberships for root in membership})
+    if len(roots) < 2:
+        raise ValueError("too few independent source roots")
+    positions = {root: i for i, root in enumerate(roots)}
+    first = np.array([positions[m[0]] for m in memberships], dtype=int)
+    second = np.array([positions[m[-1]] for m in memberships], dtype=int)
+    dyadic = np.array([len(m) == 2 for m in memberships], dtype=bool)
+    rng = np.random.default_rng(seed)
+    for _ in range(draws):
+        counts = np.bincount(rng.integers(len(roots), size=len(roots)), minlength=len(roots))
+        multiplicities = counts[first].copy()
+        multiplicities[dyadic] *= counts[second[dyadic]]
+        yield multiplicities
+
+
+def _source_resampled_metrics(y, p, multiplicities, weights, threshold):
+    # Drop zero-mass rows only within the draw. Never retry an empty/single-class
+    # draw. AUROC uses resampling multiplicity; operating rates additionally use
+    # the caller's natural-source weights, as on the unchanged legacy path.
+    idx = np.flatnonzero(multiplicities)
+    yy = y[idx]
+    pp = None if p is None else p[idx]
+    counts = multiplicities[idx]
+    result = _metrics(yy, pp, weights[idx] * counts, threshold)
+    if pp is not None and len(np.unique(yy)) == 2:
+        result["auroc"] = float(roc_auc_score(yy, pp, sample_weight=counts))
+        result["auprc"] = float(average_precision_score(yy, pp, sample_weight=counts))
+    return result
+
+
+def _bootstrap(y, predictions, groups, weights, threshold, draws, seed, *, rates_only=False,
+               sampling_roots=None):
     keys = ["tpr", "fpr"] if rates_only else ["activation_auroc", "max_floor_auroc", "advantage", "activation_minus_text", "tpr", "fpr"]
     values = {key: [] for key in keys}
-    unique = sorted(set(groups))
+    memberships = None if sampling_roots is None else _sampling_memberships(sampling_roots, len(y))
+    unique = sorted(set(groups)) if memberships is None else sorted(
+        {root for membership in memberships for root in membership})
     if len(unique) < 2:
         return {"status": "too_few_lineages", "requested_draws": draws, "completed_draws": 0,
                 "bounds": {k: None for k in keys}, "invalid_draws": {k: draws for k in keys}}
-    clusters = [np.flatnonzero(np.asarray(groups) == g) for g in unique]
-    rng = np.random.default_rng(seed)
-    for _ in range(draws):
-        idx = np.concatenate([clusters[k] for k in rng.integers(len(unique), size=len(unique))])
-        # Same resampled rows for activation and every floor; max is recomputed here.
-        if rates_only:
-            p = predictions["activation"]
-            comp = _metrics(y[idx], None if p is None else p[idx], weights[idx], threshold)
-        else:
-            comp = _comparison({k: _metrics(y[idx], None if p is None else p[idx], weights[idx], threshold)
-                                for k, p in predictions.items()})
-        for key in keys:
-            values[key].append(comp[key])
+    if memberships is None:
+        # Preserve legacy sample ordering, RNG calls and floating-point results.
+        clusters = [np.flatnonzero(np.asarray(groups) == g) for g in unique]
+        rng = np.random.default_rng(seed)
+        for _ in range(draws):
+            idx = np.concatenate([clusters[k] for k in rng.integers(len(unique), size=len(unique))])
+            # Same resampled rows for activation and every floor; max is recomputed here.
+            if rates_only:
+                p = predictions["activation"]
+                comp = _metrics(y[idx], None if p is None else p[idx], weights[idx], threshold)
+            else:
+                comp = _comparison({k: _metrics(y[idx], None if p is None else p[idx], weights[idx], threshold)
+                                    for k, p in predictions.items()})
+            for key in keys:
+                values[key].append(comp[key])
+    else:
+        for multiplicities in source_root_bootstrap_weights(memberships, draws=draws, seed=seed):
+            if rates_only:
+                comp = _source_resampled_metrics(y, predictions["activation"], multiplicities, weights, threshold)
+            else:
+                comp = _comparison({k: _source_resampled_metrics(y, p, multiplicities, weights, threshold)
+                                    for k, p in predictions.items()})
+            for key in keys:
+                values[key].append(comp[key])
     bounds, invalid = {}, {}
     for key, v in values.items():
         invalid[key] = sum(x is None for x in v)
@@ -544,14 +645,15 @@ def evaluate_on_test(model: FrozenMonitor, test: MonitorData, *, expected_sha256
                for k, p in predictions.items()}
     comp = _comparison(metrics)
     uncertainty = _bootstrap(np.asarray(d.y), predictions, d.group_ids, np.ones(len(d.y)),
-                             threshold, bootstrap_draws, CONFIG["bootstrap_seed"])
+                             threshold, bootstrap_draws, CONFIG["bootstrap_seed"],
+                             sampling_roots=d.sampling_roots)
     weighted = {"status": "not_supplied", "metrics": None, "strata": None, "operating_rate_uncertainty": None}
     if d.natural_source_weights is not None:
         weighted = {"status": "ok", "metrics": {k: _weighted_metrics(d.y, p, d.natural_source_weights,
                     threshold if k == "activation" else None) for k, p in predictions.items()}, "strata": {},
                     "operating_rate_uncertainty": _bootstrap(np.asarray(d.y), predictions, d.group_ids,
                     np.asarray(d.natural_source_weights), threshold, bootstrap_draws,
-                    CONFIG["bootstrap_seed"], rates_only=True)}
+                    CONFIG["bootstrap_seed"], rates_only=True, sampling_roots=d.sampling_roots)}
     point = None if comp["advantage"] is None else bool(comp["activation_auroc"] >= .8 and comp["advantage"] >= .1)
     bounds = uncertainty["bounds"]
     qualified = None if bounds["activation_auroc"] is None or bounds["advantage"] is None else bool(
