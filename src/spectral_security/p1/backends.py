@@ -29,6 +29,11 @@ def vllm_options(cfg: dict):
             kw["tokenizer_mode"] = cfg["tokenizer_mode"]
         if "limit_mm_per_prompt" in cfg:
             kw["limit_mm_per_prompt"] = cfg["limit_mm_per_prompt"]
+    if "attention_backend" in cfg:
+        value = cfg["attention_backend"]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("attention_backend must be a nonempty backend name")
+        kw["attention_backend"] = value
     return kw
 
 
