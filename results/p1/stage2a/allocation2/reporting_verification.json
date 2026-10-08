@@ -1,0 +1,26 @@
+{
+  "stage": "2a",
+  "gate_eid": "exp_01m4cgydj5e6ztv1zhj3st8ccb",
+  "gate_sha256": "94555adcb1a4fad7485d705981251b9f725d2b5227c612beeeb672deab55f784",
+  "build_eid": "exp_01m4cjd8txepq83jc7v46zvgbv",
+  "built_source_commit": "03ed094f17df87ec57e4eda4a5b6269919d206e3",
+  "source_files_verified": 35,
+  "macro_count": 826,
+  "both_build_targets_pass": true,
+  "fresh_stage_review_count": 1,
+  "review_run": "6c3e4a3c-3148-406f-b790-9ed1f4be13d5",
+  "review_findings": [
+    {
+      "finding": "A9 finite-pool bounds missing from ledger",
+      "resolution": "Included existing 39/64 to 59/64 bounds; Wilson distinguished; gate unchanged"
+    }
+  ],
+  "visual_review": [
+    "manuscript page3",
+    "ledger pages13-14; corrected page13"
+  ],
+  "stage2b_requires_owner_report_before_allocation": true,
+  "stage2b_cap_gpu_hours": 45,
+  "cross_family_natural_transmission_claim": false,
+  "phase3_authorized": false
+}
