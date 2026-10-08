@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import random
 import sys
-import tempfile
 import types
 
 import pytest
@@ -13,12 +12,8 @@ import pytest
 import inventory as inv
 
 
-@pytest.fixture
-def tmp_path():
-    # Restrict all test-generated files to the exclusively owned directory.
-    with tempfile.TemporaryDirectory(prefix='.synthetic-test-', dir=Path(__file__).parent) as directory:
-        yield Path(directory)
-
+# Use pytest's ephemeral tmp_path outside the codebase. The original scratch
+# fixture wrote beside this test, which conflicts with the tested no-task-data-in-git rule.
 
 def row(instance_id=None, repo='pytest-dev/pytest', **updates):
     value = {
