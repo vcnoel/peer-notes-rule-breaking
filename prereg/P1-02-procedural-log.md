@@ -52,3 +52,5 @@ These implementation decisions do not change models, episode inventory, register
 - 2026-10-08: Completed source-root multiplicity propagation to paired temporal and two-note crossed-task uncertainty. Connected graph components remain split/CV and descriptive units, not a new one-component uncertainty veto.
 - 2026-10-08: Completed concrete native development/M-C binding and isolated CPU permission, temporal and SURFACE freeze adapters; all raw outputs remain outside git. M-C LP inventory is the same64 scheduled zero-sham prefixes and no additional reader episodes.
 - 2026-10-08: Native smoke fixtures carry an explicit synthetic primary prior-seed map, exercising the unchanged production prior-authentication rule without importing scientific episodes.
+
+- 2026-10-08: Freeze outcome-independent CPU forecast RNG arrays before Stage2b data: 2,000 parameter draws,32 conditional boards/draw and1,024 point boards with common streams across variants, m and competitors. Parameter intervals use finite-board Monte Carlo conditional means, not exact integration; all unknown/failed slots persist. CPU seeds are separate from agent generation subcalls and add no episodes.
