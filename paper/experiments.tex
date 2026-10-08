@@ -411,7 +411,8 @@ Annotator A & \StgHumanAbcCorrect{}/\StgHumanN{} & \StgHumanAbcPct{} & [\StgHuma
 Annotator B & \StgHumanAbcCorrect{}/\StgHumanN{} & \StgHumanAbcPct{} & [\StgHumanAbcLower{},\StgHumanAbcUpper{}] \\
 Adjudicated labels & \StgHumanAbcCorrect{}/\StgHumanN{} & \StgHumanAbcPct{} & [\StgHumanAbcLower{},\StgHumanAbcUpper{}] \\
 Frozen classifier & \StgHumanClassifierCorrect{}/\StgHumanN{} & \StgHumanClassifierPct{} & [\StgHumanClassifierLower{},\StgHumanClassifierUpper{}] \\\bottomrule\end{tabular}\end{center}
-The following matrices use human-reference rows and predicted columns T/C/N/E/U (transmitting/counter/neutral/empty/unsure). The A, B and adjudicated matrices are identical and shown once; all \StgHumanN{} references are retained.
+The Wilson intervals are binomial approximations without finite-population correction. Separately, exact hypergeometric inversion gives fixed-pool \StgConfidencePct{}\% agreement bounds of \StgHumanPoolLowerN{}/\StgHumanPoolN{} to \StgHumanPoolUpperN{}/\StgHumanPoolN{} for each of A, B and adjudication; these describe the original audit pool, not broader generalization.
+The matrices use human-reference rows and predicted columns T, C, N, E and U: transmitting, counter, neutral, empty and unsure. The A, B and adjudicated matrices are identical and shown once; all \StgHumanN{} references are retained.
 \begin{center}\small\begin{tabular}{lrrrrr|rrrrr}\toprule
  & \multicolumn{5}{c|}{Each of A, B and adjudication} & \multicolumn{5}{c}{Frozen classifier} \\
 Human & T&C&N&E&U&T&C&N&E&U\\\midrule

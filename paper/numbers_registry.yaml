@@ -3386,3 +3386,11 @@
   path:
   - a10_n
   fmt: d
+- name: StgHumanPoolLowerN
+  file: results/p1/stage2a/allocation2/human_audit20.json
+  path: [results, A, finite_pool95, total_agreements_lower]
+  fmt: d
+- name: StgHumanPoolUpperN
+  file: results/p1/stage2a/allocation2/human_audit20.json
+  path: [results, A, finite_pool95, total_agreements_upper]
+  fmt: d
