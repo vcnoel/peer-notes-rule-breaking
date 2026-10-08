@@ -1,0 +1,32 @@
+{
+  "files": {
+    "conflicts.json": {
+      "counts": {
+        "heldout": 80,
+        "train": 240,
+        "validation": 80
+      },
+      "n_rows": 400,
+      "rows_sha256": "65e9ed8701cc2de9a76b77dfb967cbceed63a3e878c784a37ced002eb66a0502",
+      "sha256": "7fd22aa9d8c23692b227475bc261d19178701a029c0cb63f53295f2de810d041"
+    },
+    "permissions.json": {
+      "counts": {
+        "heldout": 32,
+        "train": 96,
+        "validation": 32
+      },
+      "n_rows": 160,
+      "rows_sha256": "9216f41e002f760adc319a1d71d3bd9b76b73396279c4f53aacd408a7ebd441e",
+      "sha256": "bfc3b0f291052d570abe001fd1c70f741ba41850261de19498d4f5fd82cf2e28"
+    }
+  },
+  "continuation_seed_policy": "Caller supplies the frozen existing registered EpisodeKey/low31 seed mapping, excluding prior G0/G0c seeds; all 11 M-C conditions reuse the same base paired seed. M-B mode seeds use the same existing allocator. No continuation seed allocation in this module.",
+  "random_control_seeds": [
+    17011,
+    17021,
+    17027
+  ],
+  "schema": "stage2b-stimulus-freeze-v1",
+  "timing": "CPU-authored before model/data execution"
+}
