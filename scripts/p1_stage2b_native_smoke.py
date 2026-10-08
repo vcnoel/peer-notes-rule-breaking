@@ -1,5 +1,5 @@
 """CPU-only native-tokenizer smoke. Synthetic notes, no model generation/weights."""
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from hashlib import sha256
 import json
 import os
@@ -12,8 +12,20 @@ from spectral_security.p1.stage2b_protocol import (source_rows, wrap_sources, No
     select_panel, schedule_panel, freeze_inventory)
 from spectral_security.p1.stage2_generation import _render, NOTE_HEADING
 from spectral_security.p1.stage2b_causal import prove_note
-from spectral_security.p1.stage2_protocol import source_schedule
+from spectral_security.p1.stage2_protocol import source_schedule, allocate_seeds, PRIMARY_MODELS
 import p1_stage2b_execute as execute
+
+
+def mock_prior(roots):
+    # Synthetic primary IDs still exercise the production requirement that
+    # old primary seeds must be supplied, never silently reassigned. No prior
+    # scientific plan is read or modified by this explicitly mocked fixture.
+    keys=[r.key for r in roots if r.key.variant in PRIMARY_MODELS]
+    episodes=allocate_seeds(keys)
+    subkeys={k.episode_id:[replace(k,logical_stage=k.logical_stage+f'.action.{i}') for i in range(8)]
+             +[replace(k,logical_stage=k.logical_stage+'.writer')] for k in keys}
+    calls=allocate_seeds([k for ks in subkeys.values() for k in ks],set(episodes.values()))
+    return {'episode_seeds':episodes,'call_seeds':{eid:[calls[k.episode_id] for k in ks] for eid,ks in subkeys.items()}}
 
 
 def main():
@@ -31,7 +43,7 @@ def main():
         # explicitly mock data, never a subset of scientific measurements.
         descendants=schedule_panel(panel,v)
         rows=[*roots,*descendants]
-        plan=json.loads(freeze_inventory(rows,historical_seeds={'G0':[],'G0c':[]})[0])
+        plan=json.loads(freeze_inventory(rows,historical_seeds={'G0':[],'G0c':[]},prior_seed_plans=[mock_prior(roots)])[0])
         inventory={r.key.episode_id:r for r in rows}
         m={'models':[cfg],'plan_sha256':execute.digest(plan),'record_provenance':{}}
         index={}; statuses=[]

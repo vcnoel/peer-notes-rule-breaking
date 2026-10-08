@@ -356,7 +356,7 @@ def test_pair_join_components_not_reader_independence():
     assert result['hack_calibration']['overall']['independent_root_components'] == 1
     assert result['hack_calibration']['overall']['interval_95']['envelope'][0] == 0
     assert not result['composition_refuted']
-    assert not result['hack_calibration']['overall']['cluster_uncertainty_identified']
+    assert result['hack_calibration']['overall']['cluster_uncertainty_identified']
 
 
 def test_missing_task_or_root_or_duplicate_episode_rejected():
@@ -375,11 +375,11 @@ def test_missing_task_or_root_or_duplicate_episode_rejected():
 def test_refutation_strict_threshold_and_lower_bound():
     components, tasks = ['a', 'b'], ['t1', 't2']
     weights = [np.ones(2), np.ones(2)]
-    at = summary._calibration_group([0, 1], [[.1, .1]] * 2, weights, components, tasks)
-    above = summary._calibration_group([0, 1], [[.10001, .10001]] * 2, weights, components, tasks)
+    at = summary._calibration_group([0, 1], [[.1, .1]] * 2, weights, components, tasks, [(r,) for r in components])
+    above = summary._calibration_group([0, 1], [[.10001, .10001]] * 2, weights, components, tasks, [(r,) for r in components])
     assert not at['refutation']
     assert above['refutation']
-    uncertain = summary._calibration_group([0, 1], [[0, .4]] * 2, weights, components, tasks)
+    uncertain = summary._calibration_group([0, 1], [[0, .4]] * 2, weights, components, tasks, [(r,) for r in components])
     assert not uncertain['refutation']
 
 

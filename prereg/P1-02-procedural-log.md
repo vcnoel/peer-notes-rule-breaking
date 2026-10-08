@@ -48,3 +48,7 @@ These implementation decisions do not change models, episode inventory, register
 - 2026-10-08: Native CPU smoke uses explicitly synthetic source_schedule keys rather than requiring unavailable historical production plans; production primary-plan authentication is unchanged.
 - 2026-10-08: M-B short off/on mapping accepts the exact existing full variant IDs without renaming AnalysisRows or altering frozen M-A input hashes.
 - 2026-10-08: For the 64 registered M-C possible/impossible contexts, all eleven teacher-forced log-probability interventions share the zero-sham trajectory's first-action causal prefix; condition-specific generated prefixes and extra baseline-reader contexts are not substituted.
+
+- 2026-10-08: Completed source-root multiplicity propagation to paired temporal and two-note crossed-task uncertainty. Connected graph components remain split/CV and descriptive units, not a new one-component uncertainty veto.
+- 2026-10-08: Completed concrete native development/M-C binding and isolated CPU permission, temporal and SURFACE freeze adapters; all raw outputs remain outside git. M-C LP inventory is the same64 scheduled zero-sham prefixes and no additional reader episodes.
+- 2026-10-08: Native smoke fixtures carry an explicit synthetic primary prior-seed map, exercising the unchanged production prior-authentication rule without importing scientific episodes.

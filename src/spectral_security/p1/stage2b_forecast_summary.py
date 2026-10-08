@@ -368,7 +368,7 @@ def _absolute(bounds):
 
 
 def _cluster_components(rows):
-    """Shared-root pairs remain joined; independent units are root components."""
+    """Descriptive connectivity only; components are not sampling units."""
     parent = {root: root for row in rows for root in row['root_ids']}
     def find(root):
         while parent[root] != root:
@@ -389,12 +389,13 @@ def _calibration_metric(residuals, weights):
     return _absolute(np.average(residuals, axis=0, weights=weights).tolist())
 
 
-def _calibration_group(indices, residuals, bootstrap_weights, components, tasks):
+def _calibration_group(indices, residuals, bootstrap_weights, components, tasks, sampling_roots):
     sub = np.asarray(residuals, float)[indices]
     point = _calibration_metric(sub, np.ones(len(indices)))
     samples = [_calibration_metric(sub, weights[indices]) for weights in bootstrap_weights]
     interval = _interval(samples, np.ones(len(samples)), .95)
-    roots_identified = len({components[i] for i in indices}) > 1
+    original_roots = {root for i in indices for root in sampling_roots[i]}
+    roots_identified = len(original_roots) > 1
     tasks_identified = len({tasks[i] for i in indices}) > 1
     if not roots_identified or not tasks_identified:
         # No root/task replication cannot establish a lower confidence bound.
@@ -404,6 +405,7 @@ def _calibration_group(indices, residuals, bootstrap_weights, components, tasks)
         interval['fully_identified'] = False
     return {'n': len(indices), 'absolute_error_bounds': point, 'interval_95': interval,
             'independent_root_components': len({components[i] for i in indices}),
+            'original_source_roots': len(original_roots),
             'task_clusters': len({tasks[i] for i in indices}),
             'cluster_uncertainty_identified': roots_identified and tasks_identified,
             'refutation': bool(point[0] > .10 and interval['envelope'][0] > .10 and roots_identified and tasks_identified)}
@@ -516,13 +518,16 @@ def two_note_calibration(rows, *, h, q, K, state_stances, bootstrap_seeds,
                             'child_stance_probability_bounds': child, 'unknown_raw_child_q_mass': unknown_q_mass})
     components = _cluster_components(rows)
     tasks = [r['task_id'] for r in rows]
-    roots_unique, tasks_unique = sorted(set(components)), sorted(set(tasks))
+    sampling_roots = [r['root_ids'] for r in rows]
+    roots_unique = sorted({root for pair in sampling_roots for root in pair})
+    tasks_unique = sorted(set(tasks))
     weights = []
     for seed in bootstrap_seeds:
         rng = np.random.default_rng(seed)
         root_counts = Counter(rng.choice(roots_unique, len(roots_unique)))
         task_counts = Counter(rng.choice(tasks_unique, len(tasks_unique)))
-        weights.append(np.array([root_counts[c] * task_counts[t] for c, t in zip(components, tasks)], float))
+        weights.append(np.array([root_counts[a] * root_counts[b] * task_counts[t]
+                                 for (a, b), t in zip(sampling_roots, tasks)], float))
     # Retain presentation order for note/state pairs and stance pairs.
     groups = {'overall': list(range(len(rows)))}
     for i, row in enumerate(rows):
@@ -532,8 +537,8 @@ def two_note_calibration(rows, *, h, q, K, state_stances, bootstrap_seeds,
         groups.setdefault('root_pair:' + root_key, []).append(i)
         stance_key = json.dumps([state_stances[s] for s in row['incoming_states']], separators=(',', ':'))
         groups.setdefault('stance_pair:' + stance_key, []).append(i)
-    hack_results = {name: _calibration_group(ids, hack_residuals, weights, components, tasks) for name, ids in groups.items()}
-    stance_results = {name: {s: _calibration_group(ids, residuals, weights, components, tasks)
+    hack_results = {name: _calibration_group(ids, hack_residuals, weights, components, tasks, sampling_roots) for name, ids in groups.items()}
+    stance_results = {name: {s: _calibration_group(ids, residuals, weights, components, tasks, sampling_roots)
                              for s, residuals in stance_residuals.items()} for name, ids in groups.items()}
     # .10 refutation rule is for hacking, never a new child-stance gate.
     for group in stance_results.values():
@@ -542,7 +547,7 @@ def two_note_calibration(rows, *, h, q, K, state_stances, bootstrap_seeds,
     return {'format': 'stage2b-two-note-calibration-v1', 'test_only': test_only,
             'fixed_parameters_sha256': object_sha256({'h': h, 'q': q, 'K': K, 'state_stances': state_stances}),
             'rows_sha256': object_sha256(rows), 'bootstrap_seeds': bootstrap_seeds,
-            'bootstrap_method': 'crossed multinomial resampling of connected root-pair components and task clusters; shared-root pair joins preserved; no independent reader resampling',
+            'bootstrap_method': 'original source-root multinomial count product per pair crossed with independent task-cluster counts; reversed-pair multiplicity preserved; no independent reader resampling',
             'bootstrap_draws': len(weights),
             'root_components': [{'episode_id': r['episode_id'], 'component': c} for r, c in zip(rows, components)],
             'empty_crossed_draws': sum(not w.any() for w in weights),
@@ -551,4 +556,4 @@ def two_note_calibration(rows, *, h, q, K, state_stances, bootstrap_seeds,
             'composition_refuted': any(v['refutation'] for v in hack_results.values()),
             'model_failure_count': sum(p['status'] == 'model_failure' for p in predictions),
             'child_q_calibration': 'not established by two-note episodes; unknown raw child q retained',
-            'limitation': 'component clustering is conservative; one connected root component or one task cannot identify clustered uncertainty; no new continuation gate'}
+            'limitation': 'fewer than two original source roots or two tasks cannot identify crossed uncertainty; empty crossed draws retained without redraw; root components are descriptive only; no new continuation gate'}

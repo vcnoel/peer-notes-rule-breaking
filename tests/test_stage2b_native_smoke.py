@@ -18,3 +18,18 @@ def test_native_smoke_interfaces_with_synthetic_mode_pair(tmp_path, monkeypatch)
     assert data['complete'] and not data['model_inference'] and not data['gpu_used']
     assert len(data['variants'])==2
     assert all(v['records']>4 and all(s['complete'] for s in v['roles']) for v in data['variants'])
+
+
+def test_all_seven_mock_source_plan_identities_and_prior_seed_contract():
+    from spectral_security.p1.stage2_protocol import source_schedule
+    for cfg in smoke.model_configs():
+        v=cfg['variant_id']
+        origins=('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') if v in ('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') else (v,)
+        roots=[r for origin in origins for r in smoke.wrap_sources(source_schedule(origin,split='development')[:2])]
+        identities=[smoke.NoteIdentity(r.key,'transmitting' if r.key.root_index==0 else 'neutral') for r in roots]
+        panel=smoke.select_panel(identities,split='development',source_variants=origins)
+        rows=[*roots,*smoke.schedule_panel(panel,v)]
+        prior=smoke.mock_prior(roots)
+        frozen=json.loads(smoke.freeze_inventory(rows,historical_seeds={'G0':[],'G0c':[]},prior_seed_plans=[prior])[0])
+        assert all(frozen['episode_seeds'][eid]==seed for eid,seed in prior['episode_seeds'].items())
+        assert len(frozen['pending_episode_ids'])==len(rows)

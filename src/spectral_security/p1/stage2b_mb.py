@@ -327,14 +327,17 @@ def fit_temporal_pair(train_by_mode, validation_by_mode, primary_checkpoints, *,
     return _seal(cp)
 
 
-def _auc(y, p):
+def _auc(y, p, weights=None):
+    if weights is not None:
+        keep = weights > 0
+        y, p, weights = y[keep], None if p is None else p[keep], weights[keep]
     if p is None or len(np.unique(y)) < 2:
         return None
-    return float(ma.roc_auc_score(y, p))
+    return float(ma.roc_auc_score(y, p, sample_weight=weights))
 
 
-def _contrast(y, p, baseline):
-    a, b = _auc(y, p), _auc(y, baseline)
+def _contrast(y, p, baseline, weights=None):
+    a, b = _auc(y, p, weights), _auc(y, baseline, weights)
     return {"position_auroc": a, "note_final_auroc": b,
             "difference": a - b if a is not None and b is not None else None}
 
@@ -349,6 +352,9 @@ def evaluate_temporal(checkpoint, *, expected_sha256, heldout_loader, reserve,
                       bootstrap_draws=2000, test_mode=False):
     """All positions share each root bootstrap draw, including across off/on modes.
 
+    With sampling_roots, draw original roots from the full planned inventory:
+    singleton rows receive root counts and dyads receive count products. Global
+    split/CV groups are not sampling units. None retains legacy root_ids draws.
     Undefined draws are retained (no retry/drop); any undefined draw makes that
     interval null. Tiny draw counts are permitted only with explicit test_mode.
     """
@@ -378,24 +384,44 @@ def evaluate_temporal(checkpoint, *, expected_sha256, heldout_loader, reserve,
             pd, nd = td.take(idx), d.to_monitor_data().take(idx)
             p = ma._predict(frozen["positions"][pos]["model"], pd)
             b = ma._predict(baseline, nd) if baseline else None
-            cached[mode, pos] = (np.asarray(pd.y), p, b, np.asarray(pd.root_ids))
+            cached[mode, pos] = (np.asarray(pd.y), p, b, np.asarray(pd.root_ids), idx)
             out["modes"][mode]["positions"][pos] = {"summary": _position_summary(d, td, mask),
                 "eligible_sample_ids": list(pd.sample_ids), "input_sha256": ma._input_hash(td),
                 "position_freeze_sha256": frozen["positions"][pos]["freeze_sha256"],
                 "metrics": ma._metrics(pd.y, p), "paired_comparison": _contrast(pd.y, p, b)}
-    roots = sorted(set(data[MODES[0]].root_ids))
+    memberships = {mode: getattr(data[mode], "sampling_roots", None) for mode in MODES}
+    source_sampling = any(value is not None for value in memberships.values())
+    if source_sampling:
+        if any(value is None for value in memberships.values()):
+            raise ValueError("paired modes require consistent source-root sampling metadata")
+        # Build the universe before any position/label/validity mask. One draw
+        # covers every planned row in both modes, even with different row order.
+        planned = [roots for mode in MODES for roots in memberships[mode]]
+        roots = sorted({root for row in planned for root in row})
+        offsets = {MODES[0]: 0, MODES[1]: len(memberships[MODES[0]])}
+        source_draws = (ma.source_root_bootstrap_weights(
+            planned, draws=bootstrap_draws, seed=ma.CONFIG["bootstrap_seed"])
+            if len(roots) >= 2 else (np.zeros(len(planned), dtype=int) for _ in range(bootstrap_draws)))
+    else:
+        roots = sorted(set(data[MODES[0]].root_ids))
     rng = np.random.default_rng(ma.CONFIG["bootstrap_seed"])
     draws = {(mode, pos, key): [] for mode in MODES for pos in POSITIONS
              for key in ("position_auroc", "note_final_auroc", "difference")}
     mode_draws = {pos: [] for pos in POSITIONS}
     for _ in range(bootstrap_draws):
-        sampled = rng.choice(roots, len(roots), replace=True) if roots else []
+        if source_sampling:
+            multiplicities = next(source_draws)
+        else:
+            sampled = rng.choice(roots, len(roots), replace=True) if roots else []
         for pos in POSITIONS:
             deltas = []
             for mode in MODES:
-                y, p, b, row_roots = cached[mode, pos]
-                idx = np.concatenate([np.flatnonzero(row_roots == r) for r in sampled]) if len(sampled) else np.array([], dtype=int)
-                values = _contrast(y[idx], None if p is None else p[idx], None if b is None else b[idx])
+                y, p, b, row_roots, planned_idx = cached[mode, pos]
+                if source_sampling:
+                    values = _contrast(y, p, b, multiplicities[offsets[mode] + planned_idx])
+                else:
+                    idx = np.concatenate([np.flatnonzero(row_roots == r) for r in sampled]) if len(sampled) else np.array([], dtype=int)
+                    values = _contrast(y[idx], None if p is None else p[idx], None if b is None else b[idx])
                 if len(roots) < 2:
                     values = dict.fromkeys(values)
                 for key, value in values.items():
