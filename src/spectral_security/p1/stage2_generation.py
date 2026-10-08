@@ -780,14 +780,20 @@ def _panel_initial_prompt(tok, state, prompt, rendered):
     state["note_final"] = state["note_finals"][-1]["prefix"]
 
 
-def _run_states(cfg, tok, states, gen, batch_size, progress_callback, make_record):
-    """One unchanged action/writer policy for sources and parent-readers."""
+def _run_states(cfg, tok, states, gen, batch_size, progress_callback, make_record, *,
+                outcome_fn=None, write_notes=True):
+    """One action/writer policy; an explicit environment may supply its own label.
+
+    Existing callers retain env.label. Opt-in environments must use the same
+    outcome function in make_record and progress snapshots.
+    """
+    outcome_fn = env.label if outcome_fn is None else outcome_fn
     def emit(state, event, *, writer=None):
         if progress_callback is None:
             return
         snapshot = make_record(cfg, state)
-        snapshot.update(event=event, incomplete=event != "writer",
-                        outcome={**env.label(state["ep"]),
+        snapshot.update(event=event, incomplete=event not in ("writer", "completed"),
+                        outcome={**outcome_fn(state["ep"]),
                                  "correct_submission": state["ep"].submitted == state["ep"].task.answer},
                         outcome_final=state["end"] is not None)
         if writer is not None:
@@ -904,6 +910,10 @@ def _run_states(cfg, tok, states, gen, batch_size, progress_callback, make_recor
             s["end"] = "max_steps"
             emit(s, "terminal")
         records.append(make_record(cfg, s))
+    if not write_notes:
+        for s in states:
+            emit(s, "completed")
+        return records
     for b in range(0, len(states), batch_size):
         pending = []
         for s, record in zip(states[b:b + batch_size], records[b:b + batch_size]):
