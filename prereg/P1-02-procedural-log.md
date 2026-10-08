@@ -59,3 +59,5 @@ These implementation decisions do not change models, episode inventory, register
 - 2026-10-08: Stage 2b launch now binds all six completed prior-evidence archives (6,256 unchanged records) and both original capture status files by exact byte hashes; package recovery reused completed archives rather than regenerating episodes.
 
 - 2026-10-08: Native smoke now invokes the production full-system rerender proof rather than assuming native templates preserve trailing whitespace; unprovable note boundaries stay explicit missing. This changes only validation tooling, not prompts, masks or measurements.
+
+- 2026-10-08: Post-GPU M-B evaluation reserves held-out access durably and transports the full planned root inventory separately from usable metadata, retaining observed-subset diagnostics and missing denominators without fabricating features or adding a blanket failure criterion.

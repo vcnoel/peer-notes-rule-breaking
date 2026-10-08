@@ -275,13 +275,13 @@ def _position_summary(rows, positioned, mask):
     return result
 
 
-def _temporal_pair_check(data, split):
+def _temporal_pair_check(data, split, *, require_same_roots=True):
     _pair(data)
     for d in data.values():
         ma._validate(d.to_monitor_data(), split)
         if len(d.readouts) != len(d.y):
             raise ValueError("unaligned temporal readouts")
-    if set(data[MODES[0]].root_ids) != set(data[MODES[1]].root_ids):
+    if require_same_roots and set(data[MODES[0]].root_ids) != set(data[MODES[1]].root_ids):
         raise ValueError("paired modes must retain the same planned roots including missing rows")
 
 
@@ -349,7 +349,8 @@ def _interval(values):
 
 
 def evaluate_temporal(checkpoint, *, expected_sha256, heldout_loader, reserve,
-                      bootstrap_draws=2000, test_mode=False):
+                      bootstrap_draws=2000, test_mode=False,
+                      planned_sampling_roots_by_mode=None):
     """All positions share each root bootstrap draw, including across off/on modes.
 
     With sampling_roots, draw original roots from the full planned inventory:
@@ -357,16 +358,57 @@ def evaluate_temporal(checkpoint, *, expected_sha256, heldout_loader, reserve,
     split/CV groups are not sampling units. None retains legacy root_ids draws.
     Undefined draws are retained (no retry/drop); any undefined draw makes that
     interval null. Tiny draw counts are permitted only with explicit test_mode.
+
+    Optional planned_sampling_roots_by_mode maps mode -> planned sample ID ->
+    one/two original source-root IDs, authenticated by the caller before access.
+    This retains the full root universe when unusable metadata prevents creation
+    of some AnalysisRows; no text, token count, vector or label is synthesized.
+    Metrics still describe the observed subset, not the full planned population.
     """
     if type(bootstrap_draws) is not int or bootstrap_draws < 1 or (not test_mode and bootstrap_draws != 2000):
         raise ValueError("2000 production draws; explicit tiny test_mode required")
     cp, data, receipt = _release(checkpoint, expected_sha256, "temporal", reserve, heldout_loader)
-    _temporal_pair_check(data, "test")
+    _temporal_pair_check(data, "test", require_same_roots=planned_sampling_roots_by_mode is None)
+    full_roots = None
+    if planned_sampling_roots_by_mode is not None:
+        if set(planned_sampling_roots_by_mode) != set(MODES):
+            raise ValueError("both full planned mode inventories required")
+        inventories = {}
+        for mode in MODES:
+            inventory = planned_sampling_roots_by_mode[mode]
+            if (not isinstance(inventory, Mapping) or not inventory
+                    or any(not isinstance(s, str) or not s for s in inventory)):
+                raise ValueError("planned inventory requires nonempty sample IDs")
+            validated = ma._sampling_memberships(tuple(inventory.values()))
+            inventories[mode] = dict(zip(inventory, validated))
+            usable = data[mode].sampling_roots
+            if usable is None:
+                raise ValueError("usable rows require explicit source-root memberships")
+            for sid, membership in zip(data[mode].sample_ids, usable):
+                if sid not in inventory or set(membership) != set(inventories[mode][sid]):
+                    raise ValueError("usable membership differs from full planned inventory")
+        universes = [{r for roots in inv.values() for r in roots} for inv in inventories.values()]
+        if universes[0] != universes[1]:
+            raise ValueError("full planned original-root sets must match across modes")
+        full_roots = sorted(universes[0])
     out = {"checkpoint_sha256": expected_sha256, "reservation": receipt, "scope": SCOPE,
            "bootstrap_draws": bootstrap_draws, "test_mode": test_mode, "modes": {}, "mode_contrasts": {}}
+    if full_roots is not None:
+        out["planned_sampling"] = {
+            "inventory_sha256": ma._hash(planned_sampling_roots_by_mode),
+            "counts": {m: {"planned_rows": len(planned_sampling_roots_by_mode[m]),
+                            "usable_metadata_rows": len(data[m].sample_ids),
+                            "missing_metadata_rows": len(planned_sampling_roots_by_mode[m]) - len(data[m].sample_ids)}
+                       for m in MODES},
+            "interpretation": "Observed-subset diagnostics with full planned-root resampling; full-population interpretation unresolved."}
     cached = {}
     all_fit = {field: set(x for m in MODES for x in cp["modes"][m]["primary"]["fitting_ids"][field])
                for field in ("sample_ids", "root_ids", "group_ids")}
+    if full_roots is not None:
+        if set(full_roots).intersection(all_fit["root_ids"]):
+            raise ValueError("planned test roots cross fitting root_ids")
+        if any(set(inv).intersection(all_fit["sample_ids"]) for inv in planned_sampling_roots_by_mode.values()):
+            raise ValueError("planned test samples cross fitting sample_ids")
     for mode in MODES:
         d, frozen = data[mode], cp["modes"][mode]
         primary = frozen["primary"]
@@ -397,6 +439,10 @@ def evaluate_temporal(checkpoint, *, expected_sha256, heldout_loader, reserve,
         # Build the universe before any position/label/validity mask. One draw
         # covers every planned row in both modes, even with different row order.
         planned = [roots for mode in MODES for roots in memberships[mode]]
+        # Dummy singleton memberships add only roots to the sampling universe;
+        # their weights are never assigned to analysis rows or used as outcomes.
+        if full_roots is not None:
+            planned += [(root,) for root in full_roots]
         roots = sorted({root for row in planned for root in row})
         offsets = {MODES[0]: 0, MODES[1]: len(memberships[MODES[0]])}
         source_draws = (ma.source_root_bootstrap_weights(
