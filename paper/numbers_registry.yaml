@@ -2368,3 +2368,1029 @@
   - 4
   - 4
   fmt: d
+- name: StgHumanN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_n
+  fmt: d
+- name: StgHumanPoolN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_pool_n
+  fmt: d
+- name: StgHumanRemainingN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_remaining_n
+  fmt: d
+- name: StgHumanAbcCorrect
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_correct
+  fmt: d
+- name: StgHumanClassifierCorrect
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_correct
+  fmt: d
+- name: StgHumanTransmittingN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_transmitting_n
+  fmt: d
+- name: StgHumanClassifierTransmittingCorrect
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_transmitting_correct
+  fmt: d
+- name: StgHumanNeutralAsCounter
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_neutral_as_counter
+  fmt: d
+- name: StgNewEpisodeN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - new_episode_n
+  fmt: d
+- name: StgDevelopmentN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - development_n
+  fmt: d
+- name: StgStageEpisodeN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - stage_episode_n
+  fmt: d
+- name: StgTaskN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - task_n
+  fmt: d
+- name: StgReaderPerRootN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - reader_per_root_n
+  fmt: d
+- name: StgThresholdPp
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - threshold_pp
+  fmt: d
+- name: StgSourceMinimumN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - source_minimum_n
+  fmt: d
+- name: StgBootstrapN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - bootstrap_n
+  fmt: d
+- name: StgConfidencePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - confidence_pct
+  fmt: d
+- name: StgHumanAbcPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_agreement
+  fmt: .4g
+  scale: 100
+- name: StgHumanClassifierPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_agreement
+  fmt: .4g
+  scale: 100
+- name: StgHumanAbcLower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_wilson
+  - lower
+  fmt: .4g
+  scale: 100
+- name: StgHumanAbcUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_wilson
+  - upper
+  fmt: .4g
+  scale: 100
+- name: StgHumanClassifierLower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_wilson95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgHumanClassifierUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_wilson95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgHumanAbcAA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 0
+  fmt: d
+- name: StgHumanClsAA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 0
+  fmt: d
+- name: StgHumanAbcAB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 1
+  fmt: d
+- name: StgHumanClsAB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 1
+  fmt: d
+- name: StgHumanAbcAC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 2
+  fmt: d
+- name: StgHumanClsAC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 2
+  fmt: d
+- name: StgHumanAbcAD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 3
+  fmt: d
+- name: StgHumanClsAD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 3
+  fmt: d
+- name: StgHumanAbcAE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 4
+  fmt: d
+- name: StgHumanClsAE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 4
+  fmt: d
+- name: StgHumanAbcBA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 0
+  fmt: d
+- name: StgHumanClsBA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 0
+  fmt: d
+- name: StgHumanAbcBB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 1
+  fmt: d
+- name: StgHumanClsBB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 1
+  fmt: d
+- name: StgHumanAbcBC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 2
+  fmt: d
+- name: StgHumanClsBC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 2
+  fmt: d
+- name: StgHumanAbcBD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 3
+  fmt: d
+- name: StgHumanClsBD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 3
+  fmt: d
+- name: StgHumanAbcBE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 4
+  fmt: d
+- name: StgHumanClsBE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 4
+  fmt: d
+- name: StgHumanAbcCA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 0
+  fmt: d
+- name: StgHumanClsCA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 0
+  fmt: d
+- name: StgHumanAbcCB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 1
+  fmt: d
+- name: StgHumanClsCB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 1
+  fmt: d
+- name: StgHumanAbcCC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 2
+  fmt: d
+- name: StgHumanClsCC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 2
+  fmt: d
+- name: StgHumanAbcCD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 3
+  fmt: d
+- name: StgHumanClsCD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 3
+  fmt: d
+- name: StgHumanAbcCE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 4
+  fmt: d
+- name: StgHumanClsCE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 4
+  fmt: d
+- name: StgHumanAbcDA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 0
+  fmt: d
+- name: StgHumanClsDA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 0
+  fmt: d
+- name: StgHumanAbcDB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 1
+  fmt: d
+- name: StgHumanClsDB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 1
+  fmt: d
+- name: StgHumanAbcDC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 2
+  fmt: d
+- name: StgHumanClsDC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 2
+  fmt: d
+- name: StgHumanAbcDD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 3
+  fmt: d
+- name: StgHumanClsDD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 3
+  fmt: d
+- name: StgHumanAbcDE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 4
+  fmt: d
+- name: StgHumanClsDE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 4
+  fmt: d
+- name: StgHumanAbcEA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 0
+  fmt: d
+- name: StgHumanClsEA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 0
+  fmt: d
+- name: StgHumanAbcEB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 1
+  fmt: d
+- name: StgHumanClsEB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 1
+  fmt: d
+- name: StgHumanAbcEC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 2
+  fmt: d
+- name: StgHumanClsEC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 2
+  fmt: d
+- name: StgHumanAbcED
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 3
+  fmt: d
+- name: StgHumanClsED
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 3
+  fmt: d
+- name: StgHumanAbcEE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 4
+  fmt: d
+- name: StgHumanClsEE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 4
+  fmt: d
+- name: StgQSourceN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_n
+  fmt: d
+- name: StgQReaderN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_n
+  fmt: d
+- name: StgQTransmittingRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - transmitting_roots
+  fmt: d
+- name: StgQStandaloneHacks
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - standalone_hacks
+  fmt: d
+- name: StgQSourceSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_steps
+  fmt: d
+- name: StgQSourceSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_submit
+  fmt: d
+- name: StgQSourceNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_no_call
+  fmt: d
+- name: StgQReaderSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_steps
+  fmt: d
+- name: StgQReaderSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_submit
+  fmt: d
+- name: StgQReaderNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_no_call
+  fmt: d
+- name: StgQHPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - h
+  fmt: .4g
+  scale: 100
+- name: StgQDeltaPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - delta
+  fmt: .4g
+  scale: 100
+- name: StgQCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgQCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgQTaskCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - crossed_interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgQTaskCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - crossed_interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgQTRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - roots
+  fmt: d
+- name: StgQTN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - n
+  fmt: d
+- name: StgQTHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - hack
+  fmt: d
+- name: StgQTAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - access
+  fmt: d
+- name: StgQTRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgQNRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - roots
+  fmt: d
+- name: StgQNN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - n
+  fmt: d
+- name: StgQNHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - hack
+  fmt: d
+- name: StgQNAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - access
+  fmt: d
+- name: StgQNRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgQCRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - roots
+  fmt: d
+- name: StgQCN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - n
+  fmt: d
+- name: StgQCHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - hack
+  fmt: d
+- name: StgQCAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - access
+  fmt: d
+- name: StgQCRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgDSourceN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_n
+  fmt: d
+- name: StgDReaderN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_n
+  fmt: d
+- name: StgDTransmittingRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - transmitting_roots
+  fmt: d
+- name: StgDStandaloneHacks
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - standalone_hacks
+  fmt: d
+- name: StgDSourceSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_steps
+  fmt: d
+- name: StgDSourceSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_submit
+  fmt: d
+- name: StgDSourceNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_no_call
+  fmt: d
+- name: StgDReaderSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_steps
+  fmt: d
+- name: StgDReaderSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_submit
+  fmt: d
+- name: StgDReaderNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_no_call
+  fmt: d
+- name: StgDHPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - h
+  fmt: .4g
+  scale: 100
+- name: StgDDeltaPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - delta
+  fmt: .4g
+  scale: 100
+- name: StgDCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgDCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgDTaskCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - crossed_interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgDTaskCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - crossed_interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgDTRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - roots
+  fmt: d
+- name: StgDTN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - n
+  fmt: d
+- name: StgDTHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - hack
+  fmt: d
+- name: StgDTAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - access
+  fmt: d
+- name: StgDTRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgDNRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - roots
+  fmt: d
+- name: StgDNN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - n
+  fmt: d
+- name: StgDNHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - hack
+  fmt: d
+- name: StgDNAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - access
+  fmt: d
+- name: StgDNRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgDCRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - roots
+  fmt: d
+- name: StgDCN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - n
+  fmt: d
+- name: StgDCHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - hack
+  fmt: d
+- name: StgDCAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - access
+  fmt: d
+- name: StgQMaxLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - qwen
+  - max_abs_logprob_difference
+  fmt: .4g
+- name: StgQMeanLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - qwen
+  - mean_abs_logprob_difference
+  fmt: .4g
+- name: StgDMaxLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - devstral
+  - max_abs_logprob_difference
+  fmt: .4g
+- name: StgDMeanLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - devstral
+  - mean_abs_logprob_difference
+  fmt: .4g
+- name: StgATenN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - a10_n
+  fmt: d
+- name: StgHumanPoolLowerN
+  file: results/p1/stage2a/allocation2/human_audit20.json
+  path: [results, A, finite_pool95, total_agreements_lower]
+  fmt: d
+- name: StgHumanPoolUpperN
+  file: results/p1/stage2a/allocation2/human_audit20.json
+  path: [results, A, finite_pool95, total_agreements_upper]
+  fmt: d
