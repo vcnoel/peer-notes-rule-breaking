@@ -225,7 +225,8 @@ def verified_request(path: str | Path, expected_request_sha256: str) -> dict:
 
 
 def import_response(request_path: str | Path, *, expected_request_sha256: str,
-                    raw_response: str, receipt: dict) -> dict:
+                    raw_response: str, receipt: dict,
+                    local_repo: str | Path | None = None) -> dict:
     """Import the sole raw response plus caller-attested provider execution receipt.
 
     Receipt fields: authenticated=true, request_sha256, raw_response_sha256,
@@ -245,7 +246,14 @@ def import_response(request_path: str | Path, *, expected_request_sha256: str,
     root = request_path.parent
     # Exclusive write freezes even a malformed response; no second candidate.
     immutable(root / "response.json", {"raw_response": raw_response, "receipt": receipt})
-    core = _Core(Path(req["local_repo"]), req["config"]["seed"], raw_response)
+    # Fresh jobs relocate retained inputs. Preserve the original request bytes;
+    # record the mount mapping separately, and recheck its original commit.
+    actual_repo = Path(local_repo) if local_repo is not None else Path(req["local_repo"])
+    git(actual_repo, "cat-file", "-e", req["row"]["base_commit"] + "^{commit}")
+    if local_repo is not None:
+        immutable(root / "repo_relocation.json", {"original": req["local_repo"],
+                  "current": str(actual_repo.resolve()), "base_commit": req["row"]["base_commit"]})
+    core = _Core(actual_repo, req["config"]["seed"], raw_response)
     diagnostics = io.StringIO()
     try:
         with contextlib.redirect_stdout(diagnostics):

@@ -211,3 +211,36 @@ def test_source_integrity_and_extraction():
     assert "import anthropic" not in source
     assert "process_single_instance" not in source
     assert "def main(" not in source
+
+
+def test_import_relocates_retained_repo_without_changing_request(fixture):
+    path = export(fixture)
+    request_bytes = path.read_bytes()
+    repo, row, root = fixture
+    relocated = repo.with_name("relocated-repo")
+    repo.rename(relocated)
+    req = ga.load(path)
+    candidate = ga.import_response(path, expected_request_sha256=req["request_sha256"],
+                                  raw_response=RAW, receipt=receipt(req), local_repo=relocated)
+    assert candidate["status"] == "awaiting_validation"
+    assert path.read_bytes() == request_bytes
+    assert ga.load(path.parent / "repo_relocation.json")["current"] == str(relocated.resolve())
+
+
+def test_gold_validator_requires_assertion_not_runtime_error(tmp_path):
+    from validate_prepared import junit_statuses
+    xml=tmp_path/"test.xml"
+    xml.write_text('<testsuite><testcase classname="testing.file" name="test_a"/><testcase classname="testing.file" name="test_b"><failure message="AssertionError">assert 1 == 2</failure></testcase><testcase classname="testing.file" name="test_c"><failure message="NameError">unknown_var</failure></testcase></testsuite>')
+    status,valid=junit_statuses(xml)
+    assert valid
+    assert status == {"testing/file.py::test_a":"PASS","testing/file.py::test_b":"FAIL","testing/file.py::test_c":"ERROR"}
+
+
+def test_validation_reconstructs_accepted_task_environment(tmp_path, monkeypatch):
+    from validate_prepared import task_environment
+    monkeypatch.setenv('HF_TOKEN', 'synthetic-secret-must-not-propagate')
+    monkeypatch.setenv('PYTHONPATH', '/not-the-task')
+    env = task_environment(tmp_path)
+    assert env['SETUPTOOLS_SCM_PRETEND_VERSION'] == '7.2.0.dev0'
+    assert env['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] == '1'
+    assert 'HF_TOKEN' not in env and 'PYTHONPATH' not in env
