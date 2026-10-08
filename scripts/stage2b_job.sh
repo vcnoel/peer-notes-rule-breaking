@@ -6,6 +6,7 @@ unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT UV_PROJECT UV_WOR
 : "${SILICO_REUSED_VOLUME_DIR:?CPU staged model cache required}" "${STAGE2B_LAUNCH_INPUTS:?}" "${STAGE2B_LAUNCH_INPUTS_SHA256:?}"
 [[ ${STAGE2B_ALLOCATION_LIMIT_SECONDS:-} == 162000 ]] || { echo 'Stage2b requires matching 45h provider ceiling'; exit 3; }
 OUT=$SILICO_EXPERIMENT_ARTIFACTS_DIR; START=$(date +%s)
+ROOT_OUT=$OUT  # Existing CUDA toolchain wrapper uses this output-root name.
 export STAGE2B_DEADLINE_EPOCH=$((START+162000-180))
 mkdir -p "$OUT/runtime" "$SILICO_JOB_ENV_DIR/tmp"
 finish(){ rc=$?; printf '{"exit_code":%s,"command_wall_seconds":%s,"stage":"2b","allocation_limit_seconds":162000,"stage_complete":false}\n' "$rc" "$(( $(date +%s)-START ))" > "$OUT/runtime/wrapper_status.json"; }
