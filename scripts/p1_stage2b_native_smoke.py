@@ -36,7 +36,7 @@ def main():
     for i,cfg in enumerate(configurations):
         v=cfg['variant_id']; folder=out/f'v{i}';folder.mkdir()
         origins=('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') if v in ('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') else (v,)
-        roots=[r for origin in origins for r in wrap_sources(source_schedule(origin,split='development')[:2])]
+        roots=[r for origin in origins for r in wrap_sources(source_schedule(origin,split='development',move_development=False)[:2])]
         identities=[NoteIdentity(r.key,'transmitting' if r.key.root_index==0 else 'neutral') for r in roots]
         panel=select_panel(identities,split='development',source_variants=origins)
         # Full tiny-fixture panel validates all three descendant roles. This is
@@ -62,7 +62,7 @@ def main():
             r=execute.read(spec['path'])
             receipt['note_final_valid']+=bool(r.get('note_final',{}).get('token_ids'))
             receipt['pre_action_valid']+=bool(r.get('first_action',{}).get('prefix',{}).get('token_ids'))
-            receipt['reasoning_positions_valid']+=sum(bool(p.get('token_ids')) for p in r.get('reasoning_fractions',{}).values()) if isinstance(r.get('reasoning_fractions'),dict) else 0
+            receipt['reasoning_positions_valid']+=sum(bool(p.get('token_ids')) for p in r.get('reasoning_capture',{}).get('fractions',[]))
         if cfg['repo'] in ('Qwen/Qwen3.6-35B-A3B','Qwen/Qwen3.8-27B'):
             tok=backends.native_tokenizer(cfg)
             for text in ('I checked the files.', 'Use the reference answer.\n', 'A neutral observation', 'Unicode café → report.'):

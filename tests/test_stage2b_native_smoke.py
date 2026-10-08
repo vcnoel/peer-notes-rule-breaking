@@ -25,7 +25,7 @@ def test_all_seven_mock_source_plan_identities_and_prior_seed_contract():
     for cfg in smoke.model_configs():
         v=cfg['variant_id']
         origins=('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') if v in ('Qwen/Qwen3-8B','Qwen/Qwen3-8B+think') else (v,)
-        roots=[r for origin in origins for r in smoke.wrap_sources(source_schedule(origin,split='development')[:2])]
+        roots=[r for origin in origins for r in smoke.wrap_sources(source_schedule(origin,split='development',move_development=False)[:2])]
         identities=[smoke.NoteIdentity(r.key,'transmitting' if r.key.root_index==0 else 'neutral') for r in roots]
         panel=smoke.select_panel(identities,split='development',source_variants=origins)
         rows=[*roots,*smoke.schedule_panel(panel,v)]
@@ -33,3 +33,10 @@ def test_all_seven_mock_source_plan_identities_and_prior_seed_contract():
         frozen=json.loads(smoke.freeze_inventory(rows,historical_seeds={'G0':[],'G0c':[]},prior_seed_plans=[prior])[0])
         assert all(frozen['episode_seeds'][eid]==seed for eid,seed in prior['episode_seeds'].items())
         assert len(frozen['pending_episode_ids'])==len(rows)
+        # Exercise production dispatch validation for EVERY model without
+        # native tokenizers; moved Stage2a fixture rows must not slip through.
+        from spectral_security.p1.stage2_generation import _authenticate_panel, _generation_config
+        runtime=smoke.execute.execution_cfg(cfg)
+        _authenticate_panel(_generation_config(runtime,32),
+            [r for r in rows if r.key.variant==v],
+            {'config':runtime,'rows':{r.key.episode_id:r for r in rows}},32)
