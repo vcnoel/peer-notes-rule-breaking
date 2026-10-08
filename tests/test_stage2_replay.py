@@ -64,7 +64,7 @@ def toy(spec=QWEN):
 def inventory():
     prefix = "language_model.model.layers.0."
     return replay.CheckpointInventory(DEVSTRAL.model_id, DEVSTRAL.revision, tuple(
-        replay.TensorMetadata(prefix + name, replay._live_name(prefix + name), dtype, shape, "a.safetensors")
+        replay.TensorMetadata(prefix + name, replay._live_name(prefix + name, DEVSTRAL.architecture), dtype, shape, "a.safetensors")
         for name, dtype, shape in (("weight", "F8_E4M3", (2, 2)),
                                    ("weight_scale_inv", "F32", ()),
                                    ("activation_scale", "F32", ()))
