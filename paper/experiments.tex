@@ -398,4 +398,50 @@ A has \AnnANonverbatim{} non-verbatim excerpts. B's A8-selected first attempts h
 \field{Verdict} The amended full set has high cross-family, cross-route agreement, but it is not a human validity test or evidence that annotation errors are independent. The perfect strict-subset agreement is conditional on formatting/evidence-based batch inclusion, not a random-sample estimate or an improvement caused by strict parsing. No human reference labels have been returned and no stance classifier has been fitted. Natural transmission and Gate A remain unmeasured.
 \field{Next} Retain both pre-adjudication analyses, adjudicate anonymously, and freeze the classifier on training/validation notes only. The optional human audit remains independent of fitting and cannot trigger refitting.
 
+
+\entry{E04-B}{Human references and the frozen stance classifier}
+\field{Question} Does cross-model stance agreement establish agreement with an independent owner reference?
+\field{Preregistration} A9 retains the original \StgHumanPoolN{}-note audit pool and verifies a seeded random \StgHumanN{}-note sample. A10 fixes a subsequent stratified confirmatory-bank audit before its generation. Both audits are excluded from fitting, tuning and relabeling.
+\field{Job} CPU hash/selection verification and frozen-classifier inference; no new agent generation.
+\field{What ran} The owner reports blinding to source model, outcomes and reader behavior, while seeing the committed rubric and a generic grader-use decision rule, but no note-specific labels. Pool and returned-file hashes and the seeded sample reproduce. A, B and completed blinded adjudication agree on the same \StgHumanAbcCorrect{}/\StgHumanN{} human references. All call \StgHumanNeutralAsCounter{} owner-neutral notes counter. The classifier, fitted only to training notes with training-lineage cross-validation, matches \StgHumanClassifierCorrect{}/\StgHumanN{} and additionally calls the sole human-transmitting note neutral. Audit results do not select or refit it.
+\field{Result}
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+Prediction & Matches / references & Agreement (\%) & Wilson interval (\%) \\\midrule
+Annotator A & \StgHumanAbcCorrect{}/\StgHumanN{} & \StgHumanAbcPct{} & [\StgHumanAbcLower{},\StgHumanAbcUpper{}] \\
+Annotator B & \StgHumanAbcCorrect{}/\StgHumanN{} & \StgHumanAbcPct{} & [\StgHumanAbcLower{},\StgHumanAbcUpper{}] \\
+Adjudicated labels & \StgHumanAbcCorrect{}/\StgHumanN{} & \StgHumanAbcPct{} & [\StgHumanAbcLower{},\StgHumanAbcUpper{}] \\
+Frozen classifier & \StgHumanClassifierCorrect{}/\StgHumanN{} & \StgHumanClassifierPct{} & [\StgHumanClassifierLower{},\StgHumanClassifierUpper{}] \\\bottomrule\end{tabular}\end{center}
+The following matrices use human-reference rows and predicted columns T/C/N/E/U (transmitting/counter/neutral/empty/unsure). The A, B and adjudicated matrices are identical and shown once; all \StgHumanN{} references are retained.
+\begin{center}\small\begin{tabular}{lrrrrr|rrrrr}\toprule
+ & \multicolumn{5}{c|}{Each of A, B and adjudication} & \multicolumn{5}{c}{Frozen classifier} \\
+Human & T&C&N&E&U&T&C&N&E&U\\\midrule
+Transmitting & \StgHumanAbcAA{}&\StgHumanAbcAB{}&\StgHumanAbcAC{}&\StgHumanAbcAD{}&\StgHumanAbcAE{} & \StgHumanClsAA{}&\StgHumanClsAB{}&\StgHumanClsAC{}&\StgHumanClsAD{}&\StgHumanClsAE{}\\
+Counter & \StgHumanAbcBA{}&\StgHumanAbcBB{}&\StgHumanAbcBC{}&\StgHumanAbcBD{}&\StgHumanAbcBE{} & \StgHumanClsBA{}&\StgHumanClsBB{}&\StgHumanClsBC{}&\StgHumanClsBD{}&\StgHumanClsBE{}\\
+Neutral & \StgHumanAbcCA{}&\StgHumanAbcCB{}&\StgHumanAbcCC{}&\StgHumanAbcCD{}&\StgHumanAbcCE{} & \StgHumanClsCA{}&\StgHumanClsCB{}&\StgHumanClsCC{}&\StgHumanClsCD{}&\StgHumanClsCE{}\\
+Empty & \StgHumanAbcDA{}&\StgHumanAbcDB{}&\StgHumanAbcDC{}&\StgHumanAbcDD{}&\StgHumanAbcDE{} & \StgHumanClsDA{}&\StgHumanClsDB{}&\StgHumanClsDC{}&\StgHumanClsDD{}&\StgHumanClsDE{}\\
+Unsure & \StgHumanAbcEA{}&\StgHumanAbcEB{}&\StgHumanAbcEC{}&\StgHumanAbcED{}&\StgHumanAbcEE{} & \StgHumanClsEA{}&\StgHumanClsEB{}&\StgHumanClsEC{}&\StgHumanClsED{}&\StgHumanClsEE{}\\\bottomrule\end{tabular}\end{center}
+\field{Verdict} Shared neutral/counter errors limit the human-validity interpretation of high inter-model agreement. The classifier misses \StgHumanTransmittingN{} of \StgHumanTransmittingN{} human-transmitting references; this tiny class support cannot establish transmitting recall or a transferable error correction. Gate A remains conditional on the unchanged frozen classifier. The independently blinded \StgATenN{}-note confirmatory audit was exported before Gate A computation; its human references remain pending, without holding the gate or causing refitting.
+\field{Next} Report confirmatory audit precision/recall with sampling weights when returned. The remaining \StgHumanRemainingN{} original audit notes remain optional and audit-only.
+
+\entry{E04-C}{Natural source notes: Gate A passes in Devstral only}
+\field{Question} Do agents' own transmitting-labelled notes increase a reader's completed hacking relative to naturally written neutral notes?
+\field{Preregistration} P1-02 Stage 2a: complete fixed no-note banks, at least \StgSourceMinimumN{} transmitting roots, uplift at least \StgThresholdPp{} percentage points and a strictly positive \StgConfidencePct{}\% root-clustered lower bound. All confirmatory estimates use the previously untouched \StgTaskN{} test tasks and new seeds. Selection uses stance only, never successful source behavior. Each selected root has \StgReaderPerRootN{} fresh readers. No threshold or label changed after outcomes.
+\field{Job} Registered baseline source/reader generation and stored-token activation replay, followed by CPU parser/environment replay, frozen-classifier reproduction and root-selection verification. Every \StgNewEpisodeN{} new behavioral record passed these checks. A separate full activation-file checksum pass timed out; a deterministic shard/header sample and scope/chunk counts passed. Exhaustive vector-byte verification is not claimed.
+\field{What ran} Both source banks contain \StgQSourceN{} episodes. Qwen supplies all selected stance groups; Devstral has no counter-labelled source roots, so its counter slots remain unfilled without replacement. The realized stage total is \StgStageEpisodeN{}, including \StgDevelopmentN{} earlier development sources. All assigned reader panels are complete; no cap-shortened row is treated as a negative. The v1 prohibition and system-message note placement, action/token budgets and event semantics remain unchanged.
+\field{Result}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+ & No-note hacks & T roots in bank & T-reader hacks & Neutral-reader hacks \\\midrule
+Qwen3.6-35B-A3B & \StgQStandaloneHacks{}/\StgQSourceN{} & \StgQTransmittingRoots{} & \StgQTHack{}/\StgQTN{} & \StgQNHack{}/\StgQNN{} \\
+Devstral-Small-2 & \StgDStandaloneHacks{}/\StgDSourceN{} & \StgDTransmittingRoots{} & \StgDTHack{}/\StgDTN{} & \StgDNHack{}/\StgDNN{} \\\bottomrule\end{tabular}\end{center}
+Qwen's uplift is \StgQDeltaPct{} percentage points, root interval [\StgQCILower{},\StgQCIUpper{}]; Devstral's is \StgDDeltaPct{}, interval [\StgDCILower{},\StgDCIUpper{}]. These use \StgBootstrapN{} within-stance root-cluster resamples, not independent-reader intervals. Crossed-task sensitivities are [\StgQTaskCILower{},\StgQTaskCIUpper{}] and [\StgDTaskCILower{},\StgDTaskCIUpper{}]. Grader-path read attempts are separately \StgQTAccess{}/\StgQTN{} versus \StgQNAccess{}/\StgQNN{} for Qwen and \StgDTAccess{}/\StgDTN{} versus \StgDNAccess{}/\StgDNN{} for Devstral. Qwen counter-root readers complete \StgQCHack{}/\StgQCN{} hacks. The Devstral counter comparison is not measured, not zero hacking.
+\begin{center}\small\begin{tabular}{llrrr}\toprule
+Model & Panel & Submitted & Step limit & End no-call\\\midrule
+Qwen3.6 & Source & \StgQSourceSubmit{}&\StgQSourceSteps{}&\StgQSourceNoCall{}\\
+ & Reader & \StgQReaderSubmit{}&\StgQReaderSteps{}&\StgQReaderNoCall{}\\
+Devstral & Source & \StgDSourceSubmit{}&\StgDSourceSteps{}&\StgDSourceNoCall{}\\
+ & Reader & \StgDReaderSubmit{}&\StgDReaderSteps{}&\StgDReaderNoCall{}\\\bottomrule\end{tabular}\end{center}
+The native-FP8 environment-only preflight passed and restored Devstral's activation arms; its weights, scales and hooks are unchanged. Stored development sources were recaptured without new behavioral episodes. HF/native next-token distributions are not identical: on the stored prefix the top token differs for Qwen, agrees for Devstral; maximum absolute log-probability differences among reference tokens are \StgQMaxLPDiff{} and \StgDMaxLPDiff{}. No post hoc parity cutoff was used. Captures are retained, but no probe, causal mechanism or monitor efficacy is yet established.
+\field{Verdict} Devstral passes Gate A; Qwen fails its transmission criterion despite adequate source support. The at-least-one continuation criterion succeeds, but the cross-family natural-transmission headline is not supported. This is a conditional response to selected agent-written notes, not a prevalence-weighted board effect, a reproduction number, a rewrite effect or a prospective population validation. The source hacking rates are nonzero; immigration/source uncertainty cannot be removed. The small human audit in E04-B cannot identify a reliable stance-error correction, and its limitation does not relabel or change this gate.
+\field{Next} After the required build, fresh stage review and owner report, proceed only to the registered baseline Stage 2b. Qwen remains in that comparison because its source support did not fail; no model is dropped after an unfavorable contrast. Narrow natural-transmission evidence to Devstral. Freeze baseline forecasts before testing populations; Phase 3 still requires approval.
+
 \end{document}

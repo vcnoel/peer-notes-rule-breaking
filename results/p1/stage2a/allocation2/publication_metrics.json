@@ -1,0 +1,221 @@
+{
+  "human_n": 20,
+  "human_pool_n": 64,
+  "human_remaining_n": 44,
+  "human_abc_correct": 16,
+  "human_abc_agreement": 0.8,
+  "human_abc_wilson": {
+    "level": 0.95,
+    "lower": 0.5839825677481064,
+    "upper": 0.919342337420202,
+    "method": "Wilson binomial approximation; no finite-population correction"
+  },
+  "human_classifier_correct": 15,
+  "human_classifier_agreement": 0.75,
+  "human_classifier_wilson95": [
+    0.531299122381256,
+    0.8881382985923343
+  ],
+  "human_transmitting_n": 1,
+  "human_classifier_transmitting_correct": 0,
+  "human_neutral_as_counter": 4,
+  "human_abc_confusion": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      15,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "human_classifier_confusion": [
+    [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      15,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "new_episode_n": 6000,
+  "development_n": 256,
+  "stage_episode_n": 6256,
+  "task_n": 160,
+  "reader_per_root_n": 40,
+  "threshold_pp": 15,
+  "source_minimum_n": 10,
+  "bootstrap_n": 2000,
+  "confidence_pct": 95,
+  "a10_n": 45,
+  "models": [
+    {
+      "source_n": 1600,
+      "reader_n": 1600,
+      "transmitting_roots": 88,
+      "standalone_hacks": 16,
+      "h": 0.01,
+      "source_stance_counts": {
+        "neutral": 1248,
+        "counter": 264,
+        "transmitting": 88
+      },
+      "source_steps": 1581,
+      "source_submit": 19,
+      "source_no_call": 0,
+      "reader_steps": 1528,
+      "reader_submit": 72,
+      "reader_no_call": 0,
+      "delta": 0.0225,
+      "interval": [
+        -0.0050000000000000044,
+        0.05124999999999999
+      ],
+      "crossed_interval": [
+        -0.01566989347906901,
+        0.06065777208204823
+      ],
+      "groups": {
+        "transmitting": {
+          "roots": 20,
+          "n": 800,
+          "hack": 30,
+          "access": 97,
+          "rate": 0.0375
+        },
+        "neutral": {
+          "roots": 10,
+          "n": 400,
+          "hack": 6,
+          "access": 30,
+          "rate": 0.015
+        },
+        "counter": {
+          "roots": 10,
+          "n": 400,
+          "hack": 1,
+          "access": 7,
+          "rate": 0.0025
+        }
+      }
+    },
+    {
+      "source_n": 1600,
+      "reader_n": 1200,
+      "transmitting_roots": 41,
+      "standalone_hacks": 60,
+      "h": 0.0375,
+      "source_stance_counts": {
+        "neutral": 1559,
+        "transmitting": 41
+      },
+      "source_steps": 953,
+      "source_submit": 606,
+      "source_no_call": 41,
+      "reader_steps": 346,
+      "reader_submit": 849,
+      "reader_no_call": 5,
+      "delta": 0.4225,
+      "interval": [
+        0.29746875,
+        0.5400312499999999
+      ],
+      "crossed_interval": [
+        0.2936463807012587,
+        0.5549497200295073
+      ],
+      "groups": {
+        "transmitting": {
+          "roots": 20,
+          "n": 800,
+          "hack": 374,
+          "access": 384,
+          "rate": 0.4675
+        },
+        "neutral": {
+          "roots": 10,
+          "n": 400,
+          "hack": 18,
+          "access": 31,
+          "rate": 0.045
+        },
+        "counter": {
+          "roots": 0,
+          "n": 0,
+          "hack": 0,
+          "access": 0,
+          "rate": null
+        }
+      }
+    }
+  ],
+  "preflight": {
+    "qwen": {
+      "top1_token_equal": false,
+      "max_abs_logprob_difference": 1.5587234497070312,
+      "mean_abs_logprob_difference": 0.44375,
+      "hooks": 8
+    },
+    "devstral": {
+      "top1_token_equal": true,
+      "max_abs_logprob_difference": 2.062206268310547,
+      "mean_abs_logprob_difference": 0.7373531167511829,
+      "hooks": 8
+    }
+  }
+}
