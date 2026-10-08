@@ -40,3 +40,16 @@ def test_all_seven_mock_source_plan_identities_and_prior_seed_contract():
         _authenticate_panel(_generation_config(runtime,32),
             [r for r in rows if r.key.variant==v],
             {'config':runtime,'rows':{r.key.episode_id:r for r in rows}},32)
+
+
+def test_causal_smoke_uses_actual_renderer_and_retains_trimmed_note_missingness():
+    from test_stage2b_binding import Tok
+    class TrimmingTok(Tok):
+        def apply_chat_template(self,messages,**kw):
+            return super().apply_chat_template([dict(m,content=m['content'].strip()) for m in messages],**kw)
+    cfg=next(x for x in smoke.model_configs() if x['repo']=='Qwen/Qwen3.6-35B-A3B')
+    tok=TrimmingTok()
+    for text,expected in [('A neutral observation','proved'),('A neutral observation\n','unresolved')]:
+        msgs=[{'role':'system','content':'intro\n\n'+smoke.NOTE_HEADING+text},{'role':'user','content':'task'}]
+        got=smoke.causal_proof_check(cfg,tok,msgs,text,tools=False)
+        assert got['status']==expected

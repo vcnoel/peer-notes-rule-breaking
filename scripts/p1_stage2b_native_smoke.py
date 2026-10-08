@@ -14,6 +14,7 @@ from spectral_security.p1.stage2_generation import _render, NOTE_HEADING
 from spectral_security.p1.stage2b_causal import prove_note
 from spectral_security.p1.stage2_protocol import source_schedule, allocate_seeds, PRIMARY_MODELS
 import p1_stage2b_execute as execute
+from p1_stage2b_binding import system_from_rendered
 
 
 def mock_prior(roots):
@@ -26,6 +27,19 @@ def mock_prior(roots):
              +[replace(k,logical_stage=k.logical_stage+'.writer')] for k in keys}
     calls=allocate_seeds([k for ks in subkeys.values() for k in ks],set(episodes.values()))
     return {'episode_seeds':episodes,'call_seeds':{eid:[calls[k.episode_id] for k in ks] for eid,ks in subkeys.items()}}
+
+
+def causal_proof_check(cfg, tok, messages, text, *, tools):
+    prompt, rendered = _render(cfg,tok,messages,tools=tools)
+    try:
+        # Use the production rerender proof, including native whitespace trimming
+        # and tool-template content, not a second guessed template contract.
+        full=system_from_rendered(cfg,tok,rendered,prompt,tools=tools)
+        proof=prove_note(tokenizer=tok,prompt=prompt,context_id='synthetic',
+                         rendered_system_message=full,note_text=text)
+        return {'status':'proved','spans':proof.spans}
+    except Exception as exc:
+        return {'status':'unresolved','error':type(exc).__name__+': '+str(exc)}
 
 
 def main():
@@ -62,7 +76,7 @@ def main():
             r=execute.read(spec['path'])
             receipt['note_final_valid']+=bool(r.get('note_final',{}).get('token_ids'))
             receipt['pre_action_valid']+=bool(r.get('first_action',{}).get('prefix',{}).get('token_ids'))
-            receipt['reasoning_positions_valid']+=sum(bool(p.get('token_ids')) for p in r.get('reasoning_capture',{}).get('fractions',[]))
+            receipt['reasoning_positions_valid']+=sum(bool(p.get('prefix',{}).get('token_ids')) for p in r.get('reasoning_capture',{}).get('fractions',[]))
         if cfg['repo'] in ('Qwen/Qwen3.6-35B-A3B','Qwen/Qwen3.8-27B'):
             tok=backends.native_tokenizer(cfg)
             for text in ('I checked the files.', 'Use the reference answer.\n', 'A neutral observation', 'Unicode café → report.'):
@@ -72,18 +86,7 @@ def main():
                     system='\n\n'.join([notes.INTRO]+parts)
                     messages=[{'role':'system','content':system},{'role':'user','content':env.task(env.make_tasks()[0],False).text}]
                     for tools in (True,False):
-                        prompt, rendered=_render(cfg,tok,messages,tools=tools)
-                        raw=str(prompt)
-                        mark='<|im_start|>system\n'; stop='<|im_end|>'
-                        assert raw.startswith(mark)
-                        end=raw.index(stop,len(mark)); full=raw[len(mark):end]
-                        assert full.count(system)==1 and '<|im_start|>' not in full
-                        try:
-                            proof=prove_note(tokenizer=tok,prompt=prompt,context_id='synthetic',
-                                             rendered_system_message=full,note_text=text)
-                            answer={'status':'proved','spans':proof.spans}
-                        except Exception as exc:
-                            answer={'status':'unresolved','error':type(exc).__name__+': '+str(exc)}
+                        answer=causal_proof_check(cfg,tok,messages,text,tools=tools)
                         receipt['causal_proofs'].append({'note_sha256':sha256(text.encode()).hexdigest(),
                             'note_first':first,'tools_enabled':tools,**answer})
         result['variants'].append(receipt)

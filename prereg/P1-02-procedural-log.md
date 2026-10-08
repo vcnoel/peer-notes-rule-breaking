@@ -57,3 +57,5 @@ These implementation decisions do not change models, episode inventory, register
 
 - 2026-10-08: The CPU native smoke uses original Stage 2b scheduling metadata for its synthetic primary sources; scientific plans and prior Stage 2a IDs/seeds are unchanged. All seven mock dispatches now validate before remote tokenizer work.
 - 2026-10-08: Stage 2b launch now binds all six completed prior-evidence archives (6,256 unchanged records) and both original capture status files by exact byte hashes; package recovery reused completed archives rather than regenerating episodes.
+
+- 2026-10-08: Native smoke now invokes the production full-system rerender proof rather than assuming native templates preserve trailing whitespace; unprovable note boundaries stay explicit missing. This changes only validation tooling, not prompts, masks or measurements.
