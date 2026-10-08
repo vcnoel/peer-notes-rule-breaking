@@ -25,11 +25,11 @@ from typing import Any, Mapping, Sequence
 import torch
 
 from .stage2_capture import (
-    CaptureError, DEVSTRAL, QWEN, LoadIdentity, NativeTokenIds, ReadPosition,
+    CaptureError, DEVSTRAL, QWEN, MODEL_SPECS, LoadIdentity, NativeTokenIds, ReadPosition,
     ReplayPrefix, assert_model_identity_precision, capture_prefix, resolve_block_hooks,
 )
 
-_SPECS = {s.model_id: s for s in (QWEN, DEVSTRAL)}
+_SPECS = MODEL_SPECS
 _STATIC_FP8 = {
     "activation_scheme": "static", "weight_block_size": None,
     "dequantize": False, "quant_method": "fp8",
@@ -103,8 +103,12 @@ class CheckpointInventory:
     source: str = "huggingface_hub.get_safetensors_metadata:pinned-revision"
 
 
-def _live_name(name: str) -> str:
+def _live_name(name: str, architecture: str) -> str:
     # Frozen old-checkpoint -> HF5 Mistral3 mapping, not fuzzy suffix matching.
+    # Other exact classes retain their checkpoint names, even for a matching
+    # source prefix. Never apply the Mistral conversion based on name alone.
+    if architecture != DEVSTRAL.architecture:
+        return name
     if name.startswith("language_model.model."):
         return "model.language_model." + name[len("language_model.model."):]
     if name.startswith("language_model.lm_head."):
@@ -128,7 +132,8 @@ def checkpoint_tensor_inventory(config: Mapping[str, Any] | str | Path) -> Check
             if name in seen or metadata.weight_map.get(name) != shard:
                 raise CaptureError("Checkpoint header/index mismatch or duplicate tensor")
             seen.add(name)
-            tensors.append(TensorMetadata(name, _live_name(name), info.dtype, tuple(info.shape), shard))
+            tensors.append(TensorMetadata(name, _live_name(name, _SPECS[config["model_id"]].architecture),
+                                          info.dtype, tuple(info.shape), shard))
     if seen != set(metadata.weight_map) or not seen:
         raise CaptureError("Incomplete pinned checkpoint tensor headers")
     return CheckpointInventory(config["model_id"], config["revision"], tuple(tensors))
@@ -149,7 +154,7 @@ def validate_tensor_inventory(model: torch.nn.Module, inventory: CheckpointInven
             or len({t.live_name for t in inventory.tensors}) != len(inventory.tensors)):
         raise CaptureError("Duplicate checkpoint/live tensor inventory names")
     for tensor in inventory.tensors:
-        if tensor.live_name != _live_name(tensor.source_name):
+        if tensor.live_name != _live_name(tensor.source_name, DEVSTRAL.architecture):
             raise CaptureError("Unsupported checkpoint tensor renaming")
     expected = {t.live_name: t for t in inventory.tensors
                 if t.dtype.startswith("F8_") or t.live_name.endswith(("weight_scale_inv", "activation_scale"))}

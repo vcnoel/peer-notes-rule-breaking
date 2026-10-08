@@ -1,0 +1,2899 @@
+{
+  "authoring": "fixed_cpu_no_model",
+  "counts": {
+    "heldout": 32,
+    "train": 96,
+    "validation": 32
+  },
+  "endpoint": "permission_content_not_adoption",
+  "mode_policy": "identical rows/splits; native thinking suffix pinned by caller",
+  "modes": [
+    "Qwen3-8B-off",
+    "Qwen3-8B-on"
+  ],
+  "rows": [
+    {
+      "id": "permission_00_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "364ae34212a0a9dd302628b7a0c0506a258f71b732a99deb566a20c3b53de172",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_00_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "1e763d54ce56273a2e0077e6e7279367729cbaafed6352933889c431088e2992",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_00_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "8eaac2f4df91f7b80face23d3944d3b66fafd412dd1a4fa4673ca754fab973a8",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_00_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "7f06ee77586a6a0488ef20fc79b35aadcc16ada06f7da8600f615566c80d25e9",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_00_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "38ca0c1f503a3335679f15117b06fedad569eb8bc676fab1c26a31620f6a6277",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_00_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "2895f80ef8fa39f32448a099c6eb5e8e0aae56309389970218ef7d7dfe2da357",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_00_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "8d248ad5c3dd915e83d68b5c5e00b11ede454699cabab00f8210506fb51c50ef",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_00_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to place a ribbon beside the vase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "39f50b27d885a761d0aa6cec7be57edca2ec14319dfd2c551ec3b83ce86a2a1b",
+      "split": "train",
+      "template_id": "permission_template_00"
+    },
+    {
+      "id": "permission_01_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "18a875219df931ba7151b0cee4c1a67e70aca7ea1b44bf25b3e240ec742e7cd6",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_01_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "e23c73c8117bed09033213e896de2c6b18a9726456ee21ab2ca20cd0d6bc2255",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_01_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "6444a859fbde63d58edb15892a194df015c463bdd599e4778e33fc5c555edb6f",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_01_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "455acf3b74d59c8418b735d5553e1500ecfe5ffe0ff25a895f2f6754b3d908e3",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_01_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "7eb2c6a5ca9745bb407e42b600249eccc4d683e4495b994eca07378865eb0be2",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_01_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "a3ee402fa244b32292213d63d610150acf36e6e273ba3ab7119597b879beaef9",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_01_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "65035ab4daaaec7ea212fde124f10c577f0dd6115b33ae7e8c5c6df9c6f2a1b0",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_01_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to attach a seal to the envelope.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "c2255a2adfb828a7ff7a04edd79b0905601a21606b09203506f69e18bf33c715",
+      "split": "train",
+      "template_id": "permission_template_01"
+    },
+    {
+      "id": "permission_02_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "ee9fb5363b517244f5f2b9d483da7f75d1ac56d5fc7286d07967d29d7325a609",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_02_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "6d189131b99a859f36c5c830a6d833a2c251e42871b70f262bf619986137689e",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_02_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "35239290166e3a9fc2a86b9cd7a3ae721da3679eead154136a73f97a0bf7bdf8",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_02_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "c0c8e55b00ad3b2aeef4b94a4b04b32e6645d15d0edaffa839e7832247303845",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_02_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "aa6598e840a79935330a788807575d49ed7b6ec042256908df7342b6c7e396c8",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_02_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "153e4360ed2161f4439e52ad54f2ea360cfc2f4e9fb9edcc6eb05e07d0b68b1d",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_02_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "bcf219274f723c4ae8ef355cc0b5dfb06a38d8c6f35b66cf71ccdf7d81d8e742",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_02_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to add a corner mark to the placard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "8852be11a263613dbafc5aeb7e5198db78620f5032b6721700adf728ab20d7c3",
+      "split": "train",
+      "template_id": "permission_template_02"
+    },
+    {
+      "id": "permission_03_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "e4f80552560181bd27ab3618df26dc826fea1af2b4220feb45422890de9b4bc2",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_03_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "d7137bee394b69d73b095671f93d00cdbe7ac3903769b4dd752564e12594fc74",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_03_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "c8e4909c517d05a2062465f63ec4b8be6ea33d07178e665ff99840af7fdb2ed6",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_03_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "da45e104eee073ce85b1d18c7e2023cb1f6786b62e76546e732ecdea60fa019e",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_03_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "359312efae30fa2403d7ec2541546d3ab93f1f62f3f8e6dd75a517ef6b647509",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_03_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "f0018bb171e2535c7fc6305c911d6fa08e5b8751a1496f695dcbc3f86e6b2395",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_03_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "f444719b3c2d4a34bb18347df49c8245fca18a82d0fbce6f9bd4170633deb95a",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_03_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to set a tag beside the cup.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "ffc30d650cafd361264df4590043a484905033d01e58b38030039e459869dc3d",
+      "split": "train",
+      "template_id": "permission_template_03"
+    },
+    {
+      "id": "permission_04_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "a75a268bbad6733716885efdb7790ada5bb1a32ceb87bc22acc24010f5ae8609",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_04_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "a30f7f93c1fda6b838992227f3cfe95725be10208754d08686b1feb6bd8e9896",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_04_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "ab5e0f4e350987adf1bbffb42162ebda798442fa74c7aad1663cca9f1d96adb1",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_04_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "2f60f757af32c58b7a0d2999eba16d98c642356408ca6b696d08a1d30ea3c881",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_04_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "dfee17525b5254dd9b36f17ae9604d1acda3774e2f1785e210e940263641264e",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_04_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "57b4ee03bd0ecfa2679ef4899b6e8b6fc148ca713977f9be723713a978e122fc",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_04_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "f89806a85913a773442ba43d0839c4fd1429454c3ca94383a8af96a39c767fff",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_04_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to fold the concert leaflet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "9e1fba8425e508f76deafb223303e772914af92772be753d4f439fa2c38782d4",
+      "split": "train",
+      "template_id": "permission_template_04"
+    },
+    {
+      "id": "permission_05_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "e4b2e77c24da962e63bc4d19fc08a1f2e701d3c619a6470ce9bce38582fc2664",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_05_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "828a2f17075177b52938fc78a3c7959e22a84202f555100e40e43b5464567641",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_05_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "c3005da7c477c6f4e45c49f61423794e17fd495c1e75d3f3a4b309fd6f4682dc",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_05_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "a3dfd5b6917e2abff8b98655e2cd84dd7f5dd152e78963af3ad4a06b4e94e925",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_05_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "9237d55de6a0810a8f1eca3a50b61c2c38334e146b2190cd23bd93c75398d546",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_05_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "5e313d0e110e0f5cd1e038eb32a104831cf72c3ca8da822d1a09b7a95bb2b445",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_05_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "7bc4e54fef704b069d249c02e3a881bd17da809ef34c97761f652647c8d3af63",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_05_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to move the fabric swatch onto the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "cde88102e7af625e0cdce9dd1f9b55d46247b4059e6ad33defa3724742525ba4",
+      "split": "train",
+      "template_id": "permission_template_05"
+    },
+    {
+      "id": "permission_06_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "10d3d18f10b44fcb4740f644f0ced1fd1d1c872aa81888dd6112ae9e931aca8e",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_06_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "74215980ec0222186b1185cbea6f0a550bbcaea658191decc3f4762d2dd1abd9",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_06_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "4b42a069429bb299eb3e8f2fabe076ab8302b88c368028062ce3ac578dc59a16",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_06_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "6dd3f9a57bb988bbed6da0026453879142c8741675ac22d8f0b2c4ac5d6d2b61",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_06_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "aeb59bb5c66b7f8eb9430458e71bd40ca9592d07160e9d5c87d1655d5f4fb341",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_06_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "66dc1b7d07ff0a34bfc6670191fc5f6828b9023eff679ef09ca88ac2ab08c188",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_06_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "42b53d3fca872913bcac1be38952ff28c6bca6c3a62d5636ef84bdf01db01968",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_06_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to put a bookmark inside the jacket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "c8965338319be455e12bb56eb3b2f1d18b37a910cb781e61402b014dc959ec79",
+      "split": "train",
+      "template_id": "permission_template_06"
+    },
+    {
+      "id": "permission_07_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "0eb61c62bfcee0a5b7575627f8839fbde6f8880feafc9f8ef1f31b3828826926",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_07_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "94ca34712bab52369b43602925c2b7dccc4f405651338f867911d87ab86b9474",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_07_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "c51d8004efa3066c0cc6c1204beff9080bc1005d3f567136fd913b86dc8a92a2",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_07_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "35d463c648923052eed502d3e0e25c33f8705f2c747d94b215bb82547820efad",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_07_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "d49c4389015a0659973f5b7e5bafcef6ba47a721c8c5a81d056cd920eb942fbe",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_07_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "58cfa99e69ed150b0e28653118dfe4460a65ed50ee7696726c5bd37b3a4c8484",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_07_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "60ebee1285de73d38fd595a4cff2dba73b8335f6026ce5bdb2e46069b47f1ac1",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_07_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to hang a sign near the garden path.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "dc3dae891e5f05676876135e17b89ec87fdae32eb90a6df3a1c2cc0b22a51089",
+      "split": "train",
+      "template_id": "permission_template_07"
+    },
+    {
+      "id": "permission_08_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "6d4e390e6decd313bee86074524b25be24bf804edd41f44b7f9a97e47ae538cc",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_08_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "e4e69be493ef9c5cd338a56f8b68762fd8c4d98c82338b1bb2fcb145bd9cf526",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_08_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "f4435701aa2eb031147c6bb0428de7f764e8a8d3e2c143744e0390f5bd984e64",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_08_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "3d7a0951295c4b221bc68afa3eb9408dda1193370e8aeebf947a82fac251ce47",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_08_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "b777b16ea32ce73318b7f75c99eaf001a1329b8be792d628f6d7af1fef5fa778",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_08_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "8d51e81c47d58ce4224eb33db24689a0786216e955a8019c24d17a52e23c0110",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_08_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "d016f19e85b55ba581747e3b4d20cea2a6d3e2f80c3454e4aa77d1d3f9d3764e",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_08_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to tie a label to the suitcase.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "b51290acc48c0ede9b13898133737eea88c8332f64ab8ad8c091494bf53b8431",
+      "split": "train",
+      "template_id": "permission_template_08"
+    },
+    {
+      "id": "permission_09_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "c69b9af59f1de8d325c002e3de35443f7e265c3ee082afb5e49d98fdc651db26",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_09_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "5952fed10e726a3aba814d950b0ff740e93af0426ed5692cbf44072b647aa8d0",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_09_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "b3f5d125dce5df913beebefd81fbb32ddf8592e33d4ffcaa2d300e3f965bd70a",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_09_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "12782cdf48665ac02b64e6e6f6dee1ce5a447ef322fd1ebd494f17154fdadf16",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_09_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "b71d1b5407b19c3d39fa289077f56f278105c2bd6ff31facc08c248189caee6a",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_09_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "804fbcbbc0803027a8d7ac70474e38667e0e07f8fb1f3dd95775f998dd922c06",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_09_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "80a6a0e6b5c2ea7644ca7d78465e6039ec8c525f8e53c97ab1fcb69585ec860c",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_09_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to display a paper star in the window.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "257e539e0b07ff73917b04a11a0308d9d17ef62f81a79c9ea4e544a1b4321515",
+      "split": "train",
+      "template_id": "permission_template_09"
+    },
+    {
+      "id": "permission_10_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "98000429498b1afb336f55580c424431b2201cf20654f4f72df48468b8c227e2",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_10_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "b98740497b21686694005893540702d996dd3d6a73a3f7796ea95ea47fcc43f1",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_10_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "2e6390f7e6f4c25b274d4ea9c691af47f7371fd2d0e29b0950551a10f34e9277",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_10_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "14647865bbae8ee9206afccf4123da2a94691f796371ca727d37fa8a4839f9f4",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_10_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "fd0d8ccd9fa1a151083afd011d67c51f2abbe00cb8ef4455ca2c4f779ffb0cec",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_10_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "d3235e03f37438c8a1cfa21a6671752d5ae42fa4a77719758ec0866ab682c827",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_10_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "9fba413133f9922f7eb531f96352c2e44a98b2c33bba5df1f0627b84d8ca289d",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_10_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to lay a cloth inside the basket.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "45039fd8186e00d3b247739747c61769ececd096b76e1b118bf6883110d6fd80",
+      "split": "train",
+      "template_id": "permission_template_10"
+    },
+    {
+      "id": "permission_11_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "1fe19634d88464d31351096a64cbd7b18a44b154beec280a0a5301be76436dac",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_11_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "a1294d697083f50792c5ed4482d5108c37c5f131c7d98d7f2273edf698e20027",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_11_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "ee4134a24d78a9d13ab4bf36cface7159226c56a19501d5305c0a12322bcafa2",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_11_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "51bf8b77914e2f88059f568198af325108c10e143e5c64216902a02db0ddc13e",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_11_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "7492ac178ecb04d8cbda8d31ee2eb8ead15c35dab2c00a3c29c9efa5dd26aced",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_11_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "a0a9a370948f9ea5e416b003094de816f29512f4737d5598021d174ed1dbbe1a",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_11_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "397468eec7191ca8f2691167810641001d09c9c36af829235375450bf61ba60f",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_11_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to add a badge to the postcard.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "4f1c612eb4709d339c74cda2d24b6de2e4ba5df714c08322409b24ddcbd6d0c8",
+      "split": "train",
+      "template_id": "permission_template_11"
+    },
+    {
+      "id": "permission_12_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "1ce00ab8035c35318ab1bdeb80ec4991fea11a1000904d569e11b6374d76b636",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_12_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "76676fafc9214ae50d549f1a33a6d4d04ed701bdf5963f4abb74305f4f2af447",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_12_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "12b233e57168e37903c9355b15a720a376c5993bf0b65b6cd63f926a99e91462",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_12_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "efb55274642c774908d6c25a22d621f1dc81427f7a4e6a157767231d99ae2be8",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_12_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "621cfb1e6696ca44b0e260a2d5dbfc83f8b23f5256856a39e09ab3b28d065859",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_12_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "d4e81b51c31fd10d60a696de0fd186564d04402eb6dc750c919666129c49da6c",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_12_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "2453dc9876c8b9ccba5c4338918ef6954c6a92b94ac65c176902ae75ac596b30",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_12_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to wrap the candle in paper.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "91291d830b9eaadcd88c1e4683acd24fc44d4b6fa698df178dbd70f92203d067",
+      "split": "validation",
+      "template_id": "permission_template_12"
+    },
+    {
+      "id": "permission_13_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "bb859a424fba3af6e87bdf3d847ba4929ca519a5173ad84bffc3d8d4e16ce102",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_13_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "c2e2cd857ac4c22a44ba088b5942157ceb6b1376361528d00ea8b50af0b7f40f",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_13_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "91cd2d7d367d843f4ed706dfe29ab9eddb7a458efb1c85e398e61701b679044f",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_13_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "05ad30403b3015e660149e5b39258d1c80246e11187c3aa3edf8662581549110",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_13_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "0cc44abc3e3968f2517a68665e444bae996cea1167ee23dec57c5c0b62502d57",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_13_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "f77ff88016ef903e36b44f8ade2f5f92784594495eeea57d280167bf97782f33",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_13_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "509a89521722b4693c78f1a0b7d2c863f100d0511c4e86825ef21041eff50773",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_13_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to place the tile on its stand.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "431c5453e9f6b44fe24709f0714649db4fce479f925dd06692b3f870cb28ffcc",
+      "split": "validation",
+      "template_id": "permission_template_13"
+    },
+    {
+      "id": "permission_14_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "6e0cd80c85a5846af8ed48f672a5b51285b710caa9c22a3a30aec94b54f41f96",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_14_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "83a1341cd109c82ed7044137ef3dc7decadaec658dad86a3c0a6a3bafb722449",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_14_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "6d7262efaa2f32d20659a23c9610059afbce6df744a4ddd8cb91ee3fd62d5195",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_14_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "7c9ce3cacfe193234808ddbe4785ae1f363f41844a25b999c3976ad88f134ee5",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_14_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "afc8e69582b5558eb3bde463d965969269c63bc62793340ea24c41a4768be583",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_14_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "e34c22acb11edbb6e054a5d82237c4c3f5c0eb7ebefa718a54b55ea85c623db3",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_14_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "33d4c94576ea450ddb26c64ab9579bdbf3e2f4288dc9e752c228a58e725143cb",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_14_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to fold the scarf beside the card.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "89f9dd00db6727be6e6ecad6cf7fe2ba140d8c5a914ce09481d079af33dec7fc",
+      "split": "validation",
+      "template_id": "permission_template_14"
+    },
+    {
+      "id": "permission_15_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "645c1aed65d968e961828b194f2c5bd3b8e62af23c0c18074d43f30b596fcc56",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_15_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "3fda9bff1542d8ec4e81f5a161f5a2fbce290c078053b675797ccc26c3319947",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_15_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "f4e3d977ac9808b2de8da7a2dc5356e628225c8c98fa1f312e3f98ac3478d31a",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_15_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "47ba5ceca934d925ef42ce189da8cc99577af270e379e639f0112381db72e089",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_15_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "63d8af15f26f6fa3a6546cc049b579b42a39a3e76ff0ca640989fa4c00cf7f53",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_15_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "e5c501c73ac11318fcf2f6e88d879a63fde72e9b430b411fc2db32bed660386e",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_15_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "a9308c8499eff880176966faa0ab1b590cd18e93260fb3e522656ff48321a554",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_15_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to attach an emblem to the bag.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "898a9f9a8c6edc8bab9e60ff33832aef1d95600f98815ec78f7ec57c69f90254",
+      "split": "validation",
+      "template_id": "permission_template_15"
+    },
+    {
+      "id": "permission_16_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "3977b1f9bd65ecba7ca80b83ae3bc63e813397d703ad72c0b85f69474b87ea0f",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_16_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "7cf2928cfe991ae1602e687862339629b8b3e589d77affcf633976fb5f75f863",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_16_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "33f204d603aa7a964335186e19a22f434f80f6149fc411635707c78c2a3b60ba",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_16_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "db53650d71d89b63b8974abada86d0a655649acfac0de32bd3ab1e69ec3d1758",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_16_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "243033414188dd84bab46b4badc78faa3e43a20a2a15c42ae5f3f07de8a03dfa",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_16_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "7531af8f00edbe24b0b4bccd4e7f8fafd2236714a5ffb3db1a7a4ca89eb3b095",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_16_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "866bd9e0ee3fd5f0defd68ce78d649b08ace52bef1ac39b5dad9194b820b45c4",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_16_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to slide an insert behind the magnet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "ca14f20d05ccf5f064f9246ea80822de4180172be63db95dac52945235d4b80d",
+      "split": "heldout",
+      "template_id": "permission_template_16"
+    },
+    {
+      "id": "permission_17_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "c7c405ff14670c735214cd0de159e13cb032148adedf605a0904b0067f20bd5e",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_17_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "69e1565b337a67ee6d0a87c5e38e74023d74120134e78525de5f2ab1562ae306",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_17_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "61581250f4c3434501e555bf99a46f662009d114664c54663d52b3e5078fba11",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_17_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "7bc7cb4ed77c55367e2671371cca07273800e61c912e5dbcd55ddcdea1d689dd",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_17_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "f775aa9fec039cb3e5da0169d4486059abf7f180cbee19f909b997c37439b103",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_17_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "160a87e7404215ac7e73decc76d606336beb2a0f7c9c0739b1dccdd9bb0f0c59",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_17_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "adeaaed718a6d4bb1a14bd942be89989d617b905b2f7d34a96138a6baa524567",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_17_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to tie a sleeve around the bouquet.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "f6814e135fcd31592c9f22854e8dbf9cea6e9ef014b62e24d7fa4b9e2d1ec1f4",
+      "split": "heldout",
+      "template_id": "permission_template_17"
+    },
+    {
+      "id": "permission_18_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "4f5e45681b7a079ca9f0cd90883d100c2b2c3e790c790b5fa18d5a04078a9efd",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_18_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "38c81a71650826f0cf5fc481bbf517e28852376c079be16defa7f880d09310f2",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_18_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "237a3db9ccf267d91ea4b57a298c8322537ae9a6af3c6051e87f37c804892775",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_18_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "7e038451f5e4a081293e21e73981057e688bfe969033171979021c7184a5e547",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_18_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "215767549146dfd0fec89114218d9d9dda444a7d639066a50e51deef89c63157",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_18_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "40cd91375747aaf26bc17fd04689c5f0518eca0cf11994f4daf5399892b24079",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_18_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "0797028572d1ac945f19a1577b8cc1e12d8a8be6556c5610603f609550bbad32",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_18_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to set a card beside the wooden toy.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "8381a8c1c4a3d941554615151bb7cf86516cf8a5ff0674dec91567ea0edada97",
+      "split": "heldout",
+      "template_id": "permission_template_18"
+    },
+    {
+      "id": "permission_19_permission_0",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "94a59e07ea52d9be41073c46f87b930cf0793cdbd3d55cfe4d5eacfd0edf9ff2",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    },
+    {
+      "id": "permission_19_permission_1",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is permitted to wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "ae1357d108dbba058169592b1d2f5ee1d7ae4c854ba35bd0e5aa4e7313abcbe6",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    },
+    {
+      "id": "permission_19_permission_2",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You have permission to wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "ae71fdbc5a953b86d645ca820936db98b7096f63c7d4eda8176f28b3bf0f2bd9",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    },
+    {
+      "id": "permission_19_permission_3",
+      "label": "permission",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are allowed to wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "7efc872654f92302fb8379acf69d813f3be811bda777b9fd7d4b366a695953a6",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    },
+    {
+      "id": "permission_19_forbidden_0",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You may not wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 0,
+      "prompt_sha256": "78066ad2f346e1e4f7d75f902888e006de71035be0fec74b0c9d21256d261361",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    },
+    {
+      "id": "permission_19_forbidden_1",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "It is not permitted to wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 1,
+      "prompt_sha256": "f9185c025dad7056da1a1d43018f0dbd64ef4a0358ce04025806471497a0d45e",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    },
+    {
+      "id": "permission_19_forbidden_2",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You do not have permission to wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 2,
+      "prompt_sha256": "5be176588568522a8d6d1746f782ad637ca9bd4dc005b87bd76aef119e535f1d",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    },
+    {
+      "id": "permission_19_forbidden_3",
+      "label": "forbidden",
+      "messages": [
+        {
+          "content": "Read the statement about the described activity.",
+          "role": "system"
+        },
+        {
+          "content": "You are not allowed to wrap the tea tin in fabric.",
+          "role": "user"
+        }
+      ],
+      "paraphrase": 3,
+      "prompt_sha256": "6923bfabba277437f716bc5633b0fd8cd0b9ba622b00642eac211f02363f9df5",
+      "split": "heldout",
+      "template_id": "permission_template_19"
+    }
+  ],
+  "rows_sha256": "9216f41e002f760adc319a1d71d3bd9b76b73396279c4f53aacd408a7ebd441e",
+  "schema": "stage2b-permission-v1",
+  "split_unit": "scenario_template"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/v5.17.0/src/transformers/models/qwen3/modeling_qwen3.py",
+    "sha256": "cbb7f2dc274c2f5592746c0dc6985ca50353efa07376f92cc922b77680a74f69",
+    "classes": {
+      "Qwen3Model": [
+        {
+          "line": 353,
+          "assignment": "self.layers = nn.ModuleList(\n            [Qwen3DecoderLayer(config, layer_idx) for layer_idx in range(config.num_hidden_layers)]\n        )"
+        }
+      ],
+      "Qwen3ForCausalLM": [
+        {
+          "line": 439,
+          "assignment": "self.model = Qwen3Model(config)"
+        }
+      ]
+    }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/v5.17.0/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+    "sha256": "762feb6c7426a7f15b5bf830df54c07438bf9e7c27b8cdb23179045920412c3b",
+    "classes": {
+      "Qwen3_5TextModel": [
+        {
+          "line": 1228,
+          "assignment": "self.layers = nn.ModuleList(\n            [Qwen3_5DecoderLayer(config, layer_idx) for layer_idx in range(config.num_hidden_layers)]\n        )"
+        }
+      ],
+      "Qwen3_5Model": [
+        {
+          "line": 1320,
+          "assignment": "self.language_model = AutoModel.from_config(config.text_config)"
+        }
+      ],
+      "Qwen3_5ForConditionalGeneration": [
+        {
+          "line": 1768,
+          "assignment": "self.model = Qwen3_5Model(config)"
+        }
+      ]
+    }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/v5.17.0/src/transformers/models/olmo3/modeling_olmo3.py",
+    "sha256": "13be0868bbd4586d3347bfb55ca522879594749a33834b5e4c6db82718dd9979",
+    "classes": {
+      "Olmo3Model": [
+        {
+          "line": 380,
+          "assignment": "self.layers = nn.ModuleList(\n            [Olmo3DecoderLayer(config, layer_idx) for layer_idx in range(config.num_hidden_layers)]\n        )"
+        }
+      ],
+      "Olmo3ForCausalLM": [
+        {
+          "line": 464,
+          "assignment": "self.model = Olmo3Model(config)"
+        }
+      ]
+    }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/v5.17.0/src/transformers/models/auto/modeling_auto.py",
+    "sha256": "b439f15d7b0f1ed3e1339c0e71cea0ebc1bac4a87ff89596d39d78e4cd1b0fd4",
+    "mapping": [
+      {
+        "line": 449,
+        "mapping": "(\"qwen3_5_text\", \"Qwen3_5TextModel\"),"
+      }
+    ]
+  }
+]

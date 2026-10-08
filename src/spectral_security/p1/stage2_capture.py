@@ -1,4 +1,4 @@
-"""Strict, in-memory Stage 2a prefix replay; no loading, generation or storage.
+"""Strict, in-memory Stage 2 prefix replay; no loading, generation or storage.
 
 Indices are zero-based token offsets and one-based transformer blocks. Native
 prompt/generated IDs must come from the original engine. Decode is used only to
@@ -13,6 +13,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 import inspect
 import json
+from types import MappingProxyType
 from typing import Any, Mapping, Sequence
 
 import torch
@@ -34,6 +35,7 @@ class ModelSpec:
     native_fp8: bool
     blocks: int = 40
     block_indices: tuple[int, ...] = BLOCK_INDICES
+    layers_path: str = "model.language_model.layers"
 
 
 QWEN = ModelSpec(
@@ -45,14 +47,43 @@ DEVSTRAL = ModelSpec(
     "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
     "Mistral3ForConditionalGeneration", 5120, True,
 )
-_SPECS = {spec.model_id: spec for spec in (QWEN, DEVSTRAL)}
+# Exact classes and paths verified against public Transformers v5.17.0:
+# models/{qwen3,qwen3_5,olmo3}/modeling_*.py and auto/modeling_auto.py.
+# Identities/grids: prereg/P1-02-single-agent-monitoring.md sections 2/6;
+# architectures: docs/phase2_monitoring_sources.json and phase2_metadata.
+QWEN3_8B = ModelSpec(
+    "Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218",
+    "Qwen3ForCausalLM", 4096, False, blocks=36,
+    block_indices=(1, 6, 11, 16, 21, 26, 31, 36), layers_path="model.layers",
+)
+QWEN3_5_27B = ModelSpec(
+    "Qwen/Qwen3.5-27B", "fc05daec18b0a78c049392ed2e771dde82bdf654",
+    "Qwen3_5ForConditionalGeneration", 5120, False, blocks=64,
+    block_indices=(1, 10, 19, 28, 37, 46, 55, 64),
+)
+QWEN3_8_27B = ModelSpec(
+    "Qwen/Qwen3.8-27B", "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "Qwen3_5ForConditionalGeneration", 5120, False, blocks=64,
+    block_indices=(1, 10, 19, 28, 37, 46, 55, 64),
+)
+OLMO3_1_32B = ModelSpec(
+    "allenai/Olmo-3.1-32B-Instruct", "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+    "Olmo3ForCausalLM", 5120, False, blocks=64,
+    block_indices=(1, 10, 19, 28, 37, 46, 55, 64), layers_path="model.layers",
+)
+# Capture and replay share this immutable registry, including the original
+# QWEN/DEVSTRAL objects retained for Stage 2a caller imports.
+MODEL_SPECS = MappingProxyType({spec.model_id: spec for spec in (
+    QWEN, DEVSTRAL, QWEN3_8B, QWEN3_5_27B, QWEN3_8_27B, OLMO3_1_32B,
+)})
+_SPECS = MODEL_SPECS
 
 
 def _spec(model_id: str) -> ModelSpec:
     try:
         return _SPECS[model_id]
     except KeyError as exc:
-        raise CaptureError(f"Unregistered Stage 2a model: {model_id}") from exc
+        raise CaptureError(f"Unregistered Stage 2 model: {model_id}") from exc
 
 
 def _ids(values: Sequence[int]) -> tuple[int, ...]:
@@ -381,13 +412,18 @@ def resolve_block_hooks(model: torch.nn.Module, model_id: str
     if (getattr(text_config, "num_hidden_layers", None) != spec.blocks
             or getattr(text_config, "hidden_size", None) != spec.width):
         raise CaptureError("Registered layer count/hidden width mismatch")
-    language_model = getattr(getattr(model, "model", None), "language_model", None)
-    layers = getattr(language_model, "layers", None)
+    # Traverse registered child modules only: plain attribute lookalikes must
+    # not pass structural validation or bypass normal module hook semantics.
+    layers = model
+    for component in spec.layers_path.split("."):
+        layers = layers._modules.get(component) if isinstance(layers, torch.nn.Module) else None
     if not isinstance(layers, (torch.nn.ModuleList, torch.nn.Sequential)) or len(layers) != spec.blocks:
-        raise CaptureError("Expected exactly 40 blocks at model.language_model.layers")
+        raise CaptureError(f"Expected exactly {spec.blocks} blocks at {spec.layers_path}")
+    if any(not isinstance(layer, torch.nn.Module) for layer in layers):
+        raise CaptureError("Residual block path contains a non-module")
     if len({id(layer) for layer in layers}) != spec.blocks:
         raise CaptureError("Aliased residual blocks are not supported")
-    return tuple((i, f"model.language_model.layers.{i - 1}", layers[i - 1])
+    return tuple((i, f"{spec.layers_path}.{i - 1}", layers[i - 1])
                  for i in spec.block_indices)
 
 
@@ -432,7 +468,7 @@ def assert_model_identity_precision(model: torch.nn.Module,
         if quant.get("dequantize", False):
             raise CaptureError("Dequantized Devstral weights are forbidden")
     elif method or any(dtype != "torch.bfloat16" for dtype in counts):
-        raise CaptureError("Qwen replay requires released BF16 matrix weights, not a quantized/cast replacement")
+        raise CaptureError("Replay requires released BF16 matrix weights, not a quantized/cast replacement")
     return PrecisionMetadata(identity, spec.architecture, method, tuple(sorted(counts.items())), fp8)
 
 

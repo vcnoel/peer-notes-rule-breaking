@@ -1,0 +1,12 @@
+{
+  "stage": "2b",
+  "gate_a": "results/p1/stage2a/allocation2/gate_a.json",
+  "reporting_verification": "results/p1/stage2a/allocation2/reporting_verification.json",
+  "owner_report_delivered": true,
+  "report_delivered_before_any_stage2b_gpu": true,
+  "recorded_at": "2026-10-08T01:47:59.441429+00:00",
+  "cap_gpu_hours": 45,
+  "prior_stage_unused_transferred": false,
+  "phase3_approved": false,
+  "scientific_scope_changed": false
+}
