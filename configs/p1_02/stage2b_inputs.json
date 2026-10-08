@@ -1,0 +1,16 @@
+{
+  "status": "source_inventory_frozen; full_pipeline_not_yet_validated",
+  "source_eid": "exp_01m4cnxr56e7a82bk859s81epq",
+  "source_plan_ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+  "source_plan_sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7",
+  "model_manifest_ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/models.json",
+  "model_manifest_sha256": "fa819b291de5ea08e98005c26efe3baae393098b9f91d852d6ce760793d3eaf8",
+  "planned_source_rows": 16800,
+  "pending_source_rows": 13344,
+  "reserved_completed_episode_ids": 6256,
+  "source_code_commit": "269bee6f1d855fc66b3f5a003bf4f98ef28c4f01",
+  "reader_plan_ref": "artifact://devoteam-069866/experiments/exp_01m4c8g55zfm8aawtek9grgnna/allocation2/reader_plan.json",
+  "reader_plan_sha256": "df5d3b2b45fd9d58d818ab2335a3539668b2e0e78886900a15d42122848dc520",
+  "scientific_inference_performed": false,
+  "missing_input_policy": "Reattach exact durable refs; never reallocate prior IDs or regenerate completed episodes."
+}

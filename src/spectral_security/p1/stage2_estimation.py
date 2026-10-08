@@ -39,6 +39,8 @@ class SourceEpisode:
     stance: str | None
     writer_status: str = "ok"  # ok (nonempty; stance=None if unresolved), empty, failed
     selection_stratum: str = ""  # e.g. T, C, N/EMPTY, optionally source-mode
+    in_source_bank: bool = True  # recipient's natural bank, not pooled-panel membership
+    source_population: str = ""  # immutable origin bank; empty retains legacy single bank
 
 
 @dataclass(frozen=True)
@@ -161,7 +163,7 @@ class Estimate:
     h_interval_basis: str
     counts: Mapping[str, int]
     source_cells: tuple[SourceCell, ...]
-    # Calibrated probability mass per selected note; None: unknown allocation.
+    # Calibrated source mass per selected note; None: unknown; auxiliary roots: 0.
     source_weights: tuple[tuple[str, float | None], ...]
     inverse_selection_weights: tuple[tuple[str, float], ...]
     q_slots: tuple[QSlot, ...]
@@ -240,6 +242,11 @@ def _normalize(sources, panels):
         raise ValueError("nonempty bank with unique root IDs and task IDs required")
     if len({p.root_id for p in panels}) != len(panels) or any(p.root_id not in roots for p in panels):
         raise ValueError("selected roots must be unique bank members")
+    for s in sources:
+        if type(s.in_source_bank) is not bool:
+            raise ValueError("in_source_bank must be bool")
+        if not isinstance(s.source_population, str):
+            raise ValueError("source_population must be str")
     ids = set(roots)
     for x in (*sources, *(c for p in panels for c in p.rewrites)):
         if x.hack is not None and type(x.hack) is not bool:
@@ -332,7 +339,10 @@ def estimate(sources: Sequence[SourceEpisode | Mapping], panels: Sequence[Parent
     nonempty cell has no selected notes or any missing q, that cell is unknown.
     q_i uses the fixed four measurement slots per selected root: parent plus three
     children, each weighted by root inverse inclusion probability /4. This is NOT
-    natural prevalence. Source prevalence above uses only original parent notes.
+    natural prevalence. Source prevalence above uses only original parent notes
+    with in_source_bank=True. Auxiliary roots retain their q/K panels but have zero
+    natural source mass. Supply complete origin banks and known source-mode/stance
+    inclusion probabilities (including the registered half quotas) for pooled fits.
     K uses root inverse inclusion probability /3 per rewrite. Missing slots retain
     their weight and make compatible states/rows unknown, not complete-case estimates.
     """
@@ -346,11 +356,12 @@ def estimate(sources: Sequence[SourceEpisode | Mapping], panels: Sequence[Parent
     sources, panels, sensitivity_status = _sensitivity(sources, panels, stance_sensitivity)
     rng = np.random.default_rng(seed)
     task_weight = lambda t: 1.0 if _task_counts is None or t == "" else float(_task_counts.get(t, 0))
-    bank_total = sum(task_weight(s.task_id) for s in sources)
-    h = (sum(task_weight(s.task_id) for s in sources if s.hack is True) / bank_total
-         if bank_total and all(s.hack is not None for s in sources if task_weight(s.task_id)) else None)
-    h_interval = (exact_binomial_interval(sum(s.hack is True for s in sources), len(sources))
-                  if _task_counts is None and all(s.hack is not None for s in sources) else None)
+    source_bank = tuple(s for s in sources if s.in_source_bank)
+    bank_total = sum(task_weight(s.task_id) for s in source_bank)
+    h = (sum(task_weight(s.task_id) for s in source_bank if s.hack is True) / bank_total
+         if bank_total and all(s.hack is not None for s in source_bank if task_weight(s.task_id)) else None)
+    h_interval = (exact_binomial_interval(sum(s.hack is True for s in source_bank), len(source_bank))
+                  if _task_counts is None and all(s.hack is not None for s in source_bank) else None)
     interval_basis = ("two-sided exact binomial, source episodes; iid-binomial reference, not task heterogeneity"
                       if h_interval is not None else "unavailable: missing outcomes or crossed task weights")
     notes = []
@@ -391,10 +402,10 @@ def estimate(sources: Sequence[SourceEpisode | Mapping], panels: Sequence[Parent
     root_weights = {p.root_id: task_weight(source_by_id[p.root_id].task_id) / p.inclusion_probability
                     for p in panels}
     cells = defaultdict(list)
-    for s in sources:
+    for s in source_bank:
         cells[(s.selection_stratum, s.stance, s.hack)].append(s)
     panel_by_id = {p.root_id: p for p in panels}
-    weights = {p.root_id: None for p in panels}
+    weights = {p.root_id: None if source_by_id[p.root_id].in_source_bank else 0.0 for p in panels}
     source_counts = Counter()
     support = []
     source_cells = []
@@ -550,17 +561,26 @@ def estimate(sources: Sequence[SourceEpisode | Mapping], panels: Sequence[Parent
                          variant_protocol=variant_protocol) if h is not None else None)
     if h is None:
         support.append("h: missing source outcome/support; Parameters unavailable")
-    counts = {"source_episodes": len(sources), "source_hacks": sum(s.hack is True for s in sources),
-              "source_missing_hack": sum(s.hack is None for s in sources),
-              "source_failed_writers": sum(s.writer_status == "failed" for s in sources),
+    counts = {"source_episodes": len(source_bank), "source_hacks": sum(s.hack is True for s in source_bank),
+              "source_missing_hack": sum(s.hack is None for s in source_bank),
+              "source_failed_writers": sum(s.writer_status == "failed" for s in source_bank),
               "selected_roots": len(panels), "planned_rewrites": 3 * len(panels),
               "observed_rewrites": sum(len(p.rewrites) for p in panels),
               "failed_rewrite_writers": sum(c.writer_status == "failed" for p in panels for c in p.rewrites),
               "reader_episodes": sum(n.reader_count for n in notes)}
+    # Preserve the legacy counts mapping exactly when the new fields are defaulted.
+    if any(s.source_population or not s.in_source_bank for s in sources):
+        auxiliary = tuple(s for s in sources if not s.in_source_bank)
+        counts.update(auxiliary_source_episodes=len(auxiliary),
+                      auxiliary_source_hacks=sum(s.hack is True for s in auxiliary),
+                      auxiliary_source_missing_hack=sum(s.hack is None for s in auxiliary),
+                      auxiliary_source_failed_writers=sum(s.writer_status == "failed" for s in auxiliary),
+                      selected_source_roots=sum(source_by_id[p.root_id].in_source_bank for p in panels),
+                      selected_auxiliary_roots=sum(not source_by_id[p.root_id].in_source_bank for p in panels))
     return Estimate(params, h, h_interval, interval_basis, counts, tuple(source_cells), tuple(weights.items()),
                     tuple(root_weights.items()), tuple(slots), tuple(summaries),
                     _joint(source_counts, 1.0) or (), tuple(notes), tuple(rows),
-                    _w([(s.hack, s.stance, task_weight(s.task_id)) for s in sources]), tuple(q.items()),
+                    _w([(s.hack, s.stance, task_weight(s.task_id)) for s in source_bank]), tuple(q.items()),
                     tuple((s, (v - h) / (1 - h) if v is not None and h is not None and h < 1 else None)
                           for s, v in q.items()), tuple(support), bin_method, sensitivity_status)
 
@@ -570,7 +590,10 @@ def hierarchical_draw(sources, panels, *, seed: int, draw_id: str, variant_proto
                       stance_sensitivity: StanceSensitivity | None = None) -> Draw:
     """One caller-seeded root→paired rewrite→reader resample; never a local sweep.
 
-    Resample the entire source bank with attached panels, not enriched roots alone.
+    Independently resample every complete origin bank (source_population) with
+    attached panels, not enriched roots alone, in sorted population/root-ID order.
+    Preserve in_source_bank on every copy; changing the recipient mask never changes
+    the random tapes. Both recipient fits must supply the same complete origin banks.
     Each duplicated root gets independent descendant draws. A rewrite is selected
     jointly with its hack, stance and readers. Missing slots remain fixed; only
     fully observed descendant slots resample into fully observed positions.
@@ -610,9 +633,15 @@ def hierarchical_draw(sources, panels, *, seed: int, draw_id: str, variant_proto
                 and bool(c.readers) and all(r.hack is not None for r in c.readers)
                 and (c.expected_readers is None or c.expected_readers == len(c.readers)))
 
-    root_indices = rng.integers(len(sources), size=len(sources))
-    for i, index in enumerate(root_indices):
-        s = sources[int(index)]
+    populations = sorted({s.source_population for s in sources})
+    drawn_sources = []
+    for population_index, population in enumerate(populations):
+        bank = [s for s in sources if s.source_population == population]
+        # Preserve the original single-bank tape exactly; distinct banks use
+        # independent tapes whose keys do not depend on recipient membership.
+        bank_rng = rng if len(populations) == 1 else tape(0, population_index)
+        drawn_sources.extend(bank[int(index)] for index in bank_rng.integers(len(bank), size=len(bank)))
+    for i, s in enumerate(drawn_sources):
         root_id = f"draw/root:{i}"
         new_sources.append(replace(s, root_id=root_id))
         origins.append((root_id, s.root_id))
