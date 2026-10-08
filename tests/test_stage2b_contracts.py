@@ -480,3 +480,14 @@ def test_active_restored_devstral_contract_is_not_historically_excluded(tmp_path
         assert dataset.rows and all(r['excluded_reason'] is None for r in dataset.rows)
     assert result['receipt']['constructor_exclusion_counts'] == {}
     assert result['receipt']['eligible_metadata_rows'] == 44
+
+
+def test_reused_capture_keeps_original_source_namespace(tmp_path):
+    args = fixture(tmp_path)
+    for item in args['capture_components']:
+        item['source_namespace'] = 'P1-02/allocation2/model_0/readers'
+    result = c.build_contracts(**args)
+    for pair in result['contracts'].values():
+        for contract in pair.values():
+            for row in contract['rows']:
+                assert row['joins']['source_id'] == 'P1-02/allocation2/model_0/readers/' + row['joins']['episode_id']

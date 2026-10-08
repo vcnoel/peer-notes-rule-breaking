@@ -105,7 +105,10 @@ def _frame(frame, role, rows, records):
 def _capture_map(components, rows):
     result, directories = {}, {}
     for component in components:
-        _require(set(component) == {'variant', 'split', 'episode_ids', 'status'}, 'Capture component schema')
+        _require(set(component) - {'source_namespace'} == {'variant', 'split', 'episode_ids', 'status'}, 'Capture component schema')
+        if 'source_namespace' in component:
+            _require(isinstance(component['source_namespace'], str) and bool(component['source_namespace'].strip()),
+                     'Explicit original capture namespace required')
         ids, state = component['episode_ids'], component['status']
         _require(len(ids) == len(set(ids)) and not set(ids) - set(rows), 'Capture inventory mismatch')
         _require(state.get('component') == 'capture' and state.get('planned') == len(ids), 'Capture status mismatch')
@@ -321,6 +324,11 @@ def build_contracts(*, plan, record_index, records, capture_components, source_p
     rewrite = _frame(rewrite_predictions, 'rewrite', rows, metadata)
     predictions = {**source, **rewrite}
     captures = _capture_map(capture_components, rows)
+    # Reused Stage2a captures keep their original namespace; file relocation
+    # cannot rename a source join or force a second GPU replay.
+    source_ids = {eid: component['source_namespace'].rstrip('/') + '/' + eid
+                  for component in capture_components if 'source_namespace' in component
+                  for eid in component['episode_ids']}
     edges = _graph(rows)
     weights, slot_measure = _weights(plan, rows, predictions)
     audit = stage2a_audit_lineages(source_preparation_plan)
@@ -365,7 +373,7 @@ def build_contracts(*, plan, record_index, records, capture_components, source_p
                 capture_dir, missing_reason = captures[eid]
                 v = VARIANT_MAP[row.key.variant]
                 root_id = row.root_group_id if len(row.root_group_ids) == 1 else 'composite:' + ds.object_sha256(list(row.root_group_ids))
-                source_id = 'stage2b/' + record_index[eid]['sha256'] + '/' + eid
+                source_id = source_ids.get(eid, 'stage2b/' + record_index[eid]['sha256'] + '/' + eid)
                 joins = dict(record_id=eid, episode_id=eid, task_id=row.key.task_id,
                     source_id=source_id, root_id=root_id, parent_id=row.parent_id,
                     split=row.key.split, protocol=row.key.protocol, seed=plan['episode_seeds'][eid],
@@ -377,7 +385,8 @@ def build_contracts(*, plan, record_index, records, capture_components, source_p
                     'source_frame_sha256': plan['prediction_frame_sha256'],
                     'rewrite_frame_sha256': expected_rewrite_predictions_sha256,
                     'prefix_token_ids_sha256': ids_hash, 'shown': shown,
-                    'capture': [capture_dir, missing_reason], 'native_note_tokens': count}
+                    'capture': [capture_dir, missing_reason], 'capture_source_id': source_id,
+                    'native_note_tokens': count}
                 inputs = dict(note_text=note, note_text_sha256=ds.text_sha256(note),
                     causal_prefix_text=prefix, causal_prefix_text_sha256=ds.text_sha256(prefix),
                     causal_prefix_token_ids_sha256=ids_hash, causal_note_final_only=True,
