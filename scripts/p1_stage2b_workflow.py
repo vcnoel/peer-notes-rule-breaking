@@ -96,6 +96,8 @@ class Workflow:
             require(isinstance(hook.get('args', []), list) and all(isinstance(x, str) for x in hook.get('args', [])),
                     'Hook args must be literal strings')
             require(not any(x.startswith('--request') for x in hook.get('args', [])), 'Reserved hook request arguments')
+        seed_path = runner.cwd / 'configs/p1_02/stage2b_forecast_seeds.json'
+        require(runner.mock or seed_path.is_file(), 'Predata frozen CPU forecast streams missing')
         for name in ('p1_stage2b_execute.py', 'p1_stage2b_analysis.py', 'p1_stage2b_contracts.py'):
             script_path(runner.cwd, 'scripts/' + name)
         self.manifest = c.read(c.authenticated(request['acquisition_manifest']))
@@ -291,7 +293,8 @@ class Workflow:
                    'development_hook_receipt': self.results['hook-development_freezes'],
                    'workflow_request': self.request_spec,
                    'preflights': dict(self.a.preflights),
-                   'forecast': {'status': 'pending_estimates_and_registered_seeds',
+                   'forecast': {'status': 'pending_estimates_after_gpu_release',
+                       'frozen_seeds': spec_for(self.r.cwd / 'configs/p1_02/stage2b_forecast_seeds.json') if (self.r.cwd / 'configs/p1_02/stage2b_forecast_seeds.json').is_file() else None,
                        'script': str(script_path(self.r.cwd, 'scripts/p1_stage2b_analysis.py')),
                        'component': 'forecast-baseline', 'run_only_after_gpu_release': True,
                        'request_schema': {'estimate': 'authenticated estimate.json spec',
