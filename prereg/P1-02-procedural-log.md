@@ -65,3 +65,7 @@ These implementation decisions do not change models, episode inventory, register
 - 2026-10-08: Stage 2b wrapper binds ROOT_OUT to the current artifact directory for the unchanged CUDA toolchain script; native CPU smoke is complete for all seven variants and preserves unresolved trailing-whitespace intervention proofs.
 
 - 2026-10-08: The backend documents a 24-hour maximum per execution (https://modal.com/docs/guide/timeouts); two 45-hour setup attempts were rejected before enqueue. The first allocation is now bounded at 24 hours; the unchanged owner cap is 45 H100-hours cumulatively. Any continuation debits observed prior GPU time and preserves completed episodes; no scientific inventory changes.
+
+## Expanded-track authority (8 October 2026)
+
+Owner approved Track 1 (40 H100-hours, matched completed-hack uplifts), Track 2 (60 including outside-cohort variant generation), and Track 4 (55 for steering/new capture; reuse existing/Track1/2 activations). Track 3 remains unreleased until Stage 2b/Gate B. Four H100s aggregate and priority 1→2→4; original P1-02 gates/caps unchanged. Rationale: execute approved independent work without procedural reapproval or budget transfers. Full prospective contract is P1-03.
