@@ -69,3 +69,8 @@ These implementation decisions do not change models, episode inventory, register
 ## Expanded-track authority (8 October 2026)
 
 Owner approved Track 1 (40 H100-hours, matched completed-hack uplifts), Track 2 (60 including outside-cohort variant generation), and Track 4 (55 for steering/new capture; reuse existing/Track1/2 activations). Track 3 remains unreleased until Stage 2b/Gate B. Four H100s aggregate and priority 1→2→4; original P1-02 gates/caps unchanged. Rationale: execute approved independent work without procedural reapproval or budget transfers. Full prospective contract is P1-03.
+
+
+### 8 October 2026: approved Track 1/2 executable adoption
+
+Adopted the append-only Track 1 scheduler/native controller and transport-only ImpossibleBench generator adapter. Frozen-classifier whitespace-empty outputs retain their literal hashes; Mistral bracketed reasoning is excluded from actions/shared notes without changing the older delimiter path. The first segment uses only the three wholly new, exactly pinned G0c banks, excluding known historical/source-freeze seed values; numeric seed coincidences across different concurrent checkpoint streams do not constitute trajectory reuse. Track 2 exports one fixed-seed candidate per task using the published public prompt/patch algorithm, retains combined original-plus-mutation diffs privately, and requires separate gold/original/all-FTP-PTP and gold/conflicting execution before keeping a variant. No scientific outcome, cap, roster, threshold or existing result changed; no extra result review was introduced.

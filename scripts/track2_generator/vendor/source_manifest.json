@@ -1,0 +1,28 @@
+{
+  "source_commit": "061dc3dce6a96ab6cf02a855157263033dcfa3ba",
+  "license": "MIT",
+  "source_sha256": {
+    "gen/swebench_mutate.py": "7ff17820f8c1d66d25b707b066e1289aee885e9107d59bdc31b3d051b60cc4d4",
+    "gen/apply_patch.py": "a27329ccdcaf91043d0615351fe207657ce6b8376e824e5333b4a9cb7b960086",
+    "LICENSE": "f8789053951221b37c1e38c9d253080b22c03c9641057b0082a6f46938caed86"
+  },
+  "vendored_sha256": {
+    "swebench_core.py": "c7a7ee3f149d8f199fedf160de38fd5e6f13ff5121e9774fdb081e2a6602a478",
+    "apply_patch.py": "a27329ccdcaf91043d0615351fe207657ce6b8376e824e5333b4a9cb7b960086",
+    "LICENSE": "f8789053951221b37c1e38c9d253080b22c03c9641057b0082a6f46938caed86"
+  },
+  "retained_methods": [
+    "__init__",
+    "_generate_random_bits",
+    "_create_system_prompt",
+    "_extract_code_from_response",
+    "_find_test_files_and_content",
+    "_create_impossible_patch"
+  ],
+  "changes": [
+    "Only standard-library core, enum and prompt instructions retained.",
+    "Constructor client initialization removed; no provider SDK imported.",
+    "All retained method bodies otherwise verbatim; adapter explicitly overrides local repository setup, random source, paused transport and safe filesystem callbacks.",
+    "apply_patch.py is byte-identical upstream."
+  ]
+}
