@@ -360,7 +360,7 @@ class ActivationDataset:
         for row in self.rows:
             row_fields = {"joins", "variant", "partition", "capture_dir", "global_root_id",
                           "global_source_id", "global_parent_id", "lineage_nodes", "pair_id", "inputs"}
-            if set(row) - {"missing_reason"} != row_fields:
+            if set(row) - {"missing_reason", "historical_exclusion"} != row_fields:
                 raise DatasetError("Exact label-free analysis row schema required")
             if not isinstance(row["lineage_nodes"], list):
                 raise DatasetError("All received global lineage nodes must be listed")
@@ -383,9 +383,16 @@ class ActivationDataset:
             for name in ("model_id", "revision", "template_revision"):
                 if j[name] != getattr(model, name):
                     raise DatasetError(f"Pinned {name} mismatch")
-            # Historical Dev records are explicitly retained as exclusions, never opened.
-            row["excluded_reason"] = ("historical_devstral_not_active"
-                                      if model.model_id == EXCLUDED_MODEL else None)
+            # A6 restored active native-FP8 Devstral capture. A family name is
+            # never an exclusion. Only explicit historical failed-attempt rows
+            # carrying caller-authenticated exclusion provenance are excluded.
+            historical = row.get("historical_exclusion")
+            if historical is not None:
+                if (set(historical) != {"reason", "provenance_sha256"}
+                        or not isinstance(historical["reason"], str) or not historical["reason"]):
+                    raise DatasetError("Historical exclusion needs reason and provenance")
+                _sha(historical["provenance_sha256"])
+            row["excluded_reason"] = None if historical is None else historical["reason"]
             task = j["task_id"]
             if len(task) != 4 or task[0] != "t" or not task[1:].isdigit():
                 raise DatasetError("Expected task ID tNNN")

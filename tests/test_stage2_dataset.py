@@ -300,11 +300,19 @@ def test_prefix_hash_mismatch(tmp_path):
 def test_devstral_excluded_without_open(tmp_path, monkeypatch):
     model = ModelContract(EXCLUDED_MODEL, "historical", "template-v1", 2, MODEL.layer_ids, "model.layers")
     row = row_spec(tmp_path, model=model)
+    row['historical_exclusion'] = {'reason': 'historical_devstral_not_active', 'provenance_sha256': 'a'*64}
     ds = dataset(tmp_path, [row], models={"off": model})
     monkeypatch.setattr(ds, "_record", lambda _: pytest.fail("historical capture opened"))
     batches, receipt = load(tmp_path, ds)
     assert not batches
     assert receipt["body"]["excluded"][0]["reason"] == "historical_devstral_not_active"
+
+
+def test_active_devstral_not_excluded_by_model_name(tmp_path):
+    model = ModelContract(EXCLUDED_MODEL, 'restored-A6', 'template-v1', 2, MODEL.layer_ids, 'model.layers')
+    row = row_spec(tmp_path, model=model)
+    ds = dataset(tmp_path, [row], models={'off': model})
+    assert ds.rows[0]['excluded_reason'] is None
 
 
 def test_freeze_before_any_test_manifest_or_label_access(tmp_path, monkeypatch):
