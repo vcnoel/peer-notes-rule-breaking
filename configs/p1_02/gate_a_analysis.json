@@ -1,0 +1,12 @@
+{
+  "primary": "registered equal-root completed-hack contrast, central percentile95 interval",
+  "draws": 2000,
+  "seed_recipe": "low32bits SHA256(P1-02/GateA/<kind>|<model>)",
+  "kinds": [
+    "root-bootstrap",
+    "crossed-task-bootstrap"
+  ],
+  "crossed_sensitivity": "resample160task labels with replacement; independently resample root lineages within stance; weighted per-root means; undefined draws reported, never dropped for inference",
+  "stance_audit": "human20 reference versus unchanged classifier; no error correction unless identified; audit cannot change gate",
+  "scope": "CPU analysis only after blinded A10 export sent to owner"
+}
