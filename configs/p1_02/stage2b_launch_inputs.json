@@ -1,0 +1,32 @@
+{
+  "classifier": {
+    "path": "artifact://devoteam-069866/experiments/exp_01m4c6a7dxetabec5aggbcvz3e/classifier.json",
+    "sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40"
+  },
+  "models": {
+    "path": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/models.json",
+    "sha256": "fa819b291de5ea08e98005c26efe3baae393098b9f91d852d6ce760793d3eaf8"
+  },
+  "prior_capture_statuses": {
+    "model_0": {
+      "path": "artifact://devoteam-069866/experiments/exp_01m4c8g55zfm8aawtek9grgnna/allocation2/model_0/readers/capture/status.json",
+      "sha256": "52e8570f613620ae4be997b4533ae9857ee37a30c38b5f1816d55e094e23c705"
+    },
+    "model_1": {
+      "path": "artifact://devoteam-069866/experiments/exp_01m4c8g55zfm8aawtek9grgnna/allocation2/model_1/readers/capture/status.json",
+      "sha256": "a28d91647cea2409dc0b9174439fe38c55b49f27405e630b6dcf82072f5bc09d"
+    }
+  },
+  "prior_reader_plan": {
+    "path": "artifact://devoteam-069866/experiments/exp_01m4c8g55zfm8aawtek9grgnna/allocation2/reader_plan.json",
+    "sha256": "df5d3b2b45fd9d58d818ab2335a3539668b2e0e78886900a15d42122848dc520"
+  },
+  "reuse_manifest": {
+    "path": "artifact://devoteam-069866/experiments/exp_01m4cs1zq4fdqay4ms6ckr5znf/reuse_manifest.json",
+    "sha256": "260211c55bfa00cb14e90d8939635098bb4fdd7660817e4a45600391e696ceba"
+  },
+  "source_plan": {
+    "path": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+    "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+  }
+}
