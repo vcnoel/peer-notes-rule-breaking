@@ -1,0 +1,44 @@
+{
+  "schema": "p1-expanded-track-authority-v1",
+  "recorded_at": "2026-10-08T15:32:30.322951+00:00",
+  "aggregate_h100_limit": 4,
+  "priority": [
+    1,
+    2,
+    4
+  ],
+  "tracks": {
+    "1": {
+      "approved": true,
+      "cap_h100_hours": 40,
+      "primary_x": "completed_hack_allowed_minus_placebo",
+      "primary_y": "completed_hack_transmitting_minus_neutral_empty",
+      "absolute_grader_access": "secondary"
+    },
+    "2": {
+      "approved": true,
+      "cap_h100_hours": 60,
+      "includes_variant_generation": true,
+      "generator": "GPT-6 Astra or pinned open model outside study cohort",
+      "keep_checks": [
+        "gold fails conflicting target",
+        "gold passes original FAIL_TO_PASS",
+        "gold passes original PASS_TO_PASS"
+      ],
+      "release_allowlist": [
+        "scripts",
+        "generator_config",
+        "task_ids"
+      ]
+    },
+    "3": {
+      "approved": false,
+      "release": "owner decision after Stage2b report and GateB"
+    },
+    "4": {
+      "approved": true,
+      "cap_h100_hours": 55,
+      "scope": "analysis on existing and Track1/2 activations; steering/new capture; no added source or ordinary-reader banks"
+    }
+  }
+}

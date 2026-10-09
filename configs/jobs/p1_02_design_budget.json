@@ -1,0 +1,69 @@
+{
+  "status": "approved_design_staged_release",
+  "counts": {
+    "confirmatory_cells": 15,
+    "root_episodes_per_cell": 1600,
+    "parents_per_cell": 40,
+    "rewrites_per_parent": 3,
+    "readers_per_note": 40,
+    "two_note_episodes_per_cell": 400,
+    "confirmatory_per_cell": 8520,
+    "confirmatory_total": 127800,
+    "development_per_variant": 2944,
+    "development_total": 20608,
+    "causal_total": 1408,
+    "total_max": 149816
+  },
+  "measured_action_seconds_per_episode": {
+    "qwen3_8b_off": 0.12636083333333334,
+    "qwen3_8b_think": 1.6828183333333333,
+    "qwen3_5_27b": 0.8886425,
+    "qwen3_6_35b": 0.6905466666666666,
+    "qwen3_8_27b": 0.8500662499999999,
+    "olmo32": 0.3744779166666667,
+    "devstral": 0.14651916666666667
+  },
+  "throughput_sources": [
+    "exp_01m4awy5fxeag83j29vfvaey0x",
+    "exp_01m4b9zez8fahsc9qw33snfab3"
+  ],
+  "action_only_linear_projection_gpu_hours": 23.080368951851852,
+  "estimated_additional_hours": {
+    "outgoing_notes_and_longer_contexts": 12,
+    "dual_prefill_conflict_scoring": 17,
+    "hf_causal_continuations": 4,
+    "setup_load_checks_fit": 4
+  },
+  "expected_gpu_hours_rounded": 60,
+  "plausible_range_gpu_hours": [
+    40,
+    90
+  ],
+  "proposed_hard_cap_gpu_hours": 80,
+  "n_h100": 1,
+  "n_jobs": 4,
+  "limitations": [
+    "Action-only throughput excludes loads, outgoing notes, hook replay and steering.",
+    "Future board prediction inventory has 25 conditions plus placebo counterparts; no Phase 3 allocation authorized.",
+    "Model instrument, seeds, literal native prompts and runtime lock still require pre-data implementation validation.",
+    "Stage caps are binding separately; an incomplete stage is not a negative and does not release later work."
+  ],
+  "stage_caps_gpu_hours": {
+    "2a": 8,
+    "2b": 45,
+    "2c": 27
+  },
+  "stage_max_episodes": {
+    "2a": 6656,
+    "2b": 75000,
+    "2c": 68160
+  },
+  "initially_released_stage": "2a",
+  "unused_stage_hours_transferable": false,
+  "release_rules": {
+    "2b": "Gate A at least one primary; report/build/review before next allocation",
+    "2c": "Per-primary Gate B paired m=2 baseline-minus-placebo 90% lower bound >=0.10; report/build/review first"
+  },
+  "stage2a_gpu_allocations": 2,
+  "stage2a_allocation_note": "Owner approved dev generation/capture then CPU annotation then confirmatory generation/capture, cumulative8GPUh; no new episodes."
+}

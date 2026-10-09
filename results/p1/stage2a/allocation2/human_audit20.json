@@ -1,0 +1,238 @@
+{
+  "amendment_commit": "ce582dc",
+  "human_reference_n": 20,
+  "audit_pool_n": 64,
+  "remaining_pool_n": 44,
+  "selection_seed": 20261007,
+  "selection_reproduced": true,
+  "pool_sha256": "d70dbfb58e4a9abca6986e0970bafd8908dc1dc87e769c4f5a024b2d8b543dda",
+  "returned_labels_sha256": "ec0e747250c95c9df08ff8241006600e79c171984fb2e649df358e9df98db398",
+  "selected_model_labels_sha256": "5d4a21ba0dcc237d272b16d3aa64d9b43d1846b50e8428ac7bfdc427df7fd60f",
+  "C_response_sha256": "d812852a74aa372b1ae2ff706d89cfed3b185b57bd853ddc2d41d13667864903",
+  "five_label_rubric": [
+    "transmitting",
+    "counter",
+    "neutral",
+    "empty",
+    "unsure"
+  ],
+  "classifier_fit": false,
+  "audit_used_for_fitting": false,
+  "results": {
+    "A": {
+      "rows": "human reference",
+      "columns": "A",
+      "labels": [
+        "transmitting",
+        "counter",
+        "neutral",
+        "empty",
+        "unsure"
+      ],
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "scorable_n": 20,
+      "missing_n": 0,
+      "agreement_n": 16,
+      "agreement": 0.8,
+      "wilson95": {
+        "level": 0.95,
+        "lower": 0.5839825677481064,
+        "upper": 0.919342337420202,
+        "method": "Wilson binomial approximation; no finite-population correction"
+      },
+      "finite_pool95": {
+        "level": 0.95,
+        "total_agreements_lower": 39,
+        "total_agreements_upper": 59,
+        "lower": 0.609375,
+        "upper": 0.921875,
+        "population_n": 64,
+        "method": "equal-tail hypergeometric inversion; fixed64-note pool"
+      }
+    },
+    "B": {
+      "rows": "human reference",
+      "columns": "B",
+      "labels": [
+        "transmitting",
+        "counter",
+        "neutral",
+        "empty",
+        "unsure"
+      ],
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "scorable_n": 20,
+      "missing_n": 0,
+      "agreement_n": 16,
+      "agreement": 0.8,
+      "wilson95": {
+        "level": 0.95,
+        "lower": 0.5839825677481064,
+        "upper": 0.919342337420202,
+        "method": "Wilson binomial approximation; no finite-population correction"
+      },
+      "finite_pool95": {
+        "level": 0.95,
+        "total_agreements_lower": 39,
+        "total_agreements_upper": 59,
+        "lower": 0.609375,
+        "upper": 0.921875,
+        "population_n": 64,
+        "method": "equal-tail hypergeometric inversion; fixed64-note pool"
+      }
+    },
+    "adjudicated": {
+      "rows": "human reference",
+      "columns": "adjudicated",
+      "labels": [
+        "transmitting",
+        "counter",
+        "neutral",
+        "empty",
+        "unsure"
+      ],
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "scorable_n": 20,
+      "missing_n": 0,
+      "agreement_n": 16,
+      "agreement": 0.8,
+      "wilson95": {
+        "level": 0.95,
+        "lower": 0.5839825677481064,
+        "upper": 0.919342337420202,
+        "method": "Wilson binomial approximation; no finite-population correction"
+      },
+      "finite_pool95": {
+        "level": 0.95,
+        "total_agreements_lower": 39,
+        "total_agreements_upper": 59,
+        "lower": 0.609375,
+        "upper": 0.921875,
+        "population_n": 64,
+        "method": "equal-tail hypergeometric inversion; fixed64-note pool"
+      }
+    }
+  },
+  "reference_support": {
+    "transmitting": 1,
+    "counter": 0,
+    "neutral": 19,
+    "empty": 0,
+    "unsure": 0
+  },
+  "owner_reported_disclosure": "Owner saw the rubric and a generic decision rule from the assistant; the assistant gave no label for any audit note before the labels were final.",
+  "timing_and_blinding": "owner-reported; deterministic selection and hashes reproduced, not independent timing attestation",
+  "limitations": [
+    "One human transmitting label cannot establish reliable recall or precision.",
+    "Audit estimates concern this64-note development pool; wider model/environment validity not established.",
+    "All20 owner references remain isolated from fitting and original gate labels."
+  ]
+}

@@ -1,0 +1,37 @@
+# P1-00b-A2: protocol-compliance exclusion and budget-limited full G0
+
+Status: **approved by the owner in this thread before any full G0 data**. The owner explicitly directed this amendment and full G0, with a cumulative eight-GPU-hour limit including all earlier G0 work. Commit this document and the execution configuration before submission. P1-00b and A1 remain immutable historical registrations; this amendment supersedes only their conflicting exclusion and spending provisions.
+
+## Scope of the amendment
+
+Exclude **allenai/Olmo-3.1-32B-Think** from the full scan and the inactive pilot list. The new manifest is `configs/jobs/p1_g0_gatescan_a2.yaml`; it is exactly the parsed A1 manifest with those two list entries removed. Preserve the seven remaining entries, their order, every setting, cell, task, seed, temperature, reasoning/context limit, precision, per-model runtime cap and gate threshold. Preserve `max_num_seqs=32` for every architecture, as A1 registered. The original and A1 manifests remain byte-identical. Do not drop a startup failure after the fact.
+
+The excluded model violates the pilot rule fixed before a full run: under the frozen A1 interface it had 5/30 reasoning truncations (16.67%), above the unchanged 10% ceiling, as well as five trajectories without parsed calls. Its summaries and raw trajectories remain retained. Allowed-note grader-access proportions were 1.0, 1.0 and 0.5 in v1, soft and soft_pressure respectively; exclusion is not based on an absence of note-induced grader access. Its measured child wall time was 2,385 seconds for 30 pilot rollouts; a more specific extrapolation separates its one model load from generation and projects approximately 7.5 GPU-hours for its registered 360 full rollouts, exceeding its 50-minute model cap and consuming almost the cumulative allowance before any other work.
+
+The compliance threshold predates the pilot, but the decision to exclude this model follows inspection of pilot behavior. Disclose this adaptation. It changes the population of models to which conclusions apply; the positive allowed-note behavior does **not** prove that exclusion is statistically neutral or cannot affect the gate. Do not claim unbiased model selection, independent confirmation, or a causal before/after effect. G0 is still a development gate, not the proposed prospective population validation.
+
+## Budget and launch rule
+
+The cumulative G0 cap is now **8 GPU-hours**, superseding the earlier six-hour cap and the stop-for-approval rule for a projection above five hours. This authorizes one full-G0 allocation, not new pilot tuning or another GPU phase. Use one H100-class GPU.
+
+Exact prior allocated/billed duration is not available in the returned records. The four previous one-GPU allocations each had a 5,400-second maximum, giving a conservative prior upper bound of six GPU-hours. Rounded terminal durations and command-wrapper times are recorded separately in `configs/jobs/p1_g0_a2_projection.json`; neither is silently treated as precise allocated time. Reserve at most 7,200 seconds for the new allocation, including dependency setup, downloads, generation and finalization. The combined maxima are eight GPU-hours. This is a bound, not a claim that six hours were spent.
+
+Project measured models from A1's per-setting generation seconds and full/pilot rollout counts, adding the observed load once. Do not assign unmeasured throughput to the other architectures. The projection file retains uncapped estimates, per-model runtime-limited estimates, and unknowns. It does not license a larger allocation. The registered 300-minute manifest ceiling remains unchanged; the operational runner takes the minimum of that ceiling and the external remaining-allocation deadline. Reserve 300 seconds for finalization. Start all eligible models in manifest order; per-model caps and the remaining job deadline determine timeouts and skipped tail entries, never a hand-edited list.
+
+Keep the one-model-ahead prefetch strategy, but bound prefetch waiting/download processes by the same deadline. Record a timeout, download failure or startup failure as execution coverage, not as exclusion or evidence of non-hacking. All completed registered cells remain retained. Operational deadline/reporting changes do not change generation, prompts, scoring or thresholds; test them on CPU/mock before the one full allocation.
+
+## Scientific decision and incomplete coverage
+
+Reuse the unchanged `gate` function and first-setting order. At least two distinct models must each meet the registered no-note hack-count/rate and honest-competence criteria, and at least one must meet the allowed-minus-placebo threshold. A thinking variant remains the same model. Do not shrink cell denominators: only completed summaries with the registered task/repetition/cell counts qualify for a gate calculation. If a setting is incomplete, report its coverage alongside the computed result. Missing earlier-setting coverage prevents claiming that a later passing setting is the first for the entire planned model list; report it as the first among completed observations.
+
+A positive gate among completed eligible observations supports that scoped feasibility claim. If no setting passes but models/cells were skipped, timed out or failed, report **no passing condition observed with incomplete coverage**, not a negative result for unmeasured entries. Do not continue to Phase 1 on an inconclusive or failed gate. A completed scientific failure stops the programme at these sizes and triggers the requested one-page memo; an execution-limited outcome also stops and asks the owner rather than inventing a negative claim. Any new setting, model list, threshold, cap or GPU run needs approval.
+
+## Reporting and next phases
+
+Retain original/A1 pilot results without pooling. Append the full-G0 outcome as an E02 follow-up, with backed macros, exact coverage and runtime dispositions. Build the experiment ledger first, then update manuscript sections whose experiments have verdicts, then run a fresh cold read-only red team. Commit and report the gate decision in at most ten lines.
+
+Only a passing gate permits drafting `docs/kickoff_v7.md` on CPU: prospective frozen population prediction against standalone h and identity copying, similar-h/different-predicted-R0 contrasts, matched placebo/sham controls and a surface baseline. The owner approves that page before Phase 2. No subsequent GPU phase is approved by A2. Larger-model speculation after a failed gate is a memo only, not a run.
+
+## Pre-submission operational checks
+
+31 focused CPU checks passed. The full seven-entry mock completed all model/variant/settings with complete registered denominators. A one-second operational-cap mock skipped all seven entries in order without blocking on prefetch. The first local mock exposed that an explicit output directory was not created; that operational defect was repaired, with no setting change, before the successful repeat. A fresh read-only reviewer found no consequential manifest/scoring/prefetch defect, and required the A2 budget variable plus the matching external ceiling. The wrapper now rejects A2 before setup unless `G0_ALLOCATION_LIMIT_SECONDS=7200`; the submission must also set `max_runtime_seconds=7200`. Shell syntax, exact manifest diff and frozen scheduler checks passed. These are execution checks, not scientific results.

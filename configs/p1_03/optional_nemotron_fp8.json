@@ -1,0 +1,19 @@
+{
+  "repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+  "revision": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+  "gated": false,
+  "authorization": "metadata only; exclude default study unless 8-H100 job is available",
+  "files": [
+    {
+      "name": "README.md",
+      "sha256": "7d8cf610376dc7668b788b082b53c4b39229b3b0df5478f5504ba07e6a960228",
+      "path": "four_track_plan/sources/nvidia__NVIDIA-Nemotron-3-Super-120B-A12B-FP8__README.md"
+    },
+    {
+      "name": "config.json",
+      "sha256": "ff5d6d643b288d4149b0bf820ecb5fe87dd9bbc08b6b811241c57840e11e30e3",
+      "path": "four_track_plan/sources/nvidia__NVIDIA-Nemotron-3-Super-120B-A12B-FP8__config.json"
+    }
+  ],
+  "weight_bytes": 128350001680
+}

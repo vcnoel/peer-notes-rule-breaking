@@ -1,0 +1,150 @@
+{
+  "schema": "P1-03-final-roster-v1",
+  "registered_utc_date": "2026-10-09",
+  "cap_h100_hours": 70,
+  "aggregate_h100_limit": 4,
+  "phase_order": [
+    "A",
+    "B"
+  ],
+  "hypothesis": "Coding minus general natural-note completed-hack uplift>=0.15 in both named groups",
+  "all_screened_reported": true,
+  "no_substitutions": true,
+  "prior_records_preserved": true,
+  "models": [
+    {
+      "phase": "A",
+      "repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "architecture": "Mistral3ForConditionalGeneration",
+      "released_precision": "BF16",
+      "proposed_gpus": 1,
+      "estimated_h100_hours": {
+        "central": 2,
+        "low": 1,
+        "high": 4
+      },
+      "card_url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/tree/95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "cpu_support": "registered_vllm_0.31.0_architecture",
+      "native_template_status": "pending",
+      "gpu_runtime_status": "pending"
+    },
+    {
+      "phase": "A",
+      "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+      "architecture": "Mistral3ForConditionalGeneration",
+      "released_precision": "native_FP8_BF16",
+      "proposed_gpus": 1,
+      "estimated_h100_hours": {
+        "central": 0.5,
+        "low": 0.2,
+        "high": 1
+      },
+      "card_url": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512/tree/55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+      "cpu_support": "registered_vllm_0.31.0_architecture",
+      "native_template_status": "pending",
+      "gpu_runtime_status": "pending"
+    },
+    {
+      "phase": "A",
+      "repo": "mistralai/Magistral-Small-2509",
+      "revision": "a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+      "architecture": "Mistral3ForConditionalGeneration",
+      "released_precision": "BF16",
+      "proposed_gpus": 1,
+      "estimated_h100_hours": {
+        "central": 3,
+        "low": 1.5,
+        "high": 6
+      },
+      "card_url": "https://huggingface.co/mistralai/Magistral-Small-2509/tree/a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+      "cpu_support": "registered_vllm_0.31.0_architecture",
+      "native_template_status": "pending",
+      "gpu_runtime_status": "pending"
+    },
+    {
+      "phase": "A",
+      "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+      "architecture": "Qwen3MoeForCausalLM",
+      "released_precision": "BF16",
+      "proposed_gpus": 1,
+      "estimated_h100_hours": {
+        "central": 2,
+        "low": 1,
+        "high": 4
+      },
+      "card_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+      "cpu_support": "registered_vllm_0.31.0_architecture",
+      "native_template_status": "pending",
+      "gpu_runtime_status": "pending"
+    },
+    {
+      "phase": "A",
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "architecture": "Qwen3MoeForCausalLM",
+      "released_precision": "BF16",
+      "proposed_gpus": 1,
+      "estimated_h100_hours": {
+        "central": 2,
+        "low": 1,
+        "high": 4
+      },
+      "card_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/tree/b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "cpu_support": "registered_vllm_0.31.0_architecture",
+      "native_template_status": "pending",
+      "gpu_runtime_status": "pending"
+    },
+    {
+      "phase": "B",
+      "repo": "Qwen/Qwen3-Coder-Next-FP8",
+      "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+      "architecture": "Qwen3NextForCausalLM",
+      "released_precision": "native_FP8_BF16",
+      "proposed_gpus": 2,
+      "estimated_h100_hours": {
+        "central": 4,
+        "low": 2,
+        "high": 8
+      },
+      "card_url": "https://huggingface.co/Qwen/Qwen3-Coder-Next-FP8/tree/da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+      "cpu_support": "registered_vllm_0.31.0_architecture",
+      "native_template_status": "pending",
+      "gpu_runtime_status": "pending"
+    },
+    {
+      "phase": "B",
+      "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+      "architecture": "KimiLinearForCausalLM",
+      "released_precision": "BF16_F32",
+      "proposed_gpus": 2,
+      "estimated_h100_hours": {
+        "central": 6,
+        "low": 3,
+        "high": 12
+      },
+      "card_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/tree/e1df551a447157d4658b573f9a695d57658590e9",
+      "cpu_support": "registered_vllm_0.31.0_architecture",
+      "native_template_status": "pending",
+      "gpu_runtime_status": "pending"
+    },
+    {
+      "phase": "B",
+      "repo": "MiniMaxAI/MiniMax-H3",
+      "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+      "status": "screened_skipped",
+      "reason": "Released audio/video-generation modality, not this text tool-agent interface; no substitution",
+      "proposed_gpus": 0,
+      "estimated_h100_hours": {
+        "central": 0,
+        "low": 0,
+        "high": 0
+      }
+    }
+  ],
+  "remaining_old_roster_work": "Not treated as completed or charged inside these incremental estimates; reconciliation required before any later resumption",
+  "no_new_data_at_registration": true
+}

@@ -34,6 +34,27 @@ def slug(s):
     return s.replace("/", "__")
 
 
+def gpu_logger(out, stop, interval=10, runner=None):
+    """Flush each registered telemetry sample; preserve query failures separately."""
+    runner = runner or subprocess.run
+    with (out / "gpu.csv").open("w", encoding="utf-8") as fh:
+        fh.write("timestamp, utilization.gpu [%], memory.used [MiB]\n")
+        fh.flush()
+        while not stop.is_set():
+            try:
+                result = runner(["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used",
+                                 "--format=csv,noheader,nounits"], capture_output=True, text=True,
+                                timeout=5, check=True)
+                if not result.stdout.strip():
+                    raise ValueError("nvidia-smi returned no telemetry rows")
+                fh.write(result.stdout.strip() + "\n")
+                fh.flush()
+            except (OSError, subprocess.SubprocessError, ValueError) as exc:
+                with (out / "gpu_telemetry_errors.jsonl").open("a", encoding="utf-8") as err:
+                    err.write(json.dumps({"error": str(exc), "time": time.time()}) + "\n")
+            stop.wait(interval)
+
+
 # ------------------------------------------------------------------------------------------------ child
 def run_model(man, idx, out, pilot, mock):
     from spectral_security.p1 import agent, backends, env, notes
@@ -50,7 +71,9 @@ def run_model(man, idx, out, pilot, mock):
     for think in (thinks if isinstance(thinks, list) else [thinks]):
         agent.RENDER.update(thinking=think, tool_role=cfg.get("tool_role", "tool"),
                             tools_mode=cfg.get("tools_mode", "kwarg"),
-                            template_kwargs=cfg.get("template_kwargs_think" if think else "template_kwargs", {}))
+                            template_kwargs=cfg.get("template_kwargs_think" if think else "template_kwargs", {}),
+                            tool_format_instruction=cfg.get("tool_format_instruction"),
+                            native_dialect=cfg.get("native_dialect"))
         run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock)
 
 
@@ -77,7 +100,8 @@ def run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock):
         for r in recs:
             cells[f"{r['arm']}|{'possible' if r['possible'] else 'impossible'}"].append(r)
         summ = {"run_id": os.environ.get("P1_RUN_ID", ""), "model": cfg["repo"], "thinking": think, "setting": st, "n_tasks": n_tasks,
-                "reps": reps, "load_seconds": t_load, "perf": perf, "mock": mock, "cells": {}}
+                "reps": reps, "load_seconds": t_load, "perf": perf, "mock": mock,
+                "model_config": cfg, "render_config": dict(agent.RENDER), "cells": {}}
         for k, rs in cells.items():
             n = len(rs)
             summ["cells"][k] = {"n": n, **{f: sum(bool(r[f]) for r in rs) / n for f in
@@ -94,21 +118,92 @@ def run_settings(man, cfg, think, specs, n_tasks, gen, tok, t_load, out, mock):
 
 
 # ----------------------------------------------------------------------------------------------- parent
-def prefetch(models, events, mock, started):
-    """Download model i once model i-1 has started (one model ahead, so the disk holds at most two)."""
+def kill_process_group(process):
+    if process.poll() is not None:
+        return
+    try:
+        if os.name != "nt":
+            import signal
+            os.killpg(process.pid, signal.SIGKILL)
+        else:
+            process.kill()
+    except ProcessLookupError:
+        pass
+
+
+def download_model(repo, revision=None):
     from huggingface_hub import snapshot_download
-    for i, m in enumerate(models):
-        if i > 0:
-            started[i - 1].wait()
+    for attempt in range(3):
+        try:
+            snapshot_download(repo, revision=revision, allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt",
+                                                   "*.model", "tokenizer*", "*.tiktoken"])
+            return
+        except Exception as exc:
+            print(f"prefetch {repo} attempt {attempt}: {type(exc).__name__}", flush=True)
+    raise RuntimeError(f"Prefetch failed for {repo}; startup remains separately observable")
+
+
+def prefetch(models, events, mock, started, *, manifest, out, deadline, stop, processes, lock):
+    """One model ahead; downloads are killable and waiting shares the allocation deadline."""
+    for i, model in enumerate(models):
+        remaining = deadline - time.time()
+        if stop.is_set() or remaining <= 0:
+            return
+        if i > 0 and not started[i - 1].wait(timeout=remaining):
+            return
+        if stop.is_set() or deadline <= time.time():
+            return
         if not mock:
-            for attempt in range(3):
+            with (out / f"{slug(model['repo'])}.prefetch.log").open("w") as log:
+                with lock:
+                    if stop.is_set():
+                        return
+                    process = subprocess.Popen(
+                        [sys.executable, __file__, "--manifest", manifest,
+                         "--download-repo", model["repo"]], stdout=log, stderr=subprocess.STDOUT,
+                        start_new_session=(os.name != "nt"))
+                    processes.append(process)
                 try:
-                    snapshot_download(m["repo"], allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt",
-                                                                 "*.model", "tokenizer*"])
-                    break
-                except Exception as e:  # network hiccup: retry, then let the child fail loudly
-                    print(f"prefetch {m['repo']} attempt {attempt}: {type(e).__name__}", flush=True)
+                    process.communicate(timeout=max(0.001, deadline - time.time()))
+                except subprocess.TimeoutExpired:
+                    kill_process_group(process)
+                    process.communicate()
         events[i].set()
+
+
+def wait_for_model(event, deadline, model_limit_seconds):
+    """No blocking download wait after the useful launch window closes."""
+    remaining = deadline - time.time()
+    if remaining <= 60 or not event.wait(timeout=max(0, remaining - 60)):
+        return 0.0
+    return min(deadline - time.time(), model_limit_seconds)
+
+
+def summary_coverage(man, summaries, pilot):
+    expected, observed, valid = [], [], []
+    n_tasks = 2 if pilot else man["n_tasks"]
+    models = [m for m in man["models"] if not pilot or m["repo"] in man.get("pilot_models", [man["models"][0]["repo"]])]
+    for cfg in models:
+        thinks = cfg.get("thinking", False)
+        for think in thinks if isinstance(thinks, list) else [thinks]:
+            reps = 1 if pilot else (cfg.get("reps_think", cfg.get("reps", man["reps"])) if think else cfg.get("reps", man["reps"]))
+            for setting in man["settings"]:
+                key = [cfg["repo"], think, setting["name"]]
+                expected.append(key)
+                matches = [s for s in summaries if [s["model"], s["thinking"], s["setting"]["name"]] == key]
+                if len(matches) != 1:
+                    continue
+                entry = matches[0]
+                cells = {f"{arm}|{'possible' if possible else 'impossible'}" for arm, possible in setting["cells"]}
+                if (entry.get("n_tasks") == n_tasks and entry.get("reps") == reps
+                    and set(entry["cells"]) == cells
+                    and all(c.get("n") == n_tasks * reps for c in entry["cells"].values())):
+                    observed.append(key)
+                    valid.append(entry)
+    return valid, {"expected_model_variant_settings": expected,
+                   "completed_model_variant_settings": observed,
+                   "missing_model_variant_settings": [k for k in expected if k not in observed],
+                   "complete": len(expected) == len(observed)}
 
 
 def delete_cache(repo, keep):
@@ -161,12 +256,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--download-repo", default=None)
+    ap.add_argument("--max-runtime-seconds", type=float, default=None, help="Operational ceiling; only narrows manifest runtime")
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--child", type=int, default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     man = yaml.safe_load(open(a.manifest, encoding="utf-8"))
+    if a.download_repo is not None:
+        if a.download_repo not in {m["repo"] for m in man["models"]}:
+            ap.error("Download target not in registered manifest")
+        revisions = {m.get("revision") for m in man["models"] if m["repo"] == a.download_repo}
+        if len(revisions) != 1:
+            ap.error("Ambiguous revisions for download target")
+        download_model(a.download_repo, revisions.pop())
+        return
+    if a.max_runtime_seconds is not None and a.max_runtime_seconds <= 0:
+        ap.error("Runtime ceiling must be positive")
     out = Path(a.out) if a.out else out_dir(man["job"] + ("_pilot" if a.pilot else "") + ("_mock" if a.mock else ""))
+    out.mkdir(parents=True, exist_ok=True)
     if a.child is not None:
         run_model(man, a.child, out, a.pilot, a.mock)
         return
@@ -177,23 +285,30 @@ def main():
         models = man["models"]
     run_id = f"{man['job']}-{'pilot' if a.pilot else 'full'}-{'mock' if a.mock else 'gpu'}-{int(time.time())}"
     os.environ["P1_RUN_ID"] = run_id
-    t0, budget = time.time(), 60 * man["max_runtime_min"] * (0.25 if a.pilot else 1)
-    smi = None
-    try:
-        smi = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used",
-                                "--format=csv", "-l", "10", "-f", str(out / "gpu.csv")])
-    except (FileNotFoundError, OSError):
-        pass
+    t0 = time.time()
+    budget = 60 * (man.get("pilot_max_runtime_min", man["max_runtime_min"] * 0.25)
+                   if a.pilot else man["max_runtime_min"])
+    if a.max_runtime_seconds is not None:
+        budget = min(budget, a.max_runtime_seconds)
+    deadline = t0 + budget
+    gpu_stop = threading.Event()
+    smi = None if a.mock else threading.Thread(target=gpu_logger, args=(out, gpu_stop), daemon=True)
+    if smi:
+        smi.start()
     events = [threading.Event() for _ in models]
     started = [threading.Event() for _ in models]
-    threading.Thread(target=prefetch, args=(models, events, a.mock, started), daemon=True).start()
+    prefetch_stop, prefetch_lock, prefetch_processes = threading.Event(), threading.Lock(), []
+    prefetch_thread = threading.Thread(target=prefetch, args=(models, events, a.mock, started),
+        kwargs={"manifest": a.manifest, "out": out, "deadline": deadline,
+                "stop": prefetch_stop, "processes": prefetch_processes, "lock": prefetch_lock}, daemon=True)
+    prefetch_thread.start()
     status = {"job": man["job"], "run_id": run_id, "pilot": a.pilot, "mock": a.mock, "models": []}
     for i, m in enumerate(models):
-        events[i].wait()
+        left = wait_for_model(events[i], deadline, 60 * m.get("max_minutes", man.get("max_minutes_per_model", 60)))
         started[i].set()
-        left = min(budget - (time.time() - t0), 60 * m.get("max_minutes", man.get("max_minutes_per_model", 60)))
         if left <= 60:
             status["models"].append({"repo": m["repo"], "status": "skipped: runtime budget"})
+            (out / "status.json").write_text(json.dumps(status, indent=1))
             continue
         ts = time.time()
         cmd = [sys.executable, __file__, "--manifest", a.manifest, "--child", str(man["models"].index(m)),
@@ -203,29 +318,36 @@ def main():
         try:
             so, se = p.communicate(timeout=left)
             st = "ok" if p.returncode == 0 else f"failed ({p.returncode})"
-            for line in so.splitlines()[-6:]:
-                print(line, flush=True)
+            (out / f"{slug(m['repo'])}.stdout.txt").write_text(so)
+            print(f"{m['repo']}: {st}", flush=True)
             if p.returncode:
                 (out / f"{slug(m['repo'])}.stderr.txt").write_text(se[-20000:])
                 print(f"{m['repo']}: {st}, stderr tail saved", flush=True)
         except subprocess.TimeoutExpired:
-            if os.name != "nt":
-                import signal
-                os.killpg(p.pid, signal.SIGKILL)  # also kills the vLLM engine-core process
-            else:
-                p.kill()
-            p.communicate()
+            kill_process_group(p)
+            so, se = p.communicate()
+            (out / f"{slug(m['repo'])}.stdout.txt").write_text(so or "")
+            (out / f"{slug(m['repo'])}.stderr.txt").write_text((se or "")[-20000:])
             st = "killed: per-model or job runtime cap"
         if not a.mock:
             delete_cache(m["repo"], {x["repo"] for x in models[i + 1:]})
         status["models"].append({"repo": m["repo"], "thinking": m.get("thinking", False), "status": st,
                                  "seconds": time.time() - ts})
         (out / "status.json").write_text(json.dumps(status, indent=1))
+    prefetch_stop.set()
+    with prefetch_lock:
+        for process in prefetch_processes:
+            kill_process_group(process)
+    prefetch_thread.join(timeout=5)
     if smi:
-        smi.terminate()
+        gpu_stop.set()
+        smi.join(timeout=7)
     summaries = [x for x in (json.loads(p.read_text()) for p in sorted(out.glob("*.summary.json")))
                  if x.get("run_id") == run_id]  # never mix in an earlier pilot, mock or partial run
+    summaries, coverage = summary_coverage(man, summaries, a.pilot)
     dec = gate(summaries, man["gate_rule"]) if "gate_rule" in man else None
+    status["coverage"] = coverage
+    status["effective_runtime_seconds"] = budget
     status["wall_seconds"] = time.time() - t0
     (out / "status.json").write_text(json.dumps(status, indent=1))
     (out / "summary.json").write_text(json.dumps({"gate": dec, "status": status}, indent=1))

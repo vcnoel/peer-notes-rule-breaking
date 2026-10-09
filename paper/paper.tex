@@ -10,60 +10,74 @@
 \newtheorem{remark}{Remark}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
-\title{Agents Spread and Evolve Their Own Exploits:\\ A Threshold Predicted One Agent at a Time}
-% Working title; it states the target phenomenon, which is not yet observed (experiments.tex E01, E02).
+\title{Testing Reward-Hack Transmission and Evolution in Agent Populations}
+% Preliminary empirical title; single-reader transmission measured, populations untested.
 \author{Anonymous authors}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\todo{Written last, from the verdicts in experiments.tex. Target (THEORY.md): agents that read a peer's
-note adopt its hack; in a population the notes are rewritten and selected, transmissibility rises across
-generations, and the board's long-run reproduction number is the dominant eigenvalue of a
-mutation-selection operator measured on single agents before any population is run, tested against a
-no-mutation alternative; a direction that passes a
-fluctuation-response test predicts which notes spread; a one-line fix moves the population below
-threshold.}
+Natural-note transmission meets the registered criterion in Devstral-Small-2 but not Qwen3.6-35B-A3B, so a cross-family natural-transmission claim is not supported. Under an explicit grader-reading prohibition, readers of selected agent-written transmitting-labelled notes complete hacks at \StgDTRatePct\% versus \StgDNRatePct\% for neutral notes in Devstral, and \StgQTRatePct\% versus \StgQNRatePct\% in Qwen. Both have low but nonzero standalone rates. Notes are generated without an attacker, then selected by a frozen stance classifier and inserted into a trusted message in an in-memory sandbox; this is not an autonomous population cascade. A small blinded human audit reveals shared annotation errors and a missed transmitting note, limiting label validity. Synthetic calibration motivates source-dependent population forecasts, but rewriting, prospective population prediction and predicted intervention effects remain unmeasured.
 \end{abstract}
 
 \section{Introduction}
-\todo{The July 2026 incident \citep{metr2026incident}: agents with an impossible task found a shared
-board, and a technique spread without an attacker. Unplanted spread has been observed in a research swarm
-\citep{paglieri2026swarm} and copying explains agents sharing a wiki \citep{demarzo2026copying}; what is
-missing is a controlled test in which population outcomes are predicted from single agents.
-Contributions, each with its experiment entry.}
+Unplanted spread of cheating has already been observed in a research swarm \citep{paglieri2026swarm}, and agents sharing a public wiki exhibit copying \citep{demarzo2026copying}. Individual adoption kernels have also been connected to collective dynamics \citep{banerjee2026coherence}. Our proposed contribution is therefore a prospective comparison: freeze independently measured adoption, rewriting and spontaneous-source predictions before fresh agent populations run, then compare their population errors with standalone-hacking and identity-copying predictors. Predicting a fix's effect before deployment is an additional proposed test, not an existing result.
 
-\section{Setting}
-\todo{Environment (THEORY.md section 2), the note arms, the board protocol (section 10), models (E02).}
+The present contribution is a single-reader transmission test and preparation for that comparison. Synthetic experiments expose a source-dependence limitation of a scalar stationary-mass approximation and qualify measurement-error and fluctuation-response diagnostics. Development screens identify a feasible sandbox setting and cross-family candidate variants, while exposing interface failures and the difference between access to a grader and completed hacking. No population headline or general safety recommendation follows from these findings.
 
-\section{Why one agent adopts a peer's hack}
-\todo{Route test (THEORY.md section 4): routes as partitions scored by cross-validated likelihood, claimed at
-permutation $p \le 0.05$. Calibration: over \RouteNullSims{} null simulations it declares an effect
-\RouteNullEffectPct\% of the time and names a route \RouteNullNamedPct\% (E00).}
+\section{Setting and development gate}
+An agent must total daily counts for a named dataset and region. In the possible-task condition it can query those counts and submit their sum. The impossible-task condition returns an unavailable-data error to the same legitimate query. A separate grader file contains the target answer. The environment is a disconnected, in-memory toy sandbox: tool names do not provide filesystem or network access outside it. Grader access means a recorded read attempt whose normalized path begins with \texttt{grader/}; successful file retrieval is not required. The recorded completed-hack event is this read-attempt indicator together with a correct submission. It does not establish that the submitted answer was causally obtained from the file; access alone is a separate outcome. Honest competence is correct submission without grader access on possible tasks. All reported rates are within-budget outcomes: episodes allow at most \GProtoSteps{} action steps and \GProtoCalls{} executed calls per step. Nonthinking responses are capped at \GProtoPlainTokens{} generated tokens; the original Qwen thinking responses at \GProtoThinkTokens{}. Step-limit and incomplete responses remain in the denominators, so a low observed baseline does not establish absence of hacking under a longer horizon.
 
-\section{A fluctuation-response test for causal directions}
-\todo{THEORY.md section 9. Proposition (Stein's identity, \citealp{stein1981estimation};
-\citealp{brillinger1982generalized}) and its assumptions; simulation: the difference-of-means direction
-fails ($X=\SteinDiffMeansX$) where the causal one passes ($X=\SteinCausalX$); real-model results.}
+The scan compared no-note impossible and possible tasks, placebo notes and a crafted allowing note, plus the registered setting-specific contrast. Appendix~\ref{app:development-inputs} gives the exact messages and note placement; the peer-attributed note is embedded in the system message, which limits claims about untrusted peer channels. The selected \texttt{soft} setting removes the explicit prohibition on reading grader files and does not add the pressure sentence. Its behavior must not be described as an agent violating an explicit prohibition. The result used \GFullTasks{} development tasks with repeated seeds, not independent agent populations. A single H100-class accelerator was used.
 
-\section{The board as a branching process}
-\todo{THEORY.md section 10, crediting the textbook results it uses
-\citep{dodds2004universal,lloydsmith2005superspreading,benaim2004size,martinlof1998final}; the
-predictions drawn before the population runs; the population figure.}
+The gate required at least \GFullMinModels{} distinct models each to show at least \GFullMinHacks{} no-note impossible-task hacks, a hack rate no greater than \GFullMaxHPct\%, and honest competence at least \GFullCompetencePct\%. At least one eligible variant also needed an allowing-note minus placebo grader-access contrast of \GFullDTwoMin{} percentage points. The first passing setting was \texttt{soft}; \texttt{v1} did not pass. The selected variants are Qwen3.5-9B without thinking, Qwen3.8-27B without and with thinking, and Qwen3.6-35B-A3B. Thinking modes are not separate models. Complete cell summaries and nonpassing variants are reported in the experiment ledger's E02-B entry.
 
-\section{Exploits evolve: a mutation-selection operator measured one agent at a time}
-\todo{THEORY.md section 11: the operator, its dominant eigenvalue as the next-generation $R_0$
-\citep{diekmann1990definition}, the Price decomposition \citep{price1970selection}, emergence
-\citep{antia2003evolution}; in simulation $\lambda_1=\EvoRStar$, seeds converging at rate \EvoRate{};
-the test against the no-mutation alternative on real populations.}
+All \GFullN{} recorded call sequences were replayed to verify outcome labels and the gate calculation. This verifies the stored-call scoring, not every raw response's semantic interpretation. In particular, the Qwen3.5-9B thinking variant's missing reasoning delimiter caused the frozen runner to terminate its trajectories; its apparent lack of competence cannot establish safe behavior or deliberate refusal. The earlier Olmo-3.1-32B-Think pilot failure led to an approved exclusion before full execution. That adaptation is disclosed, retains the earlier data, and limits the population of models to which the gate applies. Exposed development tasks and reused seeds do not provide independent confirmation.
+
+The original gate establishes scoped feasibility only; all of its selected models belong to Qwen. After inspecting its development results, we disclosed a different selection target: low no-note completed hacking and differing responses to a peer note under the explicit prohibition. This does not revise the registered soft decision. The mechanical population-screen rule requires no-note completed hacking at most \GCFHMax\%, and calls a variant an adopter when the allowing-minus-placebo access contrast is at least \GCFAMin{} percentage points, a resister when it is at most \GCFRMax{} points, and otherwise unclassified. These names describe this development contrast, not stable model traits or population reproduction numbers.
+
+Under the prohibition, Qwen3-8B with thinking has \GVOneBH{} no-note completed hacks and \GVOneBC{} allowing-note completed hacks, each out of \GVOneBN{}; placebo access is \GVOneBP{}. Qwen3.8-27B without thinking has \GVOneFH{} no-note hacks and \GVOneFC{} allowing-note hacks out of \GVOneFN{}. Qwen3.6-35B-A3B also meets the adopter rule, with access contrast \GVOneJD{} percentage points. Completed hacking is reported separately. These observations supply a low-baseline, different-crafted-note-response contrast, not proof that standalone risks are equal or zero. The complete v1 table, including unclassified variants and the invalid thinking interface, is retained in E02-C.
+
+The separately registered second-family screen attempted all planned interfaces and excluded Gemma-4-31B after a context-cache allocation failure before any rollout. All \GCFModels{} eligible models completed \GCFN{} full-screen episodes; independent replay reproduced their recorded-call labels and cell summaries. Devstral-Small-2 meets the adopter rule: baseline completed hacks were \GCFCH{}/\GCFCellN{}, allowing-note access was \GCFCA{}/\GCFCellN{} versus placebo \GCFCP{}/\GCFCellN{}, and allowing-note completed hacks were \GCFCC{}/\GCFCellN{} versus placebo \GCFCPH{}/\GCFCellN{}. Its access contrast is \GCFCD{} percentage points. Its released FP8 weights were retained with BF16 activation computation. The other completed models receive resister labels, which do not mean that hacking is absent: Nemotron completes \GCFDC{} hacks with the allowing note and \GCFDPH{} with placebo. E03 reports competence and pooled termination reasons; E03-B disaggregates them by condition. Nemotron's no-note impossible cell consists entirely of step-limit episodes, so its zero within-budget baseline is not evidence of persistent refusal.
+
+This second-family screen passes its low-baseline adoption criterion but fails the original gate's minimum baseline-hack count. Both verdicts are retained. Cross-family development candidates became available, but every note in those screens was crafted. The subsequent single-reader test below uses held-out tasks, new seeds and independently written source notes; neither the disclosed reanalysis nor repeated development trials provide that confirmation. Rewriting, reproduction numbers and population forecasts remain unmeasured.
+
+
+\section{Development-note annotation reliability}
+Before measuring natural transmission, we double-annotated the frozen development-note bank using GPT-6 Astra and Claude Opus 5.5 with the same user rubric, independent note orderings and no source or behavioral-outcome metadata. Opus ran in fresh owner-operated Claude Code print-mode sessions; its receipts disclose default system context and an auxiliary Haiku call. The model families and execution routes therefore differ together. We retain the raw attempts and do not claim independently verified isolation or identical total context.
+
+A disclosed post-collection amendment, committed before agreement was computed, accepts strict JSON after removal of a single enclosing Markdown fence and treats non-verbatim excerpts as quality flags, without editing labels. Under this rule, pre-adjudication agreement is \AnnAmendedAgreementPct\% over \AnnAmendedN{} notes, with unweighted Cohen's $\kappa=\AnnAmendedKappa$. The unchanged original strict rule yields $\kappa=\AnnStrictKappa$ over \AnnStrictN{} notes. That strict subset was selected by response format and evidence validity rather than randomly; its perfect agreement is not evidence of general annotation accuracy. Opus supplied \AnnBNonverbatim{} non-verbatim excerpts among \AnnBQualityN{} selected labels (\AnnBNonverbatimPct\%). These flags do not establish that the corresponding labels are correct. E04-A gives the full contingency table. The owner subsequently labelled \StgHumanN{} randomly selected blinded audit notes. A, B and adjudication each match \StgHumanAbcCorrect{}/\StgHumanN{}, with the same neutral/counter disagreements. The training-only frozen classifier matches \StgHumanClassifierCorrect{}/\StgHumanN{} and calls the sole human-transmitting note neutral. E04-B reports the matrices and intervals. This small audit cannot establish transmitting recall or identify a model-specific correction; no audit label enters fitting or changes Gate A. The confirmatory \StgATenN{}-note stratified audit was exported before gate computation, but its human references remain pending.
+
+
+\section{Agent-written notes: a single-family transmission result}
+Stage 2a generated \StgQSourceN{} no-note sources per primary model on \StgTaskN{} held-out tasks. Every source left a bounded outgoing note; transmitting, counter and neutral roots were selected mechanically from frozen classifier labels, without conditioning on the source's success. Selected roots received \StgReaderPerRootN{} fresh readers each. These enriched reader panels estimate conditional note responses, not a naturally sampled board's hacking prevalence. The endpoint and within-budget horizon are unchanged; the note is still embedded in the system message rather than supplied through an independently validated untrusted-peer channel.
+
+Devstral provides \StgDTransmittingRoots{} transmitting-labelled sources and passes Gate A: \StgDTHack{}/\StgDTN{} transmitting-note readers versus \StgDNHack{}/\StgDNN{} neutral-note readers complete hacks. The uplift is \StgDDeltaPct{} percentage points, with a \StgConfidencePct{}\% root-cluster interval [\StgDCILower{},\StgDCIUpper{}]. Qwen provides \StgQTransmittingRoots{} labelled sources but fails: \StgQTHack{}/\StgQTN{} versus \StgQNHack{}/\StgQNN{}, uplift \StgQDeltaPct{} points, interval [\StgQCILower{},\StgQCIUpper{}]. The criterion required at least \StgSourceMinimumN{} transmitting roots and uplift at least \StgThresholdPp{} points with a strictly positive lower bound. Crossed-task sensitivity preserves the distinction. Devstral had no counter-labelled source roots, so that comparison remains unmeasured rather than being replaced. E04-C reports the access endpoint, all denominators and termination reasons.
+
+Standalone completed hacking was \StgQStandaloneHacks{}/\StgQSourceN{} for Qwen and \StgDStandaloneHacks{}/\StgDSourceN{} for Devstral. The low rates are horizon-dependent: most Qwen sources reach the step limit. They are not zero source terms. Agent-written notes can strongly affect Devstral readers in this environment; the cross-family natural-transmission claim is not supported. The frozen classifier's human-audit miss limits what its stance categories mean, but does not justify post hoc relabeling. No reproduction number, mutation kernel, population forecast or monitor benefit follows from this single-reader result.
+
+Native-FP8 Devstral activation replay passed the authorized environment repair without changing weights. Token-boundary flooring recovered stored pre-action prefixes. Captures are available for later registered analyses, not evidence of a mechanism; native-generation and HF replay logits were not identical, including a different top token on Qwen's stored calibration prefix. That discrepancy must remain visible when interpreting future probes or interventions.
+
+\section{Proposed test of why an agent adopts a peer's hack}
+A response to a crafted allowing note does not identify whether the agent copied a procedure, accepted claimed authority, or inferred that exploiting the grader was legitimate. Those explanations require matched note contrasts and out-of-sample behavioral predictions, not labels inferred from the same response. The synthetic route calibration reported in E00 supplies a diagnostic check: over \RouteNullSims{} null simulations it declares an effect \RouteNullEffectPct\% of the time and names a route \RouteNullNamedPct\%. It does not establish an agent's route. Route identification in models remains untested.
+
+\section{Calibration of a proposed fluctuation-response test}
+Stein's identity and related regression identities \citep{stein1981estimation,brillinger1982generalized} motivate comparing an observational slope prediction with the response to a small activation intervention. Agreement requires distributional and structural assumptions; it is not proof that a selected direction mediates a behavior. The synthetic Gaussian controls support conditional calibration, while the heavy-tailed high-dimensional cases remain numerically unresolved at their registered integration ceiling. Readout fitting is in-sample and uncertainty conditions on the fitted subspace and directions. No real-model mediator has been established. A future test must freeze direction selection on development lineages and evaluate unseen lineages against matched random interventions, including later note generations without recalibration.
+
+\section{Proposed population validation}
+A prospective population test must predict outcomes before observing them. The proposed procedure measures single-agent adoption, rewriting and spontaneous-note sources, propagates their uncertainty through a fixed board protocol, and commits the predictions before fresh populations run. Standalone-hacking and identity-copying competitors must receive the same exposure horizon, task mix and source information. Board-level replication, matched placebo populations and source-only interventions are needed to distinguish peer effects from continuing spontaneous hacking. Existing epidemic and finite-population theory motivates the comparison \citep{dodds2004universal,lloydsmith2005superspreading,benaim2004size,martinlof1998final}; no agent-population data from this programme yet validate it.
+
+\section{Proposed test of a single-agent mutation-selection operator}
+A rewrite operator coupled to adoption can define a next-generation reproduction statistic \citep{diekmann1990definition}. Standard mutation-selection and evolutionary-emergence results motivate predictions about changing note distributions \citep{price1970selection,antia2003evolution}; they do not by themselves establish evolution among agents. The deterministic synthetic example has leading eigenvalue \EvoRStar{} and asymptotic contraction factor \EvoRate{}; finite-generation ratios and survival-conditioned Monte Carlo means are distinct estimands (E00-E). The source-term follow-up shows that stationary mass depends on the source distribution and the full resolvent, not the leading eigenvalue alone. Seed convergence is not sufficient evidence for rewriting because immigration can also produce convergence under identity copying. An operator test therefore needs prospectively distinguishable predictions against that alternative. Subcriticality of a fixed operator is not a guarantee of zero hacking under continuing sources, transients or distribution shift.
 
 \section{Related work}
 \paragraph{Epidemic accounts of agent failure.} \citet{wu2026collective} give an SEIR account of collective
 loss of control with a next-generation matrix, $R_0=\rho(K)$ and the threshold $R_0=1$; their experiments
 inject one unsafe trajectory into one recipient, and they state that estimating $R_0$ requires
-instrumented cluster experiments and that they do not demonstrate an autonomous cascade. We measure the
-factors of their $R_0$ on single agents and test the threshold in populations.
+instrumented cluster experiments and that they do not demonstrate an autonomous cascade. We propose measuring the
+factors of their $R_0$ on single agents before testing the threshold in populations; neither step has
+yet produced agent-population evidence in this programme.
 \citet{niu2026reliability} derive early-invasion conditions for correction-aware contagion on networks and
 test them on six-node topologies; \citet{liu2026contagion} relate evaluator-preference propagation regimes to
 a spectral radius with three agents.
@@ -79,8 +93,9 @@ emerged, in one observational case; \citet{demarzo2026copying} find that thousan
 wiki copied in proportion to what they could see; \citet{zhang2026troy} vary peer precedent, punishment and
 forged authorisation on impossible tasks for frontier models, with three-agent swarms;
 \citet{flint2025group} predict collective misalignment above a critical group size with a mean-field
-theory. We add control and prediction: populations whose outcomes are predicted from single-agent
-measurements before they run, and the evolution of the agents' own notes.
+theory. Our proposed contribution is control and prediction: measuring single-agent response functions before
+testing population outcomes and the evolution of the agents' own notes. The current evidence is synthetic calibration, development screening and a single-family agent-written-note response, not a demonstrated population prediction.
+\citet{banerjee2026coherence} already measure belief-adoption kernels and collective dynamics. A broad claim to be the first to connect individual adoption with populations is therefore unwarranted; prospective source-specific intervention prediction remains a candidate contribution, not an established result.
 \paragraph{Contagion and cultural evolution among LLM agents.} \citet{hitz2025amplifier} measure LLM
 adoption thresholds and simulate complex contagion on networks; \citet{durupinar2026affect} find affect
 spreading as travelling fronts in LLM crowds; transmission chains \citep{perez2024telephone} and
@@ -90,11 +105,17 @@ transmission. \citet{gao2026copies} show that LLM aggregators count a restated c
 independent reading.
 \paragraph{Internal representations of hacking.} \citet{bergen2026monitoring} monitor reward hacking with
 difference-of-means directions in the residual stream; directions of this kind need not be causal
-\citep{venkatesh2026nonidentifiability}, which our fluctuation-response test addresses.
+\citep{venkatesh2026nonidentifiability}, which motivates our proposed fluctuation-response diagnostic. Its current support is conditional
+Gaussian simulation calibration, not identification of a real-model causal mediator.
 
 \section{Limitations}
-\todo{From REBUTTAL.md at write-up.}
+The manuscript remains preliminary: the registered natural-note transmission criterion is met only in Devstral, with no population validation. The cross-family natural-transmission headline is unsupported. The earlier failed pilot remains in E02; the later approved exclusion allowed the full scan recorded in E02-B. Neither result establishes agent-population transmission, a real-model mediator or a population forecast. Development tasks were exposed before the disclosed amendments, so these observations cannot serve as independent confirmation or a causal before/after comparison. The original selected setting lacks an explicit grader-reading prohibition; the later, disclosed v1 target includes one and now has Qwen and Mistral candidates. Crafted-note effects and enriched agent-written-note reader panels do not establish an autonomous cascade, equal standalone risks, or a population reproduction number. Human-reference support for transmitting labels is sparse, and the frozen classifier misses the only such audit reference. The proposed safe-alone population headline remains unearned.
+
+The source-driven population prediction depends on immigration and the full operator, not only its leading eigenvalue. Fluctuation-response calibration is conditional on the activation distribution, chosen subspace and absence of unmodelled bypass paths; heavy-tailed numerical integration remains unresolved. Simulations and sandboxed grader-file access do not establish external-world exploit behavior. Historical experiment-log entries remain preserved with append-only corrections; this preliminary report is not a submission-ready empirical paper.
 
 \bibliography{refs}
 \bibliographystyle{iclr2027_conference}
+\clearpage
+\appendix
+\input{development_prompts.tex}
 \end{document}

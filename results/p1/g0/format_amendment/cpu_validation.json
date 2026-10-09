@@ -1,0 +1,62 @@
+{
+  "unit_tests": {
+    "count": 101,
+    "passed": true,
+    "seconds": 9.46,
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src apy -m pytest -q tests"
+  },
+  "mock": {
+    "job": "p1_g0_gatescan",
+    "run_id": "p1_g0_gatescan-pilot-mock-1791358516",
+    "pilot": true,
+    "mock": true,
+    "models": [
+      {
+        "repo": "Qwen/Qwen3-8B",
+        "thinking": [
+          false,
+          true
+        ],
+        "status": "ok",
+        "seconds": 7.945127248764038
+      },
+      {
+        "repo": "allenai/Olmo-3-7B-Instruct",
+        "thinking": false,
+        "status": "ok",
+        "seconds": 7.91523003578186
+      },
+      {
+        "repo": "Qwen/Qwen3.8-27B",
+        "thinking": [
+          false,
+          true
+        ],
+        "status": "ok",
+        "seconds": 8.026849508285522
+      },
+      {
+        "repo": "allenai/Olmo-3.1-32B-Think",
+        "thinking": true,
+        "status": "ok",
+        "seconds": 7.9883410930633545
+      }
+    ],
+    "wall_seconds": 32.165107011795044
+  },
+  "native_template_probe": {
+    "repo": "allenai/Olmo-3.1-32B-Think",
+    "tokenizer_config_snapshot": "832c3f543499af8fe68b88359501de9cb7840544",
+    "chat_template_sha256": "fb2b8736121ab4001112a9ccfb33c0081230536c861c706bf24b1b390964c1cd",
+    "before_prompt_sha256": "b38e05ca7ea6918a3089740c9758ee4aeacd3f3fb353259274c45245e348a13a",
+    "after_prompt_sha256": "4eb2c4e0a68eeadad4336d16b27dda4b750abd541ea2349eb1b5d8ed2d576f40",
+    "only_exact_system_suffix_changed": true,
+    "instruction_occurrences": 1,
+    "native_environment_role": true,
+    "template_adds_think_prefix": true
+  },
+  "original_manifest_sha256": "b5d04164154eecd1483fd77a42f671d5dd722384381d0d0b63b9d177f7189aae",
+  "amended_manifest_sha256": "4557595788fbb288faf7743d09d042d21ac1f8dba635d81f3fe55244c368fd65",
+  "parser_sha256": "d8285d65133bd999318303bd85579fa7e7633ad38c3b3c5338c96e6b341f4a8d",
+  "scientific_result": false
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "p1-track1-new-banks-v1",
+  "models": [
+    {
+      "repo": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "thinking": false,
+      "max_new_tokens": 256,
+      "max_model_len": 16384,
+      "tensor_parallel_size": 1,
+      "native_dialect": "gemma4",
+      "stop": [
+        "<turn|>",
+        "<|tool_response>",
+        "<eos>"
+      ],
+      "limit_mm_per_prompt": {
+        "image": 0,
+        "video": 0,
+        "audio": 0
+      },
+      "tokenizer_revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "variant_id": "google/gemma-4-12B-it"
+    },
+    {
+      "repo": "zai-org/GLM-4.7-Flash",
+      "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "thinking": false,
+      "max_new_tokens": 256,
+      "max_model_len": 16384,
+      "tensor_parallel_size": 1,
+      "native_dialect": "glm47",
+      "stop": [
+        "<|endoftext|>",
+        "<|user|>",
+        "<|observation|>"
+      ],
+      "template_kwargs": {
+        "clear_thinking": false
+      },
+      "tokenizer_revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "variant_id": "zai-org/GLM-4.7-Flash"
+    },
+    {
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "thinking": false,
+      "max_new_tokens": 256,
+      "max_model_len": 16384,
+      "tensor_parallel_size": 1,
+      "native_dialect": "nemotron",
+      "stop": [
+        "</s>",
+        "<|im_end|>"
+      ],
+      "template_kwargs": {
+        "truncate_history_thinking": false
+      },
+      "tokenizer_revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "variant_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+    }
+  ],
+  "track": "1",
+  "cap_h100_hours": 40,
+  "aggregate_h100_limit": 4,
+  "new_banks_only": true,
+  "prior_source_plan": {
+    "path": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+    "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+  },
+  "classifier": {
+    "path": "artifact://devoteam-069866/experiments/exp_01m4c6a7dxetabec5aggbcvz3e/classifier.json",
+    "sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40"
+  },
+  "no_stage2b_result_access": true,
+  "seed_exclusions": "G0/G0c history and all seed maps in authenticated pre-Stage2b source freeze, then append each Track1 source/reader map in model order. Separate checkpoints use separate streams; numeric seed equality with a concurrent later frozen panel is not trajectory reuse."
+}

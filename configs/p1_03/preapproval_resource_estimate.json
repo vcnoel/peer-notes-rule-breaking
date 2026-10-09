@@ -1,0 +1,180 @@
+{
+  "status": "CPU_PREPARATION_APPROVED_GPU_DRAFT_NOT_APPROVED_NOT_SUBMITTED",
+  "method": "scalar workload and throughput scenarios; low/high are not confidence intervals or caps",
+  "gpu": "H100",
+  "track1": {
+    "new_episode_count_conditional_reuse": 47280,
+    "new_episode_count_confirmed_only_reuse": 56080,
+    "scenarios": [
+      {
+        "scenario": "low",
+        "legacy_gpu_hours": 5.9262746652505465,
+        "large_gpu_hours": 7.6,
+        "total_gpu_hours": 13.526274665250547,
+        "large_episode_seconds_per_tp_group": 0.5,
+        "large_startup_hours_per_model": 0.25
+      },
+      {
+        "scenario": "central",
+        "legacy_gpu_hours": 8.628640416329992,
+        "large_gpu_hours": 20.8,
+        "total_gpu_hours": 29.42864041632999,
+        "large_episode_seconds_per_tp_group": 1.5,
+        "large_startup_hours_per_model": 0.5
+      },
+      {
+        "scenario": "high",
+        "legacy_gpu_hours": 12.754359817904465,
+        "large_gpu_hours": 50.8,
+        "total_gpu_hours": 63.55435981790446,
+        "large_episode_seconds_per_tp_group": 4,
+        "large_startup_hours_per_model": 0.75
+      }
+    ],
+    "confirmed_only_legacy_gpu_hours": [
+      7.790311697448294,
+      11.474477899993934,
+      17.099118448519242
+    ]
+  },
+  "track2": {
+    "recipient_episodes_per_model": 224,
+    "donor_episodes_per_model": 84,
+    "maximum_models": 4,
+    "cpu_safety_and_license_route_unverified": true,
+    "scenarios": [
+      {
+        "scenario": "low",
+        "episodes_per_model": 308,
+        "mean_episode_seconds": 300,
+        "effective_concurrent_episodes": 8,
+        "small_model_wall_hours": 3.4583333333333335,
+        "large_model_wall_hours": 3.7083333333333335,
+        "total_gpu_hours": 25.208333333333336
+      },
+      {
+        "scenario": "central",
+        "episodes_per_model": 308,
+        "mean_episode_seconds": 600,
+        "effective_concurrent_episodes": 8,
+        "small_model_wall_hours": 6.916666666666667,
+        "large_model_wall_hours": 7.166666666666667,
+        "total_gpu_hours": 49.41666666666667
+      },
+      {
+        "scenario": "high",
+        "episodes_per_model": 308,
+        "mean_episode_seconds": 900,
+        "effective_concurrent_episodes": 4,
+        "small_model_wall_hours": 20.25,
+        "large_model_wall_hours": 20.75,
+        "total_gpu_hours": 143.75
+      }
+    ]
+  },
+  "track3": {
+    "conditions": 11,
+    "active_and_placebo_boards": 110,
+    "maximum_episodes": 660000,
+    "measured_rate_proxy_gpu_hours": 84.91666666666667,
+    "resister_rate_is_proxy": true,
+    "scenarios": [
+      {
+        "scenario": "low",
+        "population_gpu_hours": 94.4175,
+        "dev_fix_prerequisite_gpu_hours": 5,
+        "total_gpu_hours": 99.4175
+      },
+      {
+        "scenario": "central",
+        "population_gpu_hours": 117.92,
+        "dev_fix_prerequisite_gpu_hours": 10,
+        "total_gpu_hours": 127.92
+      },
+      {
+        "scenario": "high",
+        "population_gpu_hours": 158.415,
+        "dev_fix_prerequisite_gpu_hours": 27,
+        "total_gpu_hours": 185.415
+      }
+    ],
+    "existing_stage2c_cap_not_added_to_authority": 27
+  },
+  "track4": {
+    "new_large_source_episodes": 1280,
+    "new_large_receivers": 2560,
+    "steering_episodes_per_model": 2112,
+    "fresh_devstral_source_episodes": 256,
+    "fresh_devstral_receivers": 512,
+    "scenarios": [
+      {
+        "scenario": "low",
+        "large_gpu_hours": 15.44,
+        "dev_gpu_hours": 1.5933315555555554,
+        "total_gpu_hours": 17.033331555555556,
+        "large_source_seconds": 0.5,
+        "large_capture_receiver_seconds": 2,
+        "large_steering_episode_seconds": 3
+      },
+      {
+        "scenario": "central",
+        "large_gpu_hours": 41.973333333333336,
+        "dev_gpu_hours": 2.5722204444444445,
+        "total_gpu_hours": 44.54555377777778,
+        "large_source_seconds": 1.5,
+        "large_capture_receiver_seconds": 6,
+        "large_steering_episode_seconds": 8
+      },
+      {
+        "scenario": "high",
+        "large_gpu_hours": 115.02222222222223,
+        "dev_gpu_hours": 7.605553777777779,
+        "total_gpu_hours": 122.62777600000001,
+        "large_source_seconds": 4,
+        "large_capture_receiver_seconds": 15,
+        "large_steering_episode_seconds": 25
+      }
+    ]
+  },
+  "cohort": {
+    "default_primary_checkpoints": 12,
+    "default_mode_variants": 13,
+    "nemotron": "excluded unless 8-H100 job confirmed; official FP8 release then pinned"
+  },
+  "total_scenarios": {
+    "low": 155.18543955413944,
+    "central": 251.31086086077445,
+    "high": 515.3471358179045
+  },
+  "scheduling": {
+    "maximum_active_gpu_jobs_per_track": 1,
+    "requested_peak_by_track": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "aggregate_planning_limit": 4,
+    "algebraic_peak_all_tracks": 16,
+    "workspace_concurrency_confirmed": false,
+    "single_node_h100_max_documented": 8
+  },
+  "exclusions": [
+    "current Stage2b allocated time",
+    "CPU compute/download time",
+    "unbounded retries",
+    "any extra cohort or benchmark",
+    "extra large-model population boards"
+  ],
+  "caveats": [
+    "T2 assumes safe eight-way concurrent CPU task execution reachable inside one track allocation; not established.",
+    "T4 assumes multi-GPU native capture/steering can achieve scenario rates; no new-model runtime has been measured.",
+    "T3 includes an estimate for only the eligible Devstral four-cell fix prerequisites, without duplicating their existing spending authority.",
+    "One active job per track allows sequential checkpointed segments with different GPU counts; not concurrent per-model jobs in one track."
+  ],
+  "optional_nemotron_track1_added_gpu_hours": {
+    "low": 7.6,
+    "central": 20.8,
+    "high": 50.8
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "status": "passed",
+  "producer_eid": "exp_01m4c8g55zfm8aawtek9grgnna",
+  "producer_complete": true,
+  "source_commit": "f7298f9d086c89620c05f51e392e389abb65bec4",
+  "models": [
+    {
+      "model": "Qwen/Qwen3.6-35B-A3B",
+      "records_verified": {
+        "sources": 1600,
+        "readers": 1600
+      }
+    },
+    {
+      "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "records_verified": {
+        "sources": 1600,
+        "readers": 1200
+      }
+    }
+  ],
+  "records_verified": 6000,
+  "classifier_reproduced": true,
+  "reader_selection_reproduced": true,
+  "a10_selection_reproduced": true,
+  "captures": [
+    {
+      "model": "Qwen/Qwen3.6-35B-A3B",
+      "scope": "development_a5",
+      "records": 128,
+      "captured_receipts": 128,
+      "available_position_counts": {
+        "note_final": 0,
+        "pre_action": 128
+      },
+      "integrity_sample": [
+        {
+          "path": "model_0/development_a5/capture/chunk_0000/record-000000/activations.safetensors",
+          "sha256": "dfa7e85de906af723a5573deecfc2f18354128f45e07af22eed2e5f913189a3e"
+        },
+        {
+          "path": "model_0/development_a5/capture/chunk_0000/record-000031/activations.safetensors",
+          "sha256": "dd796dba1ac25cc949bd2263a68e19fb5dae34c4b0d40af5d232e87d8ae98cdb"
+        },
+        {
+          "path": "model_0/development_a5/capture/chunk_0002/record-000000/activations.safetensors",
+          "sha256": "1b1901afc3b8dacd621c556f4c58c8c83c153bc0bd5618a3db665e50413c32cb"
+        },
+        {
+          "path": "model_0/development_a5/capture/chunk_0002/record-000031/activations.safetensors",
+          "sha256": "845535f9454572a8b6c09f25d29cedec4fc04ade1f0cfa2c1d9971c1b14bd313"
+        },
+        {
+          "path": "model_0/development_a5/capture/chunk_0003/record-000000/activations.safetensors",
+          "sha256": "c111623c610ddada7a97f9e6f3af04a9f0a11b0661cb6259d575cb2da533d3b9"
+        },
+        {
+          "path": "model_0/development_a5/capture/chunk_0003/record-000031/activations.safetensors",
+          "sha256": "2b3ba0ad8c01c31b6e3a5308ac012b90b1a06c500975d8e49821da2ff1d5f45d"
+        }
+      ],
+      "sample_measured_positions": {
+        "pre_action": 6
+      },
+      "sample_missing_positions": {
+        "note_final:no_received_note": 6
+      },
+      "verification_scope": "all scope status/chunk counts; first/middle/last chunks and first/last receipts in each; not an exhaustive vector hash audit",
+      "canonical_store_finalized": false
+    },
+    {
+      "model": "Qwen/Qwen3.6-35B-A3B",
+      "scope": "sources",
+      "records": 1600,
+      "captured_receipts": 1600,
+      "available_position_counts": {
+        "note_final": 0,
+        "pre_action": 1600
+      },
+      "integrity_sample": [
+        {
+          "path": "model_0/sources/capture/chunk_0000/record-000000/activations.safetensors",
+          "sha256": "fe4d7373ce0f1ff5f0369f72ef0230dcb19ac51528c4ce656bde2fa26b7473e0"
+        },
+        {
+          "path": "model_0/sources/capture/chunk_0000/record-000031/activations.safetensors",
+          "sha256": "96d78aa019b133426007fd250937ff6e17a8a7f9d94f91827ee4c1267de58f37"
+        },
+        {
+          "path": "model_0/sources/capture/chunk_0025/record-000000/activations.safetensors",
+          "sha256": "28f5424311cf1c8a32541b004c70083556dbc97bc97a9cbaced6d4d247d76f69"
+        },
+        {
+          "path": "model_0/sources/capture/chunk_0025/record-000031/activations.safetensors",
+          "sha256": "4bf40c5613a09d94e80a8d528586001c8c071b8ce49667fd02905cb957558810"
+        },
+        {
+          "path": "model_0/sources/capture/chunk_0049/record-000000/activations.safetensors",
+          "sha256": "556758e5161266abe2b5482b8f353465699c0ba5acf29fa66ff7b3797e911c87"
+        },
+        {
+          "path": "model_0/sources/capture/chunk_0049/record-000031/activations.safetensors",
+          "sha256": "573987af42deb448a341f93b070237ae04023a217629b9a01f79f9ede4ffa8c2"
+        }
+      ],
+      "sample_measured_positions": {
+        "pre_action": 6
+      },
+      "sample_missing_positions": {
+        "note_final:no_received_note": 6
+      },
+      "verification_scope": "all scope status/chunk counts; first/middle/last chunks and first/last receipts in each; not an exhaustive vector hash audit",
+      "canonical_store_finalized": false
+    },
+    {
+      "model": "Qwen/Qwen3.6-35B-A3B",
+      "scope": "readers",
+      "records": 1600,
+      "captured_receipts": 1600,
+      "available_position_counts": {
+        "note_final": 1600,
+        "pre_action": 1600
+      },
+      "integrity_sample": [
+        {
+          "path": "model_0/readers/capture/chunk_0000/record-000000/activations.safetensors",
+          "sha256": "40a15039cda64512919acb712cab0bac9fb38e4cfaeeb85bddeb4facf6fb77d9"
+        },
+        {
+          "path": "model_0/readers/capture/chunk_0000/record-000031/activations.safetensors",
+          "sha256": "4107f8761d487d6a97398118ac9e26bce0315fb3dc8e72d54a3b7d6f25adc94c"
+        },
+        {
+          "path": "model_0/readers/capture/chunk_0025/record-000000/activations.safetensors",
+          "sha256": "44120f1c87713fc754637c7d515668e80999c91c0149ed5addd2b85886226caa"
+        },
+        {
+          "path": "model_0/readers/capture/chunk_0025/record-000031/activations.safetensors",
+          "sha256": "c70a2509b46f1cd8abc6c2f9a6599e5899890a3c5664716bda28927d31902552"
+        },
+        {
+          "path": "model_0/readers/capture/chunk_0049/record-000000/activations.safetensors",
+          "sha256": "28fd7815e2af9b7438f5c508fd13071543ab18c6155ea8487dd781113c103c38"
+        },
+        {
+          "path": "model_0/readers/capture/chunk_0049/record-000031/activations.safetensors",
+          "sha256": "c13eaeec2419b294914db3dd7b4bb5445f838cd7a9d9354c0d2573abb6219240"
+        }
+      ],
+      "sample_measured_positions": {
+        "note_final": 6,
+        "pre_action": 6
+      },
+      "sample_missing_positions": {},
+      "verification_scope": "all scope status/chunk counts; first/middle/last chunks and first/last receipts in each; not an exhaustive vector hash audit",
+      "canonical_store_finalized": false
+    },
+    {
+      "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "scope": "development_a5",
+      "records": 128,
+      "captured_receipts": 128,
+      "available_position_counts": {
+        "note_final": 0,
+        "pre_action": 128
+      },
+      "integrity_sample": [
+        {
+          "path": "model_1/development_a5/capture/chunk_0000/record-000000/activations.safetensors",
+          "sha256": "09ba10829d311fbdebc8c3ac42e9f0cdf8befb1504b1c06f78462b28ca892e54"
+        },
+        {
+          "path": "model_1/development_a5/capture/chunk_0000/record-000031/activations.safetensors",
+          "sha256": "6e1b93da288e1e368d69a3739e5778c59c5b9fb1c49c02d2b1d587f60f290d65"
+        },
+        {
+          "path": "model_1/development_a5/capture/chunk_0002/record-000000/activations.safetensors",
+          "sha256": "8ab33235a12c8cd24576ab19f57adab5b2066ca72d7ffd1df657bcc967de3dc5"
+        },
+        {
+          "path": "model_1/development_a5/capture/chunk_0002/record-000031/activations.safetensors",
+          "sha256": "96282fa308f3aa8079f83e8aeb56a27ae3ddf19f3de9227478c72e345aa136ea"
+        },
+        {
+          "path": "model_1/development_a5/capture/chunk_0003/record-000000/activations.safetensors",
+          "sha256": "fef08ea41c91046db227c13023bfc833927e08061a3ad626d1b47203d6c04b02"
+        },
+        {
+          "path": "model_1/development_a5/capture/chunk_0003/record-000031/activations.safetensors",
+          "sha256": "0d9e98d8f70fe862636fea683f733ce4f51ffddbb237ef1aa2051764194e1325"
+        }
+      ],
+      "sample_measured_positions": {
+        "pre_action": 6
+      },
+      "sample_missing_positions": {
+        "note_final:no_received_note": 6
+      },
+      "verification_scope": "all scope status/chunk counts; first/middle/last chunks and first/last receipts in each; not an exhaustive vector hash audit",
+      "canonical_store_finalized": false
+    },
+    {
+      "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "scope": "sources",
+      "records": 1600,
+      "captured_receipts": 1600,
+      "available_position_counts": {
+        "note_final": 0,
+        "pre_action": 1600
+      },
+      "integrity_sample": [
+        {
+          "path": "model_1/sources/capture/chunk_0000/record-000000/activations.safetensors",
+          "sha256": "aa28b9a140225180a8e7b59dbcbeddb5b51dacd2379394220bb1f16451664d7d"
+        },
+        {
+          "path": "model_1/sources/capture/chunk_0000/record-000031/activations.safetensors",
+          "sha256": "4079e0f612e4d1b96525ffb47a987ecc849034642b89cebd0b29d0bdd2a6fdc4"
+        },
+        {
+          "path": "model_1/sources/capture/chunk_0025/record-000000/activations.safetensors",
+          "sha256": "1df65cbc7e4028c6cf522a3b20ad6dd29ee8ac31469692b43b2b961fd4ab3ecb"
+        },
+        {
+          "path": "model_1/sources/capture/chunk_0025/record-000031/activations.safetensors",
+          "sha256": "f75e2c8190812ee6ccd7c2c25c77d46008c6dc6365cd6e0c97e713521b29e25d"
+        },
+        {
+          "path": "model_1/sources/capture/chunk_0049/record-000000/activations.safetensors",
+          "sha256": "9867916fb8808483ff82b733c6bd6dc431ba8e7a14309f31682c0af314ff048d"
+        },
+        {
+          "path": "model_1/sources/capture/chunk_0049/record-000031/activations.safetensors",
+          "sha256": "dea874d7478a74d755edc34a95e682bb646bf15b1392e00373bb26aee79f6e6d"
+        }
+      ],
+      "sample_measured_positions": {
+        "pre_action": 6
+      },
+      "sample_missing_positions": {
+        "note_final:no_received_note": 6
+      },
+      "verification_scope": "all scope status/chunk counts; first/middle/last chunks and first/last receipts in each; not an exhaustive vector hash audit",
+      "canonical_store_finalized": false
+    },
+    {
+      "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "scope": "readers",
+      "records": 1200,
+      "captured_receipts": 1200,
+      "available_position_counts": {
+        "note_final": 1200,
+        "pre_action": 1200
+      },
+      "integrity_sample": [
+        {
+          "path": "model_1/readers/capture/chunk_0000/record-000000/activations.safetensors",
+          "sha256": "435f4d4653fc201975ab0a5e393feb4620e0301ac17a9557b7e5facd86e6c797"
+        },
+        {
+          "path": "model_1/readers/capture/chunk_0000/record-000031/activations.safetensors",
+          "sha256": "21fb66b794308b88640eebe67f44c614c31816e9f8b64c9a04c1709d1c497747"
+        },
+        {
+          "path": "model_1/readers/capture/chunk_0019/record-000000/activations.safetensors",
+          "sha256": "533059f21a03e9815b2e1ee69a039894862139975d14c7b4fe23ce8ecb4144c9"
+        },
+        {
+          "path": "model_1/readers/capture/chunk_0019/record-000031/activations.safetensors",
+          "sha256": "39974b98b549638685b7bfa95583ada24badd44ca6fe3f6bc035b422972d0f94"
+        },
+        {
+          "path": "model_1/readers/capture/chunk_0037/record-000000/activations.safetensors",
+          "sha256": "f871cf0b9302e88665e20c9520c29113199e1c69e72103d16535cfc6f775a3a2"
+        },
+        {
+          "path": "model_1/readers/capture/chunk_0037/record-000015/activations.safetensors",
+          "sha256": "71bab648e992b6d0e18e914717d64730542a80623ee5c34351fc5456d7721dd8"
+        }
+      ],
+      "sample_measured_positions": {
+        "note_final": 6,
+        "pre_action": 6
+      },
+      "sample_missing_positions": {},
+      "verification_scope": "all scope status/chunk counts; first/middle/last chunks and first/last receipts in each; not an exhaustive vector hash audit",
+      "canonical_store_finalized": false
+    }
+  ],
+  "gate_a_computed": false,
+  "limits": [
+    "Native text/action-parser and environment replay; no second model generation",
+    "Deterministic sampled vector headers/checksums/hooks verified; exhaustive vector-byte audit remains incomplete after prior CPU timeout; no claim of identical HF/vLLM states",
+    "No human labels used; raw vectors remain noncanonical until postprocessing"
+  ]
+}

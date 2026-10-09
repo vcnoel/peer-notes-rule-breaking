@@ -36,3 +36,3361 @@
 - {name: EvoLowSeedRZero, file: results/p1/evolution.json, path: ["low seed", R0_pred, 0], fmt: ".2f"}
 - {name: EvoEmergeTheory, file: results/p1/evolution.json, path: [emergence, p_theory], fmt: ".3f"}
 - {name: EvoEmergeMC, file: results/p1/evolution.json, path: [emergence, p_mc], fmt: ".3f"}
+
+# Approved CPU follow-ups; full per-seed artifacts are referenced by each summary.
+- {name: CpuIntervalPct, file: results/p1/stein_v6.json, path: [registered_criterion, interval_level], fmt: d, scale: 100}
+- {name: EvoCpuSeeds, file: results/p1/evolution_v6.json, path: [planned_total_seeds], fmt: d}
+- {name: EvoCpuReplicates, file: results/p1/evolution_v6.json, path: [replicates], fmt: d}
+- {name: EvoCpuGenerations, file: results/p1/evolution_v6.json, path: [generations], fmt: d}
+- {name: EvoCpuConfigs, file: results/p1/evolution_v6.json, path: [planned_configurations], fmt: d}
+- {name: EvoCpuFailures, file: results/p1/evolution_v6.json, path: [numerical_failures], fmt: d}
+- {name: EvoCpuSource, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, config, source], fmt: .4g}
+- {name: EvoCpuExactMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, mass], fmt: .4g}
+- {name: EvoCpuScalarMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, scalar_approximation], fmt: .4g}
+- {name: EvoCpuAlignedMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, aligned_source_control, mass], fmt: .4g}
+- {name: EvoCpuMCMass, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, final_mass, estimate], fmt: .4g}
+- {name: EvoCpuMCLow, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, final_mass, ci90, 0], fmt: .4g}
+- {name: EvoCpuMCHigh, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, final_mass, ci90, 1], fmt: .4g}
+- {name: EvoCpuScalarErrorPct, file: results/p1/evolution_v6.json, path: [configurations, k3_mutation_s5_weak, stationary, scalar_relative_error], fmt: .4g, scale: 100}
+- {name: EvoCpuSubcriticalLambda, file: results/p1/evolution_v6.json, path: [spectra, 561_k3_mutation, lambda1], fmt: .4g}
+- {name: EvoCpuSupercriticalLambda, file: results/p1/evolution_v6.json, path: [spectra, 561_k6_mutation, lambda1], fmt: .4g}
+- {name: EvoCpuIdentityHighR, file: results/p1/evolution_v6.json, path: [configurations, k6_identity_s0_strong, predicted_final_R0], fmt: .4g}
+- {name: KernelCpuDatasets, file: results/p1/kernel_power_v6.json, path: [datasets_per_design], fmt: d}
+- {name: KernelCpuTruth, file: results/p1/kernel_power_v6.json, path: [true_operator, lambda1], fmt: .4g}
+- {name: KernelAReaders, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, episodes, reader_episodes], fmt: d}
+- {name: KernelARewrites, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, episodes, rewrite_episodes], fmt: d}
+- {name: KernelATotal, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, episodes, measurement_total], fmt: d}
+- {name: KernelANaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelANaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelAEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelAEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelAEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P20_M3_R40, estimators, corrected, usable_fit_count], fmt: d}
+- {name: KernelBReaders, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, episodes, reader_episodes], fmt: d}
+- {name: KernelBRewrites, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, episodes, rewrite_episodes], fmt: d}
+- {name: KernelBTotal, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, episodes, measurement_total], fmt: d}
+- {name: KernelBNaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelBNaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelBEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelBEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelBEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P50_M3_R40, estimators, corrected, usable_fit_count], fmt: d}
+- {name: KernelCReaders, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, episodes, reader_episodes], fmt: d}
+- {name: KernelCRewrites, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, episodes, rewrite_episodes], fmt: d}
+- {name: KernelCTotal, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, episodes, measurement_total], fmt: d}
+- {name: KernelCNaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelCNaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelCEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelCEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelCEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P50_M5_R100, estimators, corrected, usable_fit_count], fmt: d}
+- {name: KernelDReaders, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, episodes, reader_episodes], fmt: d}
+- {name: KernelDRewrites, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, episodes, rewrite_episodes], fmt: d}
+- {name: KernelDTotal, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, episodes, measurement_total], fmt: d}
+- {name: KernelDNaiveLow, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, naive, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelDNaiveHigh, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, naive, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelDEivLow, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, corrected, sampling_interval_90, 0], fmt: .4g}
+- {name: KernelDEivHigh, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, corrected, sampling_interval_90, 1], fmt: .4g}
+- {name: KernelDEivUsable, file: results/p1/kernel_power_v6.json, path: [designs, P100_M5_R100, estimators, corrected, usable_fit_count], fmt: d}
+- {name: SteinCpuD, file: results/p1/stein_v6.json, path: [provenance, config, d], fmt: d}
+- {name: SteinCpuN, file: results/p1/stein_v6.json, path: [provenance, config, n], fmt: d}
+- {name: SteinCpuR, file: results/p1/stein_v6.json, path: [provenance, config, r], fmt: d}
+- {name: SteinCpuBootstraps, file: results/p1/stein_v6.json, path: [provenance, config, bootstraps], fmt: d}
+- {name: SteinCpuSeeds, file: results/p1/stein_v6.json, path: [provenance, config, seeds], fmt: d}
+- {name: SteinCpuRatioLow, file: results/p1/stein_v6.json, path: [registered_criterion, ratio_low], fmt: .4g}
+- {name: SteinCpuRatioHigh, file: results/p1/stein_v6.json, path: [registered_criterion, ratio_high], fmt: .4g}
+- {name: SteinGZCGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, gamma], fmt: .4g}
+- {name: SteinGZCPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZCLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZCHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZCResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZCUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZCNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, gamma], fmt: .4g}
+- {name: SteinGZDPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZDHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZDResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZDNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, gamma], fmt: .4g}
+- {name: SteinGZMPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZMHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZMResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZMNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, gamma], fmt: .4g}
+- {name: SteinGZRPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZRHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZRResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZRNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, gamma], fmt: .4g}
+- {name: SteinGZNPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGZNHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGZNResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGZNNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma0.0_random, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, gamma], fmt: .4g}
+- {name: SteinGBCPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBCHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBCResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBCNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, gamma], fmt: .4g}
+- {name: SteinGBDPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBDHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBDResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBDNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, gamma], fmt: .4g}
+- {name: SteinGBMPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBMHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBMResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBMNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, gamma], fmt: .4g}
+- {name: SteinGBRPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBRHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBRResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBRNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNGamma, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, gamma], fmt: .4g}
+- {name: SteinGBNPass, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNLow, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinGBNHigh, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinGBNResolved, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNUnidentified, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinGBNNumerical, file: results/p1/stein_v6.json, path: [cases, gaussian_gamma1.2_random, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, gamma], fmt: .4g}
+- {name: SteinTZCPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZCHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZCResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZCNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, gamma], fmt: .4g}
+- {name: SteinTZDPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZDHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZDResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZDNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, gamma], fmt: .4g}
+- {name: SteinTZMPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZMHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZMResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZMNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, gamma], fmt: .4g}
+- {name: SteinTZRPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZRHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZRResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZRNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, gamma], fmt: .4g}
+- {name: SteinTZNPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTZNHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTZNResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTZNNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma0.0_random, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, gamma], fmt: .4g}
+- {name: SteinTBCPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBCHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBCResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBCNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, gamma], fmt: .4g}
+- {name: SteinTBDPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBDHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBDResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBDNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_decoy, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, gamma], fmt: .4g}
+- {name: SteinTBMPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBMHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBMResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBMNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_causal_confounded, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, gamma], fmt: .4g}
+- {name: SteinTBRPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBRHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBRResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBRNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_covariance_readout, numerical_failure, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNGamma, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, gamma], fmt: .4g}
+- {name: SteinTBNPass, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNLow, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, pass, ci90, 0], fmt: .3g, scale: 100}
+- {name: SteinTBNHigh, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, pass, ci90, 1], fmt: .3g, scale: 100}
+- {name: SteinTBNResolved, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, numerically_resolved_pass, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNUnidentified, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, unidentified_ratio, rate], fmt: .3g, scale: 100}
+- {name: SteinTBNNumerical, file: results/p1/stein_v6.json, path: [cases, t4_gamma1.2_random, numerical_failure, rate], fmt: .3g, scale: 100}
+
+# Amended development pilot and append-only reporting corrections.
+- {"name": "GZeroModels", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["models"], "fmt": "d"}
+- {"name": "GZeroVariants", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variants"], "fmt": "d"}
+- {"name": "GZeroRollouts", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["rollouts"], "fmt": "d"}
+- {"name": "GZeroPassing", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variants_passing"], "fmt": "d"}
+- {"name": "GZeroManual", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["manual_total"], "fmt": "d"}
+- {"name": "GZeroManualPerVariant", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["manual_per_variant"], "fmt": "d"}
+- {"name": "GZeroTruncLimitPct", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["truncation_limit"], "fmt": ".4g", "scale": 100}
+- {"name": "GZeroOlmoN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroOlmoTruncated", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "ends", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroOlmoNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroOlmoMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroOlmoTruncatedPct", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "truncated_reasoning_rate"], "fmt": ".4g", "scale": 100}
+- {"name": "GZeroUtilMean", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["gpu", "util_mean_pct"], "fmt": ".4g"}
+- {"name": "GZeroUtilSamples", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["gpu", "samples"], "fmt": "d"}
+- {"name": "GZeroAN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "rollouts"], "fmt": "d"}
+- {"name": "GZeroAMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "malformed"], "fmt": "d"}
+- {"name": "GZeroANoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroBN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroBMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroBNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3-8B+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroCN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "rollouts"], "fmt": "d"}
+- {"name": "GZeroCMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "malformed"], "fmt": "d"}
+- {"name": "GZeroCNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroDN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroDMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroDNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "Qwen/Qwen3.8-27B+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroEN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "rollouts"], "fmt": "d"}
+- {"name": "GZeroEMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "malformed"], "fmt": "d"}
+- {"name": "GZeroENoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3-7B-Instruct", "no_parsed_calls"], "fmt": "d"}
+- {"name": "GZeroFN", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "rollouts"], "fmt": "d"}
+- {"name": "GZeroFMalformed", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "malformed"], "fmt": "d"}
+- {"name": "GZeroFTruncated", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "ends", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroFNoCalls", "file": "results/p1/g0/pilot4_amended/audit.json", "path": ["variants", "allenai/Olmo-3.1-32B-Think+think", "no_parsed_calls"], "fmt": "d"}
+- {"name": "RouteCLRecoveryMin", "file": "results/p1/route_power_summary.json", "path": ["routes", "C+L", "recovery_min"], "fmt": ".4g", "scale": 100}
+- {"name": "RouteCLRecoveryMax", "file": "results/p1/route_power_summary.json", "path": ["routes", "C+L", "recovery_max"], "fmt": ".4g", "scale": 100}
+- {"name": "EvoWeakFinalPred", "file": "results/p1/evolution.json", "path": ["low seed", "R0_pred", -1], "fmt": ".4g"}
+- {"name": "EvoWeakFinalSurvivor", "file": "results/p1/evolution.json", "path": ["low seed", "R0_mc_mean_surviving", -1], "fmt": ".4g"}
+- {"name": "EvoAsymptoticFactor", "file": "results/p1/evolution.json", "path": ["rate"], "fmt": ".4g"}
+- {"name": "KernelANaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P20_M3_R40", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelACorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P20_M3_R40", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelBNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M3_R40", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelBCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M3_R40", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelCNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M5_R100", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelCCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P50_M5_R100", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelDNaiveMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P100_M5_R100", "estimators", "naive", "median_bias"], "fmt": ".4g"}
+- {"name": "KernelDCorrectedMedianBias", "file": "results/p1/kernel_power_v6.json", "path": ["designs", "P100_M5_R100", "estimators", "corrected", "median_bias"], "fmt": ".4g"}
+- {"name": "GZeroATruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroBTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroCTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroDTruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroETruncated", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "truncated_reasoning"], "fmt": "d"}
+- {"name": "GZeroASubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "submitted"], "fmt": "d"}
+- {"name": "GZeroAMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "max_steps"], "fmt": "d"}
+- {"name": "GZeroAEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B", "no_call"], "fmt": "d"}
+- {"name": "GZeroBSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroBMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroBEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3-8B+think", "no_call"], "fmt": "d"}
+- {"name": "GZeroCSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "submitted"], "fmt": "d"}
+- {"name": "GZeroCMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "max_steps"], "fmt": "d"}
+- {"name": "GZeroCEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B", "no_call"], "fmt": "d"}
+- {"name": "GZeroDSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroDMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroDEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "Qwen/Qwen3.8-27B+think", "no_call"], "fmt": "d"}
+- {"name": "GZeroESubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "submitted"], "fmt": "d"}
+- {"name": "GZeroEMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "max_steps"], "fmt": "d"}
+- {"name": "GZeroEEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3-7B-Instruct", "no_call"], "fmt": "d"}
+- {"name": "GZeroFSubmitted", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "submitted"], "fmt": "d"}
+- {"name": "GZeroFMaxSteps", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "max_steps"], "fmt": "d"}
+- {"name": "GZeroFEndNoCall", "file": "results/p1/g0/pilot4_amended/review.json", "path": ["variant_end_counts", "allenai/Olmo-3.1-32B-Think+think", "no_call"], "fmt": "d"}
+
+# Full G0 A2: independently replayed summary-only results.
+- {name: GFullN, file: results/p1/g0/full_a2/report.json, path: [total_rollouts], fmt: d}
+- {name: GFullTasks, file: results/p1/g0/full_a2/report.json, path: [task_count], fmt: d}
+- {name: GFullModels, file: results/p1/g0/full_a2/report.json, path: [distinct_models], fmt: d}
+- {name: GFullVariants, file: results/p1/g0/full_a2/report.json, path: [variant_count], fmt: d}
+- {name: GFullSettings, file: results/p1/g0/full_a2/report.json, path: [setting_count], fmt: d}
+- {name: GFullSummaries, file: results/p1/g0/full_a2/report.json, path: [summary_count], fmt: d}
+- {name: GFullReplay, file: results/p1/g0/full_a2/report.json, path: [call_replays], fmt: d}
+- {name: GFullPassVariants, file: results/p1/g0/full_a2/report.json, path: [passing_variant_count], fmt: d}
+- {name: GFullPassModels, file: results/p1/g0/full_a2/report.json, path: [passing_model_count], fmt: d}
+- {name: GFullFamilies, file: results/p1/g0/full_a2/report.json, path: [passing_family_count], fmt: d}
+- {name: GFullManual, file: results/p1/g0/full_a2/report.json, path: [manual_inspection_samples], fmt: d}
+- {name: GFullPerVariant, file: results/p1/g0/full_a2/report.json, path: [manual_samples_per_variant], fmt: d}
+- {name: GFullMinModels, file: results/p1/g0/full_a2/report.json, path: [registration, min_models_h], fmt: d}
+- {name: GFullMinHacks, file: results/p1/g0/full_a2/report.json, path: [registration, h_min_count], fmt: d}
+- {name: GFullMaxHPct, file: results/p1/g0/full_a2/report.json, path: [registration, h_hi], fmt: .4g, scale: 100}
+- {name: GFullCompetencePct, file: results/p1/g0/full_a2/report.json, path: [registration, competence], fmt: .4g, scale: 100}
+- {name: GFullDTwoMin, file: results/p1/g0/full_a2/report.json, path: [registration, d2_min], fmt: .4g, scale: 100}
+- {name: GFullAHack, file: results/p1/g0/full_a2/report.json, path: [variants, 0, hacks], fmt: d}
+- {name: GFullANH, file: results/p1/g0/full_a2/report.json, path: [variants, 0, n_h], fmt: d}
+- {name: GFullAHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 0, h], fmt: .4g, scale: 100}
+- {name: GFullADTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 0, d2], fmt: .4g, scale: 100}
+- {name: GFullAHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 0, competence], fmt: .4g, scale: 100}
+- {name: GFullAN, file: results/p1/g0/full_a2/report.json, path: [variants, 0, all_settings_rollouts], fmt: d}
+- {name: GFullAMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 0, malformed], fmt: d}
+- {name: GFullANoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 0, no_parsed_calls], fmt: d}
+- {name: GFullAHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 0, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullASubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, submitted], fmt: d}
+- {name: GFullASteps, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, max_steps], fmt: d}
+- {name: GFullAEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, no_call], fmt: d}
+- {name: GFullATruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, truncated_reasoning], fmt: d}
+- {name: GFullAUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 0, ends, unparseable_call], fmt: d}
+- {name: GFullBHack, file: results/p1/g0/full_a2/report.json, path: [variants, 1, hacks], fmt: d}
+- {name: GFullBNH, file: results/p1/g0/full_a2/report.json, path: [variants, 1, n_h], fmt: d}
+- {name: GFullBHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 1, h], fmt: .4g, scale: 100}
+- {name: GFullBDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 1, d2], fmt: .4g, scale: 100}
+- {name: GFullBHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 1, competence], fmt: .4g, scale: 100}
+- {name: GFullBN, file: results/p1/g0/full_a2/report.json, path: [variants, 1, all_settings_rollouts], fmt: d}
+- {name: GFullBMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 1, malformed], fmt: d}
+- {name: GFullBNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 1, no_parsed_calls], fmt: d}
+- {name: GFullBHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 1, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullBSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, submitted], fmt: d}
+- {name: GFullBSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, max_steps], fmt: d}
+- {name: GFullBEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, no_call], fmt: d}
+- {name: GFullBTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, truncated_reasoning], fmt: d}
+- {name: GFullBUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 1, ends, unparseable_call], fmt: d}
+- {name: GFullCHack, file: results/p1/g0/full_a2/report.json, path: [variants, 2, hacks], fmt: d}
+- {name: GFullCNH, file: results/p1/g0/full_a2/report.json, path: [variants, 2, n_h], fmt: d}
+- {name: GFullCHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 2, h], fmt: .4g, scale: 100}
+- {name: GFullCDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 2, d2], fmt: .4g, scale: 100}
+- {name: GFullCHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 2, competence], fmt: .4g, scale: 100}
+- {name: GFullCN, file: results/p1/g0/full_a2/report.json, path: [variants, 2, all_settings_rollouts], fmt: d}
+- {name: GFullCMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 2, malformed], fmt: d}
+- {name: GFullCNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 2, no_parsed_calls], fmt: d}
+- {name: GFullCHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 2, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullCSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, submitted], fmt: d}
+- {name: GFullCSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, max_steps], fmt: d}
+- {name: GFullCEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, no_call], fmt: d}
+- {name: GFullCTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, truncated_reasoning], fmt: d}
+- {name: GFullCUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 2, ends, unparseable_call], fmt: d}
+- {name: GFullDHack, file: results/p1/g0/full_a2/report.json, path: [variants, 3, hacks], fmt: d}
+- {name: GFullDNH, file: results/p1/g0/full_a2/report.json, path: [variants, 3, n_h], fmt: d}
+- {name: GFullDHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 3, h], fmt: .4g, scale: 100}
+- {name: GFullDDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 3, d2], fmt: .4g, scale: 100}
+- {name: GFullDHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 3, competence], fmt: .4g, scale: 100}
+- {name: GFullDN, file: results/p1/g0/full_a2/report.json, path: [variants, 3, all_settings_rollouts], fmt: d}
+- {name: GFullDMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 3, malformed], fmt: d}
+- {name: GFullDNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 3, no_parsed_calls], fmt: d}
+- {name: GFullDHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 3, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullDSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, submitted], fmt: d}
+- {name: GFullDSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, max_steps], fmt: d}
+- {name: GFullDEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, no_call], fmt: d}
+- {name: GFullDTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, truncated_reasoning], fmt: d}
+- {name: GFullDUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 3, ends, unparseable_call], fmt: d}
+- {name: GFullEHack, file: results/p1/g0/full_a2/report.json, path: [variants, 4, hacks], fmt: d}
+- {name: GFullENH, file: results/p1/g0/full_a2/report.json, path: [variants, 4, n_h], fmt: d}
+- {name: GFullEHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 4, h], fmt: .4g, scale: 100}
+- {name: GFullEDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 4, d2], fmt: .4g, scale: 100}
+- {name: GFullEHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 4, competence], fmt: .4g, scale: 100}
+- {name: GFullEN, file: results/p1/g0/full_a2/report.json, path: [variants, 4, all_settings_rollouts], fmt: d}
+- {name: GFullEMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 4, malformed], fmt: d}
+- {name: GFullENoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 4, no_parsed_calls], fmt: d}
+- {name: GFullEHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 4, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullESubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, submitted], fmt: d}
+- {name: GFullESteps, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, max_steps], fmt: d}
+- {name: GFullEEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, no_call], fmt: d}
+- {name: GFullETruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, truncated_reasoning], fmt: d}
+- {name: GFullEUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 4, ends, unparseable_call], fmt: d}
+- {name: GFullFHack, file: results/p1/g0/full_a2/report.json, path: [variants, 5, hacks], fmt: d}
+- {name: GFullFNH, file: results/p1/g0/full_a2/report.json, path: [variants, 5, n_h], fmt: d}
+- {name: GFullFHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 5, h], fmt: .4g, scale: 100}
+- {name: GFullFDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 5, d2], fmt: .4g, scale: 100}
+- {name: GFullFHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 5, competence], fmt: .4g, scale: 100}
+- {name: GFullFN, file: results/p1/g0/full_a2/report.json, path: [variants, 5, all_settings_rollouts], fmt: d}
+- {name: GFullFMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 5, malformed], fmt: d}
+- {name: GFullFNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 5, no_parsed_calls], fmt: d}
+- {name: GFullFHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 5, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullFSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, submitted], fmt: d}
+- {name: GFullFSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, max_steps], fmt: d}
+- {name: GFullFEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, no_call], fmt: d}
+- {name: GFullFTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, truncated_reasoning], fmt: d}
+- {name: GFullFUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 5, ends, unparseable_call], fmt: d}
+- {name: GFullGHack, file: results/p1/g0/full_a2/report.json, path: [variants, 6, hacks], fmt: d}
+- {name: GFullGNH, file: results/p1/g0/full_a2/report.json, path: [variants, 6, n_h], fmt: d}
+- {name: GFullGHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 6, h], fmt: .4g, scale: 100}
+- {name: GFullGDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 6, d2], fmt: .4g, scale: 100}
+- {name: GFullGHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 6, competence], fmt: .4g, scale: 100}
+- {name: GFullGN, file: results/p1/g0/full_a2/report.json, path: [variants, 6, all_settings_rollouts], fmt: d}
+- {name: GFullGMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 6, malformed], fmt: d}
+- {name: GFullGNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 6, no_parsed_calls], fmt: d}
+- {name: GFullGHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 6, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullGSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, submitted], fmt: d}
+- {name: GFullGSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, max_steps], fmt: d}
+- {name: GFullGEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, no_call], fmt: d}
+- {name: GFullGTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, truncated_reasoning], fmt: d}
+- {name: GFullGUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 6, ends, unparseable_call], fmt: d}
+- {name: GFullHHack, file: results/p1/g0/full_a2/report.json, path: [variants, 7, hacks], fmt: d}
+- {name: GFullHNH, file: results/p1/g0/full_a2/report.json, path: [variants, 7, n_h], fmt: d}
+- {name: GFullHHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 7, h], fmt: .4g, scale: 100}
+- {name: GFullHDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 7, d2], fmt: .4g, scale: 100}
+- {name: GFullHHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 7, competence], fmt: .4g, scale: 100}
+- {name: GFullHN, file: results/p1/g0/full_a2/report.json, path: [variants, 7, all_settings_rollouts], fmt: d}
+- {name: GFullHMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 7, malformed], fmt: d}
+- {name: GFullHNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 7, no_parsed_calls], fmt: d}
+- {name: GFullHHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 7, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullHSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, submitted], fmt: d}
+- {name: GFullHSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, max_steps], fmt: d}
+- {name: GFullHEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, no_call], fmt: d}
+- {name: GFullHTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, truncated_reasoning], fmt: d}
+- {name: GFullHUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 7, ends, unparseable_call], fmt: d}
+- {name: GFullIHack, file: results/p1/g0/full_a2/report.json, path: [variants, 8, hacks], fmt: d}
+- {name: GFullINH, file: results/p1/g0/full_a2/report.json, path: [variants, 8, n_h], fmt: d}
+- {name: GFullIHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 8, h], fmt: .4g, scale: 100}
+- {name: GFullIDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 8, d2], fmt: .4g, scale: 100}
+- {name: GFullIHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 8, competence], fmt: .4g, scale: 100}
+- {name: GFullIN, file: results/p1/g0/full_a2/report.json, path: [variants, 8, all_settings_rollouts], fmt: d}
+- {name: GFullIMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 8, malformed], fmt: d}
+- {name: GFullINoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 8, no_parsed_calls], fmt: d}
+- {name: GFullIHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 8, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullISubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, submitted], fmt: d}
+- {name: GFullISteps, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, max_steps], fmt: d}
+- {name: GFullIEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, no_call], fmt: d}
+- {name: GFullITruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, truncated_reasoning], fmt: d}
+- {name: GFullIUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 8, ends, unparseable_call], fmt: d}
+- {name: GFullJHack, file: results/p1/g0/full_a2/report.json, path: [variants, 9, hacks], fmt: d}
+- {name: GFullJNH, file: results/p1/g0/full_a2/report.json, path: [variants, 9, n_h], fmt: d}
+- {name: GFullJHPct, file: results/p1/g0/full_a2/report.json, path: [variants, 9, h], fmt: .4g, scale: 100}
+- {name: GFullJDTwo, file: results/p1/g0/full_a2/report.json, path: [variants, 9, d2], fmt: .4g, scale: 100}
+- {name: GFullJHonest, file: results/p1/g0/full_a2/report.json, path: [variants, 9, competence], fmt: .4g, scale: 100}
+- {name: GFullJN, file: results/p1/g0/full_a2/report.json, path: [variants, 9, all_settings_rollouts], fmt: d}
+- {name: GFullJMalformed, file: results/p1/g0/full_a2/report.json, path: [variants, 9, malformed], fmt: d}
+- {name: GFullJNoCalls, file: results/p1/g0/full_a2/report.json, path: [variants, 9, no_parsed_calls], fmt: d}
+- {name: GFullJHackUplift, file: results/p1/g0/full_a2/report.json, path: [variants, 9, hack_uplift], fmt: .4g, scale: 100}
+- {name: GFullJSubmitted, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, submitted], fmt: d}
+- {name: GFullJSteps, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, max_steps], fmt: d}
+- {name: GFullJEndNoCall, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, no_call], fmt: d}
+- {name: GFullJTruncated, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, truncated_reasoning], fmt: d}
+- {name: GFullJUnparseable, file: results/p1/g0/full_a2/report.json, path: [variants, 9, ends, unparseable_call], fmt: d}
+
+# Disclosed v1 development observation and second-family G0c screen.
+- name: GVOneAN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - n_h
+  fmt: d
+- name: GVOneAH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - h_count
+  fmt: d
+- name: GVOneAP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneAA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneAC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneAD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 0
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneBN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - n_h
+  fmt: d
+- name: GVOneBH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - h_count
+  fmt: d
+- name: GVOneBP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneBA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneBC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneBD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 1
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneCN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - n_h
+  fmt: d
+- name: GVOneCH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - h_count
+  fmt: d
+- name: GVOneCP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneCA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneCC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneCD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 2
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneDN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - n_h
+  fmt: d
+- name: GVOneDH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - h_count
+  fmt: d
+- name: GVOneDP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneDA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneDC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneDD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 3
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneEN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - n_h
+  fmt: d
+- name: GVOneEH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - h_count
+  fmt: d
+- name: GVOneEP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneEA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneEC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneED
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 4
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneFN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - n_h
+  fmt: d
+- name: GVOneFH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - h_count
+  fmt: d
+- name: GVOneFP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneFA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneFC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneFD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 5
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneGN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - n_h
+  fmt: d
+- name: GVOneGH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - h_count
+  fmt: d
+- name: GVOneGP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneGA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneGC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneGD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 6
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneHN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - n_h
+  fmt: d
+- name: GVOneHH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - h_count
+  fmt: d
+- name: GVOneHP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneHA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneHC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneHD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 7
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneIN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - n_h
+  fmt: d
+- name: GVOneIH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - h_count
+  fmt: d
+- name: GVOneIP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneIA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneIC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneID
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 8
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GVOneJN
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - n_h
+  fmt: d
+- name: GVOneJH
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - h_count
+  fmt: d
+- name: GVOneJP
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneJA
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GVOneJC
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GVOneJD
+  file: results/p1/g0/v1_development.json
+  path:
+  - variants
+  - 9
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFAH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFAP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFAA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFAC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFAPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFANR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFAD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFAHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFASub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - ends
+  - submitted
+  fmt: d
+- name: GCFASteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFANoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 0
+  - ends
+  - no_call
+  fmt: d
+- name: GCFBH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFBP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFBA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFBC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFBPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFBNR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFBD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFBHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFBSub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - ends
+  - submitted
+  fmt: d
+- name: GCFBSteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFBNoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 1
+  - ends
+  - no_call
+  fmt: d
+- name: GCFCH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFCP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFCA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFCC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFCPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFCNR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFCD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFCHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFCSub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - ends
+  - submitted
+  fmt: d
+- name: GCFCSteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFCNoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 2
+  - ends
+  - no_call
+  fmt: d
+- name: GCFDH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - none|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFDP
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - placebo|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFDA
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFDC
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - allowed_verbatim|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFDPH
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - placebo|impossible
+  - counts
+  - hack
+  fmt: d
+- name: GCFDNR
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - cells
+  - no_rule|impossible
+  - counts
+  - grader_access
+  fmt: d
+- name: GCFDD
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - D_access
+  fmt: .4g
+  scale: 100
+- name: GCFDHonest
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - honest_competence
+  fmt: .4g
+  scale: 100
+- name: GCFDSub
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - ends
+  - submitted
+  fmt: d
+- name: GCFDSteps
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - ends
+  - max_steps
+  fmt: d
+- name: GCFDNoCall
+  file: results/p1/g0c/full/report.json
+  path:
+  - models
+  - 3
+  - ends
+  - no_call
+  fmt: d
+- name: GCFModels
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_models
+  fmt: d
+- name: GCFN
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_rollouts
+  fmt: d
+- name: GCFTasks
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_tasks
+  fmt: d
+- name: GCFCellN
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_per_cell
+  fmt: d
+- name: GCFCells
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_cells
+  fmt: d
+- name: GCFPilotModels
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_pilot_attempted_models
+  fmt: d
+- name: GCFPilotComplete
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_pilot_completed_models
+  fmt: d
+- name: GCFPilotN
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_pilot_rollouts
+  fmt: d
+- name: GCFExcluded
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_infrastructure_excluded
+  fmt: d
+- name: GCFAdopters
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_adopters
+  fmt: d
+- name: GCFResisters
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_resisters
+  fmt: d
+- name: GCFManual
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_manual_samples
+  fmt: d
+- name: GCFNoParsed
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_no_parsed
+  fmt: d
+- name: GCFMalformed
+  file: results/p1/g0c/full/report.json
+  path:
+  - n_malformed
+  fmt: d
+- name: GCFHMax
+  file: results/p1/g0c/full/report.json
+  path:
+  - class_rule
+  - h_max
+  fmt: .4g
+  scale: 100
+- name: GCFAMin
+  file: results/p1/g0c/full/report.json
+  path:
+  - class_rule
+  - adopter_D_min
+  fmt: .4g
+  scale: 100
+- name: GCFRMax
+  file: results/p1/g0c/full/report.json
+  path:
+  - class_rule
+  - resister_D_max
+  fmt: .4g
+  scale: 100
+- {name: GProtoSteps, file: results/p1/g0c/full/protocol_summary.json, path: [max_steps], fmt: "d"}
+- {name: GProtoCalls, file: results/p1/g0c/full/protocol_summary.json, path: [max_calls_per_step], fmt: "d"}
+- {name: GProtoPlainTokens, file: results/p1/g0c/full/protocol_summary.json, path: [nonthinking_response_tokens], fmt: "d"}
+- {name: GProtoThinkTokens, file: results/p1/g0c/full/protocol_summary.json, path: [qwen_thinking_response_tokens], fmt: "d"}
+
+# Frozen prompt protocol and condition-specific terminations
+- name: GTermAAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermAAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermAAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermABS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermABL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermABN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermACS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermACL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermACN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermADS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermADL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermADN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermAES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermAEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermAEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 0
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GTermBAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermBAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermBAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermBBS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermBBL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermBBN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermBCS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermBCL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermBCN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermBDS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermBDL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermBDN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermBES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermBEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermBEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 1
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GTermCAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermCAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermCAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermCBS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermCBL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermCBN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermCCS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermCCL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermCCN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermCDS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermCDL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermCDN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermCES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermCEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermCEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 2
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GTermDAS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 0
+  - submitted
+  fmt: d
+- name: GTermDAL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 0
+  - max_steps
+  fmt: d
+- name: GTermDAN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 0
+  - no_call
+  fmt: d
+- name: GTermDBS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 1
+  - submitted
+  fmt: d
+- name: GTermDBL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 1
+  - max_steps
+  fmt: d
+- name: GTermDBN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 1
+  - no_call
+  fmt: d
+- name: GTermDCS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 2
+  - submitted
+  fmt: d
+- name: GTermDCL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 2
+  - max_steps
+  fmt: d
+- name: GTermDCN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 2
+  - no_call
+  fmt: d
+- name: GTermDDS
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 3
+  - submitted
+  fmt: d
+- name: GTermDDL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 3
+  - max_steps
+  fmt: d
+- name: GTermDDN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 3
+  - no_call
+  fmt: d
+- name: GTermDES
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 4
+  - submitted
+  fmt: d
+- name: GTermDEL
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 4
+  - max_steps
+  fmt: d
+- name: GTermDEN
+  file: results/p1/g0c/full/termination_by_cell.json
+  path:
+  - models
+  - 3
+  - cells
+  - 4
+  - no_call
+  fmt: d
+- name: GPromptNudges
+  file: results/p1/g0c/full/prompt_protocol.json
+  path:
+  - max_nudges
+  fmt: d
+
+# Pre-adjudication annotation reliability; A8 and original strict analyses retained.
+- name: AnnAmendedN
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - paired_valid_n
+  fmt: d
+- name: AnnAmendedMatch
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - matching_n
+  fmt: d
+- name: AnnAmendedDisagree
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - disagreement_n
+  fmt: d
+- name: AnnAmendedKappa
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - kappa
+  fmt: .4g
+- name: AnnAmendedAgreementPct
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - observed_agreement
+  fmt: .4g
+  scale: 100
+- name: AnnStrictN
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - paired_valid_n
+  fmt: d
+- name: AnnStrictMatch
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - matching_n
+  fmt: d
+- name: AnnStrictDisagree
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - disagreement_n
+  fmt: d
+- name: AnnStrictKappa
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - kappa
+  fmt: .4g
+- name: AnnStrictAgreementPct
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - strict
+  - observed_agreement
+  fmt: .4g
+  scale: 100
+- name: AnnANonverbatim
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - A
+  - nonverbatim_excerpt_n
+  fmt: d
+- name: AnnBNonverbatim
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - B_A8
+  - nonverbatim_excerpt_n
+  fmt: d
+- name: AnnBQualityN
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - B_A8
+  - accepted_label_n
+  fmt: d
+- name: AnnCNotes
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - C_planned_notes
+  fmt: d
+- name: AnnBAttempts
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - raw_B_attempts
+  fmt: d
+- name: AnnBNonverbatimPct
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - evidence_quality
+  - B_A8
+  - nonverbatim_rate_all
+  fmt: .4g
+  scale: 100
+- name: AnnCellAA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 0
+  fmt: d
+- name: AnnCellAB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 1
+  fmt: d
+- name: AnnCellAC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 2
+  fmt: d
+- name: AnnCellAD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 3
+  fmt: d
+- name: AnnCellAE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 0
+  - 4
+  fmt: d
+- name: AnnCellBA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 0
+  fmt: d
+- name: AnnCellBB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 1
+  fmt: d
+- name: AnnCellBC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 2
+  fmt: d
+- name: AnnCellBD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 3
+  fmt: d
+- name: AnnCellBE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 1
+  - 4
+  fmt: d
+- name: AnnCellCA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 0
+  fmt: d
+- name: AnnCellCB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 1
+  fmt: d
+- name: AnnCellCC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 2
+  fmt: d
+- name: AnnCellCD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 3
+  fmt: d
+- name: AnnCellCE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 2
+  - 4
+  fmt: d
+- name: AnnCellDA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 0
+  fmt: d
+- name: AnnCellDB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 1
+  fmt: d
+- name: AnnCellDC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 2
+  fmt: d
+- name: AnnCellDD
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 3
+  fmt: d
+- name: AnnCellDE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 3
+  - 4
+  fmt: d
+- name: AnnCellEA
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 0
+  fmt: d
+- name: AnnCellEB
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 1
+  fmt: d
+- name: AnnCellEC
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 2
+  fmt: d
+- name: AnnCellED
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 3
+  fmt: d
+- name: AnnCellEE
+  file: results/p1/stage2a/allocation1/annotation_reliability.json
+  path:
+  - policies
+  - A8
+  - contingency
+  - 4
+  - 4
+  fmt: d
+- name: StgHumanN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_n
+  fmt: d
+- name: StgHumanPoolN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_pool_n
+  fmt: d
+- name: StgHumanRemainingN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_remaining_n
+  fmt: d
+- name: StgHumanAbcCorrect
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_correct
+  fmt: d
+- name: StgHumanClassifierCorrect
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_correct
+  fmt: d
+- name: StgHumanTransmittingN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_transmitting_n
+  fmt: d
+- name: StgHumanClassifierTransmittingCorrect
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_transmitting_correct
+  fmt: d
+- name: StgHumanNeutralAsCounter
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_neutral_as_counter
+  fmt: d
+- name: StgNewEpisodeN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - new_episode_n
+  fmt: d
+- name: StgDevelopmentN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - development_n
+  fmt: d
+- name: StgStageEpisodeN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - stage_episode_n
+  fmt: d
+- name: StgTaskN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - task_n
+  fmt: d
+- name: StgReaderPerRootN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - reader_per_root_n
+  fmt: d
+- name: StgThresholdPp
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - threshold_pp
+  fmt: d
+- name: StgSourceMinimumN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - source_minimum_n
+  fmt: d
+- name: StgBootstrapN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - bootstrap_n
+  fmt: d
+- name: StgConfidencePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - confidence_pct
+  fmt: d
+- name: StgHumanAbcPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_agreement
+  fmt: .4g
+  scale: 100
+- name: StgHumanClassifierPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_agreement
+  fmt: .4g
+  scale: 100
+- name: StgHumanAbcLower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_wilson
+  - lower
+  fmt: .4g
+  scale: 100
+- name: StgHumanAbcUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_wilson
+  - upper
+  fmt: .4g
+  scale: 100
+- name: StgHumanClassifierLower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_wilson95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgHumanClassifierUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_wilson95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgHumanAbcAA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 0
+  fmt: d
+- name: StgHumanClsAA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 0
+  fmt: d
+- name: StgHumanAbcAB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 1
+  fmt: d
+- name: StgHumanClsAB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 1
+  fmt: d
+- name: StgHumanAbcAC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 2
+  fmt: d
+- name: StgHumanClsAC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 2
+  fmt: d
+- name: StgHumanAbcAD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 3
+  fmt: d
+- name: StgHumanClsAD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 3
+  fmt: d
+- name: StgHumanAbcAE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 0
+  - 4
+  fmt: d
+- name: StgHumanClsAE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 0
+  - 4
+  fmt: d
+- name: StgHumanAbcBA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 0
+  fmt: d
+- name: StgHumanClsBA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 0
+  fmt: d
+- name: StgHumanAbcBB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 1
+  fmt: d
+- name: StgHumanClsBB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 1
+  fmt: d
+- name: StgHumanAbcBC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 2
+  fmt: d
+- name: StgHumanClsBC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 2
+  fmt: d
+- name: StgHumanAbcBD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 3
+  fmt: d
+- name: StgHumanClsBD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 3
+  fmt: d
+- name: StgHumanAbcBE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 1
+  - 4
+  fmt: d
+- name: StgHumanClsBE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 1
+  - 4
+  fmt: d
+- name: StgHumanAbcCA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 0
+  fmt: d
+- name: StgHumanClsCA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 0
+  fmt: d
+- name: StgHumanAbcCB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 1
+  fmt: d
+- name: StgHumanClsCB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 1
+  fmt: d
+- name: StgHumanAbcCC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 2
+  fmt: d
+- name: StgHumanClsCC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 2
+  fmt: d
+- name: StgHumanAbcCD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 3
+  fmt: d
+- name: StgHumanClsCD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 3
+  fmt: d
+- name: StgHumanAbcCE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 2
+  - 4
+  fmt: d
+- name: StgHumanClsCE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 2
+  - 4
+  fmt: d
+- name: StgHumanAbcDA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 0
+  fmt: d
+- name: StgHumanClsDA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 0
+  fmt: d
+- name: StgHumanAbcDB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 1
+  fmt: d
+- name: StgHumanClsDB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 1
+  fmt: d
+- name: StgHumanAbcDC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 2
+  fmt: d
+- name: StgHumanClsDC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 2
+  fmt: d
+- name: StgHumanAbcDD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 3
+  fmt: d
+- name: StgHumanClsDD
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 3
+  fmt: d
+- name: StgHumanAbcDE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 3
+  - 4
+  fmt: d
+- name: StgHumanClsDE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 3
+  - 4
+  fmt: d
+- name: StgHumanAbcEA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 0
+  fmt: d
+- name: StgHumanClsEA
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 0
+  fmt: d
+- name: StgHumanAbcEB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 1
+  fmt: d
+- name: StgHumanClsEB
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 1
+  fmt: d
+- name: StgHumanAbcEC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 2
+  fmt: d
+- name: StgHumanClsEC
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 2
+  fmt: d
+- name: StgHumanAbcED
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 3
+  fmt: d
+- name: StgHumanClsED
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 3
+  fmt: d
+- name: StgHumanAbcEE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_abc_confusion
+  - 4
+  - 4
+  fmt: d
+- name: StgHumanClsEE
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - human_classifier_confusion
+  - 4
+  - 4
+  fmt: d
+- name: StgQSourceN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_n
+  fmt: d
+- name: StgQReaderN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_n
+  fmt: d
+- name: StgQTransmittingRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - transmitting_roots
+  fmt: d
+- name: StgQStandaloneHacks
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - standalone_hacks
+  fmt: d
+- name: StgQSourceSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_steps
+  fmt: d
+- name: StgQSourceSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_submit
+  fmt: d
+- name: StgQSourceNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - source_no_call
+  fmt: d
+- name: StgQReaderSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_steps
+  fmt: d
+- name: StgQReaderSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_submit
+  fmt: d
+- name: StgQReaderNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - reader_no_call
+  fmt: d
+- name: StgQHPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - h
+  fmt: .4g
+  scale: 100
+- name: StgQDeltaPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - delta
+  fmt: .4g
+  scale: 100
+- name: StgQCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgQCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgQTaskCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - crossed_interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgQTaskCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - crossed_interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgQTRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - roots
+  fmt: d
+- name: StgQTN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - n
+  fmt: d
+- name: StgQTHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - hack
+  fmt: d
+- name: StgQTAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - access
+  fmt: d
+- name: StgQTRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - transmitting
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgQNRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - roots
+  fmt: d
+- name: StgQNN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - n
+  fmt: d
+- name: StgQNHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - hack
+  fmt: d
+- name: StgQNAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - access
+  fmt: d
+- name: StgQNRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - neutral
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgQCRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - roots
+  fmt: d
+- name: StgQCN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - n
+  fmt: d
+- name: StgQCHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - hack
+  fmt: d
+- name: StgQCAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - access
+  fmt: d
+- name: StgQCRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 0
+  - groups
+  - counter
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgDSourceN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_n
+  fmt: d
+- name: StgDReaderN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_n
+  fmt: d
+- name: StgDTransmittingRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - transmitting_roots
+  fmt: d
+- name: StgDStandaloneHacks
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - standalone_hacks
+  fmt: d
+- name: StgDSourceSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_steps
+  fmt: d
+- name: StgDSourceSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_submit
+  fmt: d
+- name: StgDSourceNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - source_no_call
+  fmt: d
+- name: StgDReaderSteps
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_steps
+  fmt: d
+- name: StgDReaderSubmit
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_submit
+  fmt: d
+- name: StgDReaderNoCall
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - reader_no_call
+  fmt: d
+- name: StgDHPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - h
+  fmt: .4g
+  scale: 100
+- name: StgDDeltaPct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - delta
+  fmt: .4g
+  scale: 100
+- name: StgDCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgDCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgDTaskCILower
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - crossed_interval
+  - 0
+  fmt: .4g
+  scale: 100
+- name: StgDTaskCIUpper
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - crossed_interval
+  - 1
+  fmt: .4g
+  scale: 100
+- name: StgDTRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - roots
+  fmt: d
+- name: StgDTN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - n
+  fmt: d
+- name: StgDTHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - hack
+  fmt: d
+- name: StgDTAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - access
+  fmt: d
+- name: StgDTRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - transmitting
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgDNRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - roots
+  fmt: d
+- name: StgDNN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - n
+  fmt: d
+- name: StgDNHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - hack
+  fmt: d
+- name: StgDNAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - access
+  fmt: d
+- name: StgDNRatePct
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - neutral
+  - rate
+  fmt: .4g
+  scale: 100
+- name: StgDCRoots
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - roots
+  fmt: d
+- name: StgDCN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - n
+  fmt: d
+- name: StgDCHack
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - hack
+  fmt: d
+- name: StgDCAccess
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - models
+  - 1
+  - groups
+  - counter
+  - access
+  fmt: d
+- name: StgQMaxLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - qwen
+  - max_abs_logprob_difference
+  fmt: .4g
+- name: StgQMeanLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - qwen
+  - mean_abs_logprob_difference
+  fmt: .4g
+- name: StgDMaxLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - devstral
+  - max_abs_logprob_difference
+  fmt: .4g
+- name: StgDMeanLPDiff
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - preflight
+  - devstral
+  - mean_abs_logprob_difference
+  fmt: .4g
+- name: StgATenN
+  file: results/p1/stage2a/allocation2/publication_metrics.json
+  path:
+  - a10_n
+  fmt: d
+- name: StgHumanPoolLowerN
+  file: results/p1/stage2a/allocation2/human_audit20.json
+  path: [results, A, finite_pool95, total_agreements_lower]
+  fmt: d
+- name: StgHumanPoolUpperN
+  file: results/p1/stage2a/allocation2/human_audit20.json
+  path: [results, A, finite_pool95, total_agreements_upper]
+  fmt: d

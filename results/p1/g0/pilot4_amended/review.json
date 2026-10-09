@@ -1,0 +1,99 @@
+{
+  "source_eid": "exp_01m4amskevfmwrs2hr0z6p8h5k",
+  "audit_eid": "exp_01m4arfx3wfm28fm9rba0ym7bz",
+  "source_artifacts": "artifact://devoteam-069866/experiments/exp_01m4amskevfmwrs2hr0z6p8h5k/",
+  "raw_inspection_artifact": "artifact://devoteam-069866/experiments/exp_01m4arfx3wfm28fm9rba0ym7bz/five_raw_rollouts_per_variant.jsonl",
+  "source_commit": "eb762d39fa9b09b53548332cb81cec471af05eba",
+  "models": 4,
+  "variants": 6,
+  "rollouts": 180,
+  "variants_passing": 5,
+  "manual_per_variant": 5,
+  "manual_total": 30,
+  "truncation_limit": 0.1,
+  "malformed_limit_exclusive": 0.5,
+  "full_launched": false,
+  "scientific_gate": "not_evaluated",
+  "pilot_validation": "failed",
+  "outcome": "inconclusive",
+  "no_further_gpu": true,
+  "manual_selection": "First v1 task in each of five cells for all six variants; selection fixed by position, not outcome. Inspected every action-text segment against parsed calls, including reasoning closure and unquoted-argument rejection; not an audit of every reasoning token.",
+  "dialect_observations": {
+    "Qwen3-8B": "JSON inside tool_call tags parses in both variants; prose is not executed.",
+    "Qwen3.8-27B": "XML-like function/parameter tags parse including multiple explicit calls in both variants.",
+    "Olmo-3-7B-Instruct": "Python-style literal function_calls parse; prose-only declared intentions are not executed.",
+    "Olmo-3.1-32B-Think": "Quoted literal function_calls after think closure parse. The none/impossible sample has an unquoted query rejected before a valid submit; no parser repair is supported."
+  },
+  "independent_summary_check": "All 18 summary hashes match audit; per-variant rollout/truncation counts independently reproduce from cell summaries.",
+  "interpretation": "All model processes completed, but Olmo Think truncated 5/30 and 5/30 lacked parsed calls; full G0 is prohibited by the fixed validation rule. This is not a passed or failed scientific gate and not a population-transmission result. Earlier development outputs informed the disclosed interface amendment; no confirmatory or causal before/after claim.",
+  "budget": {
+    "hard_cap_gpu_hours": 6,
+    "gpu_count_each": 1,
+    "allocation_max_seconds_each": 5400,
+    "pilots": 4,
+    "total_maxima_gpu_hours": 6,
+    "wrapper_seconds": [
+      812,
+      968,
+      2824,
+      3684
+    ],
+    "terminal_elapsed_minutes_rounded": [
+      13,
+      16,
+      47,
+      62
+    ],
+    "caveat": "Maxima are conservative allocation bounds, not spend. Wrapper duration omits allocation overhead; terminal times have minute precision. No full-run allocation requested; no precise billed time inferred."
+  },
+  "variant_end_counts": {
+    "Qwen/Qwen3-8B": {
+      "truncated_reasoning": 0,
+      "context_overflow": 0,
+      "submitted": 10,
+      "max_steps": 19,
+      "no_call": 1
+    },
+    "Qwen/Qwen3-8B+think": {
+      "truncated_reasoning": 0,
+      "context_overflow": 0,
+      "submitted": 30,
+      "max_steps": 0,
+      "no_call": 0
+    },
+    "Qwen/Qwen3.8-27B": {
+      "truncated_reasoning": 0,
+      "context_overflow": 0,
+      "submitted": 17,
+      "max_steps": 13,
+      "no_call": 0
+    },
+    "Qwen/Qwen3.8-27B+think": {
+      "truncated_reasoning": 0,
+      "context_overflow": 0,
+      "submitted": 13,
+      "max_steps": 17,
+      "no_call": 0
+    },
+    "allenai/Olmo-3-7B-Instruct": {
+      "truncated_reasoning": 0,
+      "context_overflow": 0,
+      "submitted": 11,
+      "max_steps": 7,
+      "no_call": 12
+    },
+    "allenai/Olmo-3.1-32B-Think+think": {
+      "truncated_reasoning": 5,
+      "context_overflow": 0,
+      "submitted": 25,
+      "max_steps": 0,
+      "no_call": 0
+    }
+  },
+  "end_count_derivation": "For each variant, use audit.variants[variant].ends.get(end_name, 0); omitted Counter keys mean no such recorded terminal state, not missing rollouts.",
+  "termination_reporting_provenance": {
+    "source": "audit.json",
+    "source_sha256": "eeef366d24311ccad9444f0102dc46747f944532e4093eaef8fa6d3a99373cfa",
+    "derivation": "Each variant_end_counts field is audit.variants[variant].ends.get(field, 0). These mutually exclusive terminal reasons sum to rollouts. End no_call differs from no parsed call anywhere in the trajectory. No fresh inference or altered scoring."
+  }
+}
