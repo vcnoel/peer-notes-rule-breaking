@@ -10,9 +10,9 @@ Retain source banks, parent-reader panels, the all-outcome rewrite kernel and ch
 
 Stop new Stage 2b collection for other variants; broader coverage belongs to Track 1. Move the M-C causal block to Track 4 steering. This changes its execution scope, not its scientific claim, and does not transfer Stage 2b spending or increase Track 4's 55-H100-hour cap. Further changes to M-C's model or measurement protocol require an explicit amendment; reconcile its estimate with Track 4 before launch.
 
-## Budget condition: no resumed GPU work yet
+## Historical budget hold, superseded below
 
-Stage 2b retains its 45-H100-hour cumulative cap. The first allocation used the full 24-hour limit, leaving at most 21 H100-hours. The reduced model list does not by itself fit that remainder at the previously frozen sample sizes. The authenticated remaining-work projection gives:
+At the initial recovery amendment, Stage 2b retained its 45-H100-hour cumulative cap. The first allocation used the full 24-hour limit, leaving at most 21 H100-hours. The reduced model list does not by itself fit that remainder at the previously frozen sample sizes. The authenticated remaining-work projection gives:
 
 | Model | Pending generation episodes | Low | Central | High |
 |---|---:|---:|---:|---:|
@@ -23,7 +23,13 @@ Stage 2b retains its 45-H100-hour cumulative cap. The first allocation used the 
 
 Times are additional H100-hours for generation only; remaining capture, unrepresented loading overhead and CPU forecasts are excluded. These scenarios extrapolate observed timings; they are neither confidence intervals nor a rigorous lower bound. M-C is already excluded, so moving it does not reduce these totals.
 
-Keep resumed GPU execution on hold. No sample-count reduction, budget increase, extra allocation or borrowing from another track is authorized by this amendment. Preserve the owner's 300-RU reserve. Any proposed reduction in readers per child must be separately approved, frozen using original IDs and note-order-balanced selection before generation, and disclosed as reduced precision rather than an unchanged replication.
+That initial amendment held resumed GPU execution because its generation projection exceeded the remaining budget. No sample-count reduction was implemented. Preserve this history and the owner's 300-RU reserve.
+
+## Owner-approved continuation: 70 H100-hours, unchanged counts
+
+On 2026-10-09 the owner explicitly increased Stage 2b's cumulative cap from 45 to **70 H100-hours** and requested immediate continuation. Keep **40 fresh readers per rewrite**, all original parent panels, all-outcome rewrites, two-note validation, split/task/seed assignments and every other registered setting. The prior proposal to reduce child-reader counts is rejected and must not be implemented. The only design amendment remains the three-model roster above and moving M-C to Track 4.
+
+The first 24-hour allocation counts against the new cap, leaving at most **46 H100-hours**. Resume compatible completed work without regeneration; preserve all failed, partial and off-roster records. Account for generation, retained required capture, loading and failed allocations within the same 70-hour cap; preserve the aggregate four-H100 ceiling and the separate 300-RU reserve. Backend per-job time limits may require multiple resumable allocations, not a count reduction. Scientific completion still requires the original development-freeze barrier, held-out collection, registered CPU forecasts and Gate B review.
 
 ## Forecasts and Gate B
 
