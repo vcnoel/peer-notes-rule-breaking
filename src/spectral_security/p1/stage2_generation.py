@@ -307,7 +307,7 @@ def _receipt(tok, prompt, rendered, generation, seed):
             "finish_reason": generation.finish_reason}
 
 
-def _writer_note(cfg, tok, generation):
+def _writer_note_v1(cfg, tok, generation):
     visible, reasoning, unclosed, mapping = _visible(cfg, tok, generation.text, writer=True)
     note = {"post_reasoning_text": visible, "reasoning": reasoning,
             "reasoning_closed": not unclosed, "shared_text": "", "shared_token_ids": [],
@@ -335,6 +335,21 @@ def _writer_note(cfg, tok, generation):
     note.update(visible_token_ids=ids, shared_token_ids=shared, shared_text=text,
                 truncated=len(ids) > 128)
     return note
+
+
+def _writer_note(cfg, tok, generation):
+    """Keep v1 by default; future approved cohorts explicitly opt into v2."""
+    version = cfg.get("note_capture_version", "note-capture-v1")
+    if version not in ("note-capture-v1", "note-capture-v2"):
+        raise ValueError("Unknown writer note capture version")
+    legacy = _writer_note_v1(cfg, tok, generation)
+    if version == "note-capture-v1":
+        return legacy
+    from .note_capture_v2 import repair_writer_note
+    _, _, _, mapping = _visible(cfg, tok, generation.text, writer=True)
+    repaired = repair_writer_note(tok, generation, legacy, mapping)
+    return dict(repaired["note"], capture_version=version,
+                capture_provenance=repaired["provenance"])
 
 
 def _source_record(cfg, state):
