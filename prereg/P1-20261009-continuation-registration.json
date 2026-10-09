@@ -1,0 +1,23 @@
+{
+  "registered_at_utc": "2026-10-09T15:52:21.830638+00:00",
+  "authority": "Owner explicit 2026-10-09 continuation and decomposition request",
+  "stage2b_cap_h100_hours": 70,
+  "stage2b_prior_cap_h100_hours": 45,
+  "fresh_child_readers_per_rewrite": 40,
+  "stage2b_models": [
+    "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "Qwen/Qwen3.6-35B-A3B",
+    "allenai/Olmo-3.1-32B-Instruct"
+  ],
+  "m_c_execution_track": "track4",
+  "aggregate_h100_limit": 4,
+  "reserve_ru": 300,
+  "owner_balance_ru": 1239,
+  "decomposition_is_added_descriptive_analysis_after_prior_results": true,
+  "qwen_general_prompts_reaching_16384": 0,
+  "qwen_general_context_exclusions": 0,
+  "sha256": {
+    "prereg/P1-02-stage2b-three-model-recovery.md": "d0e26bb311966c664610381a045c07c9b3264fcd5c274532b4a27486c0e4c768",
+    "prereg/P1-03-write-adoption-decomposition.md": "f1318b4261a16aa96e8a19c756b1eb23d05024fd4a34178c7d7d9373e4fa6ddf"
+  }
+}
