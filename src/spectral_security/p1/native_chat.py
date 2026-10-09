@@ -20,7 +20,8 @@ class NativePrompt(str):
         return obj
 
 
-DIALECTS = frozenset({'gemma4', 'glm47', 'mistral', 'nemotron'})
+# Qwen3 uses the native template with the existing JSON/XML parser and structured history.
+DIALECTS = frozenset({'gemma4', 'glm47', 'mistral', 'nemotron', 'qwen3'})
 
 
 def action_text(text: str, dialect: str, thinking: bool = False):

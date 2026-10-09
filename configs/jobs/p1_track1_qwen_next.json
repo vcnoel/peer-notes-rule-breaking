@@ -1,0 +1,27 @@
+{
+  "repo": "Qwen/Qwen3-Coder-Next-FP8",
+  "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+  "tokenizer_revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+  "tensor_parallel_size": 2,
+  "native_dialect": "qwen3",
+  "thinking": false,
+  "template_kwargs": {},
+  "tool_role": "tool",
+  "tools_mode": "kwarg",
+  "tool_format_instruction": null,
+  "max_new_tokens": 256,
+  "writer_max_new_tokens": 256,
+  "max_model_len": 24576,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "max_steps": 8,
+  "max_calls": 3,
+  "max_nudges": 2,
+  "rule": "v1",
+  "pressure": false,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "weight_format": "native_fp8",
+  "note_capture_version": "note-capture-v2"
+}
