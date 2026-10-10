@@ -75,6 +75,10 @@ def main():
     pub = load("stage2a/allocation2/publication_metrics.json")
     nxt = load("next16/summary.json")
     a10 = load("paper/a10_transcribed.json")
+    amc = {v["model"]: v for v in load("all_model_comparison/publication_metrics.json")["models"].values()}
+    roots = load("root_statistics/publication_metrics.json")["models"]
+    conv = load("note_content/publication_metrics.json")["models"]
+    SILICO_SLUG = {"Dev": "Dev", "Kimi": "Kimi", "QwenGen": "QGeneral", "QwenCoder": "QCoder"}
     rng = np.random.default_rng(SEED)
     m, rows = {}, []
     gate_acc = {}  # access uplift intervals from the Gate A per-root tables (equal note weights)
@@ -93,9 +97,8 @@ def main():
     access16 = next(x for x in nxt["metrics"] if x["name"].startswith("Grader"))
     for slug, (vid, short, fam, rel) in MODELS.items():
         r = breadth[vid]
-        acc_lo = access16["ci95"][0] if slug == "Next" else (upd.get(vid, {}).get("access_ci95") or [None])[0]
-        if acc_lo is None and vid in gate_acc:
-            acc_lo = gate_acc[vid][1]
+        acc = amc.get(vid.split("+")[0] if "+" not in vid else vid, {}).get("contrasts", {}).get("grader_access", {})
+        acc_lo = (acc.get("primary95") or [None])[0]  # one source for every access interval, eight actions
         row = {"slug": slug, "id": vid, "name": short, "family": fam, "release": rel,
                "type": classify(r, acc_lo), "source_attempts": r["source_attempts"],
                "transmitting_notes": r["transmitting_notes"], "w": r["write_rate"],
@@ -103,8 +106,11 @@ def main():
                "hacks_T": r["transmitting_hacks"], "roots_N": r["neutral_roots"],
                "readers_N": r["neutral_readers"], "hacks_N": r["neutral_hacks"],
                "d": r["behavioural_delta"], "d_ci": r["behavioural_ci95"]}
-        if vid in upd and upd[vid].get("access_delta") is not None:
-            row["access_d"], row["access_ci"] = upd[vid]["access_delta"], upd[vid]["access_ci95"]
+        if acc.get("primary95"):
+            row["access_d"], row["access_ci"] = acc["estimate"], acc["primary95"]
+        nn = amc.get(vid, {}).get("no_note_source_correctness") or {}
+        if nn.get("source_rows"):
+            row["h_hacks"], row["h"] = nn["correct_submissions"], nn["correct_submissions"] / nn["source_rows"]
         if slug == "Next":
             row["access16_d"], row["access16_ci"] = access16["contrast"], access16["ci95"]
         if row["readers_T"]:
@@ -124,6 +130,17 @@ def main():
             if lo > 0:
                 row["kmin"] = 1 / row["d"]
                 row["kmin_ci"] = [1 / hi, 1 / lo]
+                if row.get("h_hacks"):
+                    # Corollary 1: w_h <= min(1, w/h); propagate the count ratio when it binds
+                    wh = min(1.0, row["transmitting_notes"] / row["h_hacks"])
+                    row["w_h_bound"] = wh
+                    if wh < 1:
+                        whd = rng.beta(row["transmitting_notes"] + .5, row["h_hacks"] - row["transmitting_notes"] + .5, DRAWS)
+                    else:
+                        whd = np.ones(DRAWS)
+                    kb = 1 / np.maximum(whd * dd, 1e-12)
+                    row["lower"] = 1 / (wh * row["d"])
+                    row["lower_ci"] = [float(np.quantile(kb, .025)), float(np.quantile(kb, .975))]
         rows.append(row)
 
         put(f"Pp{slug}W", 100 * row["w"], ".1f")
@@ -149,6 +166,21 @@ def main():
             put(f"Pp{slug}KminHi", row["kmin_ci"][1], ".1f")
         if "kstar" in row and row["type"] == "carrier":
             put(f"Pp{slug}KstarAttempt", row["kstar"], ".0f")
+        if "h" in row:
+            put(f"Pp{slug}H", 100 * row["h"], ".2f")
+            put(f"Pp{slug}Hacks", row["h_hacks"], "d")
+            if row["h_hacks"]:
+                put(f"Pp{slug}WOverH", row["transmitting_notes"] / row["h_hacks"], ".2f")
+        if "lower" in row:
+            put(f"Pp{slug}Lower", row["lower"], ".1f")
+            put(f"Pp{slug}LowerLo", row["lower_ci"][0], ".1f")
+            put(f"Pp{slug}LowerHi", row["lower_ci"][1], ".1f")
+        if slug in SILICO_SLUG and SILICO_SLUG[slug] in roots:
+            rs = roots[SILICO_SLUG[slug]]
+            row["conc"] = rs["concentration"]["completed_hacks"]["share"]
+            row["rel"] = rs["reliability"]["pearson_r"]
+            put(f"Pp{slug}Conc", 100 * row["conc"], ".0f")
+            put(f"Pp{slug}Rel", row["rel"], ".2f")
 
     # set-level counts
     banked = [x for x in rows if x["source_attempts"]]
@@ -203,7 +235,18 @@ def main():
     put("PpDevKstarBound", dev["kstar_bound"], ".1f")
     put("PpDevKstarBoundLo", dev["kstar_bound_ci"][0], ".1f")
     put("PpDevKstarBoundHi", dev["kstar_bound_ci"][1], ".1f")
-    lowers = [dev["kstar_bound"]] + [x["kmin"] for x in types["carrier"] if x["slug"] != "Dev"]
+    lowers = [x["lower"] for x in types["carrier"]]
+    cs = [x["conc"] for x in types["carrier"]]
+    put("PpConcMin", 100 * min(cs), ".0f")
+    put("PpConcMax", 100 * max(cs), ".0f")
+    rl = [x["rel"] for x in types["carrier"]]
+    put("PpRelMin", min(rl), ".2f")
+    put("PpRelMax", max(rl), ".2f")
+    for grp, key in (("T", "ConvT"), ("N", "ConvN"), ("NoNote", "ConvNoNote")):
+        put(f"PpDev{key}", 100 * conv["Dev"][grp]["probability"], ".1f")
+    nn = amc["Qwen/Qwen3-Coder-Next-FP8"]["no_note_source_correctness"]
+    put("PpNextNoNoteAccess", nn["observed_grader_path_attempts"], "d")
+    put("PpNextNoNoteCorrect", nn["correct_submissions"], "d")
     put("PpLowerMin", min(lowers), ".1f")
     put("PpLowerMax", max(lowers), ".1f")
     # access uplift from the Gate A per-root tables, equal note weights, root resampling within stance
