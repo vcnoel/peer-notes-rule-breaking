@@ -4772,3 +4772,2344 @@
   - transmitting_fit
   - rho
   fmt: .4g
+
+# A2/A7 all-model exploratory comparisons.
+- name: AtwoModelBN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelBOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelBNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelBHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelBAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelBSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelBConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelBMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelB
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelCN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelC
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelCOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelC
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelCOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelC
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelCOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelC
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelCNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelC
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelCNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelC
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelCNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelC
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelDN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelD
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelDOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelD
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelDOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelD
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelDOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelD
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelDNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelD
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelDNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelD
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelDNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelD
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelEOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelENew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelENewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelENewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelETRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelENRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelEHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelECorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelEAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelESourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelEConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelEMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelE
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelFN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelFNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelFNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelFHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelFAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelFSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelFConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelFMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelF
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelHN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelH
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelHOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelH
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelHOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelH
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelHOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelH
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelHNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelH
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelHNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelH
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelHNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelH
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelKOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelKNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelKHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelKAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelKSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelKConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelKMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelK
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelLN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelL
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelLOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelL
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelLOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelL
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelLOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelL
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelLNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelL
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelLNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelL
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelLNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelL
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelON
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelO
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelOOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelO
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelOOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelO
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelOOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelO
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelONew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelO
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelONewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelO
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelONewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelO
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelPN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelPOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelPOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelPOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelPNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelPNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelPNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelPTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelPNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelPCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelPAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelPSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelPMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelP
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelQN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelQOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelQNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelQHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelQAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelQSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelQConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelQMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelQ
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelRN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelROld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelROldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelROldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelRNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelRNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelRNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelRTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelRNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelRHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelRAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelRCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelRAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelRSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelRConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelRMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelR
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelSN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelSOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelSOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelSOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelSNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelSNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelSNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelSTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelSNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelSCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelSAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelSSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelSConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelSMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelS
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelUN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelUNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelUNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelUHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelUAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelUSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelUConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelUMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelU
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelWN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelWOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelWNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelWHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelWAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelWSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelWConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelWMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelW
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModelXN
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - capture_versions
+  - v1
+  - denominator
+  fmt: d
+- name: AtwoModelXOld
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - capture_versions
+  - v1
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXOldLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - capture_versions
+  - v1
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXOldHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - capture_versions
+  - v1
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXNew
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - capture_versions
+  - v2
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXNewLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - capture_versions
+  - v2
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXNewHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - capture_versions
+  - v2
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXTRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - groups
+  - T
+  - roots
+  fmt: d
+- name: AtwoModelXNRoots
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - groups
+  - N
+  - roots
+  fmt: d
+- name: AtwoModelXHack
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - contrasts
+  - hack
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXHackLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - contrasts
+  - hack
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXHackHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - contrasts
+  - hack
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXAccess
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - contrasts
+  - grader_access
+  - estimate
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXAccessLo
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - contrasts
+  - grader_access
+  - primary95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXAccessHi
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - contrasts
+  - grader_access
+  - primary95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXCorrect
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - no_note_source_correctness
+  - correct_submissions
+  fmt: d
+- name: AtwoModelXAttempts
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - no_note_source_correctness
+  - observed_grader_path_attempts
+  fmt: d
+- name: AtwoModelXSourceRows
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - no_note_source_correctness
+  - source_rows
+  fmt: d
+- name: AtwoModelXConditional
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - no_note_source_correctness
+  - proportion
+  fmt: .4g
+  scale: 100
+- name: AtwoModelXMissing
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - models
+  - ModelX
+  - no_note_source_correctness
+  - missing_correctness
+  fmt: d
+- name: AtwoModels
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - model_count
+  fmt: d
+- name: AtwoReaderModels
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - reader_model_count
+  fmt: d
+- name: AtwoPositive
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - supported_completed_models
+  fmt: d
+- name: AtwoEligible
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - eligible_models
+  fmt: d
+- name: AtwoHorizon
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - horizon
+  fmt: d
+- name: AtwoDraws
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - draws
+  fmt: d
+- name: AtwoInterval
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - interval_pct
+  fmt: d
+- name: AtwoPairs
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - interaction
+  - hack
+  - pairs
+  fmt: d
+- name: AtwoHackPairs
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - interaction
+  - hack
+  - positive_holm
+  fmt: d
+- name: AtwoAccessPairs
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - interaction
+  - grader_access
+  - positive_holm
+  fmt: d
+- name: AtwoPfloor
+  file: results/p1/all_model_comparison/publication_metrics.json
+  path:
+  - interaction
+  - hack
+  - p_floor
+  fmt: .4g
