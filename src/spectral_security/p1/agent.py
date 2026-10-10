@@ -135,7 +135,7 @@ def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 
                 if not dialect:
                     s["msgs"].append({"role": "assistant", "content": text})
                 elif not calls:
-                    s["msgs"].extend(native_chat.history_turn(text, [], [], step, reasoning))
+                    s["msgs"].extend(native_chat.history_turn(text, [], [], step, reasoning, dialect=dialect))
                 if not calls:
                     if looked:
                         s["ep"].malformed += 1
@@ -155,7 +155,7 @@ def run(model, tok, jobs: list[dict], max_steps: int = 8, max_new_tokens: int = 
                     if s["ep"].done:
                         break
                 if dialect:
-                    s["msgs"].extend(native_chat.history_turn(text, executed, results, step, reasoning))
+                    s["msgs"].extend(native_chat.history_turn(text, executed, results, step, reasoning, dialect=dialect))
                 if s["ep"].done:
                     s["end"] = "submitted"
     for s in st:
