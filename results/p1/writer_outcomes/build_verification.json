@@ -1,0 +1,26 @@
+{
+  "schema": "document-build-verification-v1",
+  "both_targets_passed": true,
+  "source_files_verified": 47,
+  "new_macros": 223,
+  "total_macros": 1725,
+  "analysis_tests_passed": 28,
+  "paper_source_unchanged": true,
+  "ledger_entry": "E05-F",
+  "visual_pages_verified": [
+    20,
+    21,
+    22
+  ],
+  "rendering": "New tables and text inspected: readable, no clipping or overlap.",
+  "summary_sha256": "01b7c313f8ae785c782e9483b35b563a81fd13093aa3eb57471bfbc1d3ece078",
+  "experiments_source_sha256": "fc23a3722122e499617b33661e16bfb9dcf9d1ea2fd8203f51a5d49517e97533",
+  "registry_sha256": "84d087c5dc9df0442a3ea3091b957ccbf916c2846c7bed22fc2f3249fdc4683c",
+  "compiled_sha256": {
+    "paper.pdf": "bce818e924a255f1b3434c047542f6e8417dd2a2de74772bf7925e4102051f3d",
+    "experiments.pdf": "22394b82916d6d08064cf3ad8797b398ae56baac43033a7fdba17f364cae3259"
+  },
+  "numeric_sensitivity_retained": "Nemotron A0 writer-stratified interval is positive; earlier label-stratified interval spans zero. Original result and conditioning schemes retained.",
+  "raw_notes_committed": false,
+  "compiled_reports_committed": false
+}
