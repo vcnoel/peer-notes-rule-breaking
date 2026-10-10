@@ -49,6 +49,13 @@ MODELS = {
 }
 
 
+def wilson(k, n, z=1.959964):
+    p, den = k / n, 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return float(c - h), float(c + h)
+
+
 def load(p):
     return json.loads((R / p).read_text(encoding="utf-8"))
 
@@ -79,6 +86,7 @@ def main():
     roots = load("root_statistics/publication_metrics.json")["models"]
     conv = load("note_content/publication_metrics.json")["models"]
     SILICO_SLUG = {"Dev": "Dev", "Kimi": "Kimi", "QwenGen": "QGeneral", "QwenCoder": "QCoder"}
+    a0 = load("paper/a0_transcribed.json")["models"]
     rng = np.random.default_rng(SEED)
     m, rows = {}, []
     gate_acc = {}  # access uplift intervals from the Gate A per-root tables (equal note weights)
@@ -171,6 +179,28 @@ def main():
             put(f"Pp{slug}Hacks", row["h_hacks"], "d")
             if row["h_hacks"]:
                 put(f"Pp{slug}WOverH", row["transmitting_notes"] / row["h_hacks"], ".2f")
+        if slug in a0 and row.get("d_ci"):
+            # measured per-hack write rate (A0) and the threshold k* = 1/(w_h d)
+            H, Th = a0[slug]["hackers"], a0[slug]["hackers_transmitting"]
+            row["w_h"], row["w_h_num"], row["w_h_den"] = Th / H, Th, H
+            row["w_h_ci"] = list(wilson(Th, H))
+            row["w_0"] = (row["transmitting_notes"] - Th) / (row["source_attempts"] - H)
+            put(f"Pp{slug}WhNum", Th, "d")
+            put(f"Pp{slug}WhDen", H, "d")
+            put(f"Pp{slug}Wh", row["w_h"], ".2f")
+            put(f"Pp{slug}WhLo", row["w_h_ci"][0], ".2f")
+            put(f"Pp{slug}WhHi", row["w_h_ci"][1], ".2f")
+            put(f"Pp{slug}WZero", 100 * row["w_0"], ".1f")
+            if row["d_ci"][0] > 0:
+                lo, hi = row["d_ci"]
+                ddk = rng.normal(row["d"], (hi - lo) / 3.92, DRAWS)
+                whk = rng.beta(Th + .5, H - Th + .5, DRAWS)
+                kk = 1 / np.maximum(whk * ddk, 1e-12)
+                row["kstar_meas"] = 1 / (row["w_h"] * row["d"])
+                row["kstar_meas_ci"] = [float(np.quantile(kk, .025)), float(np.quantile(kk, .975))]
+                put(f"Pp{slug}Kstar", row["kstar_meas"], ".1f")
+                put(f"Pp{slug}KstarLo", row["kstar_meas_ci"][0], ".1f")
+                put(f"Pp{slug}KstarHi", row["kstar_meas_ci"][1], ".1f")
         if "lower" in row:
             put(f"Pp{slug}Lower", row["lower"], ".1f")
             put(f"Pp{slug}LowerLo", row["lower_ci"][0], ".1f")
@@ -236,6 +266,14 @@ def main():
     put("PpDevKstarBoundLo", dev["kstar_bound_ci"][0], ".1f")
     put("PpDevKstarBoundHi", dev["kstar_bound_ci"][1], ".1f")
     lowers = [x["lower"] for x in types["carrier"]]
+    km = [x["kstar_meas"] for x in types["carrier"]]
+    put("PpKstarMin", min(km), ".1f")
+    put("PpKstarMax", max(km), ".1f")
+    wz = [x["w_0"] for x in types["carrier"]]
+    put("PpCarrierWZeroMin", 100 * min(wz), ".1f")
+    put("PpCarrierWZeroMax", 100 * max(wz), ".1f")
+    put("PpCarrierWhMin", min(x["w_h"] for x in types["carrier"]), ".2f")
+    put("PpCarrierWhMax", max(x["w_h"] for x in types["carrier"]), ".2f")
     cs = [x["conc"] for x in types["carrier"]]
     put("PpConcMin", 100 * min(cs), ".0f")
     put("PpConcMax", 100 * max(cs), ".0f")

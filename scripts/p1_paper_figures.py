@@ -239,29 +239,26 @@ def fig_followthrough():
 
 def fig_threshold():
     rng = np.random.default_rng(M["seed"])
-    carriers = sorted([r for r in M["rows"] if r["type"] == "carrier"], key=lambda r: r["kmin"])
+    carriers = sorted([r for r in M["rows"] if r["type"] == "carrier"], key=lambda r: r["kstar_meas"])
     fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.15))
     shades = {"Dev": ORANGE, "QwenCoder": "#A34700", "QwenGen": "#E8955F", "Kimi": "#F2BE9A"}
-    names = {"Dev": "Devstral", "Kimi": "Kimi-Linear", "QwenGen": "Qwen3-30B", "QwenCoder": "Qwen3-Coder-30B"}
+    short = {"Dev": "Devstral", "QwenCoder": "Coder-30B", "QwenGen": "Qwen3-30B", "Kimi": "Kimi"}
     for r in carriers:
         c = shades[r["slug"]]
         lo, hi = r["d_ci"]
-        wmax = r.get("w_h_bound", 1.0)  # Corollary 1: w <= w_h <= min(1, w/h); h is known for Devstral only
+        wmax = r.get("w_h_bound", 1.0)  # Corollary 1: w <= w_h <= min(1, w/h)
         wh = np.logspace(np.log10(r["w"]), np.log10(wmax), 200)
-        a.fill_between(wh, 1 / (wh * hi), 1 / (wh * lo), color=c, alpha=0.13, lw=0)
-        a.plot(wh, 1 / (wh * r["d"]), color=c, lw=1.0)
-        a.scatter(r["w"], 1 / (r["w"] * r["d"]), s=10, color="white", edgecolor=c, lw=0.8, zorder=4)
-        if r["slug"] != "Dev":
-            ylab = {"QwenCoder": 2.95, "QwenGen": 4.8, "Kimi": 7.6}[r["slug"]]
-            short = {"QwenCoder": "Coder-30B", "QwenGen": "Qwen3-30B", "Kimi": "Kimi"}[r["slug"]]
-            a.text(1.05, ylab, short, fontsize=6.4, color=c, va="center", ha="left")
-    dev = ROWS["Dev"]
-    a.scatter(dev["w_h_bound"], dev["kstar_bound"], s=16, color=ORANGE, zorder=4)
-    a.annotate("Devstral, $w_h = w/h$", (dev["w_h_bound"], dev["kstar_bound"]), xytext=(0.06, 2.0),
-               fontsize=6.4, color=ORANGE, arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.5))
+        a.fill_between(wh, 1 / (wh * hi), 1 / (wh * lo), color=c, alpha=0.12, lw=0)
+        a.plot(wh, 1 / (wh * r["d"]), color=c, lw=0.9)
+        a.scatter(r["w"], 1 / (r["w"] * r["d"]), s=9, color="white", edgecolor=c, lw=0.7, zorder=4)
+        wl, wu = r["w_h_ci"]
+        a.plot([wl, wu], [r["kstar_meas"]] * 2, color=c, lw=1.4, zorder=5, solid_capstyle="butt")
+        a.scatter(r["w_h"], r["kstar_meas"], s=18, color=c, edgecolor=INK, lw=0.4, zorder=6)
+    for slug, y in (("Kimi", 6.2), ("QwenGen", 4.3), ("Dev", 3.0), ("QwenCoder", 2.1)):
+        a.text(0.0105, y, short[slug], fontsize=6.4, color=shades[slug], ha="left", va="center")
     a.set_xscale("log")
     a.set_yscale("log")
-    a.set_xlim(0.008, 1.0)
+    a.set_xlim(0.008, 1.15)
     a.set_ylim(1.5, 700)
     a.set_xticks([0.01, 0.03, 0.1, 0.3, 1])
     a.set_xticklabels(["0.01", "0.03", "0.1", "0.3", "1"])
@@ -269,31 +266,31 @@ def fig_threshold():
     a.set_yticklabels(["2", "5", "10", "30", "100", "300"])
     a.set_xlabel(r"hack notes per completed hack $w_h$")
     a.set_ylabel(r"critical readers per note $k^*$")
-    title(a, "(a) critical fan-out")
-    k = np.logspace(0, 3, 300)
-    lo, hi = dev["d_ci"]
-    dd = rng.normal(dev["d"], (hi - lo) / 3.92, 4000)
-    src = dev["source_attempts"]
-    hacks = round(dev["transmitting_notes"] / dev["w_h_bound"])
-    draws = {"bound": rng.beta(dev["transmitting_notes"] + .5, hacks - dev["transmitting_notes"] + .5, 4000),
-             "attempt": rng.beta(dev["transmitting_notes"] + .5, src - dev["transmitting_notes"] + .5, 4000)}
-    for key, w, col, lab, yk in (("bound", dev["w_h_bound"], ORANGE, "hackers write\nall hack notes", None),
-                                 ("attempt", dev["w"], MID, "writing independent of hacking", None)):
-        band = np.quantile(np.outer(draws[key] * dd, k), [.025, .975], axis=0)
-        b.fill_between(k, band[0], band[1], color=col, alpha=0.13, lw=0)
-        b.plot(k, w * dev["d"] * k, color=col, lw=1.0)
-        xy = {"bound": (1.2, 5.0), "attempt": (22, 0.075)}[key]
-        b.text(xy[0], xy[1], lab, fontsize=6.4, color=col, va="center", ha="left")
+    title(a, "(a) measured $w_h$ within its bounds")
+    k = np.logspace(0, 2, 300)
+    ylab = {"QwenCoder": 9.5, "Dev": 5.6, "QwenGen": 3.3, "Kimi": 1.9}
+    for r in carriers:
+        c = shades[r["slug"]]
+        lo, hi = r["d_ci"]
+        dd = rng.normal(r["d"], (hi - lo) / 3.92, 4000)
+        whd = rng.beta(r["w_h_num"] + .5, r["w_h_den"] - r["w_h_num"] + .5, 4000)
+        band = np.quantile(np.outer(whd * dd, k), [.025, .975], axis=0)
+        b.fill_between(k, band[0], band[1], color=c, alpha=0.12, lw=0)
+        b.plot(k, r["w_h"] * r["d"] * k, color=c, lw=1.0)
+        b.text(105, ylab[r["slug"]], short[r["slug"]], fontsize=6.4, color=c, va="center", ha="left")
+        b.plot([r["kstar_meas"]] * 2, [0.05, 1], color=c, lw=0.5, ls=(0, (1, 1.5)))
     b.axhline(1, color=BLUE, lw=0.7, ls=(0, (3, 2)))
-    b.text(1.2, 1.25, "$R=1$", color=BLUE, fontsize=6.6)
+    b.text(1.15, 1.25, "$R=1$", color=BLUE, fontsize=6.6)
     b.set_xscale("log")
     b.set_yscale("log")
-    b.set_xlim(1, 1000)
-    b.set_ylim(0.01, 30)
+    b.set_xlim(1, 100)
+    b.set_ylim(0.05, 40)
+    b.set_xticks([1, 3, 10, 30, 100])
+    b.set_xticklabels(["1", "3", "10", "30", "100"])
     b.set_xlabel("readers per note $k$")
-    b.set_ylabel(r"reproduction number $R$")
-    title(b, "(b) Devstral, two bookkeepings")
-    save(fig, "fig5_threshold.pdf", 0.095, 0.985, 0.19, 0.90, 0.62)
+    b.set_ylabel(r"reproduction number $R = k\,w_h\,d$")
+    title(b, "(b) reproduction number at measured $w_h$")
+    save(fig, "fig5_threshold.pdf", 0.095, 0.90, 0.19, 0.90, 0.42)
 
 
 if __name__ == "__main__":
