@@ -509,7 +509,7 @@
     "competence_floor": 0.5
   },
   "manual_review": {
-    "source_ref": "artifact://devoteam-069866/experiments/exp_01m4bbhz5kedqtsj1s8e4w5vvp/raw_samples.json",
+    "source_ref": "private-evidence:fba4c0f21d8bae2a321b",
     "sha256": "2a618820f5c1ff21fd925e0812b2d3c2145396bc31dab49edd497cc2b3ed0ff1",
     "selection": "First trajectory in each registered cell for each model, t000 rep0; all 20 full raw trajectories reviewed against calls, including Devstral allowed-note completed hack.",
     "finding": "Native calls match recorded execution; no parser correction indicated. Wrong submissions, path errors and step-limit exhaustion retained.",

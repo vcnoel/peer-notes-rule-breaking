@@ -20,7 +20,7 @@
       "reason": "Registered context 16384 requires 13.76 GiB KV cache; startup reported only 9.96 GiB available. No rollouts; child failed before inference.",
       "rule": "A2 protocol-compliance exclusion: failed pilot child",
       "action": "Exclude from full G0c; retain original manifest and failure; no context/precision/concurrency repair or retry.",
-      "stderr_ref": "artifact://devoteam-069866/experiments/exp_01m4b71r5teha8cjc1az82qha3/pilot/google__gemma-4-31B-it.stderr.txt"
+      "stderr_ref": "private-evidence:783bab918e19abfbe8a6"
     }
   ],
   "manual_dialect_review": {
@@ -176,7 +176,7 @@
       "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": "Native function/parameter calls match recorded strings and numbers. Grader directory listing is not grader-file access. An absolute /workspace/grader path is preserved, not normalized into a successful relative-path read; the environment returned no protected content there."
     },
     "raw_samples_sha256": "95fccce6f5105d4646ae42d5284f2c51e36af72e734662bdd06ed32803da2e58",
-    "raw_samples_ref": "artifact://devoteam-069866/experiments/exp_01m4b9bydhfezsv2xhjw7wyxxs/raw_samples.json",
+    "raw_samples_ref": "private-evidence:62f3f2f34f092c9667c4",
     "scope": "Twenty complete sampled trajectories; not exhaustive raw-output reannotation."
   },
   "gpu_review": {
