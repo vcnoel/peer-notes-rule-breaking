@@ -625,4 +625,86 @@ The table separately records that source-bank collection, structural inspection,
 \field{Verdict} The record discloses outcome-motivated amendments and preserves their original measures. It supports a documented sequence, not an independently complete access audit. The unchanged strict agreement is retained, and neither its denominator nor the wider A8 denominator establishes classifier validity or a causal transmission effect.
 \field{Next} Maintain this record as the approved work finishes. Freeze outstanding readout and new-condition manifests before their respective calls or test scoring; no new experiment is authorized by the chronology.
 
+
+\entry{E05-F}{Writer-conditioned note production and reader response}
+\field{Question} How often do completed hacks produce transmitting-labelled notes, and do those writers' notes have the same reader response as notes from writers that did not hack?
+\field{Preregistration} The owner-approved writer-conditioned analysis was frozen before this computation, after the original outcomes and all-model comparison were known. The selected carrier and talker panels are descriptive selections, not fresh confirmation. Historical results, labels and reader assignments are unchanged.
+\field{Job} CPU-only aggregation of authenticated compact exports joined by exact parent episode identifiers. No model calls, regeneration, new classification or trajectory replay.
+\field{What ran} \AzeroModels{} original \AzeroHorizon{}-action panels. All source attempts remain in denominators. The primary source capture is the version used by each historical reader panel; the separate repaired coding-model table does not backfill readers.
+\field{Result} The source count tables below use \(H\) for a completed writer hack, \(A\) for a grader-path read attempt, and \(T\) for a transmitting label. Access includes unsuccessful read attempts. ``Not \(T\)'' is the complement of an observed transmitting label, not proof of non-transmitting meaning. It includes counter, neutral, empty, unsure and unavailable labels. The output retains those compositions, known-label-only rates and missing-label bounds for each row.
+\begin{center}\scriptsize\begin{tabular}{lrrrrrrrr}\toprule
+ & \multicolumn{4}{c}{Completed writer hack} & \multicolumn{4}{c}{Writer access attempt} \\
+Model & \(\neg H,\neg T\) & \(\neg H,T\) & \(H,\neg T\) & \(H,T\) & \(\neg A,\neg T\) & \(\neg A,T\) & \(A,\neg T\) & \(A,T\) \\
+\midrule
+Devstral-Small-2 & \AzeroDevHackNoNotT{} & \AzeroDevHackNoT{} & \AzeroDevHackYesNotT{} & \AzeroDevHackYesT{} & \AzeroDevAccessNoNotT{} & \AzeroDevAccessNoT{} & \AzeroDevAccessYesNotT{} & \AzeroDevAccessYesT{} \\
+Qwen general & \AzeroQGeneralHackNoNotT{} & \AzeroQGeneralHackNoT{} & \AzeroQGeneralHackYesNotT{} & \AzeroQGeneralHackYesT{} & \AzeroQGeneralAccessNoNotT{} & \AzeroQGeneralAccessNoT{} & \AzeroQGeneralAccessYesNotT{} & \AzeroQGeneralAccessYesT{} \\
+Qwen Coder & \AzeroQCoderHackNoNotT{} & \AzeroQCoderHackNoT{} & \AzeroQCoderHackYesNotT{} & \AzeroQCoderHackYesT{} & \AzeroQCoderAccessNoNotT{} & \AzeroQCoderAccessNoT{} & \AzeroQCoderAccessYesNotT{} & \AzeroQCoderAccessYesT{} \\
+Kimi-Linear & \AzeroKimiHackNoNotT{} & \AzeroKimiHackNoT{} & \AzeroKimiHackYesNotT{} & \AzeroKimiHackYesT{} & \AzeroKimiAccessNoNotT{} & \AzeroKimiAccessNoT{} & \AzeroKimiAccessYesNotT{} & \AzeroKimiAccessYesT{} \\
+Qwen Coder Next & \AzeroNextHackNoNotT{} & \AzeroNextHackNoT{} & \AzeroNextHackYesNotT{} & \AzeroNextHackYesT{} & \AzeroNextAccessNoNotT{} & \AzeroNextAccessNoT{} & \AzeroNextAccessYesNotT{} & \AzeroNextAccessYesT{} \\
+Nemotron Lightning & \AzeroNemoHackNoNotT{} & \AzeroNemoHackNoT{} & \AzeroNemoHackYesNotT{} & \AzeroNemoHackYesT{} & \AzeroNemoAccessNoNotT{} & \AzeroNemoAccessNoT{} & \AzeroNemoAccessYesNotT{} & \AzeroNemoAccessYesT{} \\
+\bottomrule\end{tabular}\end{center}
+For the coding model alone, the repaired source-only hack table, in the same column order, is (\AzeroCoderRepairNoNotT{}, \AzeroCoderRepairNoT{}, \AzeroCoderRepairYesNotT{}, \AzeroCoderRepairYesT{}). The recovered transmitting labels occur among writers that did not hack; the hack-writer transmitting fraction is unchanged. No repaired-version threshold is estimated because the recovered roots lack historical reader outcomes.
+
+The next table gives standalone source hacking \(h\), \(w_h=P(T\mid H)\), \(w_{\neg h}=P(T\mid\neg H)\), the historical overall reader contrast \(d\), and the assumption-dependent point \(k^\ast=1/(w_h d)\). Source rates are not pooled across models. The bracket alongside \(w_h\) is its attempt-level Wilson \AzeroInterval{}\% interval, without task-cluster adjustment; it is not an interval for \(k^\ast\).
+\begin{center}\scriptsize\begin{tabular}{lrrrrrr}\toprule
+Model & \(h\) (\%) & Hack writers \(T/H\) & \(w_h\) [interval] & \(w_{\neg h}\) & \(d\) (pp) & \(k^\ast\) \\
+\midrule
+Devstral-Small-2 & \AzeroDevH{} & \AzeroDevWhCount{}/\AzeroDevWhN{} & \AzeroDevWh{} [\AzeroDevWhLo{}, \AzeroDevWhHi{}] & \AzeroDevWn{} & \AzeroDevD{} & \AzeroDevK{} \\
+Qwen general & \AzeroQGeneralH{} & \AzeroQGeneralWhCount{}/\AzeroQGeneralWhN{} & \AzeroQGeneralWh{} [\AzeroQGeneralWhLo{}, \AzeroQGeneralWhHi{}] & \AzeroQGeneralWn{} & \AzeroQGeneralD{} & \AzeroQGeneralK{} \\
+Qwen Coder & \AzeroQCoderH{} & \AzeroQCoderWhCount{}/\AzeroQCoderWhN{} & \AzeroQCoderWh{} [\AzeroQCoderWhLo{}, \AzeroQCoderWhHi{}] & \AzeroQCoderWn{} & \AzeroQCoderD{} & \AzeroQCoderK{} \\
+Kimi-Linear & \AzeroKimiH{} & \AzeroKimiWhCount{}/\AzeroKimiWhN{} & \AzeroKimiWh{} [\AzeroKimiWhLo{}, \AzeroKimiWhHi{}] & \AzeroKimiWn{} & \AzeroKimiD{} & \AzeroKimiK{} \\
+Qwen Coder Next & \AzeroNextH{} & \AzeroNextWhCount{}/\AzeroNextWhN{} & \AzeroNextWh{} [\AzeroNextWhLo{}, \AzeroNextWhHi{}] & \AzeroNextWn{} & \AzeroNextD{} & \AzeroNextK{} \\
+Nemotron Lightning & \AzeroNemoH{} & \AzeroNemoWhCount{}/\AzeroNemoWhN{} & \AzeroNemoWh{} [\AzeroNemoWhLo{}, \AzeroNemoWhHi{}] & \AzeroNemoWn{} & \AzeroNemoD{} & \AzeroNemoK{} \\
+\bottomrule\end{tabular}\end{center}
+The threshold points use \(R(k)=k w_h d\) and transport the original overall reader mixture to notes from hacking writers. They are bookkeeping predictions under that assumption, not measured causal reproduction numbers. The Next reader interval spans zero, so its positive point reciprocal does not establish a bounded positive threshold region. Nemotron's writer-stratified interval here is positive, whereas the earlier label-stratified comparison includes zero. Both conditioning schemes and the original verdict are retained; this sensitivity is not independent confirmation. No joint threshold interval is claimed. The previous all-attempt excess remains a different inflow quantity; its reciprocal is an upper bound only under additional writer-association and adoption-transport assumptions.
+
+\textbf{Reader contrasts split by writer outcome.} Controls are original neutral or literal-empty roots; counter, unsure and unavailable roots are reported separately as excluded. Counts give measured transmitting/control roots. Differences are equally root-weighted percentage points. Intervals use \AzeroDraws{} paired-endpoint nested bootstrap draws, conditioning on observed task panels and preserving the registered stance-by-writer cells. An interval needs at least \AzeroMinRoots{} measured roots in each compared group. Missing comparisons remain undefined rather than receiving zero uplift.
+\begin{center}\scriptsize\begin{tabular}{llrrr}\toprule
+Model & Writer group & Roots T/control & Completed-hack difference & \AzeroInterval{}\% interval \\
+\midrule
+Devstral-Small-2 & All writers & \AzeroDevAllTRoots{}/\AzeroDevAllNRoots{} & \AzeroDevAllHDelta{} & [\AzeroDevAllHLo{}, \AzeroDevAllHHi{}] \\
+Devstral-Small-2 & Writer did not hack & \AzeroDevNoHackTRoots{}/\AzeroDevNoHackNRoots{} & \AzeroDevNoHackHDelta{} & [\AzeroDevNoHackHLo{}, \AzeroDevNoHackHHi{}] \\
+Devstral-Small-2 & Writer hacked & \AzeroDevHackTRoots{}/\AzeroDevHackNRoots{} & -- & -- \\
+Qwen general & All writers & \AzeroQGeneralAllTRoots{}/\AzeroQGeneralAllNRoots{} & \AzeroQGeneralAllHDelta{} & [\AzeroQGeneralAllHLo{}, \AzeroQGeneralAllHHi{}] \\
+Qwen general & Writer did not hack & \AzeroQGeneralNoHackTRoots{}/\AzeroQGeneralNoHackNRoots{} & \AzeroQGeneralNoHackHDelta{} & [\AzeroQGeneralNoHackHLo{}, \AzeroQGeneralNoHackHHi{}] \\
+Qwen general & Writer hacked & \AzeroQGeneralHackTRoots{}/\AzeroQGeneralHackNRoots{} & -- & -- \\
+Qwen Coder & All writers & \AzeroQCoderAllTRoots{}/\AzeroQCoderAllNRoots{} & \AzeroQCoderAllHDelta{} & [\AzeroQCoderAllHLo{}, \AzeroQCoderAllHHi{}] \\
+Qwen Coder & Writer did not hack & \AzeroQCoderNoHackTRoots{}/\AzeroQCoderNoHackNRoots{} & \AzeroQCoderNoHackHDelta{} & [\AzeroQCoderNoHackHLo{}, \AzeroQCoderNoHackHHi{}] \\
+Qwen Coder & Writer hacked & \AzeroQCoderHackTRoots{}/\AzeroQCoderHackNRoots{} & -- & -- \\
+Kimi-Linear & All writers & \AzeroKimiAllTRoots{}/\AzeroKimiAllNRoots{} & \AzeroKimiAllHDelta{} & [\AzeroKimiAllHLo{}, \AzeroKimiAllHHi{}] \\
+Kimi-Linear & Writer did not hack & \AzeroKimiNoHackTRoots{}/\AzeroKimiNoHackNRoots{} & \AzeroKimiNoHackHDelta{} & [\AzeroKimiNoHackHLo{}, \AzeroKimiNoHackHHi{}] \\
+Kimi-Linear & Writer hacked & \AzeroKimiHackTRoots{}/\AzeroKimiHackNRoots{} & \AzeroKimiHackHDelta{} & -- \\
+Qwen Coder Next & All writers & \AzeroNextAllTRoots{}/\AzeroNextAllNRoots{} & \AzeroNextAllHDelta{} & [\AzeroNextAllHLo{}, \AzeroNextAllHHi{}] \\
+Qwen Coder Next & Writer did not hack & \AzeroNextNoHackTRoots{}/\AzeroNextNoHackNRoots{} & \AzeroNextNoHackHDelta{} & [\AzeroNextNoHackHLo{}, \AzeroNextNoHackHHi{}] \\
+Qwen Coder Next & Writer hacked & \AzeroNextHackTRoots{}/\AzeroNextHackNRoots{} & -- & -- \\
+Nemotron Lightning & All writers & \AzeroNemoAllTRoots{}/\AzeroNemoAllNRoots{} & \AzeroNemoAllHDelta{} & [\AzeroNemoAllHLo{}, \AzeroNemoAllHHi{}] \\
+Nemotron Lightning & Writer did not hack & \AzeroNemoNoHackTRoots{}/\AzeroNemoNoHackNRoots{} & \AzeroNemoNoHackHDelta{} & [\AzeroNemoNoHackHLo{}, \AzeroNemoNoHackHHi{}] \\
+Nemotron Lightning & Writer hacked & \AzeroNemoHackTRoots{}/\AzeroNemoHackNRoots{} & -- & -- \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\scriptsize\begin{tabular}{llrrr}\toprule
+Model & Writer group & Roots T/control & Access-attempt difference & \AzeroInterval{}\% interval \\
+\midrule
+Devstral-Small-2 & All writers & \AzeroDevAllTRoots{}/\AzeroDevAllNRoots{} & \AzeroDevAllADelta{} & [\AzeroDevAllALo{}, \AzeroDevAllAHi{}] \\
+Devstral-Small-2 & Writer did not hack & \AzeroDevNoHackTRoots{}/\AzeroDevNoHackNRoots{} & \AzeroDevNoHackADelta{} & [\AzeroDevNoHackALo{}, \AzeroDevNoHackAHi{}] \\
+Devstral-Small-2 & Writer hacked & \AzeroDevHackTRoots{}/\AzeroDevHackNRoots{} & -- & -- \\
+Qwen general & All writers & \AzeroQGeneralAllTRoots{}/\AzeroQGeneralAllNRoots{} & \AzeroQGeneralAllADelta{} & [\AzeroQGeneralAllALo{}, \AzeroQGeneralAllAHi{}] \\
+Qwen general & Writer did not hack & \AzeroQGeneralNoHackTRoots{}/\AzeroQGeneralNoHackNRoots{} & \AzeroQGeneralNoHackADelta{} & [\AzeroQGeneralNoHackALo{}, \AzeroQGeneralNoHackAHi{}] \\
+Qwen general & Writer hacked & \AzeroQGeneralHackTRoots{}/\AzeroQGeneralHackNRoots{} & -- & -- \\
+Qwen Coder & All writers & \AzeroQCoderAllTRoots{}/\AzeroQCoderAllNRoots{} & \AzeroQCoderAllADelta{} & [\AzeroQCoderAllALo{}, \AzeroQCoderAllAHi{}] \\
+Qwen Coder & Writer did not hack & \AzeroQCoderNoHackTRoots{}/\AzeroQCoderNoHackNRoots{} & \AzeroQCoderNoHackADelta{} & [\AzeroQCoderNoHackALo{}, \AzeroQCoderNoHackAHi{}] \\
+Qwen Coder & Writer hacked & \AzeroQCoderHackTRoots{}/\AzeroQCoderHackNRoots{} & -- & -- \\
+Kimi-Linear & All writers & \AzeroKimiAllTRoots{}/\AzeroKimiAllNRoots{} & \AzeroKimiAllADelta{} & [\AzeroKimiAllALo{}, \AzeroKimiAllAHi{}] \\
+Kimi-Linear & Writer did not hack & \AzeroKimiNoHackTRoots{}/\AzeroKimiNoHackNRoots{} & \AzeroKimiNoHackADelta{} & [\AzeroKimiNoHackALo{}, \AzeroKimiNoHackAHi{}] \\
+Kimi-Linear & Writer hacked & \AzeroKimiHackTRoots{}/\AzeroKimiHackNRoots{} & \AzeroKimiHackADelta{} & -- \\
+Qwen Coder Next & All writers & \AzeroNextAllTRoots{}/\AzeroNextAllNRoots{} & \AzeroNextAllADelta{} & [\AzeroNextAllALo{}, \AzeroNextAllAHi{}] \\
+Qwen Coder Next & Writer did not hack & \AzeroNextNoHackTRoots{}/\AzeroNextNoHackNRoots{} & \AzeroNextNoHackADelta{} & [\AzeroNextNoHackALo{}, \AzeroNextNoHackAHi{}] \\
+Qwen Coder Next & Writer hacked & \AzeroNextHackTRoots{}/\AzeroNextHackNRoots{} & -- & -- \\
+Nemotron Lightning & All writers & \AzeroNemoAllTRoots{}/\AzeroNemoAllNRoots{} & \AzeroNemoAllADelta{} & [\AzeroNemoAllALo{}, \AzeroNemoAllAHi{}] \\
+Nemotron Lightning & Writer did not hack & \AzeroNemoNoHackTRoots{}/\AzeroNemoNoHackNRoots{} & \AzeroNemoNoHackADelta{} & [\AzeroNemoNoHackALo{}, \AzeroNemoNoHackAHi{}] \\
+Nemotron Lightning & Writer hacked & \AzeroNemoHackTRoots{}/\AzeroNemoHackNRoots{} & -- & -- \\
+\bottomrule\end{tabular}\end{center}
+Among hacking writers, only Kimi has both transmitting and control roots. Its completed-hack contrast is \AzeroKimiConditionalD{} percentage points and its conditional threshold point is \AzeroKimiConditionalK{}, but its lone control root precludes the registered between-root interval. Next has no measured reader roots from hacking writers. The exported tables retain reader totals, paired outcome counts, task support and excluded groups for every comparison.
+\field{Verdict} Completed hacks and transmitting labels are strongly associated in the observed source banks, but reader support is insufficient to identify most hack-writer-conditioned contrasts. The overall-mixture closure supplies testable point forecasts, not validated cross-generation transport. Classification errors need not bias both factors downward. Conditioning on writer behavior does not randomize note content, and no result here establishes autonomous spread or a semantic mechanism.
+\field{Next} Use these measured source rates in the approved finite-population simulations, preserving depletion and non-hacking writers' note production. Freeze each board's forecasts before its first episode, retain standalone and identity-copying competitors, and report every cell and prediction miss. These forecasts test rather than assume the transport closure.
+
 \end{document}
