@@ -351,6 +351,25 @@ def test_component_entrypoint_injects_guard(request_data, tmp_path, monkeypatch,
         driver.main(['--_component', '--request', str(path), '--request-sha256', '0'*64])
 
 
+def test_production_path_registers_tokenizer_and_renderer_before_engine(request_data, tmp_path, monkeypatch):
+    events=[]
+    monkeypatch.setattr(driver, 'native_metadata', lambda: {'synthetic': True})
+    monkeypatch.setitem(sys.modules, 'vllm.tokenizers.registry', SimpleNamespace(
+        TokenizerRegistry=SimpleNamespace(register=lambda *args: events.append(('tokenizer',args)))))
+    monkeypatch.setitem(sys.modules, 'vllm.renderers.registry', SimpleNamespace(
+        RENDERER_REGISTRY=SimpleNamespace(register=lambda *args: events.append(('renderer',args)))))
+    def backend(cfg,log):
+        assert events==[
+            ('tokenizer',('p1_kimi_linear','spectral_security.p1.kimi_native','PinnedKimiTokenizer')),
+            ('renderer',('p1_kimi_linear','vllm.renderers.hf','HfRenderer'))]
+        events.append(('engine',()))
+        return 'synthetic tokenizer','synthetic generator'
+    monkeypatch.setattr(driver.executor,'real_backend_factory',backend)
+    with (tmp_path/'synthetic_engine.jsonl').open('x') as log:
+        assert driver.production_backend(driver.FIXED,log)==('synthetic tokenizer','synthetic generator')
+    assert events[-1][0]=='engine'
+
+
 def test_native_loader_kwargs_reach_original_generator(request_data, tmp_path, monkeypatch):
     import torch
     from types import SimpleNamespace
@@ -488,6 +507,8 @@ def test_engine_failure_never_claims_loaded(tmp_path, monkeypatch):
 def synthetic_vllm_tokenizer_registry(monkeypatch):
     monkeypatch.setitem(sys.modules, 'vllm.tokenizers.registry', SimpleNamespace(
         TokenizerRegistry=SimpleNamespace(register=lambda *args: None)))
+    monkeypatch.setitem(sys.modules, 'vllm.renderers.registry', SimpleNamespace(
+        RENDERER_REGISTRY=SimpleNamespace(register=lambda *args: None)))
 
 
 def test_kimi_parser_history_and_native_action_boundary():

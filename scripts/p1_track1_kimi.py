@@ -164,8 +164,8 @@ def production_backend(cfg, log):
              cuda_version=torch.version.cuda, native_weight_format='bf16',
              pinned_config=metadata,
              hardware_fit_verified=False))
-    from vllm.tokenizers.registry import TokenizerRegistry
-    TokenizerRegistry.register('p1_kimi_linear', 'spectral_security.p1.kimi_native', 'PinnedKimiTokenizer')
+    from spectral_security.p1.kimi_native import register_vllm_tokenizer
+    register_vllm_tokenizer()
     tok, gen = executor.real_backend_factory(cfg, log)
     immutable(Path(log.name).parent/'startup_loaded.json',
         dict(model=cfg['repo'], revision=cfg['revision'], devices=devices,
