@@ -4231,3 +4231,544 @@
   - QCoder
   - regression_rank
   fmt: d
+
+# A4/A5 selected-root concentration and assumption-qualified reliability.
+- name: AfourModels
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - model_count
+  fmt: d
+- name: AfourHorizon
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - horizon
+  fmt: d
+- name: AfourReaders
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - readers_per_root
+  fmt: d
+- name: AfourHalf
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - half_readers
+  fmt: d
+- name: AfourMass
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - top_mass_pct
+  fmt: d
+- name: AfourDraws
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - draws
+  fmt: d
+- name: AfourInterval
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - interval_pct
+  fmt: d
+- name: AfourDevHack
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - concentration
+  - completed_hacks
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourDevHackLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourDevHackHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourDevExcess
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - concentration
+  - positive_task_matched_excess
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourDevExcessLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourDevExcessHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourDevR
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - reliability
+  - pearson_r
+  fmt: .4g
+- name: AfourDevRLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 0
+  fmt: .4g
+- name: AfourDevRHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 1
+  fmt: .4g
+- name: AfourDevRoots
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - reliability
+  - paired_roots
+  fmt: d
+- name: AfourDevSB
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - reliability
+  - full_reliability
+  fmt: .4g
+- name: AfourDevSqrt
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - reliability
+  - conditional_sqrt_reference
+  fmt: .4g
+- name: AfourDevRho
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - transmitting_fit
+  - rho
+  fmt: .4g
+- name: AfourKimiHack
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - concentration
+  - completed_hacks
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourKimiHackLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourKimiHackHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourKimiExcess
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - concentration
+  - positive_task_matched_excess
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourKimiExcessLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourKimiExcessHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourKimiR
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - reliability
+  - pearson_r
+  fmt: .4g
+- name: AfourKimiRLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 0
+  fmt: .4g
+- name: AfourKimiRHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 1
+  fmt: .4g
+- name: AfourKimiRoots
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - reliability
+  - paired_roots
+  fmt: d
+- name: AfourKimiSB
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - reliability
+  - full_reliability
+  fmt: .4g
+- name: AfourKimiSqrt
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - reliability
+  - conditional_sqrt_reference
+  fmt: .4g
+- name: AfourKimiRho
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - transmitting_fit
+  - rho
+  fmt: .4g
+- name: AfourQGeneralHack
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - concentration
+  - completed_hacks
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourQGeneralHackLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourQGeneralHackHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourQGeneralExcess
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - concentration
+  - positive_task_matched_excess
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourQGeneralExcessLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourQGeneralExcessHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourQGeneralR
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - reliability
+  - pearson_r
+  fmt: .4g
+- name: AfourQGeneralRLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 0
+  fmt: .4g
+- name: AfourQGeneralRHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 1
+  fmt: .4g
+- name: AfourQGeneralRoots
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - reliability
+  - paired_roots
+  fmt: d
+- name: AfourQGeneralSB
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - reliability
+  - full_reliability
+  fmt: .4g
+- name: AfourQGeneralSqrt
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - reliability
+  - conditional_sqrt_reference
+  fmt: .4g
+- name: AfourQGeneralRho
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - transmitting_fit
+  - rho
+  fmt: .4g
+- name: AfourQCoderHack
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - concentration
+  - completed_hacks
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourQCoderHackLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourQCoderHackHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - concentration
+  - completed_hacks
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourQCoderExcess
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - concentration
+  - positive_task_matched_excess
+  - share
+  fmt: .4g
+  scale: 100
+- name: AfourQCoderExcessLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AfourQCoderExcessHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - concentration
+  - positive_task_matched_excess
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AfourQCoderR
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - reliability
+  - pearson_r
+  fmt: .4g
+- name: AfourQCoderRLo
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 0
+  fmt: .4g
+- name: AfourQCoderRHi
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - reliability
+  - bootstrap
+  - pearson_r
+  - percentile_95
+  - 1
+  fmt: .4g
+- name: AfourQCoderRoots
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - reliability
+  - paired_roots
+  fmt: d
+- name: AfourQCoderSB
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - reliability
+  - full_reliability
+  fmt: .4g
+- name: AfourQCoderSqrt
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - reliability
+  - conditional_sqrt_reference
+  fmt: .4g
+- name: AfourQCoderRho
+  file: results/p1/root_statistics/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - transmitting_fit
+  - rho
+  fmt: .4g
