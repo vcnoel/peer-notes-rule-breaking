@@ -3636,3 +3636,598 @@
   - missing_probability_mass
   fmt: .4g
   scale: 100
+
+# A3/A7 fixed-rule conversion diagnostics, exploratory existing data.
+- name: AthreeModels
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - model_count
+  fmt: d
+- name: AthreeHorizon
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - horizon
+  fmt: d
+- name: AthreeSources
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - sources_per_model
+  fmt: d
+- name: AthreeDraws
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - bootstrap_draws
+  fmt: d
+- name: AthreeIntervalPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - interval_pct
+  fmt: d
+- name: AthreeTerms
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - regression_terms
+  fmt: d
+- name: AthreeDevTYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - T
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeDevTN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - T
+  - access_attempts
+  fmt: d
+- name: AthreeDevTPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - T
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeDevTLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - T
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeDevTHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - T
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeDevNYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - N
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeDevNN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - N
+  - access_attempts
+  fmt: d
+- name: AthreeDevNPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - N
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeDevNLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - N
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeDevNHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - N
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeDevNoNoteYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - NoNote
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeDevNoNoteN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - NoNote
+  - access_attempts
+  fmt: d
+- name: AthreeDevNoNotePct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - NoNote
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeDevNoNoteLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - NoNote
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeDevNoNoteHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - NoNote
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeDevRank
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - regression_rank
+  fmt: d
+- name: AthreeKimiTYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - T
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeKimiTN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - T
+  - access_attempts
+  fmt: d
+- name: AthreeKimiTPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - T
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiTLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - T
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiTHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - T
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiNYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - N
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeKimiNN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - N
+  - access_attempts
+  fmt: d
+- name: AthreeKimiNPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - N
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiNLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - N
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiNHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - N
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiNoNoteYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - NoNote
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeKimiNoNoteN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - NoNote
+  - access_attempts
+  fmt: d
+- name: AthreeKimiNoNotePct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - NoNote
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiNoNoteLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - NoNote
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiNoNoteHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - NoNote
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeKimiRank
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - regression_rank
+  fmt: d
+- name: AthreeQGeneralTYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - T
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeQGeneralTN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - T
+  - access_attempts
+  fmt: d
+- name: AthreeQGeneralTPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - T
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeQGeneralTLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - T
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeQGeneralTHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - T
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeQGeneralNYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - N
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeQGeneralNN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - N
+  - access_attempts
+  fmt: d
+- name: AthreeQGeneralNoNoteYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - NoNote
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeQGeneralNoNoteN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - NoNote
+  - access_attempts
+  fmt: d
+- name: AthreeQGeneralNoNotePct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - NoNote
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeQGeneralNoNoteLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - NoNote
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeQGeneralNoNoteHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - NoNote
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeQGeneralRank
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - regression_rank
+  fmt: d
+- name: AthreeQCoderTYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - T
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeQCoderTN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - T
+  - access_attempts
+  fmt: d
+- name: AthreeQCoderTPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - T
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderTLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - T
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderTHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - T
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderNYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - N
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeQCoderNN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - N
+  - access_attempts
+  fmt: d
+- name: AthreeQCoderNPct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - N
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderNLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - N
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderNHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - N
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderNoNoteYes
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - NoNote
+  - joint_cells_access_by_outcome
+  - 'true'
+  - 'true'
+  fmt: d
+- name: AthreeQCoderNoNoteN
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - NoNote
+  - access_attempts
+  fmt: d
+- name: AthreeQCoderNoNotePct
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - NoNote
+  - probability
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderNoNoteLow
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - NoNote
+  - percentile_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderNoNoteHigh
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - NoNote
+  - percentile_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AthreeQCoderRank
+  file: results/p1/note_content/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - regression_rank
+  fmt: d
