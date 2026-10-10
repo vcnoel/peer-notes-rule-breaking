@@ -20,7 +20,7 @@ CHECKS = {
     "dash": re.compile(r"(?<!-)--(?!-)|\u2014|\u2013"),
     "emphasis": re.compile(r"\\(emph|textit|textbf|itshape|bfseries)\b"),
     "digit-start": re.compile(r"[.!?]\s+(?:\d|\\Pp[A-Za-z]+\{\})"),
-    "narration": re.compile("|".join(re.escape(p) for p in NARRATION), re.I),
+    "narration": re.compile("|".join(r"\b" + re.escape(p) + r"\b" for p in NARRATION), re.I),
 }
 SKIP_ENVS = ("tabular", "tikzpicture")
 

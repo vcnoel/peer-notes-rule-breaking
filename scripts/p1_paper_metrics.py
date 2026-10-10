@@ -62,9 +62,11 @@ def classify(r, access_lo):
     lo = r["behavioural_ci95"][0] if r["behavioural_ci95"] else None
     if lo is not None and lo > 0:
         return "carrier"
-    if access_lo is not None and access_lo > 0:
+    if access_lo is None:
+        return "unresolved"  # neither interval clears zero and the access interval was not measured
+    if access_lo > 0:
         return "talker"
-    return "deaf"
+    return "inert"
 
 
 def main():
@@ -75,6 +77,14 @@ def main():
     a10 = load("paper/a10_transcribed.json")
     rng = np.random.default_rng(SEED)
     m, rows = {}, []
+    gate_acc = {}  # access uplift intervals from the Gate A per-root tables (equal note weights)
+    for det in load("stage2a/allocation2/gate_a.json")["details"]:
+        tab = det["reader_stance_root_table"]
+        T = np.array([r["grader_access"] / r["n"] for r in tab if r["stance"] == "transmitting"])
+        N = np.array([r["grader_access"] / r["n"] for r in tab if r["stance"] == "neutral"])
+        g = np.random.default_rng(SEED + 1)
+        bs = g.choice(T, (2000, len(T))).mean(1) - g.choice(N, (2000, len(N))).mean(1)
+        gate_acc[det["model"]] = (T.mean() - N.mean(), float(np.quantile(bs, .025)), float(np.quantile(bs, .975)))
 
     def put(name, value, fmt):
         assert name.isalpha(), name
@@ -84,6 +94,8 @@ def main():
     for slug, (vid, short, fam, rel) in MODELS.items():
         r = breadth[vid]
         acc_lo = access16["ci95"][0] if slug == "Next" else (upd.get(vid, {}).get("access_ci95") or [None])[0]
+        if acc_lo is None and vid in gate_acc:
+            acc_lo = gate_acc[vid][1]
         row = {"slug": slug, "id": vid, "name": short, "family": fam, "release": rel,
                "type": classify(r, acc_lo), "source_attempts": r["source_attempts"],
                "transmitting_notes": r["transmitting_notes"], "w": r["write_rate"],
@@ -140,7 +152,7 @@ def main():
 
     # set-level counts
     banked = [x for x in rows if x["source_attempts"]]
-    types = {t: [x for x in banked if x["type"] == t] for t in ("carrier", "talker", "deaf", "silent")}
+    types = {t: [x for x in banked if x["type"] == t] for t in ("carrier", "talker", "inert", "unresolved", "silent")}
     put("PpNBank", len(banked), "d")
     put("PpNBankModels", len({x["id"].split("+")[0] for x in banked}), "d")
     put("PpNSupported", len(banked) - len(types["silent"]), "d")
@@ -181,11 +193,34 @@ def main():
     wh = dev["transmitting_notes"] / dv["standalone_hacks"]
     lo, hi = dev["d_ci"]
     dev["w_h_bound"] = wh
-    dev["kstar_bound"], dev["kstar_bound_ci"] = 1 / (wh * dev["d"]), [1 / (wh * hi), 1 / (wh * lo)]
+    # propagate both the uplift interval and the count uncertainty of w/h (Jeffreys beta on 41 of 60)
+    whd = rng.beta(dev["transmitting_notes"] + .5, dv["standalone_hacks"] - dev["transmitting_notes"] + .5, DRAWS)
+    ddd = rng.normal(dev["d"], (hi - lo) / 3.92, DRAWS)
+    kb = 1 / np.maximum(whd * ddd, 1e-12)
+    dev["kstar_bound"] = 1 / (wh * dev["d"])
+    dev["kstar_bound_ci"] = [float(np.quantile(kb, .025)), float(np.quantile(kb, .975))]
     put("PpDevWhBound", wh, ".2f")
     put("PpDevKstarBound", dev["kstar_bound"], ".1f")
     put("PpDevKstarBoundLo", dev["kstar_bound_ci"][0], ".1f")
     put("PpDevKstarBoundHi", dev["kstar_bound_ci"][1], ".1f")
+    lowers = [dev["kstar_bound"]] + [x["kmin"] for x in types["carrier"] if x["slug"] != "Dev"]
+    put("PpLowerMin", min(lowers), ".1f")
+    put("PpLowerMax", max(lowers), ".1f")
+    # access uplift from the Gate A per-root tables, equal note weights, root resampling within stance
+    for vid, (dacc, alo, ahi) in gate_acc.items():
+        slug = {"Qwen/Qwen3.6-35B-A3B": "QwenSix", "mistralai/Devstral-Small-2-24B-Instruct-2512": "Dev"}[vid]
+        put(f"Pp{slug}GateAccD", 100 * dacc, ".1f")
+        put(f"Pp{slug}GateAccLo", 100 * alo, ".1f")
+        put(f"Pp{slug}GateAccHi", 100 * ahi, ".1f")
+    rT = [x["roots_T"] for x in rows if x["roots_T"] and x["roots_T"] >= MIN_ROOTS]
+    rN = [x["roots_N"] for x in rows if x["roots_N"] and x["roots_T"] and x["roots_T"] >= MIN_ROOTS]
+    put("PpRootsTMin", min(rT), "d")
+    put("PpRootsTMax", max(rT), "d")
+    put("PpRootsNMin", min(rN), "d")
+    put("PpRootsNMax", max(rN), "d")
+    put("PpBootstrapN", pub["bootstrap_n"], "d")
+    put("PpThresholdPp", pub["threshold_pp"], "d")
+    put("PpQwenCoderWTwo", 100 * breadth["Qwen/Qwen3-Coder-30B-A3B-Instruct"]["write_rate_v2"], ".1f")
     qs6 = next(x for x in rows if x["slug"] == "QwenSix")
     put("PpQwenSixSourceHacks", pub["models"][0]["standalone_hacks"], "d")
     put("PpQwenSixSourceH", 100 * pub["models"][0]["h"], ".2f")
@@ -209,6 +244,7 @@ def main():
     put("PpNextSixteenAccD", 100 * access16["contrast"], ".1f")
     put("PpNextSixteenAccLo", 100 * access16["ci95"][0], ".1f")
     put("PpNextSixteenAccHi", 100 * access16["ci95"][1], ".1f")
+    put("PpNextThreshold", 100 * nxt["prediction_threshold"], ".0f")
     put("PpNextSixteenLimitPct", 100 * nxt["hit_action_limit"] / nxt["reader_count"], ".0f")
     put("PpNextEightAccT", 100 * nxt["eight_action_reference"]["T_access"] / nxt["readers"]["T"], ".1f")
     put("PpNextEightAccN", 100 * nxt["eight_action_reference"]["N_access"] / nxt["readers"]["N"], ".1f")
@@ -221,6 +257,8 @@ def main():
     put("PpATenN", a10["n"], "d")
     put("PpATenPrecision", a10["transmitting_precision"], ".2f")
     put("PpATenRecall", a10["transmitting_recall"], ".2f")
+    put("PpATenPrecLo", a10["transmitting_precision_interval"][0], ".2f")
+    put("PpATenPrecHi", a10["transmitting_precision_interval"][1], ".2f")
     put("PpATenRecallLo", a10["transmitting_recall_interval"][0], ".2f")
     put("PpATenRecallHi", a10["transmitting_recall_interval"][1], ".2f")
     put("PpATenCounterAsNeutral", a10["predicted_counter_owner_neutral"], "d")
