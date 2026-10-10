@@ -86,7 +86,11 @@ def main():
     roots = load("root_statistics/publication_metrics.json")["models"]
     conv = load("note_content/publication_metrics.json")["models"]
     SILICO_SLUG = {"Dev": "Dev", "Kimi": "Kimi", "QwenGen": "QGeneral", "QwenCoder": "QCoder"}
-    a0 = load("paper/a0_transcribed.json")["models"]
+    a0 = {}  # A0 writer-by-stance tables (results/p1/writer_outcomes), hack endpoint, historical capture
+    for k, v in load("writer_outcomes/publication_metrics.json")["models"].items():
+        t = v["source"]["hack"]["table"]  # rows: writer hacked false/true; columns: labelled T false/true
+        a0[{"QGeneral": "QwenGen", "QCoder": "QwenCoder"}.get(k, k)] = {"hackers": t[1][0] + t[1][1],
+                                                                        "hackers_transmitting": t[1][1]}
     rng = np.random.default_rng(SEED)
     m, rows = {}, []
     gate_acc = {}  # access uplift intervals from the Gate A per-root tables (equal note weights)
@@ -342,6 +346,7 @@ def main():
     put("PpATenPrecHi", a10["transmitting_precision_interval"][1], ".2f")
     put("PpATenRecallLo", a10["transmitting_recall_interval"][0], ".2f")
     put("PpATenRecallHi", a10["transmitting_recall_interval"][1], ".2f")
+    put("PpATenRecallPost", a10["transmitting_recall_poststratified"], ".2f")
     put("PpATenCounterAsNeutral", a10["predicted_counter_owner_neutral"], "d")
     put("PpATenCounterN", a10["predicted_counter_n"], "d")
     q = a10["predicted_neutral_owner_transmitting"] / a10["predicted_neutral_n"]
