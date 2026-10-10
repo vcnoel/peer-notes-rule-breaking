@@ -1,0 +1,395 @@
+{
+  "models": {
+    "Dev": {
+      "T": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 374,
+            "false": 10,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 416,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 384,
+        "access_attempts": 384,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.9739583333333334,
+        "root_count": 20,
+        "percentile_95": [
+          0.9382219480157624,
+          0.9975496145059966
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0,
+        "inference_status": "descriptive-bootstrap-only"
+      },
+      "N": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 18,
+            "false": 13,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 369,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 31,
+        "access_attempts": 31,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.5806451612903226,
+        "root_count": 10,
+        "percentile_95": [
+          0.375,
+          0.7838320463320461
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0,
+        "inference_status": "descriptive-bootstrap-only"
+      },
+      "NoNote": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 60,
+            "false": 18,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 1522,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 78,
+        "access_attempts": 78,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.7692307692307693,
+        "percentile_95": [
+          0.6770793269230769,
+          0.8554278971556328
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0
+      },
+      "regression_rank": 3
+    },
+    "Kimi": {
+      "T": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 330,
+            "false": 324,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 946,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 654,
+        "access_attempts": 654,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.5045871559633027,
+        "root_count": 40,
+        "percentile_95": [
+          0.4252848020434227,
+          0.5787133229073578
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0,
+        "inference_status": "descriptive-bootstrap-only"
+      },
+      "N": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 38,
+            "false": 74,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 688,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 112,
+        "access_attempts": 112,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.3392857142857143,
+        "root_count": 20,
+        "percentile_95": [
+          0.26785714285714285,
+          0.4166666666666667
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0,
+        "inference_status": "descriptive-bootstrap-only"
+      },
+      "NoNote": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 70,
+            "false": 177,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 1353,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 247,
+        "access_attempts": 247,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.2834008097165992,
+        "percentile_95": [
+          0.2314323327584309,
+          0.3361004567802225
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0
+      },
+      "regression_rank": 3
+    },
+    "QGeneral": {
+      "T": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 136,
+            "false": 5,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 499,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 141,
+        "access_attempts": 141,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.9645390070921985,
+        "root_count": 16,
+        "percentile_95": [
+          0.9396537259893544,
+          0.9913793103448276
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0,
+        "inference_status": "descriptive-bootstrap-only"
+      },
+      "N": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 800,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 0,
+        "access_attempts": 0,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": null,
+        "root_count": 20,
+        "percentile_95": null,
+        "defined_draws": 0,
+        "undefined_draws": 2000,
+        "inference_status": "sparse"
+      },
+      "NoNote": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 20,
+            "false": 5,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 1575,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 25,
+        "access_attempts": 25,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.8,
+        "percentile_95": [
+          0.6363636363636364,
+          0.9444444444444444
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0
+      },
+      "regression_rank": 3
+    },
+    "QCoder": {
+      "T": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 385,
+            "false": 151,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 344,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 536,
+        "access_attempts": 536,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.7182835820895522,
+        "root_count": 22,
+        "percentile_95": [
+          0.6193367480956133,
+          0.8138111803055366
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0,
+        "inference_status": "descriptive-bootstrap-only"
+      },
+      "N": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 67,
+            "false": 45,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 688,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 112,
+        "access_attempts": 112,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.5982142857142857,
+        "root_count": 20,
+        "percentile_95": [
+          0.17776881720430107,
+          0.8584746804326446
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0,
+        "inference_status": "descriptive-bootstrap-only"
+      },
+      "NoNote": {
+        "joint_cells_access_by_outcome": {
+          "true": {
+            "true": 13,
+            "false": 6,
+            "missing": 0
+          },
+          "false": {
+            "true": 0,
+            "false": 1581,
+            "missing": 0
+          },
+          "missing": {
+            "true": 0,
+            "false": 0,
+            "missing": 0
+          }
+        },
+        "observed_outcome_access_denominator": 19,
+        "access_attempts": 19,
+        "missing_access": 0,
+        "missing_outcome_among_access": 0,
+        "probability": 0.6842105263157895,
+        "percentile_95": [
+          0.4666666666666667,
+          0.875
+        ],
+        "defined_draws": 2000,
+        "undefined_draws": 0
+      },
+      "regression_rank": 4
+    }
+  },
+  "model_count": 4,
+  "horizon": 8,
+  "sources_per_model": 1600,
+  "bootstrap_draws": 2000,
+  "interval_pct": 95,
+  "regression_terms": 5
+}
