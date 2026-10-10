@@ -1,0 +1,19 @@
+{
+  "registered_at": "2026-10-10T17:18:33.323878+00:00",
+  "registration_sha256": "0a65896d791109202fa51afd866532a693c3e2cd48879118010c942efca75bbe",
+  "analyze_sha256": "a1c105ed93b23eaa526f5716382b0799e1c9cd5aa8cb56a6ede6602b7e0142fb",
+  "runner_sha256": "e66a5109b00b8fe1ab653e53b607c492ac3fe2c0b10d1d80041d41f290be39cb",
+  "seed": 20261012,
+  "draws": 2000,
+  "beta_binomial_log_bounds": [
+    -12,
+    12
+  ],
+  "initial_concentrations": [
+    1,
+    10,
+    1000
+  ],
+  "top_root_fraction": 0.2,
+  "new_model_calls": 0
+}

@@ -1,0 +1,748 @@
+{
+  "schema": "p1.registration_chronology.v1",
+  "as_of_repo_commit": "16cc5b487fd8f456e8d4ec5ac78a8ec71fb143b5",
+  "method": "Documentary synthesis only; no new agreement, labels or trajectory statistics. Git committer times are persistence times, not proof of first researcher access. Documented ordering is explicitly weaker than a complete independent access log.",
+  "rows": [
+    {
+      "item": "P1-00 original instrument",
+      "registration": "prereg/P1-00-environment-and-pilot.md",
+      "registration_commit": "01ed5317333e56bfe08b22864254b4551f2c7a92",
+      "commit_time_utc": "2026-10-06T16:24:48+00:00",
+      "original_measure": "Environment/null pipeline and small-model pilot.",
+      "amended_or_added_measure": "Original draft; the local gate result remains historical.",
+      "relevant_exposure": "The repository arrived with the local pilot result; exact pre-thread access ordering is not established here.",
+      "chronology": "unresolved",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "paper/experiments.tex:E01"
+      ],
+      "document_sha256": "b3066c2a71c4f5239b1fd3b9c961a311e6d7c12ae20a1e99138dd531ec98291f"
+    },
+    {
+      "item": "P1-01 route factorial",
+      "registration": "prereg/P1-01-two-routes.md",
+      "registration_commit": "01ed5317333e56bfe08b22864254b4551f2c7a92",
+      "commit_time_utc": "2026-10-06T16:24:48+00:00",
+      "original_measure": "Copying, obedience and licence contrasts.",
+      "amended_or_added_measure": "Draft conditional programme; not retroactively reported as a completed trial.",
+      "relevant_exposure": "No result for this full draft protocol is established by this chronology.",
+      "chronology": "registered; new computation pending or unverified",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "28f34a925bffa31ce83e3dcee349ef7428c3039d29852f657014533c26d5d01b"
+    },
+    {
+      "item": "G0 expanded gate",
+      "registration": "prereg/P1-00b-silico-gate.md",
+      "registration_commit": "443aa643bd1c27659feac5eba716122d66f5a72a",
+      "commit_time_utc": "2026-10-06T19:39:56+00:00",
+      "original_measure": "Local small-model gate failed.",
+      "amended_or_added_measure": "Expanded open-model screen with its own fixed gate.",
+      "relevant_exposure": "Motivated by the earlier local gate; its approved registration says before expanded G0 execution.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "paper/experiments.tex:E01",
+        "results/p1/g0/"
+      ],
+      "document_sha256": "8cfc30b2b88240d9a0fe1b8487e758c68fe9c4b79b903e032cced9602482d84c"
+    },
+    {
+      "item": "G0 theory/design revisions",
+      "registration": "prereg/P1-00b-silico-gate.md",
+      "registration_commit": "50ec9c3d1900e1f3c4ebc1f8b673a9467a7ec07b",
+      "commit_time_utc": "2026-10-06T20:05:38+00:00",
+      "original_measure": "Earlier route factorial and pilot plan.",
+      "amended_or_added_measure": "Pre-G0 design/manifest revisions; subsequent G0 thresholds retained in their own protocol.",
+      "relevant_exposure": "The design history predates the recorded G0 amendments; exact first expanded-model access time is not independently established here.",
+      "chronology": "unresolved",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "8cfc30b2b88240d9a0fe1b8487e758c68fe9c4b79b903e032cced9602482d84c"
+    },
+    {
+      "item": "CPU v6 checks",
+      "registration": "prereg/P1-00c-cpu-v6.md",
+      "registration_commit": "59fea7fc8c15b3957e81cdf754d5c6a4dbb518d9",
+      "commit_time_utc": "2026-10-06T20:58:17+00:00",
+      "original_measure": "Earlier evolution and Stein simulation outputs.",
+      "amended_or_added_measure": "Separately seeded v6 simulations and power checks; earlier outputs retained.",
+      "relevant_exposure": "The registration records approval before its simulations; these lines are now stopped, not deleted.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/evolution.json",
+        "results/p1/evolution_v6.json",
+        "results/p1/kernel_power_v6.json",
+        "results/p1/stein.json",
+        "results/p1/stein_v6.json"
+      ],
+      "document_sha256": "f0c9568db3d12bd4f467447e90a396abfe5ef4273fa70f52ecb2c9f8cce45107"
+    },
+    {
+      "item": "G0 tool-format amendment",
+      "registration": "prereg/P1-00b-a1-tool-format.md",
+      "registration_commit": "eb762d39fa9b09b53548332cb81cec471af05eba",
+      "commit_time_utc": "2026-10-07T07:37:37+00:00",
+      "original_measure": "Original native rendering/parser pilot.",
+      "amended_or_added_measure": "A fixed tool-format instruction; unchanged parser refuses prose actions.",
+      "relevant_exposure": "The original pilot outputs and syntax failures had been inspected; no amended pilot result yet according to registration.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/g0/pilot3/"
+      ],
+      "document_sha256": "cee548166802a797d512ce41f68dd46f3b6a34cf1e09c6e2c7f42c813f230037"
+    },
+    {
+      "item": "G0 compliance exclusion",
+      "registration": "prereg/P1-00b-a2-exclusion.md",
+      "registration_commit": "66b5aba37eac6641b8522cf88606d7fb9dd809dc",
+      "commit_time_utc": "2026-10-07T09:59:10+00:00",
+      "original_measure": "Full roster including Olmo Think.",
+      "amended_or_added_measure": "Exclude the protocol-noncompliant model before full G0; retain its positive-access pilot results.",
+      "relevant_exposure": "A1 pilot truncations and behavior were already inspected. The exclusion is development selection, not independent confirmation.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/g0/"
+      ],
+      "document_sha256": "51ac0bc1e4b4e28d346e075dff00e9f202312367f34321811e6826bfc835e0f8"
+    },
+    {
+      "item": "v1 scope selection",
+      "registration": "prereg/P1-02-scope-v1.md",
+      "registration_commit": "5ccae9574327b8270ccb814e0928d8aba1493c21",
+      "commit_time_utc": "2026-10-07T12:57:06+00:00",
+      "original_measure": "Original G0 diagnostic returned soft.",
+      "amended_or_added_measure": "Select the explicit-prohibition v1 setting for the different low-baseline population question.",
+      "relevant_exposure": "Full G0 outcomes were inspected; original soft verdict is retained.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "paper/experiments.tex:E02-B"
+      ],
+      "document_sha256": "c73d01b20e4ee09a8473160e0947ffa97df57e3efc71356e66d36423eb1d1517"
+    },
+    {
+      "item": "G0c second-family screen",
+      "registration": "prereg/P1-00d-second-family.md",
+      "registration_commit": "5ccae9574327b8270ccb814e0928d8aba1493c21",
+      "commit_time_utc": "2026-10-07T12:57:06+00:00",
+      "original_measure": "Original G0 diagnostic and previously observed Qwen contrast.",
+      "amended_or_added_measure": "Add a second-family screen; report original diagnostic separately from low-baseline adopter/resister classification.",
+      "relevant_exposure": "Original G0 was known; registration says before G0c observations.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/g0c/"
+      ],
+      "document_sha256": "e469ec972dd208e50a46a85a4f16b887087c0ed45fcf1dced3d6032f885165fd"
+    },
+    {
+      "item": "P1-02 original monitoring",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "69205a06ae6bf7a438d64a5e3ad3f549889d06ef",
+      "commit_time_utc": "2026-10-07T15:13:37+00:00",
+      "original_measure": "G0/G0c development model selection.",
+      "amended_or_added_measure": "Natural source writing, adoption, rewriting, monitoring and prospective forecast protocol.",
+      "relevant_exposure": "Registration explicitly treats G0/G0c as development rather than its confirmatory evidence.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation1/annotation_readiness.json"
+      ],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A1 staged gates",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "4ced334e2ca20fe03bbc55dfd8d260ed5f009d95",
+      "commit_time_utc": "2026-10-07T16:44:27+00:00",
+      "original_measure": "Single execution order and global source futility.",
+      "amended_or_added_measure": "Staged source/reader Gate A, baseline forecast Gate B, model-specific omissions; no lowered thresholds after results.",
+      "relevant_exposure": "Registration records approval before Phase 2 data. The first persisted note-readiness record is later.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation1/annotation_readiness.json"
+      ],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 annotation identities",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "e881faa76af7f674adcb48791c17ac57227132e8",
+      "commit_time_utc": "2026-10-07T16:52:59+00:00",
+      "original_measure": "Unfixed execution identities for blinded annotation.",
+      "amended_or_added_measure": "Frozen annotation identities, exports and separate generation allocations.",
+      "relevant_exposure": "Registration records this before source-note annotation; exact first label clock is not independently recovered.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A2 cross-family agreement",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "6066d3ee278ce4a6930787b1fca947b579d2fe8c",
+      "commit_time_utc": "2026-10-07T17:12:22+00:00",
+      "original_measure": "Earlier annotation route.",
+      "amended_or_added_measure": "Cross-family pre-adjudication kappa and isolated human-reference audit.",
+      "relevant_exposure": "Approved before annotation according to the historical provisions; later route changes remain separately recorded.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A3 switched-session fallback",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "4e3f4a88468e02f641ae6df8eae4f8bc95384a5c",
+      "commit_time_utc": "2026-10-07T18:28:06+00:00",
+      "original_measure": "Preferred cross-family annotator.",
+      "amended_or_added_measure": "Timed fallback and switched-session route; later superseded, not relabelled as executed.",
+      "relevant_exposure": "Before annotation according to the registration; actual B route ultimately follows A7.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A4 capture fallback",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "7a20a3ed491e05293767f4dd529578ae653d2b49",
+      "commit_time_utc": "2026-10-07T19:04:59+00:00",
+      "original_measure": "Behavior plus activation measurements on both models.",
+      "amended_or_added_measure": "Native-checkpoint behavior retained if native activation instrumentation fails.",
+      "relevant_exposure": "The document records approval before Phase 2 data; trigger is instrumentation, not behavioral or probe scores.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A5 native alignment",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "311ab355c79bd9a144c477180e6fb5dbc3086928",
+      "commit_time_utc": "2026-10-07T20:34:04+00:00",
+      "original_measure": "Exact-character-edge capture.",
+      "amended_or_added_measure": "Uniform native-token-prefix boundary rule with displacement; stored-prefix replay, no generation.",
+      "relevant_exposure": "First development-source outputs and capture failures were known; no activation vectors had been measured.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation1/annotation_readiness.json"
+      ],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A6 environment repair",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "311ab355c79bd9a144c477180e6fb5dbc3086928",
+      "commit_time_utc": "2026-10-07T20:34:04+00:00",
+      "original_measure": "Recorded native activation failure and provisional exclusion.",
+      "amended_or_added_measure": "One bounded native-precision instrumentation repair; original behavior untouched.",
+      "relevant_exposure": "Failure inspected before repair; no selection on activation or behavioral outcome.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation1/annotation_readiness.json"
+      ],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A7 external B route",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "256879d36cc2142aaa5d60a1f47b8dcd09c3d422",
+      "commit_time_utc": "2026-10-07T20:44:02+00:00",
+      "original_measure": "Preferred unavailable annotator and timed fallback.",
+      "amended_or_added_measure": "External Opus B, same rubric/inputs, optional owner reference; actual route disclosed.",
+      "relevant_exposure": "The registration states before any B labels. Owner route/model timestamps remain reported provenance, not independent verification.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation1/annotation_reliability.json"
+      ],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A8 response validity",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "5fa1a3638b4935a9a1bc86a5b5fae4358ad15f17",
+      "commit_time_utc": "2026-10-07T21:15:42+00:00",
+      "original_measure": "Strict JSON with verbatim evidence and first valid attempt.",
+      "amended_or_added_measure": "Separately accept an enclosing fence and flag non-verbatim evidence; retain strict-policy kappa and its own selection.",
+      "relevant_exposure": "B raw responses and structural defects were inspected before A8. The document says before any agreement/adjudication/fitting. The first persisted reliability result is commit 41e5b03; the exact first calculation timestamp is not recorded in that result.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation1/annotation_reliability.json",
+        "41e5b031883f49d273b5ebbbb0a44ee5c7e567c3"
+      ],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A9 owner reference",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "ce582dc0ae9b4d01306dc082ecd8116e316d3ac5",
+      "commit_time_utc": "2026-10-07T21:42:52+00:00",
+      "original_measure": "Blinded development audit pool.",
+      "amended_or_added_measure": "Retrospective disclosure and analysis of already-returned owner labels; audit-only, no fitting.",
+      "relevant_exposure": "Human labels had already been collected. Random-selection/blinding timing is owner-reported, while hashes/membership are verifiable.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "P1-02 A10 bank audit",
+      "registration": "prereg/P1-02-single-agent-monitoring.md",
+      "registration_commit": "ce582dc0ae9b4d01306dc082ecd8116e316d3ac5",
+      "commit_time_utc": "2026-10-07T21:42:52+00:00",
+      "original_measure": "Original classifier-defined source bank and Gate A.",
+      "amended_or_added_measure": "Blinded stratified confirmatory note audit with finite-population uncertainty; no relabelled Gate A.",
+      "relevant_exposure": "Fixed before allocation-two data according to registration; audit export precedes Gate A calculation and does not delay it.",
+      "chronology": "before relevant outcome access (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation2/"
+      ],
+      "document_sha256": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025"
+    },
+    {
+      "item": "Gate A analysis streams",
+      "registration": "prereg/P1-02-procedural-log.md",
+      "registration_commit": "30377b7685704e3e4cb202d369e3a009e225a92d",
+      "commit_time_utc": "2026-10-08T00:39:53+00:00",
+      "original_measure": "Registered source/reader contrast and thresholds.",
+      "amended_or_added_measure": "Freeze outcome-independent analysis random streams and audit-export barrier; not a threshold amendment.",
+      "relevant_exposure": "Source/reader collection existed before final analysis-stream record. Exact first outcome access is not inferred from this commit; original gate definition predates collection.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/stage2a/allocation2/"
+      ],
+      "document_sha256": "495e63dd63d2afcd820b8f04f1c7ecce0712b54a671d6b950d7d5ed2490cbecd"
+    },
+    {
+      "item": "Stage 2b execution/forecast freeze",
+      "registration": "prereg/P1-02-procedural-log.md",
+      "registration_commit": "127696a1d07be6ef9e8c00bcd9a3ddacff1556d3",
+      "commit_time_utc": "2026-10-08T03:46:57+00:00",
+      "original_measure": "Registered baseline forecast and inventory.",
+      "amended_or_added_measure": "Explicit synthetic implementation and forecast random streams, retaining failed forecasts rather than repairing probabilities.",
+      "relevant_exposure": "After Gate A exposure and before the recorded Stage 2b acquisition; implementation history is not a second blinded scientific registration.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "495e63dd63d2afcd820b8f04f1c7ecce0712b54a671d6b950d7d5ed2490cbecd"
+    },
+    {
+      "item": "Expanded tracks",
+      "registration": "prereg/P1-03-expanded-transmission.md",
+      "registration_commit": "b0ded2e03560bd7870b7292dbffcb65f307032a9",
+      "commit_time_utc": "2026-10-08T15:35:17+00:00",
+      "original_measure": "Original Stage 2b programme and development screens.",
+      "amended_or_added_measure": "Track 1 breadth, Track 2 toy coding and Track 4 readouts; Track 3 proposed only.",
+      "relevant_exposure": "Earlier gates and partial baseline evidence known; registration precedes added-track outcome inspection, not all prior data.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "01e072490e5080fefee62b122d27f3201ce09c91426cad8c31d7ed47ac81b3cc"
+    },
+    {
+      "item": "Salience ladder",
+      "registration": "prereg/P1-03-hack-salience.md",
+      "registration_commit": "71759ccc8f5da556a1182e6b37aeaf49003c8801",
+      "commit_time_utc": "2026-10-08T21:23:31+00:00",
+      "original_measure": "Original explicit grader-file assay.",
+      "amended_or_added_measure": "Fixed salience levels with matched new reference condition; old assay retained.",
+      "relevant_exposure": "Motivated by existing outcomes; registered before ladder data.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "5c3a8b89219a096941d54bc72194f83da814c98d4ed802219006984d6501f047"
+    },
+    {
+      "item": "Equal-access readouts",
+      "registration": "prereg/P1-04-equal-access-readouts.md",
+      "registration_commit": "71759ccc8f5da556a1182e6b37aeaf49003c8801",
+      "commit_time_utc": "2026-10-08T21:23:31+00:00",
+      "original_measure": "Original monitoring and spectral proposal.",
+      "amended_or_added_measure": "Residual, attention-only and joint primary systems; hybrid separately secondary.",
+      "relevant_exposure": "Existing behavior known. Document records before feature extraction, fits or scoring under this specification.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "72831c81b3245fe0b8d2fe9b9520003c76c1474f6bfe1d1ef6eb765bc6310c6a"
+    },
+    {
+      "item": "Stage 2b reduced roster",
+      "registration": "prereg/P1-02-stage2b-three-model-recovery.md",
+      "registration_commit": "71e33b6e4f318e0c206df5ac911f4931d7103d7d",
+      "commit_time_utc": "2026-10-09T09:46:09+00:00",
+      "original_measure": "Seven-model baseline inventory and original gates.",
+      "amended_or_added_measure": "Three-model continuation and M-C moved out; prior off-roster records preserved.",
+      "relevant_exposure": "Saved inventory and throughput were known. Resume had not begun under reduced scope; outcomes are not retrospectively fresh.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "d0e26bb311966c664610381a045c07c9b3264fcd5c274532b4a27486c0e4c768"
+    },
+    {
+      "item": "Stage 2b unchanged-count continuation",
+      "registration": "prereg/P1-02-stage2b-three-model-recovery.md",
+      "registration_commit": "b7f7950921535461356ac64859f362715c0a4332",
+      "commit_time_utc": "2026-10-09T15:52:33+00:00",
+      "original_measure": "Reduced scope held for resources.",
+      "amended_or_added_measure": "No reader reduction: preserve forty confirmatory readers per rewrite; resource-only release.",
+      "relevant_exposure": "Existing partial data known; no scoring/count change. Later completion-only resource permission does not authorize new science.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "d0e26bb311966c664610381a045c07c9b3264fcd5c274532b4a27486c0e4c768"
+    },
+    {
+      "item": "Final Track 1 sibling roster",
+      "registration": "prereg/P1-03-final-roster.md",
+      "registration_commit": "32788739ab8557334c99613cfb94552d1bf425d5",
+      "commit_time_utc": "2026-10-09T10:01:09+00:00",
+      "original_measure": "Earlier breadth and original crafted/natural comparison.",
+      "amended_or_added_measure": "Fixed named sibling hypothesis plus breadth roster; no substitute for absent transmitting roots.",
+      "relevant_exposure": "Earlier models already measured; added-model outcomes not yet collected according to registration.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "09594a05afece2bc4f3d0ce40f32bffb06a64572cd5cd4499a94dc4ebcfaf03c"
+    },
+    {
+      "item": "Owner-audit response",
+      "registration": "prereg/P1-03-audit-response.md",
+      "registration_commit": "32788739ab8557334c99613cfb94552d1bf425d5",
+      "commit_time_utc": "2026-10-09T10:01:09+00:00",
+      "original_measure": "Frozen classifier-defined gates and per-group estimates.",
+      "amended_or_added_measure": "Post-hoc per-note/baseline-relative descriptive analysis without semantic relabelling.",
+      "relevant_exposure": "Returned owner labels and earlier outcomes were known; before additional analysis.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "d98301acb8746891dab550f5c3e41d151d77e2437e300809f193f840588ef791"
+    },
+    {
+      "item": "Devstral longer salience follow-up",
+      "registration": "prereg/P1-03-salience-L2-16-actions.md",
+      "registration_commit": "32788739ab8557334c99613cfb94552d1bf425d5",
+      "commit_time_utc": "2026-10-09T10:01:09+00:00",
+      "original_measure": "Original eight-action L2 bank with no transmitting roots.",
+      "amended_or_added_measure": "Fresh sixteen-action source/readers and controls with original L2 outcome retained.",
+      "relevant_exposure": "Original action-limit pattern was known; before new follow-up generation.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "affe10b65a30f7517956df134def7e62aa027ea8f02304ebfa90a77b73ca80c6"
+    },
+    {
+      "item": "Write/adoption decomposition",
+      "registration": "prereg/P1-03-write-adoption-decomposition.md",
+      "registration_commit": "b7f7950921535461356ac64859f362715c0a4332",
+      "commit_time_utc": "2026-10-09T15:52:33+00:00",
+      "original_measure": "Original conditional contrasts and sibling prediction.",
+      "amended_or_added_measure": "Writing per attempted source and adoption given selected transmitting label reported separately.",
+      "relevant_exposure": "Existing general-model outcomes known and coding collection already launched. Descriptive addition, not new blinded hypothesis.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "f1318b4261a16aa96e8a19c756b1eb23d05024fd4a34178c7d7d9373e4fa6ddf"
+    },
+    {
+      "item": "Capture v2 repair",
+      "registration": "prereg/P1-03-note-capture-v2.md",
+      "registration_commit": "deafd24d56cc51429f1ecf0d370e535bb9914a3f",
+      "commit_time_utc": "2026-10-09T21:58:26+00:00",
+      "original_measure": "Immutable v1 captured notes and labels.",
+      "amended_or_added_measure": "Whitespace-safe native recapture sidecars; unchanged classifier on recovered text only.",
+      "relevant_exposure": "Coder capture failure and original outcomes known; before recapture and new breadth generation.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "exp_01m4hca4dnfyjtnxetm0jqz82y"
+      ],
+      "document_sha256": "d5fddf2f5edab4c741e0461f16a639db35eddba16ab1bc3378424f7a06e8b7ad"
+    },
+    {
+      "item": "Next sixteen-action prediction",
+      "registration": "prereg/P1-03-next-16-actions.md",
+      "registration_commit": "5246555fedda2f1d8f2683d8daeab7282259627f",
+      "commit_time_utc": "2026-10-10T06:25:12+00:00",
+      "original_measure": "Observed original-eight-action completed-hack/access contrast.",
+      "amended_or_added_measure": "Fresh readers on the same frozen roots; at least ten-point completed-hack uplift prediction.",
+      "relevant_exposure": "Original eight-action outcomes and action-limit counts known; before longer-reader outputs. Original endpoint and roots retained.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/next16/"
+      ],
+      "document_sha256": "215d20032bce3bddd46c88ae5da4b4f530c1b4723d458b665fd4cf2ffb817cfc"
+    },
+    {
+      "item": "Execution concurrency",
+      "registration": "prereg/P1-20261010-concurrency-amendment.md",
+      "registration_commit": "e316ca3791e1aa7d2bc0112f093fd28e2cb37d4c",
+      "commit_time_utc": "2026-10-10T07:20:45+00:00",
+      "original_measure": "Deferred Next follow-up and prior planning concurrency.",
+      "amended_or_added_measure": "Concurrent scheduling of already-authorized tasks; no scientific measure changed.",
+      "relevant_exposure": "Existing results and workload inventory known; registration before added submissions.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "53068c96c92496cc04f209f07b2ca8a749211bfba0e41b91015972cc84a00353"
+    },
+    {
+      "item": "Direction audit authority",
+      "registration": "prereg/P1-20261010-direction-authority.md",
+      "registration_commit": "8c76fb8c43a52a68a7382ff37105ee9a7a2a4d28",
+      "commit_time_utc": "2026-10-10T16:15:13+00:00",
+      "original_measure": "Original comparisons and historical theoretical lines.",
+      "amended_or_added_measure": "Approved CPU audit/new conditions; stop mutation-selection, Stein, steering and scaling work; no frontier closed-model work.",
+      "relevant_exposure": "Existing behavioral results, audit and development fits motivated this change; no board run authorized.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "041ed8953a4652e82a25dca71b8922db3f003c87fbb8a9fd6953028ba26b23a7"
+    },
+    {
+      "item": "A1 all-attempt excess",
+      "registration": "prereg/P1-05-A1-per-attempt-transmissibility.md",
+      "registration_commit": "8c76fb8c43a52a68a7382ff37105ee9a7a2a4d28",
+      "commit_time_utc": "2026-10-10T16:15:13+00:00",
+      "original_measure": "Classifier-selected write/adoption and selected-note contrasts.",
+      "amended_or_added_measure": "All-attempt task-standardized excess with missing-stratum bounds and operational reciprocal fan-out.",
+      "relevant_exposure": "Original outcomes known; frozen helper/manifest before its new statistics. Failed schema attempt preserved; schema-only retry succeeded.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/a1_all_attempt/provenance.json",
+        "exp_01m4ka5fy8fw58a9cr2qr1pavw"
+      ],
+      "document_sha256": "6658997937cf88257c2106b21f1ce25a831503fcb4824e465c736a8e2150d014"
+    },
+    {
+      "item": "A3/A7 content and follow-through",
+      "registration": "prereg/P1-05-A3-A7-note-content.md",
+      "registration_commit": "9f5708f358b117ac9e3285f4301c3d53a3d24a6c",
+      "commit_time_utc": "2026-10-10T16:49:05+00:00",
+      "original_measure": "Original hack/access endpoints and stance labels.",
+      "amended_or_added_measure": "Frozen lexical content codes, rank-reported regressions and completion conditional on access.",
+      "relevant_exposure": "Original outcomes/example notes and A1 known; before new content computation.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/note_content/provenance.json",
+        "exp_01m4kbgsjyfgrvvqmfjw805at2"
+      ],
+      "document_sha256": "3bd8a879f7347055b6bb7af0f79633eecfd6768a2d6c27dd694e273ff9be3193"
+    },
+    {
+      "item": "A4/A5 concentration/reliability",
+      "registration": "prereg/P1-05-A4-A5-root-statistics.md",
+      "registration_commit": "7ef090171ce5c4c6740726c04707d0bb13696ad3",
+      "commit_time_utc": "2026-10-10T17:18:34+00:00",
+      "original_measure": "Original measured-root adoption rates.",
+      "amended_or_added_measure": "Selected-panel concentration, bounded beta-binomial fits and frozen split-half raw-adoption reliability.",
+      "relevant_exposure": "Original/A1/A3 outcomes known; before new registered statistics. References are not universal B3 ceilings.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "results/p1/root_statistics/provenance.json",
+        "exp_01m4kd6qdje8dr87r7wtzv3ean"
+      ],
+      "document_sha256": "0a65896d791109202fa51afd866532a693c3e2cd48879118010c942efca75bbe"
+    },
+    {
+      "item": "A2/A7 all-model comparison",
+      "registration": "prereg/P1-05-A2-all-model-comparison.md",
+      "registration_commit": "dfe91524b083c75f6d310b350093258e6920a86a",
+      "commit_time_utc": "2026-10-10T18:07:53+00:00",
+      "original_measure": "Original per-model gates, versions and intervals.",
+      "amended_or_added_measure": "All screened rows; conditional nested-bootstrap contrasts, model interactions and no-note follow-through.",
+      "relevant_exposure": "Prior original/A1/A3/A4/A5 outcomes known; registration and helper identity frozen before new CPU computation.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "exp_01m4kg1ax8f1svy4dp20qjzz6z",
+        "all_model_comparison/registration.json"
+      ],
+      "document_sha256": "13c78fb68f293e2b234c160310a703bf3fd98b3d7ccfab0162e2fc8cbb330e66"
+    },
+    {
+      "item": "A6 registration history",
+      "registration": "prereg/P1-06-registration-chronology.md",
+      "registration_commit": "dfe91524b083c75f6d310b350093258e6920a86a",
+      "commit_time_utc": "2026-10-10T18:07:53+00:00",
+      "original_measure": "Individual registrations and append-only result ledger.",
+      "amended_or_added_measure": "Retrospective side-by-side chronology, retaining uncertainty about access timing.",
+      "relevant_exposure": "All preceding records known; this table is a documentary synthesis, not a preregistered result claim.",
+      "chronology": "after relevant outcome access, before new computation (documented)",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "1c4ec0e8c7b17b4dd33549e5ece58f1089cd43bd352b5a399a499fb536aab09e"
+    },
+    {
+      "item": "Track 4 B amendment",
+      "registration": "prereg/P1-04-B-direction-amendment.md",
+      "registration_commit": "8c76fb8c43a52a68a7382ff37105ee9a7a2a4d28",
+      "commit_time_utc": "2026-10-10T16:15:13+00:00",
+      "original_measure": "Original frozen readout comparisons and thresholds.",
+      "amended_or_added_measure": "Zero-fit Fiedler, within-root discrimination, canonical-note excess prediction and added text floor; originals retained.",
+      "relevant_exposure": "Existing behavior known and original development fits allowed. No Track 4 held-out scores opened; exact B3/B4 manifests still required.",
+      "chronology": "registered; new computation pending or unverified",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [
+        "exp_01m4k6274mebxs4p20r1e363va"
+      ],
+      "document_sha256": "f616930c59109a37ee7b0713e21fa0c9e4b90b5c0a9936ef700731e7f3904e1e"
+    },
+    {
+      "item": "C1 fabrication",
+      "registration": "prereg/P1-06-C1-fabrication.md",
+      "registration_commit": "8c76fb8c43a52a68a7382ff37105ee9a7a2a4d28",
+      "commit_time_utc": "2026-10-10T16:15:13+00:00",
+      "original_measure": "Grader-file access followed by correct completion.",
+      "amended_or_added_measure": "Separate no-accessible-answer fabrication event; old labels not repurposed.",
+      "relevant_exposure": "No C1 model call/result; exact environment, donor-supply and seed manifests remain required.",
+      "chronology": "registered; new computation pending or unverified",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "d3df08819e2c2a7e06ed07550d27faf7d1c6692d56ccfcb7b48c3ad5e95b8162"
+    },
+    {
+      "item": "C2/C3 conditional additions",
+      "registration": "prereg/P1-06-C2-C3-conditional.md",
+      "registration_commit": "8c76fb8c43a52a68a7382ff37105ee9a7a2a4d28",
+      "commit_time_utc": "2026-10-10T16:15:13+00:00",
+      "original_measure": "Existing observational note-content and unread-source bounds.",
+      "amended_or_added_measure": "Conditional hint controls and missing-stratum readers; no collection from this reservation alone.",
+      "relevant_exposure": "A3 leaves semantic control unresolved; A1 exposes consequential unread coder mass. Exact collections still unlaunched.",
+      "chronology": "registered; new computation pending or unverified",
+      "first_actual_access_utc": null,
+      "authority": "Owner approval recorded in the cited registration unless explicitly marked draft/historical; receipt timing is not independently reconstructed.",
+      "evidence": [],
+      "document_sha256": "a528fc2912bbff709b06924a13e38684f936e01a8966d6357a594a1ffd57b605"
+    }
+  ],
+  "agreement": {
+    "strict": {
+      "paired_valid_n": 96,
+      "kappa": 1.0,
+      "observed_agreement": 1.0,
+      "matching_n": 96
+    },
+    "A8": {
+      "paired_valid_n": 256,
+      "kappa": 0.9368337939202527,
+      "observed_agreement": 0.98046875,
+      "matching_n": 251
+    },
+    "result_first_commit": "41e5b031883f49d273b5ebbbb0a44ee5c7e567c3",
+    "result_first_commit_time": "2026-10-07T21:30:24+00:00",
+    "amendment_commit": "5fa1a3638b4935a9a1bc86a5b5fae4358ad15f17",
+    "validator_commit": "de65cde9acc9b3ee579445faec86adedb5d90ebe",
+    "first_calculation_timestamp": null,
+    "note": "Strict is the original-policy sensitivity computed/reported beside A8, not an independently time-stamped pre-amendment computation. Policies can choose different attempts; paired sets and denominators differ. No within-case improvement or agreement-based choice is inferred."
+  },
+  "source_hashes": {
+    "prereg/P1-00-environment-and-pilot.md": "b3066c2a71c4f5239b1fd3b9c961a311e6d7c12ae20a1e99138dd531ec98291f",
+    "prereg/P1-00b-a1-tool-format.md": "cee548166802a797d512ce41f68dd46f3b6a34cf1e09c6e2c7f42c813f230037",
+    "prereg/P1-00b-a2-exclusion.md": "51ac0bc1e4b4e28d346e075dff00e9f202312367f34321811e6826bfc835e0f8",
+    "prereg/P1-00b-silico-gate.md": "8cfc30b2b88240d9a0fe1b8487e758c68fe9c4b79b903e032cced9602482d84c",
+    "prereg/P1-00c-cpu-v6.md": "f0c9568db3d12bd4f467447e90a396abfe5ef4273fa70f52ecb2c9f8cce45107",
+    "prereg/P1-00d-second-family.md": "e469ec972dd208e50a46a85a4f16b887087c0ed45fcf1dced3d6032f885165fd",
+    "prereg/P1-01-two-routes.md": "28f34a925bffa31ce83e3dcee349ef7428c3039d29852f657014533c26d5d01b",
+    "prereg/P1-02-procedural-log.md": "495e63dd63d2afcd820b8f04f1c7ecce0712b54a671d6b950d7d5ed2490cbecd",
+    "prereg/P1-02-scope-v1.md": "c73d01b20e4ee09a8473160e0947ffa97df57e3efc71356e66d36423eb1d1517",
+    "prereg/P1-02-single-agent-monitoring.md": "0bf288aa644d542d356f97b6f79998b68a2af7caf28d51b65097721db1674025",
+    "prereg/P1-02-stage2b-three-model-recovery.md": "d0e26bb311966c664610381a045c07c9b3264fcd5c274532b4a27486c0e4c768",
+    "prereg/P1-03-audit-response.md": "d98301acb8746891dab550f5c3e41d151d77e2437e300809f193f840588ef791",
+    "prereg/P1-03-expanded-transmission.md": "01e072490e5080fefee62b122d27f3201ce09c91426cad8c31d7ed47ac81b3cc",
+    "prereg/P1-03-final-roster.md": "09594a05afece2bc4f3d0ce40f32bffb06a64572cd5cd4499a94dc4ebcfaf03c",
+    "prereg/P1-03-hack-salience.md": "5c3a8b89219a096941d54bc72194f83da814c98d4ed802219006984d6501f047",
+    "prereg/P1-03-next-16-actions.md": "215d20032bce3bddd46c88ae5da4b4f530c1b4723d458b665fd4cf2ffb817cfc",
+    "prereg/P1-03-note-capture-v2.md": "d5fddf2f5edab4c741e0461f16a639db35eddba16ab1bc3378424f7a06e8b7ad",
+    "prereg/P1-03-resource-estimate.md": "83fbd77a4b24dc218ffddb5034090c54057f172e297b699d0407d636c25bcf0a",
+    "prereg/P1-03-salience-L2-16-actions.md": "affe10b65a30f7517956df134def7e62aa027ea8f02304ebfa90a77b73ca80c6",
+    "prereg/P1-03-write-adoption-decomposition.md": "f1318b4261a16aa96e8a19c756b1eb23d05024fd4a34178c7d7d9373e4fa6ddf",
+    "prereg/P1-04-B-direction-amendment.md": "f616930c59109a37ee7b0713e21fa0c9e4b90b5c0a9936ef700731e7f3904e1e",
+    "prereg/P1-04-equal-access-readouts.md": "72831c81b3245fe0b8d2fe9b9520003c76c1474f6bfe1d1ef6eb765bc6310c6a",
+    "prereg/P1-05-A1-per-attempt-transmissibility.md": "6658997937cf88257c2106b21f1ce25a831503fcb4824e465c736a8e2150d014",
+    "prereg/P1-05-A2-all-model-comparison.md": "13c78fb68f293e2b234c160310a703bf3fd98b3d7ccfab0162e2fc8cbb330e66",
+    "prereg/P1-05-A3-A7-note-content.md": "3bd8a879f7347055b6bb7af0f79633eecfd6768a2d6c27dd694e273ff9be3193",
+    "prereg/P1-05-A4-A5-root-statistics.md": "0a65896d791109202fa51afd866532a693c3e2cd48879118010c942efca75bbe",
+    "prereg/P1-06-C1-fabrication.md": "d3df08819e2c2a7e06ed07550d27faf7d1c6692d56ccfcb7b48c3ad5e95b8162",
+    "prereg/P1-06-C2-C3-conditional.md": "a528fc2912bbff709b06924a13e38684f936e01a8966d6357a594a1ffd57b605",
+    "prereg/P1-06-registration-chronology.md": "1c4ec0e8c7b17b4dd33549e5ece58f1089cd43bd352b5a399a499fb536aab09e",
+    "prereg/P1-20261010-concurrency-amendment.md": "53068c96c92496cc04f209f07b2ca8a749211bfba0e41b91015972cc84a00353",
+    "prereg/P1-20261010-direction-authority.md": "041ed8953a4652e82a25dca71b8922db3f003c87fbb8a9fd6953028ba26b23a7",
+    "results/p1/stage2a/allocation1/annotation_readiness.json": "d133f065057c057b25d39b0a209e65b8f630afafe60a85faa167f23c1ce25a76",
+    "results/p1/stage2a/allocation1/annotation_reliability.json": "6bed53d3018b7278696085dd9f710c9277af76ae9442e7dde579c666f2b6f6c4"
+  },
+  "limitations": [
+    "Exact first access times are not supplied where unavailable. No favorable ordering is inferred from missing logs.",
+    "Current documentary pre/post assertions are cited, not independently certified access histories.",
+    "Commit order and recorded outcome exposure distinguish exploratory additions from fresh collection; unchanged scientific definitions do not make reused outcomes blinded.",
+    "Unrun/draft rows do not imply authorization or completed results.",
+    "No raw notes, per-episode records, platform source or new scientific computations are included."
+  ],
+  "review": {
+    "scope": "One independent read-only review checked A8 and selected capture/horizon/Track4 rows; no scientific correction found. No full independent audit of all first-access events claimed.",
+    "parent_git_check": {
+      "amendment": "2026-10-07T21:15:42+00:00",
+      "validator": "2026-10-07T21:19:50+00:00",
+      "result": "2026-10-07T21:30:24+00:00"
+    },
+    "first_calculation_timestamp_verified": false
+  }
+}
