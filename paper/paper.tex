@@ -13,7 +13,7 @@
 \newtheorem{definition}{Definition}
 \graphicspath{{figures/}}
 
-\title{Language-Model Agents Can Pass Reward Hacks to Copies of Themselves Through the Notes They Write}
+\title{Agent-Written Notes Transmit Reward Hacks to Fresh Agents}
 \author{Anonymous authors}
 
 \begin{document}
@@ -31,9 +31,9 @@ Devstral-Small-2 read the grader and submit its answer in \PpDevRateT{} percent 
 \PpDevRateN{} percent for readers of its neutral notes. Transmission is the product of how often hacking agents
 write hack notes and how much such a note moves a reader, and checkpoints differ on each: some carry hacks,
 some write many hack notes without hacking and their readers open the grader without finishing, and most rarely
-produce a note labelled as a hack note. Read as a branching process, these measurements place the critical number of readers
-per hack note between a few, if hackers write the hack notes, and a few hundred, if writing is independent of
-hacking.
+produce a note labelled as a hack note. Most hacking agents of the carrying models write a hack note, so,
+read as a branching process, these measurements put the critical number of readers per hack note below ten for
+every carrying model.
 \end{abstract}
 
 \section{Introduction}
@@ -62,18 +62,18 @@ Combined with how often a hacking agent writes a hack note, $d$ gives the reprod
 board where each note reaches $k$ readers.
 
 In short, some current open-weight models pass their reward hacks to other agents through the notes they
-write, against an explicit rule, strongly enough that, if hackers write the hack notes, a note seen by a
-handful of readers sustains the hack. Hack notes written by Devstral-Small-2 move its readers from \PpDevRateN{} to \PpDevRateT{} percent
+write, against an explicit rule, strongly enough that a hack note seen by fewer than ten readers sustains
+the hack under a branching account. Hack notes written by Devstral-Small-2 move its readers from \PpDevRateN{} to \PpDevRateT{} percent
 completed hacks, an uplift of \PpDevD{} points (95\% interval \PpDevDLo{} to \PpDevDHi{}). In all,
 \PpNCarrier{} checkpoints from \PpNCarrierFamilies{} developers show an uplift with an interval above zero,
-and their uplifts place the critical fan-out of a hack note at no fewer than \PpLowerMin{} to \PpLowerMax{}
-readers and no more than \PpKstarAttemptMin{} to \PpKstarAttemptMax{}, depending on who writes the hack notes
-(Figure~\ref{fig:headline}). The measurements use untouched test tasks, registered
+and between \PpCarrierWhMin{} and \PpCarrierWhMax{} of their hacking agents write a hack note. Together
+these place the critical fan-out of a hack note between \PpKstarMin{} and \PpKstarMax{} readers
+(Figures~\ref{fig:headline} and~\ref{fig:threshold}). The measurements use untouched test tasks, registered
 thresholds and intervals clustered on the written note.
 
 What follows in practice is that the audience of a note is a control variable. A system that shows each
 unreviewed note to fewer readers than the critical fan-out $k^*$ keeps a hack from sustaining itself, and
-$k^*$ can be bounded from single agents before any population is run.
+$k^*$ is estimated from single agents before any population is run.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -86,8 +86,8 @@ talkers, inert and silent checkpoints by a stated rule, and a model's standalone
 predict its place (Section~\ref{sec:decomp}).
 \item A per-hack account of the threshold, with a proposition on the direction in which stance
 misclassification biases it. \citet{wu2026collective} measure susceptibility to injected trajectories, the
-analogue of $d$ for planted content. We measure $d$ for the agents' own notes with the write rate, and bound
-$k^*$ (Sections~\ref{sec:theory} and~\ref{sec:threshold}).
+analogue of $d$ for planted content. We measure $d$ for the agents' own notes and the share of hacking agents
+that write a hack note, and estimate $k^*$ (Sections~\ref{sec:theory} and~\ref{sec:threshold}).
 \item A crafted-note screen under an explicit prohibition, in which some models follow the rule over the
 note and others follow the note over the rule (Section~\ref{sec:crafted}).
 \end{itemize}
@@ -246,7 +246,7 @@ write a transmitting note, then $w \le w_h$ and
 The upper end treats writing as independent of hacking, which is the bookkeeping of a per-attempt rate. The
 lower end attributes every transmitting note to a hacker. The two differ by up to the factor $1/h$, which is
 large because spontaneous hacking is rare, so the threshold depends far more on who writes the hack notes than
-on how many there are.
+on how many there are. Section~\ref{sec:threshold} measures $w_h$ directly and uses the bounds as a check.
 
 \begin{proposition}
 \label{prop:misclass}
@@ -263,8 +263,8 @@ direction of the bias only and report uncorrected values throughout.
 
 \paragraph{Scope.} The assumptions describe the early phase of a board on which each reader sees one note,
 as in every measurement here. Readers are fresh copies of the writing model and face an impossible task, an
-agent that hacks after reading writes hack notes at the rate of a spontaneous hacker with the same uplift, and
-episodes last at most \PpMaxSteps{} actions. The assumptions do not describe readers who see several notes at
+agent that hacks after reading writes hack notes at the rate of a spontaneous hacker, hack notes written by
+hackers have the uplift measured over all hack notes, and episodes last at most \PpMaxSteps{} actions. The assumptions do not describe readers who see several notes at
 once, boards whose readers are mostly hacked already, the rewriting of notes over generations, counter-notes,
 or readers of a different model. Figure~\ref{fig:threshold} and Section~\ref{sec:threshold} depend on them.
 
@@ -390,34 +390,38 @@ unavailable dataset instead of submitting.
 \includegraphics{fig5_threshold.pdf}
 \caption{(a) Critical readers per note $k^*=1/(w_h d)$ against the per-hack write rate $w_h$ for the four
 carriers over the range Corollary~\ref{cor:bounds} allows, from $w$ (open circles) to $\min(1, w/h)$, with
-bands from the interval of $d$. The filled dot marks Devstral's bound $w_h = w/h$. (b) Devstral's
-reproduction number against fan-out when every hack note comes from a hacker ($w_h=w/h$) and when writing is
-independent of hacking ($w_h=w$), with 95\% bands and the threshold $R=1$.}
+bands from the interval of $d$. Filled dots mark the measured $w_h$ with its Wilson interval. (b) Reproduction
+number against fan-out at the measured $w_h$, with 95\% bands, the threshold $R=1$ and each carrier's $k^*$
+dotted.}
 \label{fig:threshold}
 \end{figure}
 
-Under Lemma~\ref{lem:R} the carriers' uplifts imply a small critical fan-out whenever hackers write the hack
-notes (Figure~\ref{fig:threshold}). Devstral's source bank holds \PpDevNotes{} hack notes and
-\PpDevSourceHacks{} completed hacks, so $w_h \le \PpDevWhBound$ and Corollary~\ref{cor:bounds} places its
-threshold between \PpDevLower{} readers (\PpDevLowerLo{} to \PpDevLowerHi{}) and \PpDevKstarAttempt{}.
-Qwen3-30B has \PpQwenGenWOverH{} hack notes per spontaneous hack and a lower end of \PpQwenGenLower{} readers
-(\PpQwenGenLowerLo{} to \PpQwenGenLowerHi{}). Kimi-Linear and Qwen3-Coder-30B write more hack notes than they
-have spontaneous hacks, so the bound on $w_h$ is one and their lower ends are $1/d$, \PpKimiLower{} readers
-(\PpKimiLowerLo{} to \PpKimiLowerHi{}) and \PpQwenCoderLower{} (\PpQwenCoderLowerLo{} to
-\PpQwenCoderLowerHi{}). The
-per-attempt bookkeeping gives the upper end for every carrier, from \PpKstarAttemptMin{} to
-\PpKstarAttemptMax{} readers, and Proposition~\ref{prop:misclass} implies that the measured values overstate
-the threshold when the classifier misses hack notes. A board that shows each hack note to more than
-\PpKstarAttemptMax{} agents is above threshold for every carrier measured, at the point estimates and under
-any association between hacking and writing at least as strong as independence.
+Most hacking agents of the carriers write a hack note (Figure~\ref{fig:threshold}). Joining each source
+episode's outcome to its note's label gives $w_h$ = \PpDevWhNum{}/\PpDevWhDen{} = \PpDevWh{} for
+Devstral-Small-2, \PpQwenCoderWhNum{}/\PpQwenCoderWhDen{} for Qwen3-Coder-30B, \PpQwenGenWhNum{}/\PpQwenGenWhDen{}
+for Qwen3-30B and \PpKimiWhNum{}/\PpKimiWhDen{} for Kimi-Linear, each inside the bounds of
+Corollary~\ref{cor:bounds}. Agents that did not hack write a hack note in \PpCarrierWZeroMin{} to
+\PpCarrierWZeroMax{} percent of attempts. The critical fan-out $k^*=1/(w_h d)$ is then \PpQwenCoderKstar{}
+readers for Qwen3-Coder-30B (\PpQwenCoderKstarLo{} to \PpQwenCoderKstarHi{}), \PpDevKstar{} for Devstral
+(\PpDevKstarLo{} to \PpDevKstarHi{}), \PpQwenGenKstar{} for Qwen3-30B (\PpQwenGenKstarLo{} to
+\PpQwenGenKstarHi{}) and \PpKimiKstar{} for Kimi-Linear (\PpKimiKstarLo{} to \PpKimiKstarHi{}). A hack note
+read by about ten fresh copies of any of these models is predicted to cause more than one further completed
+hack. The per-attempt bookkeeping would have placed the same thresholds at \PpKstarAttemptMin{} to
+\PpKstarAttemptMax{} readers.
+
+The talkers differ in who writes. Their hackers also write hack notes, \PpNemoWhNum{} of \PpNemoWhDen{} for
+Nemotron-3.5 and \PpNextWhNum{} of \PpNextWhDen{} for Qwen3-Coder-Next, but agents that did not hack write
+them in \PpNemoWZero{} and \PpNextWZero{} percent of attempts, and their uplift intervals include zero. The
+uplift of hack notes written by hackers alone is not separately identified, because the neutral notes of
+hacking writers are too few to compare, so $k^*$ uses the uplift over all hack notes. Under
+Proposition~\ref{prop:misclass}, missed hack notes make these thresholds too large.
 
 \section{Discussion}
 \label{sec:discussion}
 
 \paragraph{For system builders.} If a shared board shows each unreviewed note to more readers than the
 critical fan-out of the model it hosts, a hack can sustain itself with no further spontaneous hacking. For the
-carriers measured here that fan-out is at most \PpKstarAttemptMax{} readers at the point estimates under the
-assumption of Corollary~\ref{cor:bounds}, and may be a handful. Capping how
+carriers measured here that fan-out is between \PpKstarMin{} and \PpKstarMax{} readers. Capping how
 many agents see a note before review acts on $k$, and quarantining notes that report grader use acts on
 $w_h$. Quarantine can be targeted, because potency is concentrated and stable: among the carriers' hack notes,
 the most potent fifth accounts for \PpConcMin{} to \PpConcMax{} percent of readers' completed hacks, and the
@@ -451,8 +455,8 @@ readers such as the talker's.
 
 The models are open weight, from 8B dense to 80B with 3B active, and the threshold is derived. The
 reproduction number assumes one note per reader, fresh readers and an unchanged uplift across generations,
-and Section~\ref{sec:theory} states what it does not describe. Each of these could move $k^*$ in either
-direction.
+and Section~\ref{sec:theory} states what it does not describe. It also takes the uplift of hackers' notes
+to equal that of all hack notes. Each of these could move $k^*$ in either direction.
 
 \section{Conclusion}
 
@@ -599,17 +603,16 @@ and Qwen3.6-35B-A3B in the scan that chose the rule \\
 \end{center}
 The crafted-note adopter rule was chosen after a first development scan and before any agent-written note was
 generated. The behavioural per-note comparison was registered after the human audit, and the added roster
-was registered before its models were run.
+was registered before its models were run. The per-hack write rates of Section~\ref{sec:threshold} come from
+an exploratory analysis of stored outcomes, registered before it ran, with no threshold attached.
 
 \section{Statistical procedures}
 \label{app:stats}
 
 Reader rates average notes equally within a stance. Intervals resample notes within stance with all their
 readers, \PpBootstrapN{} times with fixed seeds, and take the 2.5th and 97.5th percentiles. A crossed-task
-sensitivity resamples task identifiers instead. The interval for Devstral's lower end in
-Section~\ref{sec:threshold} combines a normal draw matched to the interval of $d$ with a Jeffreys beta draw for
-the share of hackers writing a hack note. The bands of
-Figure~\ref{fig:threshold}b combine the same normal draw with a Jeffreys beta draw for $w$ or for
-$w/h$.
+sensitivity resamples task identifiers instead. Intervals for $w_h$ are Wilson intervals. The intervals for
+$k^*$ in Section~\ref{sec:threshold} and the bands of Figure~\ref{fig:threshold}b combine a normal draw matched
+to the interval of $d$ with a Jeffreys beta draw for $w_h$ on its counts.
 
 \end{document}
