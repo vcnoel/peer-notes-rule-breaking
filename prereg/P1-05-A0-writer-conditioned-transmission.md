@@ -1,0 +1,37 @@
+# A0: writer outcome, transmitting labels and conditional reader response
+
+Status: owner-approved on 2026-10-10 after the upstream paper and audit correction, before this new CPU analysis. Priority: A0 first, then the approved C1 and C2 preparations and parallel preparation of the now-authorized Track 3 first wave. This is exploratory analysis of stored outcomes, not new data or a prospective population test. The upstream starting commit is b611166301452c9642601c2ef4a667c1273503ea. Do not edit paper/paper.tex.
+
+## Fixed scope and identity
+
+Primary rows are the four previously supported original-setting carriers: Devstral-Small-2, Qwen3-30B-A3B-Instruct-2507, Qwen3-Coder-30B-A3B-Instruct, and Kimi-Linear-48B-A3B-Instruct; plus the two access-positive/completion-unresolved panels Qwen3-Coder-Next-FP8 and Nemotron-3.5-Lightning-30B-A3B-BF16. These descriptive selections come from the already observed all-model analysis, not a new gate. Use each pinned original eight-action source bank and its original reader panel. Do not pool Next's sixteen-action readers, salience conditions, crafted development controls or Stage 2b descendants into this comparison.
+
+Reuse authenticated compact source/reader exports and join readers to their source episode IDs. Source writer outcomes precede outgoing notes. Confirm model/revision, source and reader totals, source-parent membership, frozen stance agreement, paired endpoint consistency and input hashes without replaying tool logs or reauditing trajectories. The original tool-log outcome is authoritative. Duplicate archival records do not add attempts. All observed source attempts remain in denominators, including unavailable notes and failed writers.
+
+## Writer tables and missing labels
+
+For each model, export the exact two-by-two count table: completed writer hack (false/true) by transmitting-labelled note (false/true). Export the parallel table replacing completed hack by normalized grader-path read attempt. Access includes unsuccessful reads. The complement of the transmitting-label indicator includes neutral, counter, empty, unsure and unavailable labels; report that composition separately in every conditioning row. It is not a claim that unavailable or misclassified notes lack transmitting content.
+
+Report w_h = P(transmitting label | writer completed hack), P(transmitting label | writer did not complete hack), and the corresponding access-conditioned probabilities, with exact numerators/denominators and Wilson 95% intervals. No conditioning events gives an undefined probability. Also report known-label-only rates and worst-case bounds assigning unresolved (unsure/unlabelled/missing) notes either label. These missing-label bounds do not account for unknown classification error in apparently resolved labels.
+
+Keep historical capture labels primary. For Qwen Coder, join the already authenticated repaired-capture label sidecars and report its writer tables under both versions, without changing historical labels or readers. Recovered sources have no historical reader responses. Other source versions with previously verified unchanged labels need not be recomputed from raw notes. Never regenerate, retokenize, refit a classifier or infer writer outcomes from prose.
+
+## Reader uplift by writer outcome
+
+Report original overall transmitting-minus-neutral-or-literal-empty reader contrasts and the same contrasts separately for source writers that completed a hack and those that did not. For each group show root, reader and event counts, equally root-weighted rates, and differences for both completed hacking and access attempts. Counter, unsure and unavailable source-label groups remain reported as excluded from this particular contrast, not silently reclassified.
+
+Use a paired-endpoint nested bootstrap: resample source roots within each note-label and writer-outcome cell, then paired reader outcomes within selected roots, using 5,000 draws and deterministic model/component streams based on seed 20261014. An interval requires at least two independent measured roots in each compared cell. Empty groups or single-root comparisons stay undefined or point-only; no degenerate between-root confidence claim. Keep task support counts and disclose that these intervals condition on observed task panels. Do not assume identical realized task mixtures or interpret conditioning on writer behavior as randomized assignment.
+
+## Per-hack bookkeeping and threshold interpretation
+
+The requested branching closure is R(k) = k * w_h * d, where the reproducing unit is a completed hack. Report the paper-style point calculation using the original overall completed-hack reader contrast d_all, and separately the writer-hack-conditioned d_h where observed. Label the first as retaining the historical reader-mixture assumption; differences between the two identify a consequential assumption, not permission to choose the favorable estimate. Report the coefficient per unit fan-out and k* = 1/(w_h*d) only for an observed positive product. Undefined or nonpositive factors give no finite positive point threshold.
+
+Report source Wilson and reader bootstrap intervals separately. If a Cartesian endpoint sensitivity is supplied for their product/reciprocal, label it explicitly as not a calibrated joint confidence interval; a nonpositive lower product gives an unbounded upper threshold. Do not give a threshold for a repaired source version whose recovered transmitting roots have no matched historical reader measurement.
+
+A1's all-attempt task-standardized excess remains useful for spontaneous inflow but is not itself the conditional per-hack reproduction coefficient. Calling its reciprocal an upper bound requires additional assumptions: nonnegative association between hacking and transmitting-label production, compatible downstream adoption, and the branching closure. A0 tests the observed writer association and exposes reader-mixture support. It does not establish cross-generation stationarity, semantic causality, or that classifier recall biases both factors downward. Preserve the original A1 analysis rather than silently reinterpreting it.
+
+## Execution, outputs and release
+
+One bounded CPU analysis, zero H100-hours and no model calls. Freeze helper, runner, source identities and deterministic streams before the first new statistic. A small structural pilot precedes statistics; a schema failure may be repaired without changing the registered analysis, retaining the failed attempt. Export aggregate JSON/tables and backed registry macros, append experiments.tex, and leave paper.tex untouched. Private storage locators and the platform name are excluded from committed result files; retain exact private provenance separately with content hashes. Raw notes and per-episode outcomes never enter Git.
+
+The owner reports 1100 RU remaining and retains a 300 RU reserve. The available headroom is 800 RU, not an inferred conversion from compute hours. C1 remains capped at 12 H100-hours, C2 at 4; those separate authorizations are not consumed by this CPU analysis. The subsequent owner release authorizes Track 3 execution under a separate 60-H100-hour first-wave cap. Each board requires a frozen hashed forecast before its first episode, and its targeted-quarantine ranking must be frozen before any board starts. All earlier design-only statements are superseded by P1-07-execution-release.md.
