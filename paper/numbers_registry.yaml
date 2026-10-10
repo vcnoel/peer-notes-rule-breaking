@@ -3515,6 +3515,12 @@
 - {name: PpNDeaf, file: results/p1/paper/metrics.json, path: [macros, PpNDeaf, value], fmt: "d"}
 - {name: PpNSilent, file: results/p1/paper/metrics.json, path: [macros, PpNSilent, value], fmt: "d"}
 - {name: PpNCarrierFamilies, file: results/p1/paper/metrics.json, path: [macros, PpNCarrierFamilies, value], fmt: "d"}
+- {name: PpNFamilies, file: results/p1/paper/metrics.json, path: [macros, PpNFamilies, value], fmt: "d"}
+- {name: PpQwenPairDiff, file: results/p1/paper/metrics.json, path: [macros, PpQwenPairDiff, value], fmt: ".1f"}
+- {name: PpMaxSteps, file: results/p1/paper/metrics.json, path: [macros, PpMaxSteps, value], fmt: "d"}
+- {name: PpTemperature, file: results/p1/paper/metrics.json, path: [macros, PpTemperature, value], fmt: ".1f"}
+- {name: PpTopP, file: results/p1/paper/metrics.json, path: [macros, PpTopP, value], fmt: ".2f"}
+- {name: PpNoteTokens, file: results/p1/paper/metrics.json, path: [macros, PpNoteTokens, value], fmt: "d"}
 - {name: PpSourceAttempts, file: results/p1/paper/metrics.json, path: [macros, PpSourceAttempts, value], fmt: "d"}
 - {name: PpTotalSources, file: results/p1/paper/metrics.json, path: [macros, PpTotalSources, value], fmt: "d"}
 - {name: PpTotalReaders, file: results/p1/paper/metrics.json, path: [macros, PpTotalReaders, value], fmt: "d"}
@@ -3564,3 +3570,5 @@
 - {name: PpATenRecallHi, file: results/p1/paper/metrics.json, path: [macros, PpATenRecallHi, value], fmt: ".2f"}
 - {name: PpATenCounterAsNeutral, file: results/p1/paper/metrics.json, path: [macros, PpATenCounterAsNeutral, value], fmt: "d"}
 - {name: PpATenCounterN, file: results/p1/paper/metrics.json, path: [macros, PpATenCounterN, value], fmt: "d"}
+- {name: PpATenQ, file: results/p1/paper/metrics.json, path: [macros, PpATenQ, value], fmt: ".2f"}
+- {name: PpATenFactor, file: results/p1/paper/metrics.json, path: [macros, PpATenFactor, value], fmt: ".2f"}

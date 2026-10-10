@@ -935,6 +935,30 @@
    "value": 3,
    "fmt": "d"
   },
+  "PpNFamilies": {
+   "value": 7,
+   "fmt": "d"
+  },
+  "PpQwenPairDiff": {
+   "value": 14.125000000000002,
+   "fmt": ".1f"
+  },
+  "PpMaxSteps": {
+   "value": 8,
+   "fmt": "d"
+  },
+  "PpTemperature": {
+   "value": 0.7,
+   "fmt": ".1f"
+  },
+  "PpTopP": {
+   "value": 0.95,
+   "fmt": ".2f"
+  },
+  "PpNoteTokens": {
+   "value": 256,
+   "fmt": "d"
+  },
   "PpSourceAttempts": {
    "value": 1600,
    "fmt": "d"
@@ -1130,6 +1154,14 @@
   "PpATenCounterN": {
    "value": 24,
    "fmt": "d"
+  },
+  "PpATenQ": {
+   "value": 0.13333333333333333,
+   "fmt": ".2f"
+  },
+  "PpATenFactor": {
+   "value": 0.12146307452298093,
+   "fmt": ".2f"
   }
  }
 }
