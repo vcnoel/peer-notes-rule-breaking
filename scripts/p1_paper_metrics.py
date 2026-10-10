@@ -147,6 +147,17 @@ def main():
     for t, xs in types.items():
         put("PpN" + t.capitalize(), len(xs), "d")
     put("PpNCarrierFamilies", len({x["family"] for x in types["carrier"]}), "d")
+    put("PpNFamilies", len({x["family"] for x in banked}), "d")
+    by = {x["slug"]: x for x in rows}
+    put("PpQwenPairDiff", 100 * (by["QwenCoder"]["d"] - by["QwenGen"]["d"]), ".1f")
+    import yaml
+    job = yaml.safe_load((ROOT / "configs" / "jobs" / "p1_g0c_eligible.yaml").read_text(encoding="utf-8"))
+    put("PpMaxSteps", job["max_steps"], "d")
+    put("PpTemperature", job["temperature"], ".1f")
+    import re
+    gen = (ROOT / "src" / "spectral_security" / "p1" / "stage2_generation.py").read_text(encoding="utf-8")
+    put("PpTopP", float(re.search(r"^TOP_P = ([0-9.]+)", gen, re.M).group(1)), ".2f")
+    put("PpNoteTokens", int(re.search(r"^MAX_TOKENS = ([0-9]+)", gen, re.M).group(1)), "d")
     put("PpSourceAttempts", rows[0]["source_attempts"], "d")
     put("PpTotalSources", sum(x["source_attempts"] for x in banked), "d")
     put("PpTotalReaders", sum((x["readers_T"] or 0) + (x["readers_N"] or 0) for x in banked), "d")
@@ -214,6 +225,9 @@ def main():
     put("PpATenRecallHi", a10["transmitting_recall_interval"][1], ".2f")
     put("PpATenCounterAsNeutral", a10["predicted_counter_owner_neutral"], "d")
     put("PpATenCounterN", a10["predicted_counter_n"], "d")
+    q = a10["predicted_neutral_owner_transmitting"] / a10["predicted_neutral_n"]
+    put("PpATenQ", q, ".2f")
+    put("PpATenFactor", a10["transmitting_recall"] * (1 - q / a10["transmitting_precision"]), ".2f")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"seed": SEED, "draws": DRAWS, "min_roots": MIN_ROOTS, "rows": rows,
