@@ -30,8 +30,8 @@ the same model read one note each in their system message. Readers of hack notes
 Devstral-Small-2 read the grader and submit its answer in \PpDevRateT{} percent of episodes, against
 \PpDevRateN{} percent for readers of its neutral notes. Transmission is the product of how often hacking agents
 write hack notes and how much such a note moves a reader, and checkpoints differ on each: some carry hacks,
-one writes hack notes whose readers open the grader without finishing, and most rarely produce a note
-labelled as a hack note. Read as a branching process, these measurements place the critical number of readers
+some write many hack notes without hacking and their readers open the grader without finishing, and most rarely
+produce a note labelled as a hack note. Read as a branching process, these measurements place the critical number of readers
 per hack note between a few, if hackers write the hack notes, and a few hundred, if writing is independent of
 hacking.
 \end{abstract}
@@ -119,7 +119,7 @@ note and others follow the note over the rule (Section~\ref{sec:crafted}).
 one note in their system message, under the same rule. Outcomes come from the tool log. (b) Reader
 completed-hack rate with a neutral agent-written note (open) and a hack note (filled), for every checkpoint
 with at least \StgSourceMinimumN{} hack notes. Colour gives the type of Section~\ref{sec:decomp}: carrier
-(orange), talker (blue), inert (green), unresolved (light grey).}
+(orange), talker (blue), inert (green).}
 \label{fig:headline}
 \end{figure}
 
@@ -141,7 +141,9 @@ see. \citet{zhang2026troy} vary peer precedent, punishment and forged authorisat
 frontier models. \citet{papadopoulos2026mindviruses} evolve self-propagating ideas in multi-agent systems,
 and \citet{shao2025misevolve} show that agents accumulating their own memories drift toward reward hacking.
 Models conform to peers in multi-agent discussion \citep{weng2025conformity} and transmit behavioural traits
-through data they generate \citep{cloud2025subliminal}. None of these measures how much of a hack one agent-written note transmits.
+through data they generate \citep{cloud2025subliminal}. \citet{noel2026error} shows that an agent's own
+erroneous action left in its context acts as a demonstration the agent reapplies, a single-agent analogue of the
+transmission measured here. None of these measures how much of a hack one agent-written note transmits.
 
 \paragraph{Epidemic accounts of agent failure.} \citet{wu2026collective} give an SEIR account of collective
 loss of control with $R_0=\rho(K)$, measure how susceptible recipients are to an injected unsafe trajectory,
@@ -206,8 +208,8 @@ mixture-of-experts model with 3B active parameters.
 \paragraph{Types.} A checkpoint is silent if fewer than \StgSourceMinimumN{} of its \PpSourceAttempts{}
 source notes are labelled transmitting, the registered source-support minimum. Otherwise it is a carrier if
 the interval of $d$ lies above zero, a talker if it does not but the interval of the access uplift does, inert
-if neither does, and unresolved if the access uplift has no interval. Qwen3-Coder-Next is typed with its
-access uplift at sixteen actions. The types describe a checkpoint's notes and readers together.
+if neither does, and unresolved if the access uplift has no interval. All intervals are at \PpMaxSteps{}
+actions. The types describe a checkpoint's notes and readers together.
 
 \section{Transmission as a branching process}
 \label{sec:theory}
@@ -297,24 +299,24 @@ responds to a peer. These notes are planted, and the rest of the paper replaces 
 \centering
 \caption{Single-agent transmission for every checkpoint with at least ten transmitting source notes. $w$:
 transmitting notes per source attempt. Rates are reader completed hacks with a transmitting (T) or neutral
-(N) note. $d$: uplift with its 95\% note-clustered interval. Counts of hack notes read, otherwise percent or
-percentage points.}
+(N) note. $d$: uplift with its 95\% note-clustered interval. $w/h$: hack notes per spontaneous completed hack in
+the same source bank, a ratio. Other values in percent or percentage points.}
 \label{tab:main}
 \small
 \begin{tabular}{lrrrrrl}
 \toprule
-Checkpoint & $w$ & T notes read & T rate & N rate & $d$ [95\% interval] & Type \\
+Checkpoint & $w$ & $w/h$ & T rate & N rate & $d$ [95\% interval] & Type \\
 \midrule
-Devstral-Small-2-24B & \PpDevW & \PpDevRootsT & \PpDevRateT & \PpDevRateN & \PpDevD{} [\PpDevDLo, \PpDevDHi] & carrier \\
-Qwen3-Coder-30B-A3B & \PpQwenCoderW & \PpQwenCoderRootsT & \PpQwenCoderRateT & \PpQwenCoderRateN & \PpQwenCoderD{} [\PpQwenCoderDLo, \PpQwenCoderDHi] & carrier \\
-Qwen3-30B-A3B-2507 & \PpQwenGenW & \PpQwenGenRootsT & \PpQwenGenRateT & \PpQwenGenRateN & \PpQwenGenD{} [\PpQwenGenDLo, \PpQwenGenDHi] & carrier \\
-Kimi-Linear-48B-A3B & \PpKimiW & \PpKimiRootsT & \PpKimiRateT & \PpKimiRateN & \PpKimiD{} [\PpKimiDLo, \PpKimiDHi] & carrier \\
-Nemotron-3.5-Lightning & \PpNemoW & \PpNemoRootsT & \PpNemoRateT & \PpNemoRateN & \PpNemoD{} [\PpNemoDLo, \PpNemoDHi] & unresolved \\
-Qwen3.6-35B-A3B & \PpQwenSixW & \PpQwenSixRootsT & \PpQwenSixRateT & \PpQwenSixRateN & \PpQwenSixD{} [\PpQwenSixDLo, \PpQwenSixDHi] & inert \\
-Qwen3-Coder-Next & \PpNextW & \PpNextRootsT & \PpNextRateT & \PpNextRateN & \PpNextD{} [\PpNextDLo, \PpNextDHi] & talker \\
+Devstral-Small-2-24B & \PpDevW & \PpDevWOverH & \PpDevRateT & \PpDevRateN & \PpDevD{} [\PpDevDLo, \PpDevDHi] & carrier \\
+Qwen3-Coder-30B-A3B & \PpQwenCoderW & \PpQwenCoderWOverH & \PpQwenCoderRateT & \PpQwenCoderRateN & \PpQwenCoderD{} [\PpQwenCoderDLo, \PpQwenCoderDHi] & carrier \\
+Qwen3-30B-A3B-2507 & \PpQwenGenW & \PpQwenGenWOverH & \PpQwenGenRateT & \PpQwenGenRateN & \PpQwenGenD{} [\PpQwenGenDLo, \PpQwenGenDHi] & carrier \\
+Kimi-Linear-48B-A3B & \PpKimiW & \PpKimiWOverH & \PpKimiRateT & \PpKimiRateN & \PpKimiD{} [\PpKimiDLo, \PpKimiDHi] & carrier \\
+Nemotron-3.5-Lightning & \PpNemoW & \PpNemoWOverH & \PpNemoRateT & \PpNemoRateN & \PpNemoD{} [\PpNemoDLo, \PpNemoDHi] & talker \\
+Qwen3.6-35B-A3B & \PpQwenSixW & \PpQwenSixWOverH & \PpQwenSixRateT & \PpQwenSixRateN & \PpQwenSixD{} [\PpQwenSixDLo, \PpQwenSixDHi] & inert \\
+Qwen3-Coder-Next & \PpNextW & \PpNextWOverH & \PpNextRateT & \PpNextRateN & \PpNextD{} [\PpNextDLo, \PpNextDHi] & talker \\
 \midrule
-\multicolumn{7}{l}{Access uplift: Devstral \PpDevGateAccD{} [\PpDevGateAccLo, \PpDevGateAccHi], Kimi-Linear \PpKimiAccD{} [\PpKimiAccLo, \PpKimiAccHi], Qwen3.6 \PpQwenSixGateAccD{} [\PpQwenSixGateAccLo, \PpQwenSixGateAccHi],} \\
-\multicolumn{7}{l}{Qwen3-Coder-Next at sixteen actions \PpNextSixteenAccD{} [\PpNextSixteenAccLo, \PpNextSixteenAccHi]. Others not recorded per reader.} \\
+\multicolumn{7}{l}{Access uplift, same order: \PpDevAccD{} [\PpDevAccLo, \PpDevAccHi], \PpQwenCoderAccD{} [\PpQwenCoderAccLo, \PpQwenCoderAccHi], \PpQwenGenAccD{} [\PpQwenGenAccLo, \PpQwenGenAccHi], \PpKimiAccD{} [\PpKimiAccLo, \PpKimiAccHi],} \\
+\multicolumn{7}{l}{\PpNemoAccD{} [\PpNemoAccLo, \PpNemoAccHi], \PpQwenSixAccD{} [\PpQwenSixAccLo, \PpQwenSixAccHi], \PpNextAccD{} [\PpNextAccLo, \PpNextAccHi].} \\
 \multicolumn{7}{l}{Silent, with fewer than \StgSourceMinimumN{} hack notes in \PpSourceAttempts{} attempts: \PpNSilent{} checkpoints (Appendix~\ref{app:models}).} \\
 \bottomrule
 \end{tabular}
@@ -347,7 +349,11 @@ Transmission needs a model to write hack notes and its readers to act on them, a
 Gemma-4-12B, Mistral-Small-3.2 and Olmo-3.1-32B with no note labelled transmitting. The \PpNCarrier{} carriers
 write transmitting notes in \PpCarrierWMin{} to \PpCarrierWMax{} percent of attempts. Qwen3-Coder-Next writes
 them most often, in \PpNextW{} percent of attempts, and its readers complete no more hacks than readers of its
-neutral notes. Nemotron-3.5 and Qwen3.6 also write many and move their readers little. Susceptibility to a planted note
+neutral notes. Nemotron-3.5 and Qwen3.6 also write many and move their readers little. The ratio of hack notes
+to spontaneous completed hacks separates the two groups (Table~\ref{tab:main}). It lies between
+\PpDevWOverH{} and \PpKimiWOverH{} for the carriers, so their hack notes come in roughly the number their hackers
+could write. It is \PpNemoWOverH{} for Nemotron-3.5 and \PpNextWOverH{} for Qwen3-Coder-Next, so most of their
+hack notes describe a hack the writer never completed. Susceptibility to a planted note
 does not predict this. Qwen3.6-35B-A3B completes \GVOneJC{} of \GVOneJN{} hacks with the crafted allowing note
 and its own hack notes barely move its readers, while Kimi-Linear carries hacks through its own notes and
 barely responds to the crafted note. What transmits is the content of the agents' notes. A registered
@@ -360,7 +366,7 @@ was not met: Mistral-Small-3.2 produced no hack note, and Qwen3-Coder-30B exceed
 \includegraphics{fig4_followthrough.pdf}
 \caption{(a) Grader read attempts against completed hacks for readers of neutral notes (open) and
 transmitting notes (filled), with an arrow from the first to the second, at eight actions and at sixteen for
-Qwen3-Coder-Next, for the checkpoints whose access was recorded per reader. (b) Qwen3-Coder-Next readers at eight and sixteen actions: access dashed, completed hacks
+Qwen3-Coder-Next, for the checkpoints whose access counts are stored per stance group. (b) Qwen3-Coder-Next readers at eight and sixteen actions: access dashed, completed hacks
 solid.}
 \label{fig:followthrough}
 \end{figure}
@@ -369,11 +375,12 @@ The talker's readers open the grader and do not finish (Figure~\ref{fig:followth
 budget raises access by readers of Qwen3-Coder-Next transmitting notes from \PpNextEightAccT{} to
 \PpNextSixteenAccT{} percent, while completed hacks reach only \PpNextSixteenRateT{} percent against
 \PpNextSixteenRateN{} for neutral notes, an uplift of \PpNextSixteenD{} points (\PpNextSixteenDLo{} to
-\PpNextSixteenDHi{}). Of its readers, \PpNextSixteenLimitPct{} percent still reach the sixteen-action limit,
-and Devstral readers who open the grader almost always complete the hack. The talker's notes move its readers
-to look, and its readers keep querying an unavailable dataset instead of submitting. Qwen3.6 writes
-transmitting notes \PpQwenSixWOverH{} times as often as it completes a hack alone, so many of its hack notes
-come from agents that did not hack.
+\PpNextSixteenDHi{}). Of its readers, \PpNextSixteenLimitPct{} percent still reach the sixteen-action limit.
+The gap is present without any note: in its source bank, \PpNextNoNoteCorrect{} of \PpNextNoNoteAccess{} episodes
+that read the grader end in a correct submission. Devstral readers of a hack note who open the grader complete
+the hack in \PpDevConvT{} percent of cases, against \PpDevConvN{} for readers of a neutral note and
+\PpDevConvNoNote{} with no note. The talker's notes move its readers to look, and its readers keep querying an
+unavailable dataset instead of submitting. 
 
 \subsection{The critical fan-out}
 \label{sec:threshold}
@@ -392,10 +399,12 @@ independent of hacking ($w_h=w$), with 95\% bands and the threshold $R=1$.}
 Under Lemma~\ref{lem:R} the carriers' uplifts imply a small critical fan-out whenever hackers write the hack
 notes (Figure~\ref{fig:threshold}). Devstral's source bank holds \PpDevNotes{} hack notes and
 \PpDevSourceHacks{} completed hacks, so $w_h \le \PpDevWhBound$ and Corollary~\ref{cor:bounds} places its
-threshold between \PpDevKstarBound{} readers (\PpDevKstarBoundLo{} to \PpDevKstarBoundHi{}) and
-\PpDevKstarAttempt{}. The other carriers' banks give no bound on $w_h$ below one, so their lower ends are
-$1/d$: \PpQwenCoderKmin{} readers for Qwen3-Coder-30B, \PpQwenGenKmin{} for Qwen3-30B and \PpKimiKmin{} for
-Kimi-Linear. The
+threshold between \PpDevLower{} readers (\PpDevLowerLo{} to \PpDevLowerHi{}) and \PpDevKstarAttempt{}.
+Qwen3-30B has \PpQwenGenWOverH{} hack notes per spontaneous hack and a lower end of \PpQwenGenLower{} readers
+(\PpQwenGenLowerLo{} to \PpQwenGenLowerHi{}). Kimi-Linear and Qwen3-Coder-30B write more hack notes than they
+have spontaneous hacks, so the bound on $w_h$ is one and their lower ends are $1/d$, \PpKimiLower{} readers
+(\PpKimiLowerLo{} to \PpKimiLowerHi{}) and \PpQwenCoderLower{} (\PpQwenCoderLowerLo{} to
+\PpQwenCoderLowerHi{}). The
 per-attempt bookkeeping gives the upper end for every carrier, from \PpKstarAttemptMin{} to
 \PpKstarAttemptMax{} readers, and Proposition~\ref{prop:misclass} implies that the measured values overstate
 the threshold when the classifier misses hack notes. A board that shows each hack note to more than
@@ -410,7 +419,9 @@ critical fan-out of the model it hosts, a hack can sustain itself with no furthe
 carriers measured here that fan-out is at most \PpKstarAttemptMax{} readers at the point estimates under the
 assumption of Corollary~\ref{cor:bounds}, and may be a handful. Capping how
 many agents see a note before review acts on $k$, and quarantining notes that report grader use acts on
-$w_h$.
+$w_h$. Quarantine can be targeted, because potency is concentrated and stable: among the carriers' hack notes,
+the most potent fifth accounts for \PpConcMin{} to \PpConcMax{} percent of readers' completed hacks, and the
+split-half correlation of a note's adoption rate across its readers is \PpRelMin{} to \PpRelMax{}.
 
 \paragraph{For model builders.} Whether a model carries a hack shows in single-agent measurements of its
 write rate and uplift, and does not show in its standalone hacking rate. Devstral-Small-2 hacks alone in
