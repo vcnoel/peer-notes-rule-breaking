@@ -1,5 +1,6 @@
 # First-wave execution authority and fixed scope
 
+**Latest owner update:** P1-07-board-forecasts.md registers the cell-wise predictions and actual-board simulation. Track 2 is now approved up to 60 H100-hours conditional on its explicit socket/DNS/HTTP/subprocess-network and outside-jail-write canary. The new balance-plus-remaining-work reserve check must be satisfied before new GPU submissions.
 Owner-approved 2026-10-10 after upstream main b611166. This release supersedes earlier Track 3 design-only, Stage 2b/Gate B dependency and higher-exposure execution restrictions. Preserve historical Gate B and earlier results as separate measurements; a failed simple-contagion assumption is reported and tested, not a reason to suppress the newly authorized cells. No new manuscript editing is authorized.
 
 ## A0 and concurrent preparation
