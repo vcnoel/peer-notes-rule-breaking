@@ -1,5 +1,5 @@
 {
-  "source_eid": "exp_01m4hj67vve5tbh5w957mtk1f0",
+  "source_eid": "exp_01m4hwq8e0esvbgx3n9g1pqj4p",
   "cpu_only": true,
   "inference_performed": false,
   "weights_loaded": false,
@@ -8,8 +8,8 @@
   "native_call_history_passed": true,
   "native_action_boundary_passed": true,
   "v2_writer_passed": true,
-  "registry_receipt_sha256": "21644a878e8cd746cba5ee6411347a118b7953b5282de07b4ad79a00cb67a91a",
-  "native_receipt_sha256": "f269f9b9d1a013ad238c17002771a0e06d5a233415834524634a18070c584a17",
+  "registry_receipt_sha256": "56ffc2a8234b647f34705b33705720e4ba8dfb13fc1de44885962cdd3f1c03ea",
+  "native_receipt_sha256": "62f4415957043d8e886f66e97db1d1fb5588884d1300cd515b5baf58dd280723",
   "packages": {
     "vllm": "0.31.0",
     "torch": "2.13.0",
@@ -17,5 +17,8 @@
     "tokenizers": "0.23.2",
     "tiktoken": "0.14.0"
   },
-  "gpu_runtime_verified": false
+  "gpu_runtime_verified": false,
+  "renderer_class": "HfRenderer",
+  "renderer_constructed": true,
+  "native_ids_preserved": true
 }

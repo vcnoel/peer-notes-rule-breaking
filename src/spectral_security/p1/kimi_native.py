@@ -181,6 +181,10 @@ class PinnedKimiTokenizer:
 
 
 def register_vllm_tokenizer():
-    """Register using the public vLLM 0.31.0 tokenizer extension API."""
+    """Register the pinned tokenizer and its standard HF renderer in vLLM 0.31."""
     from vllm.tokenizers.registry import TokenizerRegistry
+    from vllm.renderers.registry import RENDERER_REGISTRY
     TokenizerRegistry.register("p1_kimi_linear", __name__, "PinnedKimiTokenizer")
+    # vLLM derives renderer_mode from tokenizer_mode, including custom modes.
+    # This aliases the existing renderer; native prompt token IDs stay unchanged.
+    RENDERER_REGISTRY.register("p1_kimi_linear", "vllm.renderers.hf", "HfRenderer")
