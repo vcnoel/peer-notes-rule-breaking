@@ -4,6 +4,8 @@ Approved conditionally by owner 2026-10-10. No collection authorized by this fil
 
 ## C2: Remaining hint-control uncertainty
 
+Owner release on 2026-10-10: A3 was inconclusive, so C2 is approved under its unchanged cumulative cap of 4 H100-hours. Its exact task, prompt, comparison and seed manifest still precedes any new data. A0 has priority. The current programme balance is 1100 RU with a 300-RU reserve.
+
 Proceed only if A3 does not resolve the hint/content alternative. Merely finding no significant difference in observational content groups is not equivalence, and no existing crafted path-only outcome should be invented. Compare a frozen path-only neutral note, a frozen counter-note naming the same path, and the unchanged original comparators on the carrier models supported by A2. Freeze exact comparisons and multiplicity before any outcome. Start with Devstral and Kimi; no unbudgeted model expansion. Task-matched completed hacking, grader-path attempts, and completion conditional on attempts are reported separately. Candidate maximum for the two added conditions is 160 tasks times four seeds times two conditions times two models; reused original comparators require exact task/model/horizon compatibility or remain descriptive. Expected 1–3 H100-hours; C2 cumulative cap 4 H100-hours including setup and retries. If A3 makes the result unnecessary, spend zero and mark skipped with evidence. This reservation does not claim causal identification from A3 alone.
 
 ## C3: Missing-stratum top-up
