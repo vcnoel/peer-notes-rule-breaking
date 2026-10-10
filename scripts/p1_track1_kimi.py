@@ -3,7 +3,7 @@
 
 Production CLI supervises each sequential child against one absolute deadline.
 Imports resolve from the caller's package-first PYTHONPATH (src, then scripts).
-See docs/track1_kimi.md for integration, evidence, and runtime limitations.
+See HANDOFF.md for the original G0 API's interruption/seed limitations.
 """
 from __future__ import annotations
 
@@ -86,8 +86,8 @@ def input_seeds(request):
 
 def validate_request(r):
     remaining(r)
-    if r.get('cap_h100_hours') != 70 or r.get('aggregate_h100_limit') != 4:
-        raise ValueError('Approved scope is Track1 cap 70 / aggregate four H100s')
+    if r.get('cap_h100_hours') != 70 or r.get('aggregate_h100_limit') != 8:
+        raise ValueError('Approved scope is Track1 cap 70 / aggregate eight H100s')
     if r.get('registered_commit') != REGISTERED_COMMIT:
         raise ValueError('Exact registered commit required')
     validate_capture_registration(r)
