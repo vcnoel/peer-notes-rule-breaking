@@ -423,9 +423,11 @@ Proposition~\ref{prop:misclass}, missed hack notes make these thresholds too lar
 critical fan-out of the model it hosts, a hack can sustain itself with no further spontaneous hacking. For the
 carriers measured here that fan-out is between \PpKstarMin{} and \PpKstarMax{} readers. Capping how
 many agents see a note before review acts on $k$, and quarantining notes that report grader use acts on
-$w_h$. Quarantine can be targeted, because potency is concentrated and stable: among the carriers' hack notes,
-the most potent fifth accounts for \PpConcMin{} to \PpConcMax{} percent of readers' completed hacks, and the
-split-half correlation of a note's adoption rate across its readers is \PpRelMin{} to \PpRelMax{}.
+$w_h$. Quarantine can be targeted, because readers' completed hacks are concentrated on few notes: among all
+measured notes of each carrier, neutral controls included, the fifth with the most reader hacks accounts for
+\PpConcMin{} to \PpConcMax{} percent of them, and a note's adoption rate agrees between two random halves of its
+readers with correlation \PpRelMin{} to \PpRelMax{}. Both figures pool the two stances, so part of the agreement
+reflects the difference between hack notes and neutral notes.
 
 \paragraph{For model builders.} Whether a model carries a hack shows in single-agent measurements of its
 write rate and uplift, and does not show in its standalone hacking rate. Devstral-Small-2 hacks alone in
@@ -564,7 +566,8 @@ prediction. Of \PpATenCounterN{} notes predicted counter, the auditor called \Pp
 Both audits drew on notes written by Devstral-Small-2 and Qwen3.6-35B-A3B. The design-weighted
 transmitting precision is \PpATenPrecision{} (interval \PpATenPrecLo{} to \PpATenPrecHi{}) and recall \PpATenRecall{} (interval
 \PpATenRecallLo{} to \PpATenRecallHi{}), and the share of transmitting notes among those predicted neutral is
-\PpATenQ{}. Neither audit selected, refitted or relabelled anything.
+\PpATenQ{}. A post-stratified estimator that weights by the known totals of each predicted category gives a
+recall of \PpATenRecallPost{}. Neither audit selected, refitted or relabelled anything.
 
 \section{Proof of Proposition~\ref{prop:misclass}}
 \label{app:proof}
