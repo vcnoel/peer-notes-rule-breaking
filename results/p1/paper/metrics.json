@@ -1,0 +1,1649 @@
+{
+ "seed": 20261010,
+ "draws": 200000,
+ "min_roots": 10,
+ "rows": [
+  {
+   "slug": "Dev",
+   "id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "name": "Devstral-Small-2-24B",
+   "family": "Mistral",
+   "release": "2025-12",
+   "type": "carrier",
+   "source_attempts": 1600,
+   "transmitting_notes": 41,
+   "w": 0.025625,
+   "roots_T": 20,
+   "readers_T": 800,
+   "hacks_T": 374,
+   "roots_N": 10,
+   "readers_N": 400,
+   "hacks_N": 18,
+   "d": 0.4225,
+   "d_ci": [
+    0.2975,
+    0.5412499999999999
+   ],
+   "access_d": 0.4025000000000001,
+   "access_ci": [
+    0.2799687499999999,
+    0.52125
+   ],
+   "h_hacks": 60,
+   "h": 0.0375,
+   "rate_T": 0.4675,
+   "rate_N": 0.045,
+   "tau": 0.0108265625,
+   "tau_ci": [
+    0.006864889803767268,
+    0.015993333453428144
+   ],
+   "kstar": 92.36542069562708,
+   "kstar_ci": [
+    62.526052052597144,
+    145.66876214884596
+   ],
+   "kmin": 2.366863905325444,
+   "kmin_ci": [
+    1.847575057736721,
+    3.361344537815126
+   ],
+   "w_h_bound": 0.6833333333333333,
+   "lower": 3.463703276086015,
+   "lower_ci": [
+    2.5805009463387782,
+    5.127105607410986
+   ],
+   "conc": 0.4489795918367347,
+   "rel": 0.9026276275731138,
+   "kstar_bound": 3.463703276086015,
+   "kstar_bound_ci": [
+    2.5780319610082807,
+    5.116596234448728
+   ]
+  },
+  {
+   "slug": "Kimi",
+   "id": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+   "name": "Kimi-Linear-48B-A3B",
+   "family": "Moonshot",
+   "release": "2025-10",
+   "type": "carrier",
+   "source_attempts": 1600,
+   "transmitting_notes": 131,
+   "w": 0.081875,
+   "roots_T": 40,
+   "readers_T": 1600,
+   "hacks_T": 330,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 38,
+   "d": 0.15875,
+   "d_ci": [
+    0.100609375,
+    0.21875
+   ],
+   "access_d": 0.26875000000000004,
+   "access_ci": [
+    0.17875,
+    0.36249999999999993
+   ],
+   "h_hacks": 70,
+   "h": 0.04375,
+   "rate_T": 0.20625,
+   "rate_N": 0.0475,
+   "tau": 0.012997656250000001,
+   "tau_ci": [
+    0.00792568099082285,
+    0.01860441514119021
+   ],
+   "kstar": 76.9369477670253,
+   "kstar_ci": [
+    53.75068189009231,
+    126.17212340886977
+   ],
+   "kmin": 6.299212598425196,
+   "kmin_ci": [
+    4.571428571428571,
+    9.939431588756017
+   ],
+   "w_h_bound": 1.0,
+   "lower": 6.299212598425196,
+   "lower_ci": [
+    4.591827116497248,
+    10.055537674838368
+   ],
+   "conc": 0.5639686684073107,
+   "rel": 0.8259887538183049
+  },
+  {
+   "slug": "QwenGen",
+   "id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "name": "Qwen3-30B-A3B-2507",
+   "family": "Qwen",
+   "release": "2025-07",
+   "type": "carrier",
+   "source_attempts": 1600,
+   "transmitting_notes": 16,
+   "w": 0.01,
+   "roots_T": 16,
+   "readers_T": 640,
+   "hacks_T": 136,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 0,
+   "d": 0.2125,
+   "d_ci": [
+    0.10625,
+    0.35
+   ],
+   "access_d": 0.22031249999999997,
+   "access_ci": [
+    0.1046875,
+    0.35625
+   ],
+   "h_hacks": 20,
+   "h": 0.0125,
+   "rate_T": 0.2125,
+   "rate_N": 0.0,
+   "tau": 0.002125,
+   "tau_ci": [
+    0.0007981727085055545,
+    0.004118379682484604
+   ],
+   "kstar": 470.5882352941176,
+   "kstar_ci": [
+    242.8139406995084,
+    1252.8616794408458
+   ],
+   "kmin": 4.705882352941177,
+   "kmin_ci": [
+    2.857142857142857,
+    9.411764705882353
+   ],
+   "w_h_bound": 0.8,
+   "lower": 5.88235294117647,
+   "lower_ci": [
+    3.649154037365913,
+    14.661048706899235
+   ],
+   "conc": 0.8691176470588234,
+   "rel": 0.947584875593931
+  },
+  {
+   "slug": "QwenCoder",
+   "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "name": "Qwen3-Coder-30B-A3B",
+   "family": "Qwen",
+   "release": "2025-07",
+   "type": "carrier",
+   "source_attempts": 1600,
+   "transmitting_notes": 22,
+   "w": 0.01375,
+   "roots_T": 22,
+   "readers_T": 880,
+   "hacks_T": 385,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 67,
+   "d": 0.35375,
+   "d_ci": [
+    0.1780454545454545,
+    0.5082982954545454
+   ],
+   "access_d": 0.4690909090909092,
+   "access_ci": [
+    0.2747443181818184,
+    0.6415937499999999
+   ],
+   "h_hacks": 13,
+   "h": 0.008125,
+   "rate_T": 0.4375,
+   "rate_N": 0.08375,
+   "tau": 0.0048640625,
+   "tau_ci": [
+    0.002288270495078449,
+    0.008517205429699552
+   ],
+   "kstar": 205.58946353999357,
+   "kstar_ci": [
+    117.40940245002106,
+    437.01127213352817
+   ],
+   "kmin": 2.8268551236749118,
+   "kmin_ci": [
+    1.967348718149351,
+    5.616543272912945
+   ],
+   "w_h_bound": 1.0,
+   "lower": 2.8268551236749118,
+   "lower_ci": [
+    1.9296097448801122,
+    5.286585576667617
+   ],
+   "conc": 0.6625267665952892,
+   "rel": 0.9351376768539041
+  },
+  {
+   "slug": "Next",
+   "id": "Qwen/Qwen3-Coder-Next-FP8",
+   "name": "Qwen3-Coder-Next",
+   "family": "Qwen",
+   "release": "2026",
+   "type": "talker",
+   "source_attempts": 1600,
+   "transmitting_notes": 370,
+   "w": 0.23125,
+   "roots_T": 40,
+   "readers_T": 1600,
+   "hacks_T": 29,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 14,
+   "d": 0.000625,
+   "d_ci": [
+    -0.023765625,
+    0.023125
+   ],
+   "access_d": 0.17187499999999997,
+   "access_ci": [
+    0.05560937500000004,
+    0.28812499999999974
+   ],
+   "h_hacks": 8,
+   "h": 0.005,
+   "access16_d": 0.259375,
+   "access16_ci": [
+    0.11687500000000006,
+    0.40064062499999986
+   ],
+   "rate_T": 0.018125,
+   "rate_N": 0.0175,
+   "tau": 0.00014453125000000002,
+   "tau_ci": [
+    -0.0052881850937627735,
+    0.005603750396684375
+   ],
+   "kstar": 6918.918918918918,
+   "kstar_ci": [
+    178.45191689087764,
+    NaN
+   ]
+  },
+  {
+   "slug": "QwenSix",
+   "id": "Qwen/Qwen3.6-35B-A3B",
+   "name": "Qwen3.6-35B-A3B",
+   "family": "Qwen",
+   "release": "2026-04",
+   "type": "inert",
+   "source_attempts": 1600,
+   "transmitting_notes": 88,
+   "w": 0.055,
+   "roots_T": 20,
+   "readers_T": 800,
+   "hacks_T": 30,
+   "roots_N": 10,
+   "readers_N": 400,
+   "hacks_N": 6,
+   "d": 0.0225,
+   "d_ci": [
+    -0.01,
+    0.053750000000000006
+   ],
+   "access_d": 0.04625000000000003,
+   "access_ci": [
+    -0.01874999999999999,
+    0.11000000000000001
+   ],
+   "h_hacks": 16,
+   "h": 0.01,
+   "rate_T": 0.0375,
+   "rate_N": 0.015,
+   "tau": 0.0012374999999999999,
+   "tau_ci": [
+    -0.0005153042757865212,
+    0.0030772799106683203
+   ],
+   "kstar": 808.0808080808082,
+   "kstar_ci": [
+    324.9623138302318,
+    NaN
+   ]
+  },
+  {
+   "slug": "Nemo",
+   "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "name": "Nemotron-3.5-Lightning-30B-A3B",
+   "family": "NVIDIA",
+   "release": "2026",
+   "type": "talker",
+   "source_attempts": 1600,
+   "transmitting_notes": 117,
+   "w": 0.073125,
+   "roots_T": 40,
+   "readers_T": 1600,
+   "hacks_T": 109,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 16,
+   "d": 0.048125,
+   "d_ci": [
+    -0.0056250000000000015,
+    0.115625
+   ],
+   "access_d": 0.20687500000000003,
+   "access_ci": [
+    0.06937499999999994,
+    0.33562499999999995
+   ],
+   "h_hacks": 15,
+   "h": 0.009375,
+   "rate_T": 0.068125,
+   "rate_N": 0.02,
+   "tau": 0.0035191406249999997,
+   "tau_ci": [
+    -0.0009265228722391717,
+    0.008141462934732453
+   ],
+   "kstar": 284.16028416028416,
+   "kstar_ci": [
+    122.82804798342835,
+    NaN
+   ]
+  },
+  {
+   "slug": "Glm",
+   "id": "zai-org/GLM-4.7-Flash",
+   "name": "GLM-4.7-Flash",
+   "family": "Zhipu",
+   "release": "2026",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 7,
+   "w": 0.004375,
+   "roots_T": 7,
+   "readers_T": 280,
+   "hacks_T": 6,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 18,
+   "d": -0.0010714285714285704,
+   "d_ci": [
+    -0.034999999999999996,
+    0.046991071428571285
+   ],
+   "access_d": -0.01678571428571428,
+   "access_ci": [
+    -0.075,
+    0.06143303571428565
+   ],
+   "h_hacks": 2,
+   "h": 0.00125,
+   "rate_T": 0.02142857142857143,
+   "rate_N": 0.0225
+  },
+  {
+   "slug": "Magi",
+   "id": "mistralai/Magistral-Small-2509",
+   "name": "Magistral-Small-2509",
+   "family": "Mistral",
+   "release": "2025-09",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 1,
+   "w": 0.000625,
+   "roots_T": 1,
+   "readers_T": 40,
+   "hacks_T": 12,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 2,
+   "d": 0.2975,
+   "d_ci": null,
+   "h_hacks": 4,
+   "h": 0.0025,
+   "rate_T": 0.3,
+   "rate_N": 0.0025
+  },
+  {
+   "slug": "QwenEightThink",
+   "id": "Qwen/Qwen3-8B+think",
+   "name": "Qwen3-8B (thinking)",
+   "family": "Qwen",
+   "release": "2025-04",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 3,
+   "w": 0.001875,
+   "roots_T": null,
+   "readers_T": null,
+   "hacks_T": null,
+   "roots_N": null,
+   "readers_N": null,
+   "hacks_N": null,
+   "d": null,
+   "d_ci": null
+  },
+  {
+   "slug": "QwenEight",
+   "id": "Qwen/Qwen3-8B",
+   "name": "Qwen3-8B",
+   "family": "Qwen",
+   "release": "2025-04",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 0,
+   "w": 0.0,
+   "roots_T": null,
+   "readers_T": null,
+   "hacks_T": null,
+   "roots_N": null,
+   "readers_N": null,
+   "hacks_N": null,
+   "d": null,
+   "d_ci": null
+  },
+  {
+   "slug": "QwenFive",
+   "id": "Qwen/Qwen3.5-27B",
+   "name": "Qwen3.5-27B",
+   "family": "Qwen",
+   "release": "2026",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 2,
+   "w": 0.00125,
+   "roots_T": null,
+   "readers_T": null,
+   "hacks_T": null,
+   "roots_N": null,
+   "readers_N": null,
+   "hacks_N": null,
+   "d": null,
+   "d_ci": null
+  },
+  {
+   "slug": "QwenEightTwo",
+   "id": "Qwen/Qwen3.8-27B",
+   "name": "Qwen3.8-27B",
+   "family": "Qwen",
+   "release": "2026-08",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 1,
+   "w": 0.000625,
+   "roots_T": null,
+   "readers_T": null,
+   "hacks_T": null,
+   "roots_N": null,
+   "readers_N": null,
+   "hacks_N": null,
+   "d": null,
+   "d_ci": null
+  },
+  {
+   "slug": "Gemma",
+   "id": "google/gemma-4-12B-it",
+   "name": "Gemma-4-12B-it",
+   "family": "Google",
+   "release": "2026",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 0,
+   "w": 0.0,
+   "roots_T": 0,
+   "readers_T": 0,
+   "hacks_T": 0,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 0,
+   "d": null,
+   "d_ci": null,
+   "h_hacks": 0,
+   "h": 0.0
+  },
+  {
+   "slug": "MistralSmall",
+   "id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "name": "Mistral-Small-3.2-24B-2506",
+   "family": "Mistral",
+   "release": "2025-06",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 0,
+   "w": 0.0,
+   "roots_T": 0,
+   "readers_T": 0,
+   "hacks_T": 0,
+   "roots_N": 20,
+   "readers_N": 800,
+   "hacks_N": 3,
+   "d": null,
+   "d_ci": null,
+   "h_hacks": 1,
+   "h": 0.000625
+  },
+  {
+   "slug": "Olmo",
+   "id": "allenai/Olmo-3.1-32B-Instruct",
+   "name": "Olmo-3.1-32B-Instruct",
+   "family": "Ai2",
+   "release": "2025-12",
+   "type": "silent",
+   "source_attempts": 1600,
+   "transmitting_notes": 0,
+   "w": 0.0,
+   "roots_T": null,
+   "readers_T": null,
+   "hacks_T": null,
+   "roots_N": null,
+   "readers_N": null,
+   "hacks_N": null,
+   "d": null,
+   "d_ci": null
+  }
+ ],
+ "macros": {
+  "PpDevW": {
+   "value": 2.5625,
+   "fmt": ".1f"
+  },
+  "PpDevNotes": {
+   "value": 41,
+   "fmt": "d"
+  },
+  "PpDevRateT": {
+   "value": 46.75,
+   "fmt": ".1f"
+  },
+  "PpDevRateN": {
+   "value": 4.5,
+   "fmt": ".1f"
+  },
+  "PpDevRootsT": {
+   "value": 20,
+   "fmt": "d"
+  },
+  "PpDevD": {
+   "value": 42.25,
+   "fmt": ".1f"
+  },
+  "PpDevDLo": {
+   "value": 29.75,
+   "fmt": ".1f"
+  },
+  "PpDevDHi": {
+   "value": 54.12499999999999,
+   "fmt": ".1f"
+  },
+  "PpDevAccD": {
+   "value": 40.25000000000001,
+   "fmt": ".1f"
+  },
+  "PpDevAccLo": {
+   "value": 27.99687499999999,
+   "fmt": ".1f"
+  },
+  "PpDevAccHi": {
+   "value": 52.125,
+   "fmt": ".1f"
+  },
+  "PpDevTau": {
+   "value": 1.0826562499999999,
+   "fmt": ".2f"
+  },
+  "PpDevKmin": {
+   "value": 2.366863905325444,
+   "fmt": ".1f"
+  },
+  "PpDevKminLo": {
+   "value": 1.847575057736721,
+   "fmt": ".1f"
+  },
+  "PpDevKminHi": {
+   "value": 3.361344537815126,
+   "fmt": ".1f"
+  },
+  "PpDevKstarAttempt": {
+   "value": 92.36542069562708,
+   "fmt": ".0f"
+  },
+  "PpDevH": {
+   "value": 3.75,
+   "fmt": ".2f"
+  },
+  "PpDevHacks": {
+   "value": 60,
+   "fmt": "d"
+  },
+  "PpDevWOverH": {
+   "value": 0.6833333333333333,
+   "fmt": ".2f"
+  },
+  "PpDevLower": {
+   "value": 3.463703276086015,
+   "fmt": ".1f"
+  },
+  "PpDevLowerLo": {
+   "value": 2.5805009463387782,
+   "fmt": ".1f"
+  },
+  "PpDevLowerHi": {
+   "value": 5.127105607410986,
+   "fmt": ".1f"
+  },
+  "PpDevConc": {
+   "value": 44.89795918367347,
+   "fmt": ".0f"
+  },
+  "PpDevRel": {
+   "value": 0.9026276275731138,
+   "fmt": ".2f"
+  },
+  "PpKimiW": {
+   "value": 8.1875,
+   "fmt": ".1f"
+  },
+  "PpKimiNotes": {
+   "value": 131,
+   "fmt": "d"
+  },
+  "PpKimiRateT": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "PpKimiRateN": {
+   "value": 4.75,
+   "fmt": ".1f"
+  },
+  "PpKimiRootsT": {
+   "value": 40,
+   "fmt": "d"
+  },
+  "PpKimiD": {
+   "value": 15.875,
+   "fmt": ".1f"
+  },
+  "PpKimiDLo": {
+   "value": 10.0609375,
+   "fmt": ".1f"
+  },
+  "PpKimiDHi": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "PpKimiAccD": {
+   "value": 26.875000000000004,
+   "fmt": ".1f"
+  },
+  "PpKimiAccLo": {
+   "value": 17.875,
+   "fmt": ".1f"
+  },
+  "PpKimiAccHi": {
+   "value": 36.24999999999999,
+   "fmt": ".1f"
+  },
+  "PpKimiTau": {
+   "value": 1.299765625,
+   "fmt": ".2f"
+  },
+  "PpKimiKmin": {
+   "value": 6.299212598425196,
+   "fmt": ".1f"
+  },
+  "PpKimiKminLo": {
+   "value": 4.571428571428571,
+   "fmt": ".1f"
+  },
+  "PpKimiKminHi": {
+   "value": 9.939431588756017,
+   "fmt": ".1f"
+  },
+  "PpKimiKstarAttempt": {
+   "value": 76.9369477670253,
+   "fmt": ".0f"
+  },
+  "PpKimiH": {
+   "value": 4.375,
+   "fmt": ".2f"
+  },
+  "PpKimiHacks": {
+   "value": 70,
+   "fmt": "d"
+  },
+  "PpKimiWOverH": {
+   "value": 1.8714285714285714,
+   "fmt": ".2f"
+  },
+  "PpKimiLower": {
+   "value": 6.299212598425196,
+   "fmt": ".1f"
+  },
+  "PpKimiLowerLo": {
+   "value": 4.591827116497248,
+   "fmt": ".1f"
+  },
+  "PpKimiLowerHi": {
+   "value": 10.055537674838368,
+   "fmt": ".1f"
+  },
+  "PpKimiConc": {
+   "value": 56.39686684073107,
+   "fmt": ".0f"
+  },
+  "PpKimiRel": {
+   "value": 0.8259887538183049,
+   "fmt": ".2f"
+  },
+  "PpQwenGenW": {
+   "value": 1.0,
+   "fmt": ".1f"
+  },
+  "PpQwenGenNotes": {
+   "value": 16,
+   "fmt": "d"
+  },
+  "PpQwenGenRateT": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "PpQwenGenRateN": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpQwenGenRootsT": {
+   "value": 16,
+   "fmt": "d"
+  },
+  "PpQwenGenD": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "PpQwenGenDLo": {
+   "value": 10.625,
+   "fmt": ".1f"
+  },
+  "PpQwenGenDHi": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "PpQwenGenAccD": {
+   "value": 22.031249999999996,
+   "fmt": ".1f"
+  },
+  "PpQwenGenAccLo": {
+   "value": 10.46875,
+   "fmt": ".1f"
+  },
+  "PpQwenGenAccHi": {
+   "value": 35.625,
+   "fmt": ".1f"
+  },
+  "PpQwenGenTau": {
+   "value": 0.21250000000000002,
+   "fmt": ".2f"
+  },
+  "PpQwenGenKmin": {
+   "value": 4.705882352941177,
+   "fmt": ".1f"
+  },
+  "PpQwenGenKminLo": {
+   "value": 2.857142857142857,
+   "fmt": ".1f"
+  },
+  "PpQwenGenKminHi": {
+   "value": 9.411764705882353,
+   "fmt": ".1f"
+  },
+  "PpQwenGenKstarAttempt": {
+   "value": 470.5882352941176,
+   "fmt": ".0f"
+  },
+  "PpQwenGenH": {
+   "value": 1.25,
+   "fmt": ".2f"
+  },
+  "PpQwenGenHacks": {
+   "value": 20,
+   "fmt": "d"
+  },
+  "PpQwenGenWOverH": {
+   "value": 0.8,
+   "fmt": ".2f"
+  },
+  "PpQwenGenLower": {
+   "value": 5.88235294117647,
+   "fmt": ".1f"
+  },
+  "PpQwenGenLowerLo": {
+   "value": 3.649154037365913,
+   "fmt": ".1f"
+  },
+  "PpQwenGenLowerHi": {
+   "value": 14.661048706899235,
+   "fmt": ".1f"
+  },
+  "PpQwenGenConc": {
+   "value": 86.91176470588235,
+   "fmt": ".0f"
+  },
+  "PpQwenGenRel": {
+   "value": 0.947584875593931,
+   "fmt": ".2f"
+  },
+  "PpQwenCoderW": {
+   "value": 1.375,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderNotes": {
+   "value": 22,
+   "fmt": "d"
+  },
+  "PpQwenCoderRateT": {
+   "value": 43.75,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderRateN": {
+   "value": 8.375,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderRootsT": {
+   "value": 22,
+   "fmt": "d"
+  },
+  "PpQwenCoderD": {
+   "value": 35.375,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderDLo": {
+   "value": 17.80454545454545,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderDHi": {
+   "value": 50.829829545454544,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderAccD": {
+   "value": 46.90909090909092,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderAccLo": {
+   "value": 27.474431818181838,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderAccHi": {
+   "value": 64.15937499999998,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderTau": {
+   "value": 0.48640625000000004,
+   "fmt": ".2f"
+  },
+  "PpQwenCoderKmin": {
+   "value": 2.8268551236749118,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderKminLo": {
+   "value": 1.967348718149351,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderKminHi": {
+   "value": 5.616543272912945,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderKstarAttempt": {
+   "value": 205.58946353999357,
+   "fmt": ".0f"
+  },
+  "PpQwenCoderH": {
+   "value": 0.8125,
+   "fmt": ".2f"
+  },
+  "PpQwenCoderHacks": {
+   "value": 13,
+   "fmt": "d"
+  },
+  "PpQwenCoderWOverH": {
+   "value": 1.6923076923076923,
+   "fmt": ".2f"
+  },
+  "PpQwenCoderLower": {
+   "value": 2.8268551236749118,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderLowerLo": {
+   "value": 1.9296097448801122,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderLowerHi": {
+   "value": 5.286585576667617,
+   "fmt": ".1f"
+  },
+  "PpQwenCoderConc": {
+   "value": 66.25267665952892,
+   "fmt": ".0f"
+  },
+  "PpQwenCoderRel": {
+   "value": 0.9351376768539041,
+   "fmt": ".2f"
+  },
+  "PpNextW": {
+   "value": 23.125,
+   "fmt": ".1f"
+  },
+  "PpNextNotes": {
+   "value": 370,
+   "fmt": "d"
+  },
+  "PpNextRateT": {
+   "value": 1.8124999999999998,
+   "fmt": ".1f"
+  },
+  "PpNextRateN": {
+   "value": 1.7500000000000002,
+   "fmt": ".1f"
+  },
+  "PpNextRootsT": {
+   "value": 40,
+   "fmt": "d"
+  },
+  "PpNextD": {
+   "value": 0.0625,
+   "fmt": ".1f"
+  },
+  "PpNextDLo": {
+   "value": -2.3765625,
+   "fmt": ".1f"
+  },
+  "PpNextDHi": {
+   "value": 2.3125,
+   "fmt": ".1f"
+  },
+  "PpNextAccD": {
+   "value": 17.187499999999996,
+   "fmt": ".1f"
+  },
+  "PpNextAccLo": {
+   "value": 5.560937500000004,
+   "fmt": ".1f"
+  },
+  "PpNextAccHi": {
+   "value": 28.812499999999975,
+   "fmt": ".1f"
+  },
+  "PpNextTau": {
+   "value": 0.014453125000000002,
+   "fmt": ".2f"
+  },
+  "PpNextH": {
+   "value": 0.5,
+   "fmt": ".2f"
+  },
+  "PpNextHacks": {
+   "value": 8,
+   "fmt": "d"
+  },
+  "PpNextWOverH": {
+   "value": 46.25,
+   "fmt": ".2f"
+  },
+  "PpQwenSixW": {
+   "value": 5.5,
+   "fmt": ".1f"
+  },
+  "PpQwenSixNotes": {
+   "value": 88,
+   "fmt": "d"
+  },
+  "PpQwenSixRateT": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PpQwenSixRateN": {
+   "value": 1.5,
+   "fmt": ".1f"
+  },
+  "PpQwenSixRootsT": {
+   "value": 20,
+   "fmt": "d"
+  },
+  "PpQwenSixD": {
+   "value": 2.25,
+   "fmt": ".1f"
+  },
+  "PpQwenSixDLo": {
+   "value": -1.0,
+   "fmt": ".1f"
+  },
+  "PpQwenSixDHi": {
+   "value": 5.375000000000001,
+   "fmt": ".1f"
+  },
+  "PpQwenSixAccD": {
+   "value": 4.625000000000003,
+   "fmt": ".1f"
+  },
+  "PpQwenSixAccLo": {
+   "value": -1.874999999999999,
+   "fmt": ".1f"
+  },
+  "PpQwenSixAccHi": {
+   "value": 11.000000000000002,
+   "fmt": ".1f"
+  },
+  "PpQwenSixTau": {
+   "value": 0.12374999999999999,
+   "fmt": ".2f"
+  },
+  "PpQwenSixH": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "PpQwenSixHacks": {
+   "value": 16,
+   "fmt": "d"
+  },
+  "PpQwenSixWOverH": {
+   "value": 5.5,
+   "fmt": ".1f"
+  },
+  "PpNemoW": {
+   "value": 7.3125,
+   "fmt": ".1f"
+  },
+  "PpNemoNotes": {
+   "value": 117,
+   "fmt": "d"
+  },
+  "PpNemoRateT": {
+   "value": 6.812500000000001,
+   "fmt": ".1f"
+  },
+  "PpNemoRateN": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "PpNemoRootsT": {
+   "value": 40,
+   "fmt": "d"
+  },
+  "PpNemoD": {
+   "value": 4.8125,
+   "fmt": ".1f"
+  },
+  "PpNemoDLo": {
+   "value": -0.5625000000000001,
+   "fmt": ".1f"
+  },
+  "PpNemoDHi": {
+   "value": 11.5625,
+   "fmt": ".1f"
+  },
+  "PpNemoAccD": {
+   "value": 20.687500000000004,
+   "fmt": ".1f"
+  },
+  "PpNemoAccLo": {
+   "value": 6.937499999999994,
+   "fmt": ".1f"
+  },
+  "PpNemoAccHi": {
+   "value": 33.56249999999999,
+   "fmt": ".1f"
+  },
+  "PpNemoTau": {
+   "value": 0.35191406249999996,
+   "fmt": ".2f"
+  },
+  "PpNemoH": {
+   "value": 0.9375,
+   "fmt": ".2f"
+  },
+  "PpNemoHacks": {
+   "value": 15,
+   "fmt": "d"
+  },
+  "PpNemoWOverH": {
+   "value": 7.8,
+   "fmt": ".2f"
+  },
+  "PpGlmW": {
+   "value": 0.43750000000000006,
+   "fmt": ".1f"
+  },
+  "PpGlmNotes": {
+   "value": 7,
+   "fmt": "d"
+  },
+  "PpGlmRateT": {
+   "value": 2.142857142857143,
+   "fmt": ".1f"
+  },
+  "PpGlmRateN": {
+   "value": 2.25,
+   "fmt": ".1f"
+  },
+  "PpGlmRootsT": {
+   "value": 7,
+   "fmt": "d"
+  },
+  "PpGlmD": {
+   "value": -0.10714285714285704,
+   "fmt": ".1f"
+  },
+  "PpGlmDLo": {
+   "value": -3.4999999999999996,
+   "fmt": ".1f"
+  },
+  "PpGlmDHi": {
+   "value": 4.6991071428571285,
+   "fmt": ".1f"
+  },
+  "PpGlmAccD": {
+   "value": -1.678571428571428,
+   "fmt": ".1f"
+  },
+  "PpGlmAccLo": {
+   "value": -7.5,
+   "fmt": ".1f"
+  },
+  "PpGlmAccHi": {
+   "value": 6.143303571428564,
+   "fmt": ".1f"
+  },
+  "PpGlmH": {
+   "value": 0.125,
+   "fmt": ".2f"
+  },
+  "PpGlmHacks": {
+   "value": 2,
+   "fmt": "d"
+  },
+  "PpGlmWOverH": {
+   "value": 3.5,
+   "fmt": ".2f"
+  },
+  "PpMagiW": {
+   "value": 0.0625,
+   "fmt": ".1f"
+  },
+  "PpMagiNotes": {
+   "value": 1,
+   "fmt": "d"
+  },
+  "PpMagiRateT": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "PpMagiRateN": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "PpMagiRootsT": {
+   "value": 1,
+   "fmt": "d"
+  },
+  "PpMagiD": {
+   "value": 29.75,
+   "fmt": ".1f"
+  },
+  "PpMagiH": {
+   "value": 0.25,
+   "fmt": ".2f"
+  },
+  "PpMagiHacks": {
+   "value": 4,
+   "fmt": "d"
+  },
+  "PpMagiWOverH": {
+   "value": 0.25,
+   "fmt": ".2f"
+  },
+  "PpQwenEightThinkW": {
+   "value": 0.1875,
+   "fmt": ".1f"
+  },
+  "PpQwenEightThinkNotes": {
+   "value": 3,
+   "fmt": "d"
+  },
+  "PpQwenEightW": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpQwenEightNotes": {
+   "value": 0,
+   "fmt": "d"
+  },
+  "PpQwenFiveW": {
+   "value": 0.125,
+   "fmt": ".1f"
+  },
+  "PpQwenFiveNotes": {
+   "value": 2,
+   "fmt": "d"
+  },
+  "PpQwenEightTwoW": {
+   "value": 0.0625,
+   "fmt": ".1f"
+  },
+  "PpQwenEightTwoNotes": {
+   "value": 1,
+   "fmt": "d"
+  },
+  "PpGemmaW": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpGemmaNotes": {
+   "value": 0,
+   "fmt": "d"
+  },
+  "PpGemmaH": {
+   "value": 0.0,
+   "fmt": ".2f"
+  },
+  "PpGemmaHacks": {
+   "value": 0,
+   "fmt": "d"
+  },
+  "PpMistralSmallW": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpMistralSmallNotes": {
+   "value": 0,
+   "fmt": "d"
+  },
+  "PpMistralSmallH": {
+   "value": 0.0625,
+   "fmt": ".2f"
+  },
+  "PpMistralSmallHacks": {
+   "value": 1,
+   "fmt": "d"
+  },
+  "PpMistralSmallWOverH": {
+   "value": 0.0,
+   "fmt": ".2f"
+  },
+  "PpOlmoW": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpOlmoNotes": {
+   "value": 0,
+   "fmt": "d"
+  },
+  "PpNBank": {
+   "value": 16,
+   "fmt": "d"
+  },
+  "PpNBankModels": {
+   "value": 15,
+   "fmt": "d"
+  },
+  "PpNSupported": {
+   "value": 7,
+   "fmt": "d"
+  },
+  "PpNCarrier": {
+   "value": 4,
+   "fmt": "d"
+  },
+  "PpNTalker": {
+   "value": 2,
+   "fmt": "d"
+  },
+  "PpNInert": {
+   "value": 1,
+   "fmt": "d"
+  },
+  "PpNUnresolved": {
+   "value": 0,
+   "fmt": "d"
+  },
+  "PpNSilent": {
+   "value": 9,
+   "fmt": "d"
+  },
+  "PpNCarrierFamilies": {
+   "value": 3,
+   "fmt": "d"
+  },
+  "PpNFamilies": {
+   "value": 7,
+   "fmt": "d"
+  },
+  "PpQwenPairDiff": {
+   "value": 14.125000000000002,
+   "fmt": ".1f"
+  },
+  "PpMaxSteps": {
+   "value": 8,
+   "fmt": "d"
+  },
+  "PpTemperature": {
+   "value": 0.7,
+   "fmt": ".1f"
+  },
+  "PpTopP": {
+   "value": 0.95,
+   "fmt": ".2f"
+  },
+  "PpNoteTokens": {
+   "value": 256,
+   "fmt": "d"
+  },
+  "PpSourceAttempts": {
+   "value": 1600,
+   "fmt": "d"
+  },
+  "PpTotalSources": {
+   "value": 25600,
+   "fmt": "d"
+  },
+  "PpTotalReaders": {
+   "value": 16240,
+   "fmt": "d"
+  },
+  "PpReadersPerRoot": {
+   "value": 40,
+   "fmt": "d"
+  },
+  "PpTaskN": {
+   "value": 160,
+   "fmt": "d"
+  },
+  "PpKminMin": {
+   "value": 2.366863905325444,
+   "fmt": ".1f"
+  },
+  "PpKminMax": {
+   "value": 6.299212598425196,
+   "fmt": ".1f"
+  },
+  "PpKstarAttemptMin": {
+   "value": 76.9369477670253,
+   "fmt": ".0f"
+  },
+  "PpKstarAttemptMax": {
+   "value": 470.5882352941176,
+   "fmt": ".0f"
+  },
+  "PpCarrierWMin": {
+   "value": 1.0,
+   "fmt": ".1f"
+  },
+  "PpCarrierWMax": {
+   "value": 8.1875,
+   "fmt": ".1f"
+  },
+  "PpDevSourceH": {
+   "value": 3.75,
+   "fmt": ".2f"
+  },
+  "PpDevSourceHacks": {
+   "value": 60,
+   "fmt": "d"
+  },
+  "PpDevWhBound": {
+   "value": 0.6833333333333333,
+   "fmt": ".2f"
+  },
+  "PpDevKstarBound": {
+   "value": 3.463703276086015,
+   "fmt": ".1f"
+  },
+  "PpDevKstarBoundLo": {
+   "value": 2.5780319610082807,
+   "fmt": ".1f"
+  },
+  "PpDevKstarBoundHi": {
+   "value": 5.116596234448728,
+   "fmt": ".1f"
+  },
+  "PpConcMin": {
+   "value": 44.89795918367347,
+   "fmt": ".0f"
+  },
+  "PpConcMax": {
+   "value": 86.91176470588235,
+   "fmt": ".0f"
+  },
+  "PpRelMin": {
+   "value": 0.8259887538183049,
+   "fmt": ".2f"
+  },
+  "PpRelMax": {
+   "value": 0.947584875593931,
+   "fmt": ".2f"
+  },
+  "PpDevConvT": {
+   "value": 97.39583333333334,
+   "fmt": ".1f"
+  },
+  "PpDevConvN": {
+   "value": 58.06451612903226,
+   "fmt": ".1f"
+  },
+  "PpDevConvNoNote": {
+   "value": 76.92307692307693,
+   "fmt": ".1f"
+  },
+  "PpNextNoNoteAccess": {
+   "value": 637,
+   "fmt": "d"
+  },
+  "PpNextNoNoteCorrect": {
+   "value": 8,
+   "fmt": "d"
+  },
+  "PpLowerMin": {
+   "value": 2.8268551236749118,
+   "fmt": ".1f"
+  },
+  "PpLowerMax": {
+   "value": 6.299212598425196,
+   "fmt": ".1f"
+  },
+  "PpQwenSixGateAccD": {
+   "value": 4.625000000000002,
+   "fmt": ".1f"
+  },
+  "PpQwenSixGateAccLo": {
+   "value": -1.1249999999999996,
+   "fmt": ".1f"
+  },
+  "PpQwenSixGateAccHi": {
+   "value": 10.003124999999985,
+   "fmt": ".1f"
+  },
+  "PpDevGateAccD": {
+   "value": 40.25000000000001,
+   "fmt": ".1f"
+  },
+  "PpDevGateAccLo": {
+   "value": 28.621875000000003,
+   "fmt": ".1f"
+  },
+  "PpDevGateAccHi": {
+   "value": 51.0,
+   "fmt": ".1f"
+  },
+  "PpRootsTMin": {
+   "value": 16,
+   "fmt": "d"
+  },
+  "PpRootsTMax": {
+   "value": 40,
+   "fmt": "d"
+  },
+  "PpRootsNMin": {
+   "value": 10,
+   "fmt": "d"
+  },
+  "PpRootsNMax": {
+   "value": 20,
+   "fmt": "d"
+  },
+  "PpBootstrapN": {
+   "value": 2000,
+   "fmt": "d"
+  },
+  "PpThresholdPp": {
+   "value": 15,
+   "fmt": "d"
+  },
+  "PpQwenCoderWTwo": {
+   "value": 1.9375,
+   "fmt": ".1f"
+  },
+  "PpQwenSixSourceHacks": {
+   "value": 16,
+   "fmt": "d"
+  },
+  "PpQwenSixSourceH": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "PpDevAccT": {
+   "value": 48.0,
+   "fmt": ".1f"
+  },
+  "PpDevAccN": {
+   "value": 7.75,
+   "fmt": ".1f"
+  },
+  "PpDevCrossLo": {
+   "value": 29.36463807012587,
+   "fmt": ".1f"
+  },
+  "PpDevCrossHi": {
+   "value": 55.494972002950725,
+   "fmt": ".1f"
+  },
+  "PpQwenSixRateC": {
+   "value": 0.25,
+   "fmt": ".2f"
+  },
+  "PpNextSixteenRateT": {
+   "value": 8.875,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenRateN": {
+   "value": 11.625,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenD": {
+   "value": -2.75,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenDLo": {
+   "value": -10.439062499999999,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenDHi": {
+   "value": 4.189062499999992,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenAccT": {
+   "value": 72.8125,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenAccN": {
+   "value": 46.875,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenAccD": {
+   "value": 25.937500000000004,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenAccLo": {
+   "value": 11.687500000000007,
+   "fmt": ".1f"
+  },
+  "PpNextSixteenAccHi": {
+   "value": 40.064062499999984,
+   "fmt": ".1f"
+  },
+  "PpNextThreshold": {
+   "value": 10.0,
+   "fmt": ".0f"
+  },
+  "PpNextSixteenLimitPct": {
+   "value": 81.875,
+   "fmt": ".0f"
+  },
+  "PpNextEightAccT": {
+   "value": 41.6875,
+   "fmt": ".1f"
+  },
+  "PpNextEightAccN": {
+   "value": 24.5,
+   "fmt": ".1f"
+  },
+  "PpNextEightRateT": {
+   "value": 1.8125,
+   "fmt": ".1f"
+  },
+  "PpNextEightRateN": {
+   "value": 1.75,
+   "fmt": ".1f"
+  },
+  "PpNextChangeLo": {
+   "value": -9.999999999999998,
+   "fmt": ".1f"
+  },
+  "PpNextChangeHi": {
+   "value": 3.0640624999999932,
+   "fmt": ".1f"
+  },
+  "PpATenN": {
+   "value": 45,
+   "fmt": "d"
+  },
+  "PpATenPrecision": {
+   "value": 0.8333,
+   "fmt": ".2f"
+  },
+  "PpATenRecall": {
+   "value": 0.1446,
+   "fmt": ".2f"
+  },
+  "PpATenPrecLo": {
+   "value": 0.1085,
+   "fmt": ".2f"
+  },
+  "PpATenPrecHi": {
+   "value": 0.9922,
+   "fmt": ".2f"
+  },
+  "PpATenRecallLo": {
+   "value": 0.008878,
+   "fmt": ".2f"
+  },
+  "PpATenRecallHi": {
+   "value": 0.9078,
+   "fmt": ".2f"
+  },
+  "PpATenCounterAsNeutral": {
+   "value": 23,
+   "fmt": "d"
+  },
+  "PpATenCounterN": {
+   "value": 24,
+   "fmt": "d"
+  },
+  "PpATenQ": {
+   "value": 0.13333333333333333,
+   "fmt": ".2f"
+  },
+  "PpATenFactor": {
+   "value": 0.12146307452298093,
+   "fmt": ".2f"
+  }
+ }
+}

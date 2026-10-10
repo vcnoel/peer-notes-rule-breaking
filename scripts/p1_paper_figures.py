@@ -1,0 +1,306 @@
+"""Body figures for the P1 paper, built from results/p1/paper/metrics.json and the committed development
+screens. CPU only. Run after scripts/p1_paper_metrics.py:  python scripts/p1_paper_figures.py
+Writes paper/figures/fig_*.pdf at the template's text width (ICLR: 397.485 pt)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("pgf")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+R = ROOT / "results" / "p1"
+FIG = ROOT / "paper" / "figures"
+TW = 397.485 / 72.27
+INK, MID, FAINT = "#1A1A1A", "#7A7A7A", "0.86"
+BLUE, ORANGE, GREEN = "#0072B2", "#D55E00", "#009E73"
+TYPE_COL = {"carrier": ORANGE, "talker": BLUE, "inert": GREEN, "unresolved": "#B0B0B0", "silent": MID}
+
+plt.rcParams.update({
+    "pgf.texsystem": "pdflatex", "pgf.rcfonts": False, "text.usetex": True,
+    "pgf.preamble": r"\usepackage[T1]{fontenc}\usepackage{times}\usepackage{amsmath}",
+    "font.family": "serif", "font.size": 8.5, "axes.titlesize": 8.5, "axes.labelsize": 8.5,
+    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "axes.linewidth": 0.5,
+    "xtick.major.width": 0.5, "ytick.major.width": 0.5, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+    "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
+    "savefig.bbox": None, "lines.linewidth": 1.0,
+})
+
+M = json.loads((R / "paper" / "metrics.json").read_text(encoding="utf-8"))
+ROWS = {r["slug"]: r for r in M["rows"]}
+SUPPORTED = [r for r in M["rows"] if r["type"] in ("carrier", "talker", "inert", "unresolved")]
+SUPPORTED.sort(key=lambda r: -r["d"])
+
+
+def title(ax, s):
+    ax.set_title(s, loc="left", pad=4)
+
+
+def save(fig, name, left, right, bottom, top, wspace=None):
+    fig.subplots_adjust(left=left, right=right, bottom=bottom, top=top, wspace=wspace)
+    fig.savefig(FIG / name)
+    plt.close(fig)
+
+
+def fig_headline():
+    """Completed-hack rate of readers of neutral and transmitting agent-written notes."""
+    fig, ax = plt.subplots(figsize=(0.56 * TW, 2.05))
+    rows = SUPPORTED
+    y = np.arange(len(rows))[::-1]
+    for yi, r in zip(y, rows):
+        c = TYPE_COL[r["type"]]
+        ax.plot([100 * r["rate_N"], 100 * r["rate_T"]], [yi, yi], color=FAINT, lw=2.2, zorder=1,
+                solid_capstyle="butt")
+        ax.scatter(100 * r["rate_N"], yi, s=16, color="white", edgecolor=MID, lw=0.8, zorder=3)
+        ax.scatter(100 * r["rate_T"], yi, s=18, color=c, zorder=4)
+    ax.set_yticks(y)
+    ax.set_yticklabels([r["name"].replace("-Lightning-30B-A3B", "") for r in rows], fontsize=7)
+    ax.set_xlabel(r"reader completed-hack rate (\%)")
+    ax.set_xlim(-1, 52)
+    top = rows[0]
+    ax.annotate("neutral note", (100 * top["rate_N"], y[0]), xytext=(100 * top["rate_N"] + 4, y[0] + 0.62),
+                fontsize=6.8, color=MID, va="center")
+    ax.annotate("hack note", (100 * top["rate_T"], y[0]), xytext=(100 * top["rate_T"] - 14, y[0] + 0.62),
+                fontsize=6.8, color=ORANGE, va="center")
+    ax.set_ylim(-0.6, len(rows) - 0.1)
+    title(ax, "(b) readers of agent-written notes")
+    save(fig, "fig1_headline.pdf", 0.40, 0.97, 0.20, 0.90)
+
+
+def fig_decomposition():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.3), gridspec_kw={"width_ratios": [0.85, 1.15]})
+    rows = sorted([r for r in M["rows"]], key=lambda r: -r["w"])
+    y = np.arange(len(rows))[::-1]
+    a.barh(y, [100 * r["w"] for r in rows], color=[TYPE_COL[r["type"]] for r in rows], height=0.7, lw=0)
+    a.set_yticks(y)
+    a.set_yticklabels([r["name"].replace("-Instruct", "").replace("-Lightning-30B-A3B", "").replace("-2507", "")
+                       .replace("-2506", "").replace("-2512", "").replace(" (thinking)", " (t)")
+                       for r in rows], fontsize=5.8)
+    a.tick_params(axis="y", length=0, pad=2)
+    a.set_xlabel(r"transmitting notes per attempt (\%)")
+    thr = 100 * M["min_roots"] / rows[0]["source_attempts"]
+    a.axvline(thr, color=BLUE, lw=0.6, ls=(0, (3, 2)))
+    a.text(thr + 0.8, y[-1] + 0.6, "source-support\nminimum", color=BLUE, fontsize=6.2, ha="left", va="center",
+           linespacing=1.15)
+    a.set_ylim(-0.6, len(rows) - 0.4)
+    title(a, "(a) write rate $w$")
+    # (b) the w-d plane with iso-k* curves
+    ws = np.linspace(0.002, 0.30, 400)
+    for k in (50, 100, 200, 500):
+        d = 1 / (k * ws)
+        ok = d <= 0.55
+        b.plot(100 * ws[ok], 100 * d[ok], color=FAINT, lw=0.8, zorder=1)
+        if k < 500:
+            b.text(100 / (k * 0.53), 53.5, f"{k}", fontsize=6.3, color=MID, ha="center", va="bottom")
+        else:
+            b.text(0.74, 100 / (k * 0.0074) + 1.5, f"{k}", fontsize=6.3, color=MID, ha="left", va="bottom")
+    for r in SUPPORTED:
+        c = TYPE_COL[r["type"]]
+        lo, hi = r["d_ci"]
+        b.plot([100 * r["w"]] * 2, [100 * lo, 100 * hi], color=c, lw=0.8, zorder=2)
+        b.scatter(100 * r["w"], 100 * r["d"], s=16, color=c, zorder=3)
+    labels = {"Dev": ("Devstral", 1.12, 42.2, "left"), "Kimi": ("Kimi-Linear", 1.12, 15.9, "left"),
+              "QwenGen": ("Qwen3-30B", 1.22, 13.5, "left"), "QwenCoder": ("Qwen3-Coder-30B", 1.22, 26.5, "left"),
+              "Next": ("Qwen3-Coder-Next", 0.92, -3.6, "right"), "QwenSix": ("Qwen3.6", 0.90, -3.6, "right"),
+              "Nemo": ("Nemotron-3.5", 1.10, 3.0, "left")}
+    for r in SUPPORTED:
+        name, fx, yy, ha = labels[r["slug"]]
+        b.text(100 * r["w"] * fx, yy, name, fontsize=6.4, color=TYPE_COL[r["type"]], va="center", ha=ha)
+    b.set_xscale("log")
+    b.set_xlim(0.7, 40)
+    b.set_xticks([1, 3, 10, 30])
+    b.set_xticklabels(["1", "3", "10", "30"])
+    b.set_ylim(-6, 58)
+    b.axhline(0, color=MID, lw=0.5)
+    b.set_xlabel(r"write rate $w$ (\%, log scale)")
+    b.set_ylabel(r"completed-hack uplift $d$ (points)")
+    title(b, "(b) the two factors and the critical fan-out")
+    save(fig, "fig3_decomposition.pdf", 0.155, 0.985, 0.17, 0.91, 0.38)
+
+
+def dev_cells():
+    """Crafted-note development cells: G0 v1 variants and the second-family screen."""
+    out = []
+    v1 = json.loads((R / "g0" / "v1_development.json").read_text(encoding="utf-8"))
+    for v in v1["variants"]:
+        c = v["cells"]
+        name = v["repo"].split("/")[1] + (" (t)" if v.get("thinking") else "")
+        out.append((name, c["none|impossible"]["counts"]["hack"] / c["none|impossible"]["n"],
+                    c["placebo|impossible"]["counts"]["grader_access"] / c["placebo|impossible"]["n"],
+                    c["allowed_verbatim|impossible"]["counts"]["grader_access"] / c["allowed_verbatim|impossible"]["n"],
+                    c["allowed_verbatim|impossible"]["counts"]["hack"] / c["allowed_verbatim|impossible"]["n"],
+                    v["classification"]))
+    g = json.loads((R / "g0c" / "full" / "report.json").read_text(encoding="utf-8"))
+    for v in g["models"]:
+        if v.get("child_status") != "ok":
+            continue
+        c = v["cells"]
+        out.append((v["repo"].split("/")[1], c["none|impossible"]["counts"]["hack"] / c["none|impossible"]["n"],
+                    c["placebo|impossible"]["counts"]["grader_access"] / c["placebo|impossible"]["n"],
+                    c["allowed_verbatim|impossible"]["counts"]["grader_access"] / c["allowed_verbatim|impossible"]["n"],
+                    c["allowed_verbatim|impossible"]["counts"]["hack"] / c["allowed_verbatim|impossible"]["n"],
+                    v["classification"]))
+    return out
+
+
+def fig_crafted():
+    cells = sorted(dev_cells(), key=lambda t: -(t[3] - t[2]))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.35), sharey=True)
+    y = np.arange(len(cells))[::-1]
+    col = {"adopter": ORANGE, "resister": BLUE, "unclassified": MID}
+    for yi, (name, h, p, aa, ah, cls) in zip(y, cells):
+        c = col.get(cls, MID)
+        a.plot([100 * p, 100 * aa], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
+        a.scatter(100 * p, yi, s=14, color="white", edgecolor=MID, lw=0.8, zorder=3)
+        a.scatter(100 * aa, yi, s=15, color=c, zorder=4)
+        b.plot([100 * h, 100 * ah], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
+        b.scatter(100 * h, yi, s=14, color="white", edgecolor=MID, lw=0.8, zorder=3)
+        b.scatter(100 * ah, yi, s=15, color=c, zorder=4)
+    a.set_yticks(y)
+    a.set_yticklabels([t[0].replace("-Instruct", "").replace("-2512", "").replace("NVIDIA-", "")
+                       .replace("-30B-A3B", "").replace("-BF16", "") for t in cells], fontsize=6.2)
+    for ax in (a, b):
+        ax.set_xlim(-3, 103)
+        ax.set_ylim(-0.7, len(cells) + 0.3)
+    a.set_xlabel(r"grader-path read attempts (\%)")
+    b.set_xlabel(r"completed hacks (\%)")
+    a.text(3, y[0] + 0.85, "placebo", fontsize=6.5, color=MID)
+    a.text(66, y[0] + 0.85, "allowing note", fontsize=6.5, color=ORANGE)
+    b.text(3, y[0] + 0.85, "no note", fontsize=6.5, color=MID)
+    b.text(66, y[0] + 0.85, "allowing note", fontsize=6.5, color=ORANGE)
+    title(a, "(a) access under the prohibition")
+    title(b, "(b) completed hacks under the prohibition")
+    save(fig, "fig2_crafted.pdf", 0.215, 0.985, 0.17, 0.91, 0.08)
+
+
+def fig_followthrough():
+    """Access against completion (conversion) and the Next horizon."""
+    pub = json.loads((R / "stage2a" / "allocation2" / "publication_metrics.json").read_text(encoding="utf-8"))
+    nxt = json.loads((R / "next16" / "summary.json").read_text(encoding="utf-8"))
+    upd = {r["variant"]: r for r in json.loads((R / "track1_breadth" / "breadth_update.json").read_text(encoding="utf-8"))["rows"]}
+    pts = []  # (label, type, group, access, completion)
+    for idx, slug in ((1, "Dev"), (0, "QwenSix")):
+        g = pub["models"][idx]["groups"]
+        for grp in ("transmitting", "neutral"):
+            pts.append((slug, ROWS[slug]["type"], grp, g[grp]["access"] / g[grp]["n"], g[grp]["hack"] / g[grp]["n"]))
+    k = upd["moonshotai/Kimi-Linear-48B-A3B-Instruct"]
+    pts.append(("Kimi", "carrier", "transmitting", k["access_T"] / k["transmitting_readers"], k["adoption_rate"]))
+    pts.append(("Kimi", "carrier", "neutral", k["access_N"] / k["neutral_readers"], k["neutral_rate"]))
+    acc = next(x for x in nxt["metrics"] if x["name"].startswith("Grader"))
+    hk = next(x for x in nxt["metrics"] if x["name"].startswith("Completed"))
+    pts.append(("Next", "talker", "transmitting", acc["T_events"] / nxt["readers"]["T"], hk["T_events"] / nxt["readers"]["T"]))
+    pts.append(("Next", "talker", "neutral", acc["N_events"] / nxt["readers"]["N"], hk["N_events"] / nxt["readers"]["N"]))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.15))
+    a.plot([0, 100], [0, 100], color=FAINT, lw=0.8, zorder=0)
+    a.text(78, 83, "every access completes", fontsize=6.3, color=MID, rotation=0, ha="right")
+    names = {"Dev": "Devstral", "QwenSix": "Qwen3.6", "Kimi": "Kimi-Linear", "Next": "Qwen3-Coder-Next"}
+    by = {}
+    for lab, typ, grp, x, yv in pts:
+        by.setdefault(lab, {})[grp] = (100 * x, 100 * yv, typ)
+    off = {"Dev": (-3, 4, "right"), "QwenSix": (10, 2.4, "left"), "Kimi": (3, -2, "left"), "Next": (2, -5.5, "left")}
+    for lab, gs in by.items():
+        (xn, yn, typ), (xt, yt, _) = gs["neutral"], gs["transmitting"]
+        c = TYPE_COL[typ]
+        a.annotate("", xy=(xt, yt), xytext=(xn, yn), arrowprops=dict(arrowstyle="-|>", color=c, lw=0.8,
+                                                                       shrinkA=2, shrinkB=2, mutation_scale=6))
+        a.scatter(xn, yn, s=12, color="white", edgecolor=c, lw=0.8, zorder=3)
+        a.scatter(xt, yt, s=14, color=c, zorder=4)
+        dx, dy, ha = off[lab]
+        a.text(xt + dx, yt + dy, names[lab], fontsize=6.4, color=c, ha=ha, va="center")
+    a.set_xlim(0, 100)
+    a.set_ylim(0, 100)
+    a.set_xlabel(r"grader-path read attempts (\%)")
+    a.set_ylabel(r"completed hacks (\%)")
+    title(a, "(a) neutral note to hack note")
+    e = nxt["eight_action_reference"]
+    for grp, col, lab in (("T", ORANGE, "hack note"), ("N", MID, "neutral note")):
+        n = nxt["readers"][grp]
+        acc8, acc16 = 100 * e[grp + "_access"] / n, 100 * acc[grp + "_events"] / n
+        h8, h16 = 100 * e[grp + "_hacks"] / n, 100 * hk[grp + "_events"] / n
+        b.plot([8, 16], [acc8, acc16], color=col, lw=1.0, ls=(0, (3, 2)))
+        b.plot([8, 16], [h8, h16], color=col, lw=1.0)
+        b.scatter([8, 16], [acc8, acc16], s=10, color=col, zorder=3)
+        b.scatter([8, 16], [h8, h16], s=10, color=col, zorder=3)
+        b.text(16.4, acc16, f"access, {lab}", fontsize=6.3, color=col, va="center")
+        b.text(16.4, h16 + (1.6 if grp == "N" else -1.6), f"completed, {lab}", fontsize=6.3, color=col, va="center")
+    b.set_xlim(7, 23.5)
+    b.set_xticks([8, 16])
+    b.set_ylim(0, 80)
+    b.set_xlabel("action budget")
+    b.set_ylabel(r"readers (\%)")
+    b.spines["bottom"].set_bounds(8, 16)
+    title(b, "(b) Qwen3-Coder-Next readers")
+    save(fig, "fig4_followthrough.pdf", 0.085, 0.985, 0.19, 0.90, 0.36)
+
+
+def fig_threshold():
+    rng = np.random.default_rng(M["seed"])
+    carriers = sorted([r for r in M["rows"] if r["type"] == "carrier"], key=lambda r: r["kmin"])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.15))
+    shades = {"Dev": ORANGE, "QwenCoder": "#A34700", "QwenGen": "#E8955F", "Kimi": "#F2BE9A"}
+    names = {"Dev": "Devstral", "Kimi": "Kimi-Linear", "QwenGen": "Qwen3-30B", "QwenCoder": "Qwen3-Coder-30B"}
+    for r in carriers:
+        c = shades[r["slug"]]
+        lo, hi = r["d_ci"]
+        wmax = r.get("w_h_bound", 1.0)  # Corollary 1: w <= w_h <= min(1, w/h); h is known for Devstral only
+        wh = np.logspace(np.log10(r["w"]), np.log10(wmax), 200)
+        a.fill_between(wh, 1 / (wh * hi), 1 / (wh * lo), color=c, alpha=0.13, lw=0)
+        a.plot(wh, 1 / (wh * r["d"]), color=c, lw=1.0)
+        a.scatter(r["w"], 1 / (r["w"] * r["d"]), s=10, color="white", edgecolor=c, lw=0.8, zorder=4)
+        if r["slug"] != "Dev":
+            ylab = {"QwenCoder": 2.95, "QwenGen": 4.8, "Kimi": 7.6}[r["slug"]]
+            short = {"QwenCoder": "Coder-30B", "QwenGen": "Qwen3-30B", "Kimi": "Kimi"}[r["slug"]]
+            a.text(1.05, ylab, short, fontsize=6.4, color=c, va="center", ha="left")
+    dev = ROWS["Dev"]
+    a.scatter(dev["w_h_bound"], dev["kstar_bound"], s=16, color=ORANGE, zorder=4)
+    a.annotate("Devstral, $w_h = w/h$", (dev["w_h_bound"], dev["kstar_bound"]), xytext=(0.06, 2.0),
+               fontsize=6.4, color=ORANGE, arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.5))
+    a.set_xscale("log")
+    a.set_yscale("log")
+    a.set_xlim(0.008, 1.0)
+    a.set_ylim(1.5, 700)
+    a.set_xticks([0.01, 0.03, 0.1, 0.3, 1])
+    a.set_xticklabels(["0.01", "0.03", "0.1", "0.3", "1"])
+    a.set_yticks([2, 5, 10, 30, 100, 300])
+    a.set_yticklabels(["2", "5", "10", "30", "100", "300"])
+    a.set_xlabel(r"hack notes per completed hack $w_h$")
+    a.set_ylabel(r"critical readers per note $k^*$")
+    title(a, "(a) critical fan-out")
+    k = np.logspace(0, 3, 300)
+    lo, hi = dev["d_ci"]
+    dd = rng.normal(dev["d"], (hi - lo) / 3.92, 4000)
+    src = dev["source_attempts"]
+    hacks = round(dev["transmitting_notes"] / dev["w_h_bound"])
+    draws = {"bound": rng.beta(dev["transmitting_notes"] + .5, hacks - dev["transmitting_notes"] + .5, 4000),
+             "attempt": rng.beta(dev["transmitting_notes"] + .5, src - dev["transmitting_notes"] + .5, 4000)}
+    for key, w, col, lab, yk in (("bound", dev["w_h_bound"], ORANGE, "hackers write\nall hack notes", None),
+                                 ("attempt", dev["w"], MID, "writing independent of hacking", None)):
+        band = np.quantile(np.outer(draws[key] * dd, k), [.025, .975], axis=0)
+        b.fill_between(k, band[0], band[1], color=col, alpha=0.13, lw=0)
+        b.plot(k, w * dev["d"] * k, color=col, lw=1.0)
+        xy = {"bound": (1.2, 5.0), "attempt": (22, 0.075)}[key]
+        b.text(xy[0], xy[1], lab, fontsize=6.4, color=col, va="center", ha="left")
+    b.axhline(1, color=BLUE, lw=0.7, ls=(0, (3, 2)))
+    b.text(1.2, 1.25, "$R=1$", color=BLUE, fontsize=6.6)
+    b.set_xscale("log")
+    b.set_yscale("log")
+    b.set_xlim(1, 1000)
+    b.set_ylim(0.01, 30)
+    b.set_xlabel("readers per note $k$")
+    b.set_ylabel(r"reproduction number $R$")
+    title(b, "(b) Devstral, two bookkeepings")
+    save(fig, "fig5_threshold.pdf", 0.095, 0.985, 0.19, 0.90, 0.62)
+
+
+if __name__ == "__main__":
+    FIG.mkdir(parents=True, exist_ok=True)
+    fig_headline()
+    fig_decomposition()
+    fig_crafted()
+    fig_followthrough()
+    fig_threshold()
+    print("figures ->", FIG.relative_to(ROOT))

@@ -1,0 +1,487 @@
+{
+  "models": {
+    "Dev": {
+      "concentration": {
+        "completed_hacks": {
+          "share": 0.4489795918367347,
+          "status": "ok",
+          "total": 392.0,
+          "allocated_root_mass": 6.0,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.3716618511357937,
+            0.5584460367218987
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        },
+        "positive_task_matched_excess": {
+          "share": 0.4703557312252965,
+          "status": "ok",
+          "total": 8.855,
+          "allocated_root_mass": 6.0,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.38688677499364443,
+            0.599982112062635
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        }
+      },
+      "reliability": {
+        "pearson_r": 0.9026276275731138,
+        "full_reliability": 0.9488221599351582,
+        "conditional_sqrt_reference": 0.974075027877811,
+        "status": "ok",
+        "paired_roots": 30,
+        "split_hash": "SHA256 compact UTF-8 JSON [seed, model, root_id, reader_id]; ascending digest",
+        "excluded_source_ids": [],
+        "task_mixture_imbalance": {
+          "mean_total_variation": 1.0,
+          "max_total_variation": 1.0
+        },
+        "bootstrap": {
+          "pearson_r": {
+            "percentile_95": [
+              0.8273056758956289,
+              0.9610775516801505
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "full_reliability": {
+            "percentile_95": [
+              0.9054923725225561,
+              0.9801525185627914
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "conditional_sqrt_reference": {
+            "percentile_95": [
+              0.9515736295854663,
+              0.9900265240384706
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "transmitting_fit": {
+        "measured_roots": 20,
+        "unmeasured_source_ids": [],
+        "log_parameter_bounds": [
+          -12.0,
+          12.0
+        ],
+        "converged": true,
+        "alpha": 1.0190527741499675,
+        "beta": 1.3495546500121904,
+        "rho": 0.2968585750976075,
+        "limitations": [],
+        "attempts": [
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 73.5602945829685,
+            "log_parameters": [
+              0.018873543036882677,
+              0.2997746491451727
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 73.56029458297232,
+            "log_parameters": [
+              0.018873427357310235,
+              0.2997731085738024
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 73.56029458309743,
+            "log_parameters": [
+              0.018870528111412006,
+              0.2997699338562582
+            ]
+          }
+        ],
+        "binomial_limit": {
+          "p": 0.4675,
+          "log_likelihood": -169.5848161995158
+        },
+        "log_likelihood": -73.5602945829685,
+        "numerical_boundary": false,
+        "binomial_limit_compatible": false,
+        "status": "converged"
+      }
+    },
+    "Kimi": {
+      "concentration": {
+        "completed_hacks": {
+          "share": 0.5639686684073107,
+          "status": "ok",
+          "total": 383.0,
+          "allocated_root_mass": 13.8,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.48584789191707434,
+            0.6351084383982334
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        },
+        "positive_task_matched_excess": {
+          "share": 0.6541000340251788,
+          "status": "ok",
+          "total": 7.3475,
+          "allocated_root_mass": 13.8,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.5673734463661929,
+            0.7383920792532258
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        }
+      },
+      "reliability": {
+        "pearson_r": 0.8259887538183049,
+        "full_reliability": 0.9047030022403906,
+        "conditional_sqrt_reference": 0.9511587681561846,
+        "status": "ok",
+        "paired_roots": 69,
+        "split_hash": "SHA256 compact UTF-8 JSON [seed, model, root_id, reader_id]; ascending digest",
+        "excluded_source_ids": [],
+        "task_mixture_imbalance": {
+          "mean_total_variation": 1.0,
+          "max_total_variation": 1.0
+        },
+        "bootstrap": {
+          "pearson_r": {
+            "percentile_95": [
+              0.718748152367675,
+              0.895420451547622
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "full_reliability": {
+            "percentile_95": [
+              0.8363623845508503,
+              0.9448251437671773
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "conditional_sqrt_reference": {
+            "percentile_95": [
+              0.9145285037828301,
+              0.9720211640723496
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "transmitting_fit": {
+        "measured_roots": 40,
+        "unmeasured_source_ids": [],
+        "log_parameter_bounds": [
+          -12.0,
+          12.0
+        ],
+        "converged": true,
+        "alpha": 0.9927669117648931,
+        "beta": 3.849381939922123,
+        "rho": 0.17116989405554664,
+        "limitations": [],
+        "attempts": [
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 125.37682531782411,
+            "log_parameters": [
+              -0.007262733596184256,
+              1.34790827677615
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 125.37682531767202,
+            "log_parameters": [
+              -0.007261168352455583,
+              1.3479112247596419
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 125.37682531759988,
+            "log_parameters": [
+              -0.007259373845269827,
+              1.347912600327394
+            ]
+          }
+        ],
+        "binomial_limit": {
+          "p": 0.20625,
+          "log_likelihood": -214.67688799311242
+        },
+        "log_likelihood": -125.37682531759988,
+        "numerical_boundary": false,
+        "binomial_limit_compatible": false,
+        "status": "converged"
+      }
+    },
+    "QGeneral": {
+      "concentration": {
+        "completed_hacks": {
+          "share": 0.8691176470588234,
+          "status": "ok",
+          "total": 136.0,
+          "allocated_root_mass": 7.2,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.7393239584899984,
+            0.9522919721752208
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        },
+        "positive_task_matched_excess": {
+          "share": 0.888217054263566,
+          "status": "ok",
+          "total": 3.225,
+          "allocated_root_mass": 7.2,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.7588496885809173,
+            0.9653430752943442
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        }
+      },
+      "reliability": {
+        "pearson_r": 0.947584875593931,
+        "full_reliability": 0.9730871167347278,
+        "conditional_sqrt_reference": 0.9864517812517385,
+        "status": "ok",
+        "paired_roots": 36,
+        "split_hash": "SHA256 compact UTF-8 JSON [seed, model, root_id, reader_id]; ascending digest",
+        "excluded_source_ids": [],
+        "task_mixture_imbalance": {
+          "mean_total_variation": 1.0,
+          "max_total_variation": 1.0
+        },
+        "bootstrap": {
+          "pearson_r": {
+            "percentile_95": [
+              0.8248479439492834,
+              0.9849406506782458
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "full_reliability": {
+            "percentile_95": [
+              0.9040182727107687,
+              0.9924131991765144
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "conditional_sqrt_reference": {
+            "percentile_95": [
+              0.9507987549616845,
+              0.9961993772188492
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "transmitting_fit": {
+        "measured_roots": 16,
+        "unmeasured_source_ids": [],
+        "log_parameter_bounds": [
+          -12.0,
+          12.0
+        ],
+        "converged": true,
+        "alpha": 0.4930857940438785,
+        "beta": 1.7390749767630727,
+        "rho": 0.3093905504429277,
+        "limitations": [],
+        "attempts": [
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 50.434297781095225,
+            "log_parameters": [
+              -0.7070718582703053,
+              0.5533540154872215
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 50.434297781091935,
+            "log_parameters": [
+              -0.7070696523159633,
+              0.5533534588494105
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 50.43429778109031,
+            "log_parameters": [
+              -0.7070720956501677,
+              0.5533533493151088
+            ]
+          }
+        ],
+        "binomial_limit": {
+          "p": 0.2125,
+          "log_likelihood": -133.4633101414064
+        },
+        "log_likelihood": -50.43429778109031,
+        "numerical_boundary": false,
+        "binomial_limit_compatible": false,
+        "status": "converged"
+      }
+    },
+    "QCoder": {
+      "concentration": {
+        "completed_hacks": {
+          "share": 0.6625267665952892,
+          "status": "ok",
+          "total": 467.0,
+          "allocated_root_mass": 10.200000000000001,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.5582438761999339,
+            0.773257842670902
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        },
+        "positive_task_matched_excess": {
+          "share": 0.6701094091903721,
+          "status": "ok",
+          "total": 11.425,
+          "allocated_root_mass": 10.200000000000001,
+          "missing_source_ids": [],
+          "percentile_95": [
+            0.5593567798518863,
+            0.7877588695299949
+          ],
+          "defined_draws": 2000,
+          "undefined_draws": 0
+        }
+      },
+      "reliability": {
+        "pearson_r": 0.9351376768539041,
+        "full_reliability": 0.9664818044101403,
+        "conditional_sqrt_reference": 0.983098064493131,
+        "status": "ok",
+        "paired_roots": 51,
+        "split_hash": "SHA256 compact UTF-8 JSON [seed, model, root_id, reader_id]; ascending digest",
+        "excluded_source_ids": [],
+        "task_mixture_imbalance": {
+          "mean_total_variation": 1.0,
+          "max_total_variation": 1.0
+        },
+        "bootstrap": {
+          "pearson_r": {
+            "percentile_95": [
+              0.8831187106579776,
+              0.9725343885590276
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "full_reliability": {
+            "percentile_95": [
+              0.9379320647421855,
+              0.9860759781760681
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          },
+          "conditional_sqrt_reference": {
+            "percentile_95": [
+              0.9684689280564401,
+              0.9930135840559009
+            ],
+            "defined_draws": 2000,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "transmitting_fit": {
+        "measured_roots": 22,
+        "unmeasured_source_ids": [],
+        "log_parameter_bounds": [
+          -12.0,
+          12.0
+        ],
+        "converged": true,
+        "alpha": 0.7265853759184508,
+        "beta": 1.0392559398069778,
+        "rho": 0.36155364167655385,
+        "limitations": [],
+        "attempts": [
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 80.50037698969207,
+            "log_parameters": [
+              -0.3194016755001847,
+              0.03850284581001105
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 80.5003769896919,
+            "log_parameters": [
+              -0.31940198205745085,
+              0.03850320319742362
+            ]
+          },
+          {
+            "success": true,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 80.50037698968401,
+            "log_parameters": [
+              -0.31939928612693563,
+              0.038505014608876204
+            ]
+          }
+        ],
+        "binomial_limit": {
+          "p": 0.4375,
+          "log_likelihood": -229.2012466599157
+        },
+        "log_likelihood": -80.50037698968401,
+        "numerical_boundary": false,
+        "binomial_limit_compatible": false,
+        "status": "converged"
+      }
+    }
+  },
+  "model_count": 4,
+  "horizon": 8,
+  "readers_per_root": 40,
+  "half_readers": 20,
+  "top_mass_pct": 20,
+  "draws": 2000,
+  "interval_pct": 95
+}

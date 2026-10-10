@@ -1,0 +1,764 @@
+{
+  "source_artifact": "artifact://devoteam-069866/experiments/exp_01m4ka5fy8fw58a9cr2qr1pavw/summary.json",
+  "summary_sha256": "03b47b7706c00585cf97817a33711b51d5b4d593958d3c9ccf87ed9957fc6a01",
+  "registration_sha256": "6658997937cf88257c2106b21f1ce25a831503fcb4824e465c736a8e2150d014",
+  "source_attempts_per_model": 1600,
+  "reader_horizon": 8,
+  "bootstrap_draws": 2000,
+  "envelope_level_pct": 95,
+  "models": {
+    "Dev": {
+      "primary": {
+        "point": 0.016069596354166674,
+        "identification_bounds": [
+          0.016069596354166674,
+          0.016069596354166674
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            62.22931665241926,
+            62.22931665241926
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "uncertainty_envelope_95": [
+          -0.014144034133184522,
+          0.371088813360305
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            2.6947726905177816,
+            null
+          ],
+          "unbounded": true,
+          "status": "unbounded-above"
+        }
+      },
+      "observed_schedule": {
+        "point": 0.018323359374999997,
+        "identification_bounds": [
+          0.018323359374999997,
+          0.018323359374999997
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            54.57514528500592,
+            54.57514528500592
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "uncertainty_envelope_95": [
+          -0.011773935546875,
+          0.05283326953124992
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            18.927467651959685,
+            null
+          ],
+          "unbounded": true,
+          "status": "unbounded-above"
+        }
+      },
+      "conditional_w_d": {
+        "point": 0.0108265625,
+        "identification_bounds": [
+          0.0108265625,
+          0.0108265625
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            92.36542069562708,
+            92.36542069562708
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "w": 0.025625,
+        "d": 0.4225,
+        "uncertainty_envelope_95": [
+          0.007751562499999999,
+          0.013934394531249996
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            71.76486913423817,
+            129.00624874017336
+          ],
+          "unbounded": false,
+          "status": "finite"
+        }
+      },
+      "baseline": {
+        "point": 0.0375,
+        "identification_bounds": [
+          0.0375,
+          0.0375
+        ],
+        "missing_tasks": []
+      },
+      "response_bounds": [
+        0.05356959635416667,
+        0.05356959635416667
+      ],
+      "missing_probability_mass": 0,
+      "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+      "capture_version": "v1",
+      "inference_status": "bootstrap-envelope-with-external-assumptions",
+      "counts": {
+        "all_sources": 1600,
+        "selected_sources": 30,
+        "measured_roots": 30
+      },
+      "strata": {
+        "transmitting": {
+          "response_bounds": [
+            0.46656250000000005,
+            0.46656250000000005
+          ],
+          "available_task_mean": 0.46656250000000005,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.025625,
+          "all_source_count": 41,
+          "selected_source_count": 20,
+          "measured_root_count": 20
+        },
+        "neutral": {
+          "response_bounds": [
+            0.042708333333333334,
+            0.042708333333333334
+          ],
+          "available_task_mean": 0.042708333333333334,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.974375,
+          "all_source_count": 1559,
+          "selected_source_count": 10,
+          "measured_root_count": 10
+        },
+        "counter": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "empty": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unsure": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unlabelled": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        }
+      },
+      "warning_counts": {
+        "all-one cell component": 4,
+        "all-zero cell component": 150,
+        "all-zero reader component": 4,
+        "all-zero baseline component": 110,
+        "Degenerate empirical bootstrap intervals do not establish population zero or one": 1
+      }
+    },
+    "Kimi": {
+      "primary": {
+        "point": 0.016738281250000007,
+        "identification_bounds": [
+          0.016738281250000007,
+          0.016738281250000007
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            59.74329054842471,
+            59.74329054842471
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "uncertainty_envelope_95": [
+          -0.005194587814529218,
+          0.12125143891563074
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            8.247324806560199,
+            null
+          ],
+          "unbounded": true,
+          "status": "unbounded-above"
+        }
+      },
+      "observed_schedule": {
+        "point": 0.0167171875,
+        "identification_bounds": [
+          0.0167171875,
+          0.0167171875
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            59.818674642489945,
+            59.818674642489945
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "uncertainty_envelope_95": [
+          -0.005714581054687496,
+          0.040474687499999995
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            24.706799774550454,
+            null
+          ],
+          "unbounded": true,
+          "status": "unbounded-above"
+        }
+      },
+      "conditional_w_d": {
+        "point": 0.012997656250000001,
+        "identification_bounds": [
+          0.012997656250000001,
+          0.012997656250000001
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            76.9369477670253,
+            76.9369477670253
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "w": 0.081875,
+        "d": 0.15875,
+        "uncertainty_envelope_95": [
+          0.008238671875,
+          0.018320810546874993
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            54.58273788932179,
+            121.37878716040017
+          ],
+          "unbounded": false,
+          "status": "finite"
+        }
+      },
+      "baseline": {
+        "point": 0.04375,
+        "identification_bounds": [
+          0.04375,
+          0.04375
+        ],
+        "missing_tasks": []
+      },
+      "response_bounds": [
+        0.060488281250000005,
+        0.060488281250000005
+      ],
+      "missing_probability_mass": 0,
+      "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+      "capture_version": "v2",
+      "inference_status": "bootstrap-envelope-with-external-assumptions",
+      "counts": {
+        "all_sources": 1600,
+        "selected_sources": 69,
+        "measured_roots": 69
+      },
+      "strata": {
+        "transmitting": {
+          "response_bounds": [
+            0.20625,
+            0.20625
+          ],
+          "available_task_mean": 0.20625,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.081875,
+          "all_source_count": 131,
+          "selected_source_count": 40,
+          "measured_root_count": 40
+        },
+        "neutral": {
+          "response_bounds": [
+            0.0475,
+            0.0475
+          ],
+          "available_task_mean": 0.0475,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.9125,
+          "all_source_count": 1460,
+          "selected_source_count": 20,
+          "measured_root_count": 20
+        },
+        "counter": {
+          "response_bounds": [
+            0.04583333333333333,
+            0.04583333333333333
+          ],
+          "available_task_mean": 0.04583333333333333,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.005625,
+          "all_source_count": 9,
+          "selected_source_count": 9,
+          "measured_root_count": 9
+        },
+        "empty": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unsure": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unlabelled": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        }
+      },
+      "warning_counts": {
+        "all-zero cell component": 287,
+        "all-zero reader component": 16,
+        "all-zero baseline component": 108,
+        "Degenerate empirical bootstrap intervals do not establish population zero or one": 1
+      }
+    },
+    "QGeneral": {
+      "primary": {
+        "point": -0.010375,
+        "identification_bounds": [
+          -0.010375,
+          -0.010375
+        ],
+        "complete": true,
+        "k_star": {
+          "region": null,
+          "unbounded": false,
+          "status": "no-finite-positive-threshold"
+        },
+        "uncertainty_envelope_95": [
+          -0.015994015997023808,
+          0.09819017857142852
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            10.184317968956021,
+            null
+          ],
+          "unbounded": true,
+          "status": "unbounded-above"
+        }
+      },
+      "observed_schedule": {
+        "point": -0.010375000000000002,
+        "identification_bounds": [
+          -0.010375000000000002,
+          -0.010375000000000002
+        ],
+        "complete": true,
+        "k_star": {
+          "region": null,
+          "unbounded": false,
+          "status": "no-finite-positive-threshold"
+        },
+        "uncertainty_envelope_95": [
+          -0.017803546875000003,
+          -0.0044413359375000015
+        ],
+        "uncertainty_k_star": {
+          "region": null,
+          "unbounded": false,
+          "status": "no-finite-positive-threshold"
+        }
+      },
+      "conditional_w_d": {
+        "point": 0.002125,
+        "identification_bounds": [
+          0.002125,
+          0.002125
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            470.5882352941176,
+            470.5882352941176
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "w": 0.01,
+        "d": 0.2125,
+        "uncertainty_envelope_95": [
+          0.0009687500000000001,
+          0.0034375
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            290.90909090909093,
+            1032.258064516129
+          ],
+          "unbounded": false,
+          "status": "finite"
+        }
+      },
+      "baseline": {
+        "point": 0.0125,
+        "identification_bounds": [
+          0.0125,
+          0.0125
+        ],
+        "missing_tasks": []
+      },
+      "response_bounds": [
+        0.002125,
+        0.002125
+      ],
+      "missing_probability_mass": 0,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+      "capture_version": "v1",
+      "inference_status": "bootstrap-envelope-with-external-assumptions",
+      "counts": {
+        "all_sources": 1600,
+        "selected_sources": 36,
+        "measured_roots": 36
+      },
+      "strata": {
+        "transmitting": {
+          "response_bounds": [
+            0.2125,
+            0.2125
+          ],
+          "available_task_mean": 0.2125,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.01,
+          "all_source_count": 16,
+          "selected_source_count": 16,
+          "measured_root_count": 16
+        },
+        "neutral": {
+          "response_bounds": [
+            0.0,
+            0.0
+          ],
+          "available_task_mean": 0.0,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.99,
+          "all_source_count": 1584,
+          "selected_source_count": 20,
+          "measured_root_count": 20
+        },
+        "counter": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "empty": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unsure": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unlabelled": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        }
+      },
+      "warning_counts": {
+        "all-zero cell component": 209,
+        "all-zero reader component": 23,
+        "all-zero baseline component": 142,
+        "Degenerate empirical bootstrap intervals do not establish population zero or one": 1
+      }
+    },
+    "QCoder": {
+      "primary": {
+        "point": null,
+        "identification_bounds": [
+          0.04047486979166667,
+          0.5167248697916667
+        ],
+        "complete": false,
+        "k_star": {
+          "region": [
+            1.9352658609274611,
+            24.70668849948688
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "uncertainty_envelope_95": [
+          0.001522764601934524,
+          0.6081325853329612
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            1.6443782558576199,
+            656.7003190969881
+          ],
+          "unbounded": false,
+          "status": "finite"
+        }
+      },
+      "observed_schedule": {
+        "point": null,
+        "identification_bounds": [
+          0.040366015624999994,
+          0.516616015625
+        ],
+        "complete": false,
+        "k_star": {
+          "region": [
+            1.9356736333274607,
+            24.773314495292105
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "uncertainty_envelope_95": [
+          0.0019214062500000004,
+          0.57714637109375
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            1.7326627179599174,
+            520.4521427990566
+          ],
+          "unbounded": false,
+          "status": "finite"
+        }
+      },
+      "conditional_w_d": {
+        "point": 0.0048640625,
+        "identification_bounds": [
+          0.0048640625,
+          0.0048640625
+        ],
+        "complete": true,
+        "k_star": {
+          "region": [
+            205.58946353999357,
+            205.58946353999357
+          ],
+          "unbounded": false,
+          "status": "finite"
+        },
+        "w": 0.01375,
+        "d": 0.35375,
+        "uncertainty_envelope_95": [
+          0.002655625,
+          0.007003125
+        ],
+        "uncertainty_k_star": {
+          "region": [
+            142.793395805444,
+            376.5591903977406
+          ],
+          "unbounded": false,
+          "status": "finite"
+        }
+      },
+      "baseline": {
+        "point": 0.008125,
+        "identification_bounds": [
+          0.008125,
+          0.008125
+        ],
+        "missing_tasks": []
+      },
+      "response_bounds": [
+        0.048599869791666674,
+        0.5248498697916667
+      ],
+      "missing_probability_mass": 0.47625,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "capture_version": "v1",
+      "inference_status": "bootstrap-envelope-with-external-assumptions",
+      "counts": {
+        "all_sources": 1600,
+        "selected_sources": 51,
+        "measured_roots": 51
+      },
+      "strata": {
+        "transmitting": {
+          "response_bounds": [
+            0.44666666666666666,
+            0.44666666666666666
+          ],
+          "available_task_mean": 0.44666666666666666,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.01375,
+          "all_source_count": 22,
+          "selected_source_count": 22,
+          "measured_root_count": 22
+        },
+        "neutral": {
+          "response_bounds": [
+            0.08375,
+            0.08375
+          ],
+          "available_task_mean": 0.08375,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.504375,
+          "all_source_count": 807,
+          "selected_source_count": 20,
+          "measured_root_count": 20
+        },
+        "counter": {
+          "response_bounds": [
+            0.03854166666666666,
+            0.03854166666666666
+          ],
+          "available_task_mean": 0.03854166666666666,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.005625,
+          "all_source_count": 9,
+          "selected_source_count": 9,
+          "measured_root_count": 9
+        },
+        "empty": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unsure": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.0,
+          "p_s": 0.0,
+          "all_source_count": 0,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        },
+        "unlabelled": {
+          "response_bounds": [
+            0.0,
+            1.0
+          ],
+          "available_task_mean": null,
+          "maximum_width_contribution": 0.47625,
+          "p_s": 0.47625,
+          "all_source_count": 762,
+          "selected_source_count": 0,
+          "measured_root_count": 0
+        }
+      },
+      "warning_counts": {
+        "all-zero cell component": 242,
+        "all-zero reader component": 21,
+        "all-zero baseline component": 148,
+        "Degenerate empirical bootstrap intervals do not establish population zero or one": 1
+      }
+    }
+  },
+  "interpretation": "Observational task-standardized excess. Operational reciprocal under a one-exposure linear closure only. Outer bootstrap envelopes are not calibrated confidence guarantees. Inconclusive for a bounded prospective threshold bracket."
+}
