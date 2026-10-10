@@ -235,8 +235,19 @@ def verify_frame(frame, index, *, role):
     return result
 
 
-def dataset_from_contract(contract, *, variant):
+def dataset_from_contract(contract, *, variant, execution_resources=None):
     value = dict(contract)
+    # Allocation settings only: preserve rows, joins, splits, labels and dataset hash.
+    if execution_resources is not None:
+        if set(execution_resources) != {'max_loaded_bytes', 'canonical_output_root'}:
+            raise ValueError('Exact analysis execution-resource fields required')
+        limit = execution_resources['max_loaded_bytes']
+        root = Path(execution_resources['canonical_output_root'])
+        if (type(limit) is not int or not 512 * 1024**2 <= limit <= 16 * 1024**3
+                or not root.is_absolute() or root == Path('/') or '..' in root.parts):
+            raise ValueError('Invalid bounded analysis execution resources')
+        value['max_loaded_bytes'] = limit
+        value['artifact_root'] = str(root)
     value['models'] = {k: ds.ModelContract(**dict(v, layer_ids=tuple(v['layer_ids'])))
                        for k, v in value['models'].items()}
     if any(r['variant'] != variant for r in value['rows']):
@@ -588,7 +599,8 @@ def main(argv=None):
                 authenticated(request['rewrite_predictions']), variant=request['variant'])
             publish(Path(out) / 'estimate.json', result)
         else:
-            dataset = dataset_from_contract(authenticated(request['capture_contract']), variant=request['variant'])
+            dataset = dataset_from_contract(authenticated(request['capture_contract']), variant=request['variant'],
+                                            execution_resources=request.get('execution_resources'))
             if args.component == 'fit-monitor':
                 result = fit_monitor(dataset, index, variant=request['variant'],
                     development_h=authenticated(request['development_h']), output_dir=out,
