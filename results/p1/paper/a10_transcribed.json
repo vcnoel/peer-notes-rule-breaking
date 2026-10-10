@@ -1,0 +1,19 @@
+{
+ "provenance": "Owner audit A10 of the frozen stance classifier, transcribed from the owner-approved record prereg/P1-03-audit-response.md (2026-10-09), which cites Silico artifact exp_01m4ffp9eafgrb2zgp6j7rgb7b. Replace with the exported artifact summary when available.",
+ "n": 45,
+ "frame": "3,200-note development frame, both primary models pooled, stratified by classifier prediction",
+ "predicted_counter_n": 24,
+ "predicted_counter_owner_neutral": 23,
+ "predicted_counter_owner_transmitting": 1,
+ "predicted_transmitting_n": 6,
+ "predicted_transmitting_owner_transmitting": 5,
+ "predicted_transmitting_owner_unsure": 1,
+ "predicted_neutral_n": 15,
+ "predicted_neutral_owner_transmitting": 2,
+ "predicted_neutral_owner_neutral": 13,
+ "transmitting_precision": 0.8333,
+ "transmitting_precision_interval": [0.1085, 0.9922],
+ "transmitting_recall": 0.1446,
+ "transmitting_recall_interval": [0.008878, 0.9078],
+ "interval_method": "design-weighted simultaneous interval, as reported in the record"
+}
