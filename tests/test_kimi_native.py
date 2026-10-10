@@ -243,8 +243,12 @@ def test_registration(monkeypatch):
     calls = []
     monkeypatch.setitem(sys.modules, "vllm.tokenizers.registry", types.SimpleNamespace(
         TokenizerRegistry=types.SimpleNamespace(register=lambda *args: calls.append(args))))
+    renderers = []
+    monkeypatch.setitem(sys.modules, "vllm.renderers.registry", types.SimpleNamespace(
+        RENDERER_REGISTRY=types.SimpleNamespace(register=lambda *args: renderers.append(args))))
     k.register_vllm_tokenizer()
     assert calls == [("p1_kimi_linear", "spectral_security.p1.kimi_native", "PinnedKimiTokenizer")]
+    assert renderers == [("p1_kimi_linear", "vllm.renderers.hf", "HfRenderer")]
 
 
 def test_native_template_plain_prose_prelude():
