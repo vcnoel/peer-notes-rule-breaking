@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectral-security-kimi-registration"
+version = "0.1.0"
+description = "Register the pinned customer Kimi tokenizer in each vLLM process"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.entry-points."vllm.general_plugins"]
+p1_kimi_linear = "spectral_security.p1.kimi_native:register_vllm_tokenizer"
+
+[tool.setuptools]
+packages = []

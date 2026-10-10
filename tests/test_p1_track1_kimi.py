@@ -75,7 +75,7 @@ def request_data(tmp_path, monkeypatch):
         historical_seed_refs=[driver.ref(history)],
         classifier={'path': str(classifier), 'sha256': CLASSIFIER_SHA256},
         classifier_python='/isolated/bin/python', classifier_pythonpath=['/repo/src'],
-        crafted_seed=7, cap_h100_hours=70, aggregate_h100_limit=4,
+        crafted_seed=7, cap_h100_hours=70, aggregate_h100_limit=8,
         registered_commit=driver.REGISTERED_COMMIT,
         capture_registration_commit=driver.CAPTURE_REGISTRATION_COMMIT)
 

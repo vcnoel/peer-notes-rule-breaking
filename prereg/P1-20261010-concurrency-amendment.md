@@ -1,0 +1,13 @@
+# Execution concurrency and priority amendment
+
+Owner-approved 2026-10-10, before the additional submissions. Raise the programme's **planning concurrency ceiling from four to eight H100s**. Four was a planning assumption, not a demonstrated backend quota; eight is likewise an authorization ceiling, not a claim about provider availability.
+
+The owner requests concurrent submission of the ready Kimi-Linear two-H100 assay, approved Track 4 attention capture for Devstral-Small-2 and Qwen3.6-35B-A3B, and the registered Qwen3-Coder-Next sixteen-action reader rerun alongside the three Stage 2b jobs. This supersedes the Next follow-up's earlier after-Stage-2b-and-Kimi execution ordering, not its scientific design. No more approval is required merely to submit these ready workloads within the existing caps.
+
+Admission layout while all three Stage 2b jobs remain active: three one-H100 Stage 2b jobs, two H100s for Kimi, two for Next16, and one Track 4 capture GPU with Devstral and Qwen handled sequentially. The Track 4 capture may process already completed development prefixes now and append eligible test prefixes only as Stage 2b produces them; never generate substitute trajectories or idle a GPU waiting for inputs. Preparation and actual GPU submission must be distinguished in reports. Registered modules and source inputs must actually be executable before submitting their production workload.
+
+Keep cumulative per-track caps unchanged: Track 1 70 H100-hours, Stage 2b 70, Track 2 60, Track 4 55, and the separate salience cap 20. Preserve the 300-RU reserve. Concurrency increases no total-spend authorization. Track 4's approximately nine-H100-hour capture estimate is an estimate, not a new cap or a promise that all test inputs exist now. Reconcile its capture and remaining steering work within the existing 55-hour cap. Every failed allocation and setup period remains chargeable to its track.
+
+If submission is refused for capacity or quota, retain and report the exact backend message and queue the workload for a later attempt. Do not infer a quota from an empty availability response, translate infrastructure or payload failures into capacity refusals, or duplicate an unknown-outcome submission.
+
+No scientific endpoint, source root, classifier label, native precision, task/seed assignment, fresh-reader count, or review requirement changes. Existing manifests retaining four as historical planning metadata stay intact; new executable requests name eight. Track 3 remains unapproved. Monitoring more concurrent jobs must not increase review turns per job: batch updates and keep one engineering owner per component, without parallel routine reviews.
