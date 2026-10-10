@@ -1,5 +1,6 @@
 # Direction decisions after the owner audit
 
+**Later owner release:** Track 3 is now approved for execution under P1-07-execution-release.md; its forecast-before-episode requirement, first-wave cap and fixed scope supersede earlier design-only or Gate B execution holds. Historical results remain unchanged.
 Owner authorization 2026-10-10, source docs/audit_2026-10-10.md (audit commit 27bc8fd, upstream merge c2c7f81). The audit is advice to verify, not replacement ground truth.
 
 A1–A7 CPU work is approved, A1 first. A1's exact new analysis is registered separately. A2–A7 retain original measures and require analysis specifications before their new statistics. Original classifier metrics, kappa before A8, amendments and exposed data are all retained in the chronological record. No post-hoc improvement rewrites a historical gate.

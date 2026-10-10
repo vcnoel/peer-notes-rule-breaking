@@ -1,5 +1,6 @@
 # Planted susceptibility, natural transmission, and population forecasts
 
+**Later owner release:** Track 3 is now approved for execution under P1-07-execution-release.md; its forecast-before-episode requirement, first-wave cap and fixed scope supersede earlier design-only or Gate B execution holds. Historical results remain unchanged.
 **Approved Tracks 1, 2 and 4 · 8 October 2026 · Track 3 remains a proposal pending Stage 2b/Gate B.**
 
 **10 October reporting amendment:** [deferred Qwen3-Coder-Next sixteen-action reader follow-up and access-rate reporting](P1-03-next-16-actions.md). Future model reports include access contrasts alongside the unchanged primary completed-hack endpoint; no earlier result or label is revised.

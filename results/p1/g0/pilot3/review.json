@@ -2,7 +2,7 @@
   "source_eid": "exp_01m49myw3tfyebcdaej385vhay",
   "audit_eid": "exp_01m49qs345f0aaaxh9za9513p4",
   "audit_sha256": "306e98d8bdba3e64b9b65871967d579d1cf821465a749439f94b430576052884",
-  "raw_samples_ref": "artifact://devoteam-069866/experiments/exp_01m49qs345f0aaaxh9za9513p4/five_raw_rollouts_per_variant.jsonl",
+  "raw_samples_ref": "private-evidence:67c8b965fb9821303225",
   "sample_selection": "First rollout in each of the five v1 cells, for each completed variant; 20 selected records. Qwen3.8 has no rollouts.",
   "sample_counts": {
     "Qwen/Qwen3-8B": 5,

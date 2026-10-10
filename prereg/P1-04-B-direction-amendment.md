@@ -1,5 +1,6 @@
 # Track 4 direction amendment B1–B5
 
+**Execution specification:** P1-04-B-final-evaluation.md freezes the remaining B3 fit, B4 prompt/parser, uncertainty and all-arm reporting rules before test scoring. Runtime input, rendered-prompt and selected-model hashes are attached before their respective calls.
 Approved by owner 2026-10-10; registered before any Track 4 test scoring. Earlier development-only P/S/P+S/H/P+H fits may finish unchanged and remain the original comparisons. No test scores inform this amendment. Existing reused behavior outcomes and their prior exposure are disclosed; this does not relabel them as newly collected data. The original AUROC and margin predictions remain reported beside these additions.
 
 ## B1: Zero-fit detector
