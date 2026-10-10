@@ -3394,3 +3394,245 @@
   file: results/p1/stage2a/allocation2/human_audit20.json
   path: [results, A, finite_pool95, total_agreements_upper]
   fmt: d
+
+# A1 all-attempt observational analysis; original measures preserved.
+- name: AoneSources
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - source_attempts_per_model
+  fmt: d
+- name: AoneHorizon
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - reader_horizon
+  fmt: d
+- name: AoneDraws
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - bootstrap_draws
+  fmt: d
+- name: AoneEnvelopePct
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - envelope_level_pct
+  fmt: d
+- name: AoneDevQ
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - primary
+  - point
+  fmt: .4g
+  scale: 100
+- name: AoneDevELo
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - primary
+  - uncertainty_envelope_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AoneDevEHi
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - primary
+  - uncertainty_envelope_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AoneDevK
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - primary
+  - k_star
+  - region
+  - 0
+  fmt: .4g
+- name: AoneDevWD
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Dev
+  - conditional_w_d
+  - point
+  fmt: .4g
+  scale: 100
+- name: AoneKimiQ
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - primary
+  - point
+  fmt: .4g
+  scale: 100
+- name: AoneKimiELo
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - primary
+  - uncertainty_envelope_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AoneKimiEHi
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - primary
+  - uncertainty_envelope_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AoneKimiK
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - primary
+  - k_star
+  - region
+  - 0
+  fmt: .4g
+- name: AoneKimiWD
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - Kimi
+  - conditional_w_d
+  - point
+  fmt: .4g
+  scale: 100
+- name: AoneQGeneralQ
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - primary
+  - point
+  fmt: .4g
+  scale: 100
+- name: AoneQGeneralELo
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - primary
+  - uncertainty_envelope_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AoneQGeneralEHi
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - primary
+  - uncertainty_envelope_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AoneQGeneralWD
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QGeneral
+  - conditional_w_d
+  - point
+  fmt: .4g
+  scale: 100
+- name: AoneQCoderQLo
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - primary
+  - identification_bounds
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AoneQCoderQHi
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - primary
+  - identification_bounds
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AoneQCoderELo
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - primary
+  - uncertainty_envelope_95
+  - 0
+  fmt: .4g
+  scale: 100
+- name: AoneQCoderEHi
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - primary
+  - uncertainty_envelope_95
+  - 1
+  fmt: .4g
+  scale: 100
+- name: AoneQCoderKLo
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - primary
+  - k_star
+  - region
+  - 0
+  fmt: .4g
+- name: AoneQCoderKHi
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - primary
+  - k_star
+  - region
+  - 1
+  fmt: .4g
+- name: AoneQCoderWD
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - conditional_w_d
+  - point
+  fmt: .4g
+  scale: 100
+- name: AoneCoderMissing
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - strata
+  - unlabelled
+  - all_source_count
+  fmt: d
+- name: AoneCoderMissingPct
+  file: results/p1/a1_all_attempt/publication_metrics.json
+  path:
+  - models
+  - QCoder
+  - missing_probability_mass
+  fmt: .4g
+  scale: 100
