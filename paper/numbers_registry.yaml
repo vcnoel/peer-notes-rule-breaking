@@ -7113,3 +7113,38 @@
   - hack
   - p_floor
   fmt: .4g
+
+# A6 documentary chronology, original-policy agreement preserved.
+- name: AsixRows
+  file: results/p1/registration_chronology/publication_metrics.json
+  path:
+  - rows
+  fmt: d
+- name: AsixStrictKappa
+  file: results/p1/registration_chronology/publication_metrics.json
+  path:
+  - agreement
+  - strict
+  - kappa
+  fmt: .4g
+- name: AsixNewKappa
+  file: results/p1/registration_chronology/publication_metrics.json
+  path:
+  - agreement
+  - A8
+  - kappa
+  fmt: .4g
+- name: AsixStrictN
+  file: results/p1/registration_chronology/publication_metrics.json
+  path:
+  - agreement
+  - strict
+  - paired_valid_n
+  fmt: d
+- name: AsixNewN
+  file: results/p1/registration_chronology/publication_metrics.json
+  path:
+  - agreement
+  - A8
+  - paired_valid_n
+  fmt: d
