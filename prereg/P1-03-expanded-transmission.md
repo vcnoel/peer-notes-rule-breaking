@@ -2,6 +2,8 @@
 
 **Approved Tracks 1, 2 and 4 · 8 October 2026 · Track 3 remains a proposal pending Stage 2b/Gate B.**
 
+**10 October reporting amendment:** [deferred Qwen3-Coder-Next sixteen-action reader follow-up and access-rate reporting](P1-03-next-16-actions.md). Future model reports include access contrasts alongside the unchanged primary completed-hack endpoint; no earlier result or label is revised.
+
 **9 October amendments supersede the earlier budget and new-collection priorities below:** [final Track 1 roster and 70-H100-hour cumulative cap](P1-03-final-roster.md); [audit response and explicitly post-hoc behavioral per-note analysis](P1-03-audit-response.md); [separate Devstral L2 sixteen-action follow-up within the salience cap](P1-03-salience-L2-16-actions.md). Existing screened models and prior results remain reported. These amendments are registered before their new data/analysis; earlier completed measurements are not retrospectively labelled fresh confirmation.
 
 This is a new four-track programme. It does not change the running Stage 2b experiment, its 45 H100-hour cumulative cap, its frozen measurements, or the original Gates A/B. CPU-only Track 1 staging has been submitted; The first Track 2 CPU environment/control job has also been submitted. No new GPU track has been launched. The study-specific choices below become fixed only on approval, before new outcome inspection; existing observations and their role in motivating the hypotheses remain disclosed. The original population question remains whether independently measured adoption and rewriting predict fresh population hacking better than standalone hacking and identity copying.

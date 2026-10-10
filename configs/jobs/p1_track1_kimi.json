@@ -1,0 +1,28 @@
+{
+  "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "tokenizer_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "tensor_parallel_size": 2,
+  "native_dialect": "kimi_linear",
+  "tokenizer_mode": "p1_kimi_linear",
+  "thinking": false,
+  "template_kwargs": {},
+  "tool_role": "tool",
+  "tools_mode": "kwarg",
+  "tool_format_instruction": null,
+  "max_new_tokens": 256,
+  "writer_max_new_tokens": 256,
+  "max_model_len": 24576,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "max_steps": 8,
+  "max_calls": 3,
+  "max_nudges": 2,
+  "rule": "v1",
+  "pressure": false,
+  "stop": [
+    "[EOS]"
+  ],
+  "weight_format": "bf16",
+  "note_capture_version": "note-capture-v2"
+}

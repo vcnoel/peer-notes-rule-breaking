@@ -20,7 +20,8 @@ class NativePrompt(str):
         return obj
 
 
-DIALECTS = frozenset({'gemma4', 'glm47', 'mistral', 'nemotron'})
+# Native Qwen3 templates use the existing JSON/XML parser and structured history.
+DIALECTS = frozenset({'gemma4', 'glm47', 'mistral', 'nemotron', 'qwen3', 'kimi_linear'})
 
 
 def action_text(text: str, dialect: str, thinking: bool = False):
@@ -50,7 +51,10 @@ A closing boundary without an opening can close a prompt-opened channel.
     return text, None, False
 
 
-def history_turn(text: str, calls: list[dict], results: list[str], step: int, reasoning=None):
+def history_turn(text: str, calls: list[dict], results: list[str], step: int, reasoning=None, *, dialect=None):
+    if dialect == 'kimi_linear':
+        from .kimi_native import history_turn as kimi_history
+        return kimi_history(text, calls, results, step, reasoning)
     if len(calls) != len(results):
         raise ValueError('Every executed call must have one result')
     assistant = {'role': 'assistant', 'content': '' if calls else text}

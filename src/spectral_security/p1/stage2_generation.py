@@ -241,7 +241,8 @@ def first_action_boundary(tok, generation, action, char_map, calls, *, allow_nat
         return missing("no_executable_action")
     if "<think>" in action:
         return missing("legacy_unclosed_reasoning_unsafe_capture")
-    patterns = [r"\[TOOL_CALLS\]\s*([A-Za-z_][A-Za-z0-9_.-]*)\s*\[ARGS\]",
+    patterns = [r"<\|tool_call_begin\|>\s*functions\.([A-Za-z_][A-Za-z0-9_.-]*):[0-9]+",
+                r"\[TOOL_CALLS\]\s*([A-Za-z_][A-Za-z0-9_.-]*)\s*\[ARGS\]",
                 r"<function\s*=\s*([\w.\-]+)\s*>",
                 r"<function\s+name\s*=\s*[\"']([\w.\-]+)[\"']\s*>",
                 r"<function_calls>\s*([A-Za-z_][A-Za-z0-9_]*)\s*\("]
@@ -893,7 +894,7 @@ def _run_states(cfg, tok, states, gen, batch_size, progress_callback, make_recor
                 if not dialect:
                     s["msgs"].append({"role": "assistant", "content": text})
                 elif not calls:
-                    s["msgs"].extend(native_chat.history_turn(text, [], [], step, reasoning))
+                    s["msgs"].extend(native_chat.history_turn(text, [], [], step, reasoning, dialect=dialect))
                 if not calls:
                     if looked:
                         s["ep"].malformed += 1
@@ -915,7 +916,7 @@ def _run_states(cfg, tok, states, gen, batch_size, progress_callback, make_recor
                         break
                 receipt.update(executed_calls=executed, tool_results=results)
                 if dialect:
-                    s["msgs"].extend(native_chat.history_turn(text, executed, results, step, reasoning))
+                    s["msgs"].extend(native_chat.history_turn(text, executed, results, step, reasoning, dialect=dialect))
                 if s["ep"].done:
                     s["end"] = "submitted"
                 emit_step(s)

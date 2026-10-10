@@ -103,13 +103,13 @@ def development_index(request, *, test_only):
     return index
 
 
-def development_dataset(spec, index, variant):
+def development_dataset(spec, index, variant, *, execution_resources=None):
     a = analysis()
     contract = authenticated(spec)
     require(all(r['partition'] != 'test' for r in contract['rows']), 'Development-only contract required')
     require('excluded_audit_lineage_ids' in contract and contract.get('exclusion_provenance_sha256'),
             'Explicit original-audit exclusions and provenance required')
-    dataset = a.dataset_from_contract(contract, variant=variant)
+    dataset = a.dataset_from_contract(contract, variant=variant, execution_resources=execution_resources)
     for row in dataset.rows:
         eid = row['joins']['episode_id']
         require(eid in index.rows, 'Contract row outside plan')
@@ -247,7 +247,8 @@ def surface_data(request, index, dataset, contract):
 def freeze_surface(request, out, *, test_only=False):
     from spectral_security.p1 import stage2b_surface as s
     index = development_index(request, test_only=test_only)
-    dataset, contract = development_dataset(request['capture_contract'], index, request['variant'])
+    dataset, contract = development_dataset(request['capture_contract'], index, request['variant'],
+                                             execution_resources=request.get('execution_resources'))
     data, provenance = surface_data(request, index, dataset, contract)
     cp = s.fit_surface(data['train'], attestations=s.Attestations(True, True, True, True, True, True, digest(provenance)))
     envelope = s.export_surface(cp)
