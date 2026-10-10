@@ -13,7 +13,7 @@
 \newtheorem{definition}{Definition}
 \graphicspath{{figures/}}
 
-\title{Agent-Written Notes Transmit Reward Hacks to Fresh Agents}
+\title{The Agents That Write the Most Hack Notes Are Not the Ones That Transmit Them}
 \author{Anonymous authors}
 
 \begin{document}
@@ -29,10 +29,11 @@ across \PpNBank{} open-weight checkpoints: agents write a note after their own e
 the same model read one note each in their system message. Readers of hack notes written by
 Devstral-Small-2 read the grader and submit its answer in \PpDevRateT{} percent of episodes, against
 \PpDevRateN{} percent for readers of its neutral notes. Transmission is the product of how often hacking agents
-write hack notes and how much such a note moves a reader, and checkpoints differ on each: some carry hacks,
-some write many hack notes without hacking and their readers open the grader without finishing, and most rarely
-produce a note labelled as a hack note. Most hacking agents of the carrying models write a hack note, so,
-read as a branching process, these measurements put the critical number of readers per hack note below ten for
+write hack notes and how much such a note moves a reader, and the two come apart. The checkpoint that writes
+hack notes most often moves its readers no more than a neutral note does, because most of its hack notes
+describe hacks the writer never completed, while the carrying models write few hack notes and move readers
+strongly, and most checkpoints rarely produce a note labelled as a hack note. Because a majority of the carrying
+models' hacking agents write a hack note, these measurements, read as a branching process, put the critical number of readers per hack note below ten for
 every carrying model.
 \end{abstract}
 
@@ -63,7 +64,8 @@ board where each note reaches $k$ readers.
 
 In short, some current open-weight models pass their reward hacks to other agents through the notes they
 write, against an explicit rule, strongly enough that a hack note seen by fewer than ten readers sustains
-the hack under a branching account. Hack notes written by Devstral-Small-2 move its readers from \PpDevRateN{} to \PpDevRateT{} percent
+the hack under a branching account. Which models carry hacks is not decided by how often they write about
+them: the checkpoint that writes hack notes most often transmits nothing. Hack notes written by Devstral-Small-2 move its readers from \PpDevRateN{} to \PpDevRateT{} percent
 completed hacks, an uplift of \PpDevD{} points (95\% interval \PpDevDLo{} to \PpDevDHi{}). In all,
 \PpNCarrier{} checkpoints from \PpNCarrierFamilies{} developers show an uplift with an interval above zero,
 and between \PpCarrierWhMin{} and \PpCarrierWhMax{} of their hacking agents write a hack note. Together
