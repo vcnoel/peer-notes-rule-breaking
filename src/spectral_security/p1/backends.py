@@ -38,6 +38,9 @@ def vllm_options(cfg: dict):
 
 
 def native_tokenizer(cfg):
+    if cfg.get('native_dialect') == 'kimi_linear':
+        from .kimi_native import load_tokenizer
+        return load_tokenizer(cfg['repo'], cfg['revision'])
     from transformers import AutoTokenizer
     if cfg.get("tokenizer_mode") == "mistral":
         from transformers import MistralCommonBackend

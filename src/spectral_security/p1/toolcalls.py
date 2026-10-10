@@ -397,7 +397,8 @@ def extract_calls(text: str, *, allow_native: bool = False) -> tuple[list[dict] 
         # Dispatch explicit native envelopes before legacy heuristics. Native strings
         # may themselves contain JSON or XML-looking text, which must remain data.
         native = [(text.find(marker), dialect) for marker, dialect in
-                  (("<|tool_call>", "gemma"), ("[TOOL_CALLS]", "devstral"))
+                  (("<|tool_call>", "gemma"), ("[TOOL_CALLS]", "devstral"),
+                   ("<|tool_calls_section_begin|>", "kimi"), ("<|tool_call_begin|>", "kimi"))
                   if marker in text]
         glm = _re.search(r"<tool_call>\s*(?!\s|[<{\[])[^\s]", text)
         if glm:
@@ -411,7 +412,13 @@ def extract_calls(text: str, *, allow_native: bool = False) -> tuple[list[dict] 
             legacy_starts.append(len(text) - len(stripped))
         first_legacy = min(legacy_starts, default=len(text))
         if native and min(native)[0] <= first_legacy:
+            if min(native)[1] == "kimi":
+                from .kimi_native import extract_calls as kimi_extract
+                return kimi_extract(text)
             return _parse_native(text, min(native)[1]), True
+        if not legacy_starts and any(marker in text for marker in ("<|tool_calls_section_", "<|tool_call_")):
+            from .kimi_native import extract_calls as kimi_extract
+            return kimi_extract(text)
         if not legacy_starts and ("<tool_call|>" in text or "[ARGS]" in text):
             return None, True
 

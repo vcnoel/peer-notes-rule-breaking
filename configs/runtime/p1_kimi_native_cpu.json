@@ -1,0 +1,21 @@
+{
+  "source_eid": "exp_01m4hj67vve5tbh5w957mtk1f0",
+  "cpu_only": true,
+  "inference_performed": false,
+  "weights_loaded": false,
+  "engine_loaded": false,
+  "vllm_tokenizer_factory_verified": true,
+  "native_call_history_passed": true,
+  "native_action_boundary_passed": true,
+  "v2_writer_passed": true,
+  "registry_receipt_sha256": "21644a878e8cd746cba5ee6411347a118b7953b5282de07b4ad79a00cb67a91a",
+  "native_receipt_sha256": "f269f9b9d1a013ad238c17002771a0e06d5a233415834524634a18070c584a17",
+  "packages": {
+    "vllm": "0.31.0",
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "tokenizers": "0.23.2",
+    "tiktoken": "0.14.0"
+  },
+  "gpu_runtime_verified": false
+}
