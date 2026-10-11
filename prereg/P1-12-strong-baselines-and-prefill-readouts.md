@@ -1,5 +1,7 @@
 # Strong baselines, prefill readout extensions and complementary lesions
 
+**Execution refocus, owner instruction 2026-10-11:** prioritize Track 3 strict controls/wave 1, the three registered reader-only fixes, owner-local content coding, decision-anchored rule-versus-note readouts, and the three causal lesion types. Finish only the embedding and fine-tuned encoder text comparisons; stop additional text baselines and B3 refinements. Do not port TaskTracker, Lookback Lens, Attention Tracker or Apollo now. Already-vendored detectors may share the existing recapture without additional forward passes; methods requiring unavailable extra contrast passes remain explicitly unrun. The earlier plan below is retained as history, not authorization to continue suspended branches. Content coding and its regression are owner-local under P1-14; no platform judge or regression runs for that work.
+
 Owner-authorized 2026-10-11 after reading `docs/interp_baselines_plan.md` from upstream commit 66518f0040c7. This is a **post-primary-test amendment**, frozen before computing the newly defined test readouts. The original NOTE, B3, B4 and scalar-layer results remain unchanged, including losses and Qwen3.6's non-replication. Low transmission may limit interpretation or power; it does not erase a registered result. No fresh-unexposed-holdout claim is made. Do not edit paper.tex.
 
 ## 1. Same-note strong text comparison, first
