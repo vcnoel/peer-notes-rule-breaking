@@ -1,0 +1,24 @@
+{
+  "registered_at_utc": "2026-10-10T22:50:19.176968+00:00",
+  "files_sha256": {
+    "prereg/P1-04-capture-length-diagnostic.md": "94a49c8d83c6c9aa51001e48f7a28517a07c2c4c72dbcb381e2b88447eaa42c2",
+    "prereg/P1-08-next-postread-decoding.md": "3cce96decb50837061e4e4644bdff604a0e283effd4a17f7ba1a48af6c630cfb",
+    "prereg/P1-08-rule-note-attention-proposal.md": "135600850891ab12b2071964202cef89b5640f3be8cfdb2d33c44ff00091d5d8",
+    "prereg/P1-20261010-concurrency-and-rate-window.md": "4a4828e2d27b3e2ee5e0f2b55fda2f4833db5c74932bda118218d7a3aa36ebc9"
+  },
+  "next_postread_status": "owner-approved-before-first-forward",
+  "next_postread_h100_hour_cap": 6,
+  "rule_note_status": "proposal-awaiting-owner-approval",
+  "rule_note_proposed_h100_hour_cap": 6,
+  "concurrency": {
+    "max_gpu_jobs": 3,
+    "max_h100s": 8
+  },
+  "test_scoring_held": true,
+  "scoring_attempt_reconciliation": {
+    "python_entrypoint_reached": false,
+    "test_labels_accessed_by_attempt": false,
+    "evidence": "committed-volume expected-output absence, pre-Python log-redirection contract, and reproduced early shell failure"
+  },
+  "new_model_forwards_performed": false
+}

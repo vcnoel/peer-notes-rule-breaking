@@ -1,0 +1,15 @@
+{
+  "registered_at_utc": "2026-10-10T22:31:49.708867+00:00",
+  "authority": "owner instructions and structured-answer clarification on 2026-10-10",
+  "scope": "descriptive layer reporting and prospective live-policy inventory; primary success criteria unchanged",
+  "files_sha256": {
+    "prereg/P1-04-descriptive-layer-reporting.md": "48d831fc3cfc9f4e36b728f6f90972b8315ca56b1c2e167859b4fd8de54d2537",
+    "prereg/P1-07-live-policies-and-retrospective-oracle.md": "483d9764785e2c93d02dca544645f37ddac5709991373868a34059d5389d2364"
+  },
+  "test_scoring_hold": true,
+  "previous_scoring_attempt_exposure_status": "stop requested; provider terminal, execution audit pending",
+  "new_direction_2_or_3_registered": false,
+  "board_episodes_started": false,
+  "wave_one_boards": 120,
+  "wave_one_h100_hour_cap": 60
+}
