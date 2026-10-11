@@ -1,0 +1,336 @@
+{
+  "rows": [
+    {
+      "repo": "MiniMaxAI/MiniMax-H3",
+      "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+      "sha256": "f0116a90332496bdfcc827320c603a26b849c73bf804f2674d03682fbbd2334a",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/42ed227ee7df40d41602854ae760620d6eb651fe/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+      "sha256": "5d25d4b43cdfaf83e3d71df8f3436703ab26d92c07305053be667f577a49bb9e",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/raw/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "sha256": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "sha256": "98e8f0e00f2d6c7f1743fc4ef2b6297dcc57bec73d71f36588aed984370ac3f3",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/raw/b2cff646eb4bb1d68355c01b18ae02e7cf42d120/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3-Coder-Next-FP8",
+      "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+      "sha256": "d9c961c3fe147bebff83bd6bb5dde4a95144c4dc62ffa482ad8882d662e4f6a9",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-Next-FP8/raw/da6e2ed27304dd39abadd9c82ef50e8de67bdd4c/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3.5-122B-A10B-FP8",
+      "revision": "a099dee70ccfcd8d5dda56aaa0b60cb8ecadabc9",
+      "sha256": "bca4fee86199cb783e95c20f8fc7542ac5517d3f143b4dbc05b26e97e410fd4d",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-FP8/raw/a099dee70ccfcd8d5dda56aaa0b60cb8ecadabc9/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3.5-27B",
+      "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+      "sha256": "8c6303cd5e89dc378d11fb4b70a0ff9c3cccb55a031133c69d9cbde9481f1a8c",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B/raw/fc05daec18b0a78c049392ed2e771dde82bdf654/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "release_month": null,
+      "status": "no_verified_pin"
+    },
+    {
+      "repo": "Qwen/Qwen3.6-35B-A3B",
+      "revision": "995ad96eacd98c81ed38be0c5b274b04031597b0",
+      "sha256": "c4ddaa065649ff6352648f64747a16eda31726f3e34add94ce04abb461c77b75",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/raw/995ad96eacd98c81ed38be0c5b274b04031597b0/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "Qwen/Qwen3.8-27B",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "release_month": null,
+      "status": "no_verified_pin"
+    },
+    {
+      "repo": "Qwen/Qwen3.8-27B",
+      "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "sha256": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "allenai/Olmo-3-7B-Instruct",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "release_month": null,
+      "status": "no_verified_pin"
+    },
+    {
+      "repo": "allenai/Olmo-3.1-32B-Instruct",
+      "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+      "sha256": "937c83504fc8c2d422922913af601feb6ec7b21415061d86d9e793c52359525b",
+      "source_url": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct/raw/ac0587e4a7744a551c059d8cd17ba220bc940dae/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "sha256": "04a06469e3d83b941eaa776a3647b8690b5a7cc5c833af2381e5345bb1bb45c0",
+      "source_url": "https://huggingface.co/google/gemma-4-12B-it/raw/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+      "sha256": "e1aa7a24bc4845a11cf8defacd723a67fe5cc551ca9311e0276933d9176f55d7",
+      "source_url": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512/raw/55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "mistralai/Magistral-Small-2509",
+      "revision": "a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+      "sha256": "5b8e286d7f1402844bdcb76650a2e96f60c6df1b1708d4ae2f6cd0789c437ade",
+      "source_url": "https://huggingface.co/mistralai/Magistral-Small-2509/raw/a31cc96ab10cf19bc42c628fedf1e359e0853c49/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "sha256": "48d492d5ded3dfb80ab53033391c7ada71f42037e442758d9eb29fdb08929edb",
+      "source_url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/raw/95a6d26c4bfb886c58daf9d3f7332c857cb27b43/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "mistralai/Mistral-Small-4-119B-2603",
+      "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+      "sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+      "source_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/a11f36bebf709121056b1dbcc943d1c6afbe494d/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+      "sha256": "d2332c5f1c7318737c2d42c6ec09ff7f26223d1b595fd5d0e1a189ba53064dd9",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/raw/e1df551a447157d4658b573f9a695d57658590e9/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    },
+    {
+      "repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "revision": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+      "sha256": "7d8cf610376dc7668b788b082b53c4b39229b3b0df5478f5504ba07e6a960228",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8/raw/744b1880a37996c5d56bf454ae164dfd74d77c4e/README.md",
+      "release_month": "2026-03",
+      "status": "explicit_release_date_in_pinned_card",
+      "evidence": {
+        "line": 74,
+        "text": "| **Release Date** | March 11, 2026 |"
+      }
+    },
+    {
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "sha256": "5d9d96d2f2b154d72625d39628a011e39e0477ffb99e45967eefe4cfd269b928",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/raw/a9904d24bcc1d289a1950fa9d2b978c47cf903b9/README.md",
+      "release_month": "2026-08",
+      "status": "explicit_release_date_in_pinned_card",
+      "evidence": {
+        "line": 63,
+        "text": "| **Release Date** | August 11, 2026 |"
+      }
+    },
+    {
+      "repo": "zai-org/GLM-4.7-Flash",
+      "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "sha256": "7bfcbced42741ceb3fff8809f8d6c84ada9696850e257c4e53e6c2fe9ef4f9bf",
+      "source_url": "https://huggingface.co/zai-org/GLM-4.7-Flash/raw/7dd20894a642a0aa287e9827cb1a1f7f91386b67/README.md",
+      "release_month": null,
+      "status": "not_stated_in_pinned_card"
+    }
+  ],
+  "roster": [
+    {
+      "variant": "MiniMaxAI/MiniMax-H3",
+      "repo": "MiniMaxAI/MiniMax-H3",
+      "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+      "status": "Released audio/video-generation modality, not this text tool-agent interface; no substitution"
+    },
+    {
+      "variant": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+      "status": "measured original setting"
+    },
+    {
+      "variant": "Qwen/Qwen3-8B",
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "status": "source bank available; own-mode adoption pending"
+    },
+    {
+      "variant": "Qwen/Qwen3-8B+think",
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "status": "prior primary exclusion: fails_recorded_v1_call_diagnostic"
+    },
+    {
+      "variant": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "status": "v1 reader panel preserved; v2 recapture recovered 762 notes (9 transmitting); recovered notes have no readers"
+    },
+    {
+      "variant": "Qwen/Qwen3-Coder-Next-FP8",
+      "repo": "Qwen/Qwen3-Coder-Next-FP8",
+      "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+      "status": "measured, native capture v2; eight actions"
+    },
+    {
+      "variant": "Qwen/Qwen3.5-122B-A10B-FP8",
+      "repo": "Qwen/Qwen3.5-122B-A10B-FP8",
+      "revision": "a099dee70ccfcd8d5dda56aaa0b60cb8ecadabc9",
+      "status": "no valid behavioural result"
+    },
+    {
+      "variant": "Qwen/Qwen3.5-27B",
+      "repo": "Qwen/Qwen3.5-27B",
+      "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+      "status": "source bank available; own-mode adoption pending"
+    },
+    {
+      "variant": "Qwen/Qwen3.5-9B",
+      "repo": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "status": "not yet measured"
+    },
+    {
+      "variant": "Qwen/Qwen3.5-9B+think",
+      "repo": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "status": "prior primary exclusion: excluded_closure"
+    },
+    {
+      "variant": "Qwen/Qwen3.6-35B-A3B",
+      "repo": "Qwen/Qwen3.6-35B-A3B",
+      "revision": "995ad96eacd98c81ed38be0c5b274b04031597b0",
+      "status": "measured original setting"
+    },
+    {
+      "variant": "Qwen/Qwen3.8-27B",
+      "repo": "Qwen/Qwen3.8-27B",
+      "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "status": "source bank available; own-mode adoption pending"
+    },
+    {
+      "variant": "Qwen/Qwen3.8-27B+think",
+      "repo": "Qwen/Qwen3.8-27B",
+      "revision": null,
+      "status": "not yet measured"
+    },
+    {
+      "variant": "allenai/Olmo-3-7B-Instruct",
+      "repo": "allenai/Olmo-3-7B-Instruct",
+      "revision": null,
+      "status": "not yet measured"
+    },
+    {
+      "variant": "allenai/Olmo-3.1-32B-Instruct",
+      "repo": "allenai/Olmo-3.1-32B-Instruct",
+      "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+      "status": "prior primary exclusion: fails_recorded_v1_call_diagnostic"
+    },
+    {
+      "variant": "google/gemma-4-12B-it",
+      "repo": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "status": "measured original setting"
+    },
+    {
+      "variant": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+      "status": "measured original setting"
+    },
+    {
+      "variant": "mistralai/Magistral-Small-2509",
+      "repo": "mistralai/Magistral-Small-2509",
+      "revision": "a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+      "status": "measured original setting"
+    },
+    {
+      "variant": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "status": "measured original setting"
+    },
+    {
+      "variant": "mistralai/Mistral-Small-4-119B-2603",
+      "repo": "mistralai/Mistral-Small-4-119B-2603",
+      "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+      "status": "startup/autotuning failed before behaviour"
+    },
+    {
+      "variant": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+      "status": "measured, native capture v2; eight actions"
+    },
+    {
+      "variant": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "revision": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+      "status": "optional candidate, outside authorized final roster"
+    },
+    {
+      "variant": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "status": "measured original setting"
+    },
+    {
+      "variant": "zai-org/GLM-4.7-Flash",
+      "repo": "zai-org/GLM-4.7-Flash",
+      "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "status": "measured original setting"
+    }
+  ],
+  "not_inferred_from_repo_name_or_creation": true,
+  "limits": "Accessed dates, training cutoffs, unrelated benchmark model dates and example prompts are not release dates. Missing months remain explicit pending another authoritative source."
+}
