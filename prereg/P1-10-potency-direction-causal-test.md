@@ -27,3 +27,10 @@ Use equally root-weighted estimates, 5,000 paired whole-root bootstrap draws wit
 ## Integrity and stopping
 
 Before generation, authenticate the B3 freeze, source notes, tasks, directions and full seed manifest. Verify exact native hook/node identity and sham parity on development fixtures without using test outcomes to retune. Record test-root reuse and the conditional trigger. Preserve incomplete dispatches and tool receipts; no blind replay. The eight-H100-hour cumulative cap includes loading, setup, failed allocations and generation. At the cap report completed, partial and unstarted comparisons; no silent reduction or added replication. Public outputs are aggregates and redactions; raw notes and numeric answers remain private. Do not edit paper.tex.
+
+
+## Owner-authorized completion extension — 2026-10-11
+
+The owner raised the cumulative allocation from eight to sixteen H100-hours, or the additional time required solely to complete the already registered cells: every additive dose of the target and five random directions, projection ablation, and mean replacement. No new cells, directions, doses, selection rules, endpoints, or fits are authorized by this extension. The 300-RU reserve remains binding. This supersedes the allocation limit above, not the historical scientific protocol.
+
+The stopped additive run retained 612 authenticated final episodes, 2,587 unstarted episodes, and one interrupted episode with two successful saved calls and one unreceipted dispatch. Completed episodes are not regenerated. The remaining inventory is partitioned before continuation. For the interrupted episode, saved output IDs reconstruct the original cache and tool history; only the unresolved call is restarted with its original seed, with its unknown prior output and recovery provenance explicitly retained. A reconstructed cache is not represented as a recovered unseen output. Report the combined dose-response only after all three lesion types finish, retaining any incomplete support explicitly.
