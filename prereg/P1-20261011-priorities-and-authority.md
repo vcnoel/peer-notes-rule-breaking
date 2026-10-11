@@ -16,3 +16,9 @@ Additional authority:
 - Prepare, but do not launch, a four-H100 large-carrier source-plus-reader proposal after rate reconciliation. No large-carrier cap is authorized by this document.
 
 At most three concurrent GPU jobs and eight H100s; retain the 300-RU reserve check at every launch. Latest owner balance is 1,033 RU. The observed account-burn calculation may contain agent, CPU and storage charges; do not describe it as a pure GPU tariff or exact billing when allocation timestamps are incomplete. No paper.tex edits. Report completions and decisions, not routine polling. Existing track caps are not transferred or enlarged by these priorities.
+
+## Later owner direction, 2026-10-11
+
+Priority: Track 4 plus its conditional causal test; Track 3 Devstral continuation and remaining wave-one cells; Track 2 after actual-runtime containment; C2; the two reader-only arms; large-model costing. The owner adopts **4.5 RU per H100-hour** as an operational bound, not an exact GPU tariff, with the unchanged 300-RU reserve check before every launch.
+
+P1-10's B3 release rule is approved, with direction/scaling fitted on training lineages only. C1 v2 is withdrawn; the Devstral source endpoint is placeholder zero. C1 v1's honest-exit design and placeholder finding are appendix-level. Next must distinguish completed submissions from no subsequent submit action, include paired pre-read controls, and test upcoming-submit prediction. P1-12 records this post-exposure follow-up. No paper.tex edit is authorized.
