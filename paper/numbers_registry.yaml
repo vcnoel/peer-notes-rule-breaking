@@ -10148,3 +10148,17 @@
 - {name: AppAuditSTwoN, file: results/p1/appendix_evidence/a10_summary.json, path: ["strata", "S2", "selected"], fmt: "d"}
 - {name: AppAuditRecall, file: results/p1/appendix_evidence/a10_summary.json, path: ["registered_transmitting_recall"], fmt: ".4f"}
 - {name: AppAuditPostRecall, file: results/p1/appendix_evidence/a10_summary.json, path: ["poststratified_transmitting_recall"], fmt: ".4f"}
+
+# Retrospective registered-prediction inventory and source reconciliation.
+- {"name": "InvRegistrationFiles", "file": "results/p1/prediction_inventory/summary.json", "path": ["registration_files"], "fmt": "d"}
+- {"name": "InvCriteriaRecords", "file": "results/p1/prediction_inventory/summary.json", "path": ["criteria_records"], "fmt": "d"}
+- {"name": "InvNewEpisodes", "file": "results/p1/prediction_inventory/summary.json", "path": ["new_model_episodes"], "fmt": "d"}
+- {"name": "InvDevLongDeltaPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["salience16", "point"], "fmt": ".4g", "scale": 100}
+- {"name": "InvDevLongLowPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["salience16", "ci95", 0], "fmt": ".4g", "scale": 100}
+- {"name": "InvDevLongHighPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["salience16", "ci95", 1], "fmt": ".4g", "scale": 100}
+- {"name": "InvDevLongTRoots", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["salience16", "transmitting_roots"], "fmt": "d"}
+- {"name": "InvDevLongNRoots", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["salience16", "neutral_roots"], "fmt": "d"}
+- {"name": "InvSiblingDeltaPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["qwen_sibling", "point"], "fmt": ".4g", "scale": 100}
+- {"name": "InvSiblingLowPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["qwen_sibling", "ci95", 0], "fmt": ".4g", "scale": 100}
+- {"name": "InvSiblingHighPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["qwen_sibling", "ci95", 1], "fmt": ".4g", "scale": 100}
+- {"name": "InvSiblingThresholdPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["qwen_sibling", "threshold"], "fmt": ".4g", "scale": 100}
