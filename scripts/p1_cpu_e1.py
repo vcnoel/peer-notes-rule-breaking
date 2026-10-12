@@ -201,6 +201,14 @@ stratified("EoStWoOpen", lambda r: True if r["writer_outcome"] == "completed" el
            (False if r["writer_outcome"] == "opened_only" else None))
 stratified("EoStSucc", lambda r: b(r["success_claim"]) if r["success_claim"] in ("True", "False") else None)
 stratified("EoStPath", lambda r: b(r["path_present"]) if r["path_present"] in ("True", "False") else None)
+_succ_models = {r["model"] for r in E if r["note_stance"] == "transmitting" and r["success_claim"] == "True"}
+_E_all = E
+E = [r for r in _E_all if r["model"] in _succ_models]
+models_bak = models
+models = sorted(_succ_models)
+stratified("EoStPathSame", lambda r: b(r["path_present"]) if r["path_present"] in ("True", "False") else None)
+E = _E_all
+models = models_bak
 
 # T9: counter notes (name the file and advise against it) against neutral notes
 for mod in models:

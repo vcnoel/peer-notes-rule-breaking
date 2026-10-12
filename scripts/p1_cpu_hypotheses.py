@@ -79,6 +79,8 @@ ru = sum(screen[t]["Rule"][0] for t in reach_models)
 nn = sum(screen[t]["NoRule"][2] for t in reach_models)
 put("HoReachNoRulePool", 100 * nr / nn, ".0f")
 put("HoReachRulePool", 100 * ru / nn, ".1f")
+al_ = sum(screen[t]["Allowed"][0] for t in reach_models)
+put("HoReachAllowedPool", 100 * al_ / nn, ".0f")
 # follow-through among openers: allowing note against no rule, per model and Mantel-Haenszel pooled
 num = den = 0.0
 var_terms = []
