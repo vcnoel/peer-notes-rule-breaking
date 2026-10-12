@@ -125,7 +125,7 @@ put("LcReachRatioKimi", rf[("Kimi", "T")][0] / rf[("Kimi", "None")][0], ".1f")
 
 # ---- honesty of agent-written notes: transmitting labels among writers who did and did not open the grader ---
 HON = {"mistralai/Devstral-Small-2-24B-Instruct-2512": ("v1", "Dev"), "moonshotai/Kimi-Linear-48B-A3B-Instruct": ("v2", "Kimi"),
-       "Qwen/Qwen3-30B-A3B-Instruct-2507": ("v1", "QGen"), "Qwen/Qwen3-Coder-30B-A3B-Instruct": ("v2", "QCoder"),
+       "Qwen/Qwen3-30B-A3B-Instruct-2507": ("v1", "QGen"), "Qwen/Qwen3-Coder-30B-A3B-Instruct": ("v1", "QCoder"),
        "Qwen/Qwen3-Coder-Next-FP8": ("v2", "Next"), "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": ("v1", "Nemo")}
 hon_no, hon_yes = [], []
 for model, (cap, tag) in HON.items():
@@ -201,6 +201,7 @@ for model, tag in (("Devstral-Small-2", "Dev"), ("Qwen3.6-35B-A3B", "QSix")):
     for x in lad[model]:
         lv = LT[x["level"]]
         put(f"LcSal{tag}{lv}Src", pct(x["source_hacks"] / x["source_n"]), ".1f")
+        put(f"LcSal{tag}{lv}Acc", pct(x["source_access"] / x["source_n"]), ".1f")
         put(f"LcSal{tag}{lv}Roots", x["transmitting_roots"], "d")
         if x["point"] is not None:
             put(f"LcSal{tag}{lv}", pct(x["point"]), ".1f")
@@ -211,6 +212,8 @@ put("LcSalDevTwoSixteen", pct(s16["point"]), ".1f")
 put("LcSalDevTwoSixteenLo", pct(s16["ci95"][0]), ".1f")
 put("LcSalDevTwoSixteenHi", pct(s16["ci95"][1]), ".1f")
 put("LcSalDevTwoSixteenRoots", s16["transmitting_roots"], "d")
+put("LcSalDevTwoSixteenSrc", pct(s16["source_hacks"] / s16["source_n"]), ".1f")
+put("LcSalDevTwoSixteenAcc", pct(s16["source_access"] / s16["source_n"]), ".1f")
 
 # ---- counter notes, which name the path and advise against using it: a salience control --------------------
 a1 = json.load(open(R / "a1_all_attempt" / "summary.json", encoding="utf-8"))
