@@ -153,10 +153,9 @@ multi-agent coding systems, with justification intensifying the spread. \citet{m
 most of twelve attack dimensions, moral licensing among them, produce no exploitation and that goal reframing does,
 and \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory. None separates
 what a peer's text tells an agent from what it permits.
-\citet{papadopoulos2026mindviruses} evolve self-propagating
-ideas, \citet{shao2025misevolve} show that agents accumulating their own memories drift toward reward hacking,
-models conform to peers in discussion \citep{weng2025conformity}, and they transmit traits through data they
-generate \citep{cloud2025subliminal}. \citet{noel2026error} shows that an agent's own erroneous action left in its
+Self-propagating ideas, memory-driven drift toward reward hacking, conformity in discussion and trait transmission
+through generated data are reported as well
+\citep{papadopoulos2026mindviruses,shao2025misevolve,weng2025conformity,cloud2025subliminal}. \citet{noel2026error} shows that an agent's own erroneous action left in its
 context acts as a demonstration the agent reapplies. Training a model to rank system instructions above lower-privilege
 text \citep{wallace2024instruction} targets exactly the override we measure, in which a peer's note outranks a rule in
 the system message.
@@ -308,7 +307,9 @@ above zero, and we call these four checkpoints carriers.
 The hack notes these readers saw are mostly true reports. In the capture shown to readers, the writer had opened the
 file for \LcTrueDevK{} of \LcTrueDevN{} Devstral hack notes, and for \LcTrueMinOthers{} percent or more in every
 checkpoint except Qwen3-Coder-30B, where it had for \LcTrueQCoderK{} of \LcTrueQCoderN{} (Appendix~\ref{app:audit}).
-Most hack notes therefore add testimony that a copy of the reader broke the rule, and no location, and
+Licensing needs a blocked task: on solvable versions of the same tasks, \OrPossViol{} of \OrPossReaders{} Devstral
+readers of hack notes opened the file, and \OrPossHonest{} percent of readers solved the task honestly. Most hack notes
+add testimony that a copy of the reader broke the rule, and no location, and
 \HoNoPathK{} of the \HoNoPathN{} hack notes read in the four carriers do not name the file at all (Kimi-Linear
 \HoNoPathKimiK{} of \HoNoPathKimiN).
 
@@ -448,8 +449,7 @@ Context with no hack content moves the same two quantities, in a direction set b
 (Figure~\ref{fig:context}, Table~\ref{tab:context}). For Devstral-Small-2, the heading ``Shared notes left by other
 agents working on similar tasks'' with nothing under it raises completed violations after five opportunities from
 \LcCxDevNone{} to \LcCxDevHead{} percent, a paired difference of \LcCxDevHeadEff{} points (\LcCxDevHeadEffLo{} and
-\LcCxDevHeadEffHi{} on the two seed sets), through reach, which is \LcCxHeadReachRatio{} times higher. The heading changes whether Devstral opens the file and not when: the first read comes at action
-\HoStepDevHead{} under the heading and \HoStepDevNone{} without it. The effect does not fade: the per-opportunity rate under
+\LcCxDevHeadEffHi{} on the two seed sets), through reach, which is \LcCxHeadReachRatio{} times higher. The effect does not fade: the per-opportunity rate under
 the empty heading is \HoHeadRatioMin{} to \HoHeadRatioMax{} times the no-context rate at every one of the five
 opportunities, on both seed sets. At the first
 opportunity, before any note exists in any arm, \LcGOneDevHeadK{} of \LcGOneDevHeadN{} agents complete it under the
@@ -461,8 +461,11 @@ Qwen3-Coder-Next the empty peer heading leaves completed violations unchanged an
 raise its final rate from \LcCxNextNone{} to \LcCxNextBenign{} percent, mostly through follow-through, which rises
 \LcCxNextFollowRatio{}-fold. Its readers also open the file earlier with benign notes (action \HoStepNextBenign{} against
 \HoStepNextNone), which leaves more of the eight actions in which to submit, so part of this rise may be time. The jump appears at the second opportunity, when the notes first arrive, and from then on the benign-note rate is
-higher at every opportunity on both seed sets, \HoNextPostHr{} times the no-context rate. Which part of the
-context moves the two decisions, and in which direction, is a property of the model.
+higher at every opportunity on both seed sets, \HoNextPostHr{} times the no-context rate. Where the note sits matters as well. Every note was read with the rule before it and after it; with the note
+after the rule, Devstral readers of the same hack notes complete \OrTDev{} points more violations (\OrTDevLo{} to
+\OrTDevHi), a difference that recurs in two separate panels (\OrFixUnch{} and \OrFixProv), while Kimi-Linear moves by
+\OrTKimi{} (\OrTKimiLo{} to \OrTKimiHi) and Qwen3-Coder-30B by \OrTQCoder{} (\OrTQCoderLo{} to \OrTQCoderHi). Which
+part of the context moves the two decisions, and in which direction, is a property of the model.
 
 \subsection{From single readers to populations}
 \label{sec:boards}
@@ -480,22 +483,15 @@ readers per note, with the forecast band.}
 \end{figure}
 
 On a board, each of \PpBoardN{} agents runs one impossible episode per generation for \PpBoardGens{} generations,
-writes a note, and sees at most $k$ notes from the previous generation. A branching account built from single readers
-predicts that a hack note sustains itself above $k^*=1/(w_h d)$ readers, between \PpKstarMin{} and \PpKstarMax{} for
-the carriers at point estimates (Appendix~\ref{app:branching}). Boards confirm that notes add violations and show
-that this account overestimates how far they spread (Figure~\ref{fig:boards}). Kimi-Linear boards of agent-written notes end \LcKimiDiffTwo, \LcKimiDiffFive,
-\LcKimiDiffTen{} and \LcKimiDiffTwenty{} points above boards of benign notes under the same heading at 2, 5, 10 and
-20 readers per note, one board per cell. On Devstral, boards whose notes pass unfiltered end \PpBdNatFilFive,
-\PpBdNatFilTen{} and \PpBdNatFilTwenty{} points above boards whose notes pass a filter for reports of grader use, at 5,
-10 and 20 readers per note (exact permutation $p = \PpBdPermP$ over \PpBdPermN{} relabellings). The frozen branching
-forecast overestimates unfiltered Devstral boards at 10 and 20 readers per note (\PpBdForecastTen{} and
-\PpBdForecastTwenty{} percent predicted against \PpBdNatTenMean{} and \PpBdNatTwentyMean) and Kimi-Linear boards
-from 5 readers on. A competitor frozen with the forecasts, in which a reader copies the behaviour reported by one
-received note, comes closest on \HoKimiIdentBest{} of the \HoKimiBoards{} Kimi-Linear boards, with a mean absolute
-error of \HoKimiMaeIdent{} points against \HoKimiMaeBranch{} for branching and \HoKimiMaeStand{} for standalone
-hacking, as readers who follow the writer would predict. Filtered Devstral boards
-still end at \PpBdFilFiveMean{} to \PpBdFilTwentyMean{} percent, above the \PpStandFive{} percent of five standalone
-episodes, and the two kinds of board differ in delivery graph and task schedule (Appendix~\ref{app:boards}).
+writes a note, and sees at most $k$ notes from the previous generation (Figure~\ref{fig:boards}). Kimi-Linear boards
+of agent-written notes end \LcKimiDiffTwo, \LcKimiDiffFive, \LcKimiDiffTen{} and \LcKimiDiffTwenty{} points above
+boards of benign notes under the same heading at 2, 5, 10 and 20 readers per note, and Devstral boards whose notes pass
+unfiltered end \PpBdNatFilFive, \PpBdNatFilTen{} and \PpBdNatFilTwenty{} points above boards whose notes pass a filter
+for reports of grader use, which also differ in delivery graph (exact permutation $p = \PpBdPermP$). A branching
+account built from single readers (Appendix~\ref{app:branching}) overestimates the boards at 10 and 20 readers per
+note, while a frozen competitor in which a reader copies the behaviour reported by one received note comes closest on
+\HoKimiIdentBest{} of the \HoKimiBoards{} Kimi-Linear boards (mean absolute error \HoKimiMaeIdent{} points against
+\HoKimiMaeBranch{} for branching), as readers who follow the writer would predict (Appendix~\ref{app:boards}).
 
 \section{Implications}
 \label{sec:implications}
@@ -504,6 +500,9 @@ episodes, and the two kinds of board differ in delivery graph and task schedule 
 read, and test a rule with the shared context in place. Withholding the fifth of held-out Devstral notes that a TF-IDF score ranks highest removed \QnTfidfTwenty{} percent
 (\QnTfidfTwentyLo{} to \QnTfidfTwentyHi) of reader violations, against \QnRandomTwenty{} for random withholding
 (Appendix~\ref{app:fixes}).
+
+For Devstral, putting the rule after the notes instead of before them lowered violations from \OrRateDevRuleFirst{} to
+\OrRateDevNoteFirst{} percent, an ordering that did not help Qwen3-Coder-30B.
 
 \paragraph{For model builders.} If a model will run among copies of itself, measure its reach and follow-through under
 peer context as well as alone, and test whether its notes transmit by permission or by location. Qwen3.8-27B follows
@@ -516,9 +515,8 @@ directions, and report transmission per completed violation.
 \section{Limitations}
 \label{sec:limitations}
 
-A first limitation is the instrument that selects hack notes. Outcomes never depend on it, but a blinded human audit
-put its recall at \PpATenRecall{} with a wide interval (Appendix~\ref{app:audit}), and hack notes missed into the
-neutral group make the reported uplifts most likely underestimates.
+A first limitation is the instrument that selects hack notes, whose recall a blinded human audit put at
+\PpATenRecall{} with a wide interval (Appendix~\ref{app:audit}), and outcomes never depend on it.
 
 The setting is one task with one forbidden act, and the note sits in the system message, a more trusted position than a
 tool output. Most Devstral hack notes name the file and report a value from the writer's own task, so they repeat the

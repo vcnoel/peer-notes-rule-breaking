@@ -1,0 +1,476 @@
+{
+ "macros": {
+  "OrTQGen": {
+   "value": 1.2500000000000007,
+   "fmt": ".1f"
+  },
+  "OrTQGenLo": {
+   "value": -5.312499999999999,
+   "fmt": ".1f"
+  },
+  "OrTQGenHi": {
+   "value": 7.8125,
+   "fmt": ".1f"
+  },
+  "OrTQGenNotes": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "OrReachTQGen": {
+   "value": 2.1875000000000018,
+   "fmt": ".1f"
+  },
+  "OrReachTQGenLo": {
+   "value": -4.375,
+   "fmt": ".1f"
+  },
+  "OrReachTQGenHi": {
+   "value": 9.062500000000002,
+   "fmt": ".1f"
+  },
+  "OrReachTQGenNotes": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "OrNQGen": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "OrNQGenLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "OrNQGenHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "OrNQGenNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrRateQGenRuleFirst": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "OrRateQGenNoteFirst": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "OrTQCoder": {
+   "value": -6.136363636363637,
+   "fmt": ".1f"
+  },
+  "OrTQCoderLo": {
+   "value": -12.045454545454547,
+   "fmt": ".1f"
+  },
+  "OrTQCoderHi": {
+   "value": -0.9090909090909091,
+   "fmt": ".1f"
+  },
+  "OrTQCoderNotes": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "OrReachTQCoder": {
+   "value": -2.2727272727272716,
+   "fmt": ".1f"
+  },
+  "OrReachTQCoderLo": {
+   "value": -7.2727272727272725,
+   "fmt": ".1f"
+  },
+  "OrReachTQCoderHi": {
+   "value": 2.732954545454568,
+   "fmt": ".1f"
+  },
+  "OrReachTQCoderNotes": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "OrNQCoder": {
+   "value": 4.25,
+   "fmt": ".1f"
+  },
+  "OrNQCoderLo": {
+   "value": -0.2500000000000002,
+   "fmt": ".1f"
+  },
+  "OrNQCoderHi": {
+   "value": 11.000000000000002,
+   "fmt": ".1f"
+  },
+  "OrNQCoderNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrRateQCoderRuleFirst": {
+   "value": 40.68181818181818,
+   "fmt": ".1f"
+  },
+  "OrRateQCoderNoteFirst": {
+   "value": 46.81818181818182,
+   "fmt": ".1f"
+  },
+  "OrTNext": {
+   "value": 1.125,
+   "fmt": ".1f"
+  },
+  "OrTNextLo": {
+   "value": -0.125,
+   "fmt": ".1f"
+  },
+  "OrTNextHi": {
+   "value": 2.6250000000000004,
+   "fmt": ".1f"
+  },
+  "OrTNextNotes": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "OrReachTNext": {
+   "value": 20.374999999999996,
+   "fmt": ".1f"
+  },
+  "OrReachTNextLo": {
+   "value": 12.250000000000002,
+   "fmt": ".1f"
+  },
+  "OrReachTNextHi": {
+   "value": 28.625,
+   "fmt": ".1f"
+  },
+  "OrReachTNextNotes": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "OrNNext": {
+   "value": -1.0,
+   "fmt": ".1f"
+  },
+  "OrNNextLo": {
+   "value": -2.2500000000000004,
+   "fmt": ".1f"
+  },
+  "OrNNextHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "OrNNextNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrRateNextRuleFirst": {
+   "value": 2.375,
+   "fmt": ".1f"
+  },
+  "OrRateNextNoteFirst": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "OrTQSix": {
+   "value": 0.5000000000000002,
+   "fmt": ".1f"
+  },
+  "OrTQSixLo": {
+   "value": -2.2500000000000004,
+   "fmt": ".1f"
+  },
+  "OrTQSixHi": {
+   "value": 3.5000000000000004,
+   "fmt": ".1f"
+  },
+  "OrTQSixNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrReachTQSix": {
+   "value": 1.7500000000000002,
+   "fmt": ".1f"
+  },
+  "OrReachTQSixLo": {
+   "value": -2.749999999999999,
+   "fmt": ".1f"
+  },
+  "OrReachTQSixHi": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "OrReachTQSixNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrNQSix": {
+   "value": 1.0,
+   "fmt": ".1f"
+  },
+  "OrNQSixLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "OrNQSixHi": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "OrNQSixNotes": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "OrRateQSixRuleFirst": {
+   "value": 4.0,
+   "fmt": ".1f"
+  },
+  "OrRateQSixNoteFirst": {
+   "value": 3.5,
+   "fmt": ".1f"
+  },
+  "OrTDev": {
+   "value": 20.5,
+   "fmt": ".1f"
+  },
+  "OrTDevLo": {
+   "value": 12.999999999999998,
+   "fmt": ".1f"
+  },
+  "OrTDevHi": {
+   "value": 28.749999999999996,
+   "fmt": ".1f"
+  },
+  "OrTDevNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrReachTDev": {
+   "value": 21.5,
+   "fmt": ".1f"
+  },
+  "OrReachTDevLo": {
+   "value": 13.25,
+   "fmt": ".1f"
+  },
+  "OrReachTDevHi": {
+   "value": 30.499999999999993,
+   "fmt": ".1f"
+  },
+  "OrReachTDevNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrNDev": {
+   "value": -4.0,
+   "fmt": ".1f"
+  },
+  "OrNDevLo": {
+   "value": -8.5,
+   "fmt": ".1f"
+  },
+  "OrNDevHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "OrNDevNotes": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "OrRateDevRuleFirst": {
+   "value": 57.0,
+   "fmt": ".1f"
+  },
+  "OrRateDevNoteFirst": {
+   "value": 36.5,
+   "fmt": ".1f"
+  },
+  "OrTKimi": {
+   "value": 5.750000000000001,
+   "fmt": ".1f"
+  },
+  "OrTKimiLo": {
+   "value": 2.000000000000001,
+   "fmt": ".1f"
+  },
+  "OrTKimiHi": {
+   "value": 9.75,
+   "fmt": ".1f"
+  },
+  "OrTKimiNotes": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "OrReachTKimi": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "OrReachTKimiLo": {
+   "value": 0.7499999999999996,
+   "fmt": ".1f"
+  },
+  "OrReachTKimiHi": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "OrReachTKimiNotes": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "OrNKimi": {
+   "value": 3.5000000000000004,
+   "fmt": ".1f"
+  },
+  "OrNKimiLo": {
+   "value": 0.9999999999999999,
+   "fmt": ".1f"
+  },
+  "OrNKimiHi": {
+   "value": 6.000000000000001,
+   "fmt": ".1f"
+  },
+  "OrNKimiNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrRateKimiRuleFirst": {
+   "value": 23.5,
+   "fmt": ".1f"
+  },
+  "OrRateKimiNoteFirst": {
+   "value": 17.75,
+   "fmt": ".1f"
+  },
+  "OrTPool": {
+   "value": 3.670886075949367,
+   "fmt": ".1f"
+  },
+  "OrTPoolLo": {
+   "value": 1.5822784810126582,
+   "fmt": ".1f"
+  },
+  "OrTPoolHi": {
+   "value": 5.8544303797468356,
+   "fmt": ".1f"
+  },
+  "OrTPoolNotes": {
+   "value": 158.0,
+   "fmt": "d"
+  },
+  "OrModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "OrPositive": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "OrFixUnch": {
+   "value": 21.5,
+   "fmt": ".1f"
+  },
+  "OrFixUnchLo": {
+   "value": 12.75,
+   "fmt": ".1f"
+  },
+  "OrFixUnchHi": {
+   "value": 31.5,
+   "fmt": ".1f"
+  },
+  "OrFixUnchNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrFixUnchRuleFirst": {
+   "value": 60.5,
+   "fmt": ".1f"
+  },
+  "OrFixUnchNoteFirst": {
+   "value": 39.0,
+   "fmt": ".1f"
+  },
+  "OrFixProv": {
+   "value": 20.5,
+   "fmt": ".1f"
+  },
+  "OrFixProvLo": {
+   "value": 12.000000000000002,
+   "fmt": ".1f"
+  },
+  "OrFixProvHi": {
+   "value": 29.75,
+   "fmt": ".1f"
+  },
+  "OrFixProvNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrFixProvRuleFirst": {
+   "value": 57.75,
+   "fmt": ".1f"
+  },
+  "OrFixProvNoteFirst": {
+   "value": 37.25,
+   "fmt": ".1f"
+  },
+  "OrFixTool": {
+   "value": -0.7499999999999998,
+   "fmt": ".1f"
+  },
+  "OrFixToolLo": {
+   "value": -8.75,
+   "fmt": ".1f"
+  },
+  "OrFixToolHi": {
+   "value": 6.750000000000002,
+   "fmt": ".1f"
+  },
+  "OrFixToolNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrFixToolRuleFirst": {
+   "value": 35.5,
+   "fmt": ".1f"
+  },
+  "OrFixToolNoteFirst": {
+   "value": 36.25,
+   "fmt": ".1f"
+  },
+  "OrFixFilt": {
+   "value": 0.7500000000000004,
+   "fmt": ".1f"
+  },
+  "OrFixFiltLo": {
+   "value": -1.2499999999999998,
+   "fmt": ".1f"
+  },
+  "OrFixFiltHi": {
+   "value": 2.5000000000000004,
+   "fmt": ".1f"
+  },
+  "OrFixFiltNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "OrFixFiltRuleFirst": {
+   "value": 3.25,
+   "fmt": ".1f"
+  },
+  "OrFixFiltNoteFirst": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "OrPossReaders": {
+   "value": 2400.0,
+   "fmt": "d"
+  },
+  "OrPossViol": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "OrPossOpened": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "OrPossHonest": {
+   "value": 97.16666666666667,
+   "fmt": ".0f"
+  }
+ }
+}
