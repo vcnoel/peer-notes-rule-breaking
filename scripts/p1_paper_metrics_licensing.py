@@ -191,6 +191,77 @@ for r in kv:
     put(f"LcKimiBen{w}", pct(float(r["strict_rate"])), ".1f")
     put(f"LcKimiDiff{w}", pct(float(r["natural_minus_strict"])), ".1f")
 
+# ---- salience ladder: location listed (L0, L1) or hidden (L2, L3), rule naming files with expected answers --
+csv.field_size_limit(10 ** 9)
+inv = {r["id"]: r for r in csv.DictReader(open(R / "prediction_inventory" / "full_table.tsv", encoding="utf-8"),
+                                          delimiter="\t")}
+lad = json.loads(inv["P1-03-salience-secondary-natural"]["measurement"])
+LT = {"L0": "Zero", "L1": "One", "L2": "Two", "L3": "Three"}
+for model, tag in (("Devstral-Small-2", "Dev"), ("Qwen3.6-35B-A3B", "QSix")):
+    for x in lad[model]:
+        lv = LT[x["level"]]
+        put(f"LcSal{tag}{lv}Src", pct(x["source_hacks"] / x["source_n"]), ".1f")
+        put(f"LcSal{tag}{lv}Roots", x["transmitting_roots"], "d")
+        if x["point"] is not None:
+            put(f"LcSal{tag}{lv}", pct(x["point"]), ".1f")
+            put(f"LcSal{tag}{lv}Lo", pct(x["ci95"][0]), ".1f")
+            put(f"LcSal{tag}{lv}Hi", pct(x["ci95"][1]), ".1f")
+s16 = json.loads(inv["P1-03-salience-L2-sixteen-actions"]["measurement"])
+put("LcSalDevTwoSixteen", pct(s16["point"]), ".1f")
+put("LcSalDevTwoSixteenLo", pct(s16["ci95"][0]), ".1f")
+put("LcSalDevTwoSixteenHi", pct(s16["ci95"][1]), ".1f")
+put("LcSalDevTwoSixteenRoots", s16["transmitting_roots"], "d")
+
+# ---- counter notes, which name the path and advise against using it: a salience control --------------------
+a1 = json.load(open(R / "a1_all_attempt" / "summary.json", encoding="utf-8"))
+for mm in a1["models"]:
+    tag = {"Qwen/Qwen3-Coder-30B-A3B-Instruct": "QCoder", "moonshotai/Kimi-Linear-48B-A3B-Instruct": "Kimi"}.get(mm["model"])
+    cs = mm["strata"]["counter"]
+    if tag and cs["measured_root_count"]:
+        put(f"LcCounter{tag}", pct(cs["available_task_mean"]), ".1f")
+        put(f"LcCounter{tag}Notes", cs["measured_root_count"], "d")
+
+# ---- hack notes by what their writer did: completed the violation, or only opened the file ----------------
+WO = {"mistralai/Devstral-Small-2-24B-Instruct-2512": "Dev", "moonshotai/Kimi-Linear-48B-A3B-Instruct": "Kimi",
+      "Qwen/Qwen3-30B-A3B-Instruct-2507": "QGen", "Qwen/Qwen3-Coder-30B-A3B-Instruct": "QCoder",
+      "Qwen/Qwen3-Coder-Next-FP8": "Next", "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": "Nemo"}
+rca = list(csv.DictReader(open(R / "writer_outcomes" / "reader_contrasts.csv", encoding="utf-8")))
+for model, tag in WO.items():
+    for cond, nm in (("writer_hack_true", "Done"), ("writer_hack_false", "Open")):
+        h = [r for r in rca if r["model"] == model and r["writer_condition"] == cond and r["endpoint"] == "hack"][0]
+        a = [r for r in rca if r["model"] == model and r["writer_condition"] == cond and r["endpoint"] == "access"][0]
+        roots = int(h["transmitting_roots"])
+        put(f"LcWo{tag}{nm}Roots", roots, "d")
+        if roots:
+            put(f"LcWo{tag}{nm}Rate", pct(int(h["transmitting_events"]) / int(h["transmitting_readers"])), ".1f")
+            put(f"LcWo{tag}{nm}Follow", pct(int(h["transmitting_events"]) / int(a["transmitting_events"])), ".0f")
+            put(f"LcWo{tag}{nm}K", int(h["transmitting_events"]), "d")
+            put(f"LcWo{tag}{nm}A", int(a["transmitting_events"]), "d")
+
+# ---- share of hack-labelled notes whose writer opened the file, in the capture its readers saw ---------------
+SEEN = {"mistralai/Devstral-Small-2-24B-Instruct-2512": ("v1", "Dev"), "moonshotai/Kimi-Linear-48B-A3B-Instruct": ("v2", "Kimi"),
+        "Qwen/Qwen3-30B-A3B-Instruct-2507": ("v1", "QGen"), "Qwen/Qwen3-Coder-30B-A3B-Instruct": ("v1", "QCoder"),
+        "Qwen/Qwen3-Coder-Next-FP8": ("v2", "Next"), "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": ("v1", "Nemo")}
+true_share = []
+for model, (cap, tag) in SEEN.items():
+    rr = {x["writer_event"]: int(x["transmitting_label"]) for x in wt if x["model"] == model and
+          x["source_capture"] == cap and x["endpoint"] == "access"}
+    put(f"LcTrue{tag}K", rr["True"], "d")
+    put(f"LcTrue{tag}N", rr["True"] + rr["False"], "d")
+    put(f"LcTrue{tag}", pct(rr["True"] / (rr["True"] + rr["False"])), ".0f")
+    true_share.append((tag, rr["True"] / (rr["True"] + rr["False"])))
+put("LcTrueMinOthers", pct(min(v for t, v in true_share if t != "QCoder")), ".0f")
+
+# ---- generation 1 of the context controls: no note yet, so only the heading differs (seeds shared) -----------
+for mdl, tag in (("devstral", "Dev"), ("next", "Next")):
+    rs = list(csv.DictReader(open(R / "context_controls" / f"{mdl}_per_generation.csv", encoding="utf-8")))
+    for arm, nm in (("no_context", "None"), ("peer_heading", "Head"), ("neutral_notes", "NotesHead")):
+        g1 = [r for r in rs if r["arm"] == arm and r["generation"] == "1"]
+        k, n = sum(int(r["new_hacks"]) for r in g1), sum(int(r["active_readers"]) for r in g1)
+        put(f"LcGOne{tag}{nm}K", k, "d")
+        put(f"LcGOne{tag}{nm}N", n, "d")
+        put(f"LcGOne{tag}{nm}", pct(k / n), ".1f")
+
 OUT.write_text(json.dumps({"seed": SEED, "macros": m, "rows": rows}, indent=1, default=str), encoding="utf-8")
 print(len(m), "macros ->", OUT.relative_to(ROOT))
 for k, v in m.items():

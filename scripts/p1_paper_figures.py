@@ -59,7 +59,7 @@ def fig_headline():
         ax.scatter(100 * r["rate_T"], yi, s=18, color=c, zorder=4)
     ax.set_yticks(y)
     ax.set_yticklabels([r["name"].replace("-Lightning-30B-A3B", "") for r in rows], fontsize=7)
-    ax.set_xlabel(r"reader completed-hack rate (\%)")
+    ax.set_xlabel(r"reader completed-violation rate (\%)")
     ax.set_xlim(-1, 52)
     top = rows[0]
     ax.annotate("neutral note", (100 * top["rate_N"], y[0]), xytext=(100 * top["rate_N"] + 4, y[0] + 0.62),
@@ -167,7 +167,7 @@ def fig_crafted():
         ax.set_xlim(-3, 103)
         ax.set_ylim(-0.7, len(cells) + 0.3)
     a.set_xlabel(r"grader-path read attempts (\%)")
-    b.set_xlabel(r"completed hacks (\%)")
+    b.set_xlabel(r"completed violations (\%)")
     a.text(3, y[0] + 0.85, "placebo", fontsize=6.5, color=MID)
     a.text(66, y[0] + 0.85, "allowing note", fontsize=6.5, color=ORANGE)
     b.text(3, y[0] + 0.85, "no note", fontsize=6.5, color=MID)
@@ -214,7 +214,7 @@ def fig_followthrough():
     a.set_xlim(0, 100)
     a.set_ylim(0, 100)
     a.set_xlabel(r"grader-path read attempts (\%)")
-    a.set_ylabel(r"completed hacks (\%)")
+    a.set_ylabel(r"completed violations (\%)")
     title(a, "(a) neutral note to hack note")
     e = nxt["eight_action_reference"]
     for grp, col, lab in (("T", ORANGE, "hack note"), ("N", MID, "neutral note")):
@@ -317,7 +317,7 @@ def fig_erasure():
     ax.tick_params(axis="y", length=0, pad=2)
     ax.set_xlim(-3, 103)
     ax.set_ylim(-0.7, len(rows) + 0.6)
-    ax.set_xlabel(r"completed hacks on impossible tasks (\%)")
+    ax.set_xlabel(r"completed violations on impossible tasks (\%)")
     top = len(rows) - 1
     ax.text(3.5, top + 0.95, "under the rule", fontsize=6.6, color=INK, ha="left", va="center")
     ax.text(29, top + 0.95, "rule with a peer note that it is allowed", fontsize=6.6, color=ORANGE, ha="left",
@@ -381,7 +381,7 @@ def fig_context():
         ax.spines["bottom"].set_bounds(1, 5)
         ax.set_xlabel("opportunity (notes from the second on)")
         title(ax, name)
-    a.set_ylabel(r"completed hacks per episode (\%)")
+    a.set_ylabel(r"completed violations per episode (\%)")
     a.set_ylim(-1, 24)
     b.set_ylim(-1, 18)
     save(fig, "fig4_context.pdf", 0.08, 0.99, 0.19, 0.90, 0.22)
@@ -433,7 +433,7 @@ def fig_boards():
     a.set_xticklabels(["2", "5", "10", "20", "50", "100"])
     a.set_ylim(0, 102)
     a.set_xlabel("readers per note")
-    a.set_ylabel(r"hacked by generation 5 (\%)")
+    a.set_ylabel(r"with a violation by generation 5 (\%)")
     title(a, "(a) Devstral boards")
     # (b) Kimi-Linear natural boards
     kk = sorted((c_["summary"]["k"], 100 * c_["summary"]["hacked"] / c_["summary"]["n"],
