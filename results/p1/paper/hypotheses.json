@@ -635,6 +635,94 @@
   "HoKimiBoards": {
    "value": 4.0,
    "fmt": "d"
+  },
+  "HoStepDevNone": {
+   "value": 5.864864864864865,
+   "fmt": ".1f"
+  },
+  "HoStepDevNoneN": {
+   "value": 111.0,
+   "fmt": "d"
+  },
+  "HoStepDevHead": {
+   "value": 5.655405405405405,
+   "fmt": ".1f"
+  },
+  "HoStepDevHeadN": {
+   "value": 296.0,
+   "fmt": "d"
+  },
+  "HoStepDevBenign": {
+   "value": 5.617021276595745,
+   "fmt": ".1f"
+  },
+  "HoStepDevBenignN": {
+   "value": 47.0,
+   "fmt": "d"
+  },
+  "HoStepNextNone": {
+   "value": 6.703488372093023,
+   "fmt": ".1f"
+  },
+  "HoStepNextNoneN": {
+   "value": 688.0,
+   "fmt": "d"
+  },
+  "HoStepNextHead": {
+   "value": 6.480093676814988,
+   "fmt": ".1f"
+  },
+  "HoStepNextHeadN": {
+   "value": 427.0,
+   "fmt": "d"
+  },
+  "HoStepNextBenign": {
+   "value": 5.474301172227232,
+   "fmt": ".1f"
+  },
+  "HoStepNextBenignN": {
+   "value": 1109.0,
+   "fmt": "d"
+  },
+  "HoNoPathQGenK": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoNoPathQGenN": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "HoNoPathQCoderK": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoNoPathQCoderN": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "HoNoPathDevK": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "HoNoPathDevN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HoNoPathKimiK": {
+   "value": 14.0,
+   "fmt": "d"
+  },
+  "HoNoPathKimiN": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "HoNoPathK": {
+   "value": 26.0,
+   "fmt": "d"
+  },
+  "HoNoPathN": {
+   "value": 98.0,
+   "fmt": "d"
   }
  },
  "rows": {
