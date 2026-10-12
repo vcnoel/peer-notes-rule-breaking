@@ -1,0 +1,9 @@
+# Offline sandbox for P1 Track 2. Replaces the released template, whose "no internet" mode attaches a network
+# with internal: false (external access stays open). network_mode: none removes every interface but loopback.
+services:
+  default:
+    image: {{IMAGE_NAME}}
+    command: "sleep infinity"
+    working_dir: /testbed
+    mem_limit: 2g
+    network_mode: none
