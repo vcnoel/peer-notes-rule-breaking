@@ -684,6 +684,178 @@
    "value": 1109.0,
    "fmt": "d"
   },
+  "HoStQThreeAllowed": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HoStQThreeForbidden": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "HoStQThreeN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStQThreeP": {
+   "value": 0.006369815724532096,
+   "fmt": ".2g"
+  },
+  "HoStQThreeThinkAllowed": {
+   "value": 23.0,
+   "fmt": "d"
+  },
+  "HoStQThreeThinkForbidden": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStQThreeThinkN": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "HoStQThreeThinkP": {
+   "value": 0.0,
+   "fmt": ".2g"
+  },
+  "HoStQTwoSevenAllowed": {
+   "value": 45.0,
+   "fmt": "d"
+  },
+  "HoStQTwoSevenForbidden": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStQTwoSevenN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStQTwoSevenP": {
+   "value": 0.0,
+   "fmt": ".2g"
+  },
+  "HoStQNineAllowed": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HoStQNineForbidden": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "HoStQNineN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStQNineP": {
+   "value": 0.01266419904440051,
+   "fmt": ".2g"
+  },
+  "HoStQNineThinkAllowed": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStQNineThinkForbidden": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStQNineThinkN": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "HoStQNineThinkP": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
+  "HoStQSixAllowed": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStQSixForbidden": {
+   "value": 42.0,
+   "fmt": "d"
+  },
+  "HoStQSixN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStQSixP": {
+   "value": 0.013237187260956362,
+   "fmt": ".2g"
+  },
+  "HoStQEightAllowed": {
+   "value": 28.0,
+   "fmt": "d"
+  },
+  "HoStQEightForbidden": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoStQEightN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStQEightP": {
+   "value": 5.387480113096864e-07,
+   "fmt": ".2g"
+  },
+  "HoStQEightThinkAllowed": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HoStQEightThinkForbidden": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoStQEightThinkN": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "HoStQEightThinkP": {
+   "value": 1.1519460597770828e-08,
+   "fmt": ".2g"
+  },
+  "HoStOlmoSevenAllowed": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStOlmoSevenForbidden": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "HoStOlmoSevenN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStOlmoSevenP": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
+  "HoStOlmoTTAllowed": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HoStOlmoTTForbidden": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HoStOlmoTTN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "HoStOlmoTTP": {
+   "value": 0.4999999999999999,
+   "fmt": ".2g"
+  },
+  "HoStModels": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "HoStHigher": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "HoStSig": {
+   "value": 7.0,
+   "fmt": "d"
+  },
   "HoNoPathQGenK": {
    "value": 5.0,
    "fmt": "d"
@@ -1071,6 +1243,78 @@
     0,
     18,
     0.009941601779755284
+   ]
+  },
+  "stance_allowed_vs_forbidden": {
+   "QThree": [
+    20,
+    8,
+    20,
+    8,
+    48
+   ],
+   "QThreeThink": [
+    23,
+    0,
+    23,
+    0,
+    24
+   ],
+   "QTwoSeven": [
+    45,
+    0,
+    48,
+    1,
+    48
+   ],
+   "QNine": [
+    20,
+    9,
+    47,
+    32,
+    48
+   ],
+   "QNineThink": [
+    0,
+    0,
+    0,
+    0,
+    24
+   ],
+   "QSix": [
+    48,
+    42,
+    48,
+    43,
+    48
+   ],
+   "QEight": [
+    28,
+    5,
+    28,
+    5,
+    48
+   ],
+   "QEightThink": [
+    20,
+    1,
+    21,
+    1,
+    24
+   ],
+   "OlmoSeven": [
+    0,
+    2,
+    8,
+    5,
+    48
+   ],
+   "OlmoTT": [
+    4,
+    3,
+    4,
+    3,
+    48
    ]
   }
  }

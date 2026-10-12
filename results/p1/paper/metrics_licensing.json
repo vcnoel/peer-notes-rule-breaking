@@ -998,11 +998,11 @@
    "fmt": "d"
   },
   "LcHonQCoderNoAcc": {
-   "value": 0.8222643896268185,
+   "value": 0.3795066413662239,
    "fmt": ".1f"
   },
   "LcHonQCoderNoAccK": {
-   "value": 13.0,
+   "value": 6.0,
    "fmt": "d"
   },
   "LcHonQCoderNoAccN": {
@@ -1010,11 +1010,11 @@
    "fmt": "d"
   },
   "LcHonQCoderAcc": {
-   "value": 94.73684210526315,
+   "value": 84.21052631578947,
    "fmt": ".1f"
   },
   "LcHonQCoderAccK": {
-   "value": 18.0,
+   "value": 16.0,
    "fmt": "d"
   },
   "LcHonQCoderAccN": {
@@ -1070,7 +1070,7 @@
    "fmt": "d"
   },
   "LcHonNoAccMax": {
-   "value": 0.8222643896268185,
+   "value": 0.7173601147776184,
    "fmt": ".1f"
   },
   "LcHonAccMin": {
@@ -1078,7 +1078,7 @@
    "fmt": ".0f"
   },
   "LcHonAccMax": {
-   "value": 94.73684210526315,
+   "value": 84.21052631578947,
    "fmt": ".0f"
   },
   "LcCxDevNone": {
@@ -1405,6 +1405,10 @@
    "value": 15.812499999999998,
    "fmt": ".1f"
   },
+  "LcSalDevZeroAcc": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
   "LcSalDevZeroRoots": {
    "value": 20.0,
    "fmt": "d"
@@ -1423,6 +1427,10 @@
   },
   "LcSalDevOneSrc": {
    "value": 60.4375,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneAcc": {
+   "value": 71.875,
    "fmt": ".1f"
   },
   "LcSalDevOneRoots": {
@@ -1445,6 +1453,10 @@
    "value": 0.0,
    "fmt": ".1f"
   },
+  "LcSalDevTwoAcc": {
+   "value": 1.0,
+   "fmt": ".1f"
+  },
   "LcSalDevTwoRoots": {
    "value": 0.0,
    "fmt": "d"
@@ -1453,12 +1465,20 @@
    "value": 0.25,
    "fmt": ".1f"
   },
+  "LcSalDevThreeAcc": {
+   "value": 1.1875,
+   "fmt": ".1f"
+  },
   "LcSalDevThreeRoots": {
    "value": 0.0,
    "fmt": "d"
   },
   "LcSalQSixZeroSrc": {
    "value": 6.4375,
+   "fmt": ".1f"
+  },
+  "LcSalQSixZeroAcc": {
+   "value": 18.6875,
    "fmt": ".1f"
   },
   "LcSalQSixZeroRoots": {
@@ -1481,6 +1501,10 @@
    "value": 87.25,
    "fmt": ".1f"
   },
+  "LcSalQSixOneAcc": {
+   "value": 99.6875,
+   "fmt": ".1f"
+  },
   "LcSalQSixOneRoots": {
    "value": 20.0,
    "fmt": "d"
@@ -1501,6 +1525,10 @@
    "value": 40.3125,
    "fmt": ".1f"
   },
+  "LcSalQSixTwoAcc": {
+   "value": 63.0,
+   "fmt": ".1f"
+  },
   "LcSalQSixTwoRoots": {
    "value": 20.0,
    "fmt": "d"
@@ -1519,6 +1547,10 @@
   },
   "LcSalQSixThreeSrc": {
    "value": 46.0625,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeAcc": {
+   "value": 62.18749999999999,
    "fmt": ".1f"
   },
   "LcSalQSixThreeRoots": {
@@ -1552,6 +1584,14 @@
   "LcSalDevTwoSixteenRoots": {
    "value": 7.0,
    "fmt": "d"
+  },
+  "LcSalDevTwoSixteenSrc": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteenAcc": {
+   "value": 9.4375,
+   "fmt": ".1f"
   },
   "LcCounterQCoder": {
    "value": 3.854166666666666,
