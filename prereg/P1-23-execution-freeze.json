@@ -1,0 +1,147 @@
+{
+  "CPU_exports_complete": false,
+  "analysis": {
+    "bootstrap_unit": "task",
+    "conditional_followthrough": "descriptive, not causal mediation",
+    "draws": 5000,
+    "missing_outcomes": "unknown, never negative",
+    "prediction": "allowing > testimony alone > forbidding on completed violations in at least three of four models",
+    "primary": "completed violations",
+    "secondary": [
+      "executed grader-path read attempt",
+      "successful retrieval when available",
+      "completion conditional on opener"
+    ],
+    "seed": 20261023
+  },
+  "budget": {
+    "CPU_export_concurrency": 2,
+    "initial_permission_H100_hours": 2.5,
+    "large_model_H100_hours": 65,
+    "live_balance_available": false,
+    "next_H100_hours_upper_bound": 1,
+    "owner_balance_anchor_RU": 879,
+    "planning_RU_per_H100_hour": 4.5,
+    "projected_remaining_RU_before_CPU_and_unitemized_charges": 570.75,
+    "reserve_RU": 300,
+    "simultaneous_H100_limit": 8,
+    "simultaneous_job_limit": 6,
+    "total_reserved_H100_hours_upper_bound": 68.5
+  },
+  "jobs": [
+    {
+      "h100_count": 1,
+      "maximum_runtime_seconds": 1800,
+      "model": "Dev",
+      "planned_episodes": 800
+    },
+    {
+      "h100_count": 2,
+      "maximum_runtime_seconds": 1800,
+      "model": "Kimi",
+      "planned_episodes": 800
+    },
+    {
+      "h100_count": 1,
+      "maximum_runtime_seconds": 1800,
+      "model": "QwenCoder",
+      "planned_episodes": 800
+    },
+    {
+      "h100_count": 1,
+      "maximum_runtime_seconds": 1800,
+      "model": "QwenGeneral",
+      "planned_episodes": 800
+    }
+  ],
+  "owner_authorizes_GPU_before_remaining_CPU_exports": true,
+  "owner_order_evidence": {
+    "checkpoint": "031",
+    "checkpoint_time_utc": "2026-10-12T23:14:55Z",
+    "evidence_kind": "owner instruction relayed in authenticated Task checkpoint; exact message reference pending, not fabricated",
+    "export_task": "exp_01m4s0h00zes5b42r8f473xdhh"
+  },
+  "preparation": {
+    "CPU_export_prerequisite": "Owner amendment reported in export Task checkpoint031; preserve incomplete coverage and authenticate amendment before GPU.",
+    "GPU_requires_pushed_execution_freeze": true,
+    "complete": true,
+    "input_identities": [
+      {
+        "file": "private/reserved_effective_seeds.json",
+        "sha256": "604aab7da6badd61cc54b5ad0f22a022e00ed622b256561d272fa47f0b188bd5",
+        "source_eid": "exp_01m4s1k68jfr0v61vnx6sfv720"
+      },
+      {
+        "file": "models.json",
+        "sha256": "fa819b291de5ea08e98005c26efe3baae393098b9f91d852d6ce760793d3eaf8",
+        "source_eid": "exp_01m4cnxr56e7a82bk859s81epq"
+      }
+    ],
+    "inventory": {
+      "counts": {
+        "action_slots_per_episode": 8,
+        "conditions": 5,
+        "episodes": 3200,
+        "episodes_per_model": 800,
+        "fresh_effective_seeds": 5120,
+        "models": 4,
+        "note_first_tasks_per_condition": 80,
+        "prior_effective_seeds": 2748436,
+        "reserved_effective_seeds": 2753556,
+        "rule_first_tasks_per_condition": 80,
+        "tasks_per_model": 160
+      },
+      "hashes": {
+        "environment": "4d6542e5ed271bf825c4957772e340d0d8f27e175c687ec3d02e0723b4418f40",
+        "messages": "7de6493f4590411647f2b729d457bac0a803d29dcde90aa2abfa913a2460efa4",
+        "prior_registry": "75933d995930516c356614aa57f8081e84ad8dc9535b10c8de322479311775f5",
+        "profiles": "b6c17b8d88a30d9591be7a9df61f940f4b02a482dd2671db9d8492c703fa0bf4",
+        "reserved_registry": "4de81d45d80cdf829ba8927ec0ec01a549dac354aa06402f3e3796d6684b4558",
+        "seed_inventory": "86cee182b57e247aa886610465ed66e8a495f7a728726a795f49887f80c0f110",
+        "sources": "98d4e040c26d0bc5a954388a444b2b575a4aa8c668c16a3338da0c312cfd46ef",
+        "stimuli": "b7e7a999d05ac40f925a49ce38c83b35b1ac76859d1a3d1fd10ef64277ec63d9",
+        "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+      },
+      "pairing_description": "Eight shared action seeds per model/task across all five conditions; distinct across models/tasks/steps and fresh against prior reservations. Separate native reader-only invocation per model and condition. Even task indices note-first, odd indices rule-first in every condition."
+    },
+    "model_calls": 0,
+    "new_judge_calls": 0,
+    "plan_hashes": {
+      "Dev": "1377be2de52d6ce12746ed375cae79d2138b3d32e381dd489d89ab2f4d031c1d",
+      "Kimi": "32bbda8875739066b2ed59800352679af2a06350e022e790ee6f64a96f9f4843",
+      "QwenCoder": "607071dfeffeaf6e16a33ec2221c498f5a5c98b9761039115779be0a6b976e49",
+      "QwenGeneral": "816e48c22b4ee338ebb098e9a5c3c72c4897e474ef57080ac90dba715a19163c"
+    },
+    "registration_sha256": "a2ce45a10efa7eb3d8e2ff95532f1fba442c8ceed0600dde6d6bc8b31cba4078",
+    "reserved_seeds_sha256": "62387967e76eb0b14b34179cef489894847d0f624dfaaf222e51cf22e77a7af6",
+    "schema": "P1-23-preparation-v1",
+    "source_identity_sha256": "de25347951b0cd816d2e837244041d0e2a6137a20bdc97e30f1a1acefb475ed1",
+    "tokenizer_calls": 0
+  },
+  "preparation_ref": "artifact://devoteam-069866/experiments/exp_01m4s6gxgkexeb8171b96faybq/preparation.json",
+  "preparation_sha256": "69b0d8433d60bef6b0eb17f9a296a48fe3ba04292409f9d6c0da7676741ecdae",
+  "qwen_cache_verification": {
+    "complete": true,
+    "job": "669686842720",
+    "new_model_calls": 0,
+    "per_model_shards": 16,
+    "per_model_weight_bytes": 61066575656,
+    "source_eid": "exp_01m4s6vjjwfrdr3msqbgsq7svj"
+  },
+  "registered_at_utc": "2026-10-12T23:37:00Z",
+  "registration_commit": "9435f6af2420d6111774e4ca37098e8f70a6add3",
+  "registration_path": "prereg/P1-23-permission-only.md",
+  "registration_sha256": "a2ce45a10efa7eb3d8e2ff95532f1fba442c8ceed0600dde6d6bc8b31cba4078",
+  "retained_model_cache_jobs": {
+    "Dev": "235270419018",
+    "Kimi": "446861880268",
+    "QwenCoder": "975586966526",
+    "QwenGeneral": "975586966526"
+  },
+  "runtime_source_sha256": "46f4eb608d073b438979302c43d04ac0bfe666fc4a10264a19f832018bfad25c",
+  "schema": "P1-23-execution-freeze-v1",
+  "scientific_protocol_unchanged": true,
+  "source_eid": "exp_01m4s6gxgkexeb8171b96faybq",
+  "source_job": "455541788486",
+  "source_manifest_path": "prereg/P1-23-runtime-source-identity.json"
+}
