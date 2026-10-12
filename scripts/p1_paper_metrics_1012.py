@@ -89,19 +89,17 @@ put("PpBoardCount", len(board), "d")
 
 # ---- Kimi-Linear natural boards ------------------------------------------------------------------------------
 kn = json.load(open(P / "kimi_natural.json", encoding="utf-8"))
-kimi = {}
+kimi, kimi_fc = {}, {}
 for c in kn["completed"]:
     s = c["summary"]
     kimi[s["k"]] = s["hacked"] / s["n"]
+    kimi_fc[s["k"]] = c["comparisons"]["branching"]["forecast"][-1]
 for k, w in {2: "Two", 5: "Five", 10: "Ten", 20: "Twenty"}.items():
     if k in kimi:
         put(f"PpKimiBd{w}", pct(kimi[k]), ".1f")
+        put(f"PpKimiFc{w}", pct(kimi_fc[k]), ".1f")
 ks = json.load(open(P / "kimi_strict_k2.json", encoding="utf-8"))
-kst = ks.get("summary", ks)
-try:
-    put("PpKimiBenTwo", pct(kst["hacked"] / kst["n"]), ".1f")
-except (KeyError, TypeError):
-    pass
+put("PpKimiBenTwo", pct(ks["final_rate"]), ".1f")
 rows_out["kimi_natural"] = kimi
 
 # ---- reader-only fixes (Devstral) ----------------------------------------------------------------------------
@@ -114,6 +112,8 @@ for fix, tag in (("filter", "Filter"), ("provenance", "Prov"), ("tool_file", "To
     put(f"PpFix{tag}Reduction", -pct(u["point"]), ".1f")
     put(f"PpFix{tag}ReductionLo", -pct(u["hi"]), ".1f")
     put(f"PpFix{tag}ReductionHi", -pct(u["lo"]), ".1f")
+pr_ = rf["comparisons"]["filter"]["paired_rates"]
+put("PpFixUnchangedUplift", pct(pr_["T"]["unchanged"]["source_root"]["point"] - pr_["N"]["unchanged"]["source_root"]["point"]), ".1f")
 rows_out["reader_fix_keys"] = list(rf["comparisons"].keys())
 
 # ---- readouts of note potency (B3) and adoption --------------------------------------------------------------
