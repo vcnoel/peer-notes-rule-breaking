@@ -230,7 +230,7 @@
    "fmt": ".1f"
   },
   "PpGenOneBenHi": {
-   "value": 14.499999999999998,
+   "value": 18.0,
    "fmt": ".1f"
   },
   "PpGenOneFilLo": {
@@ -543,6 +543,302 @@
   },
   "PpCompN": {
    "value": 400.0,
+   "fmt": "d"
+  },
+  "PpBdNatFilFive": {
+   "value": 10.999999999999998,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilFiveLo": {
+   "value": 5.000000000000004,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilFiveHi": {
+   "value": 16.999999999999993,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilTen": {
+   "value": 16.75,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilTenLo": {
+   "value": 3.500000000000003,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilTenHi": {
+   "value": 29.999999999999993,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilTwenty": {
+   "value": 33.25,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilTwentyLo": {
+   "value": 20.500000000000007,
+   "fmt": ".1f"
+  },
+  "PpBdNatFilTwentyHi": {
+   "value": 46.0,
+   "fmt": ".1f"
+  },
+  "PpHzNatFive": {
+   "value": 15.340909090909092,
+   "fmt": ".1f"
+  },
+  "PpHzNatTen": {
+   "value": 20.670391061452513,
+   "fmt": ".1f"
+  },
+  "PpHzNatTwenty": {
+   "value": 34.66666666666667,
+   "fmt": ".1f"
+  },
+  "PpHzFilFive": {
+   "value": 11.307692307692307,
+   "fmt": ".1f"
+  },
+  "PpHzFilTen": {
+   "value": 13.234077750206783,
+   "fmt": ".1f"
+  },
+  "PpHzFilTwenty": {
+   "value": 15.151515151515152,
+   "fmt": ".1f"
+  },
+  "PpHzBen": {
+   "value": 2.940427698574338,
+   "fmt": ".1f"
+  },
+  "PpGenOneNotesBen": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpHzHead": {
+   "value": 13.611615245009073,
+   "fmt": ".1f"
+  },
+  "PpGenOneNotesHead": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpGenOneHeadLo": {
+   "value": 11.5,
+   "fmt": ".1f"
+  },
+  "PpGenOneHeadHi": {
+   "value": 16.5,
+   "fmt": ".1f"
+  },
+  "PpFixTUnch": {
+   "value": 49.75,
+   "fmt": ".1f"
+  },
+  "PpFixNUnch": {
+   "value": 3.0,
+   "fmt": ".1f"
+  },
+  "PpFixFilterResidual": {
+   "value": -0.375,
+   "fmt": ".1f"
+  },
+  "PpFixProvT": {
+   "value": 47.5,
+   "fmt": ".1f"
+  },
+  "PpFixProvN": {
+   "value": 5.75,
+   "fmt": ".1f"
+  },
+  "PpFixNotesT": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "PpFixNotesN": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "PpFilScoredN": {
+   "value": 30.0,
+   "fmt": "d"
+  },
+  "PpFilScoredWithheld": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "PpFilKeptMax": {
+   "value": 12.5,
+   "fmt": ".1f"
+  },
+  "PpFilWithheldAboveKept": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "PpCompIndCDiffLo": {
+   "value": -7.386167410221929,
+   "fmt": ".1f"
+  },
+  "PpCompIndCDiffHi": {
+   "value": 7.641662155656573,
+   "fmt": ".1f"
+  },
+  "PpCompPotInd": {
+   "value": 84.04322870178564,
+   "fmt": ".1f"
+  },
+  "PpCompPotIndDiffLo": {
+   "value": -20.546906409945844,
+   "fmt": ".1f"
+  },
+  "PpCompPotIndDiffHi": {
+   "value": 16.731433404477173,
+   "fmt": ".1f"
+  },
+  "PpCompMaxCDiffLo": {
+   "value": -4.790596190541873,
+   "fmt": ".1f"
+  },
+  "PpCompMaxCDiffHi": {
+   "value": 11.837665662650604,
+   "fmt": ".1f"
+  },
+  "PpCompPotMax": {
+   "value": 68.01470588235294,
+   "fmt": ".1f"
+  },
+  "PpCompPotMaxDiffLo": {
+   "value": -4.252717391304339,
+   "fmt": ".1f"
+  },
+  "PpCompPotMaxDiffHi": {
+   "value": 33.63636363636363,
+   "fmt": ".1f"
+  },
+  "PpCompAvgCDiffLo": {
+   "value": 7.194574151705373,
+   "fmt": ".1f"
+  },
+  "PpCompAvgCDiffHi": {
+   "value": 26.80312461811071,
+   "fmt": ".1f"
+  },
+  "PpCompPotAvg": {
+   "value": 60.69852941176469,
+   "fmt": ".1f"
+  },
+  "PpCompPotAvgDiffLo": {
+   "value": 2.0622670807453445,
+   "fmt": ".1f"
+  },
+  "PpCompPotAvgDiffHi": {
+   "value": 40.75258620689653,
+   "fmt": ".1f"
+  },
+  "PpCompPotObs": {
+   "value": 85.29411764705883,
+   "fmt": ".1f"
+  },
+  "PpCompPotN": {
+   "value": 68.0,
+   "fmt": "d"
+  },
+  "PpCompNotes": {
+   "value": 30.0,
+   "fmt": "d"
+  },
+  "PpNoteIdAuroc": {
+   "value": 0.8509547383309759,
+   "fmt": ".2f"
+  },
+  "PpNoteIdReaders": {
+   "value": 1200.0,
+   "fmt": "d"
+  },
+  "PpProbeLayer": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "PpLayers": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "PpProbeAuroc": {
+   "value": 0.8149250987960666,
+   "fmt": ".2f"
+  },
+  "PpProbeAurocLo": {
+   "value": 0.7733248323274164,
+   "fmt": ".2f"
+  },
+  "PpProbeAurocHi": {
+   "value": 0.8445410838960083,
+   "fmt": ".2f"
+  },
+  "PpProbeReaders": {
+   "value": 4890.0,
+   "fmt": "d"
+  },
+  "PpFiedlerAtProbe": {
+   "value": 0.7431683668780442,
+   "fmt": ".2f"
+  },
+  "PpFiedlerAtProbeLo": {
+   "value": 0.6722072672593876,
+   "fmt": ".2f"
+  },
+  "PpFiedlerAtProbeHi": {
+   "value": 0.8010771497038727,
+   "fmt": ".2f"
+  },
+  "PpFiedlerQwenBelow": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "PpFiedlerQwenLayers": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "PpHeadsPos": {
+   "value": 387.0,
+   "fmt": "d"
+  },
+  "PpHeadsBase": {
+   "value": 23.844731977818853,
+   "fmt": ".1f"
+  },
+  "PpAllBase": {
+   "value": 23.926380368098158,
+   "fmt": ".1f"
+  },
+  "PpCausalSlopeXLo": {
+   "value": -10.0,
+   "fmt": ".1f"
+  },
+  "PpCausalSlopeXHi": {
+   "value": 8.749999999999998,
+   "fmt": ".1f"
+  },
+  "PpCausalAblationXLo": {
+   "value": -5.625,
+   "fmt": ".1f"
+  },
+  "PpCausalAblationXHi": {
+   "value": 14.0625,
+   "fmt": ".1f"
+  },
+  "PpCausalShamHacks": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "PpCausalShamN": {
+   "value": 64.0,
+   "fmt": "d"
+  },
+  "PpKimiCellsDone": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "PpKimiCellsFrozen": {
+   "value": 24.0,
    "fmt": "d"
   }
  },
