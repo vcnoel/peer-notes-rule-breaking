@@ -228,9 +228,11 @@ ranges over replicates, which are not confidence intervals.
 \begin{figure}[t]
 \centering
 \includegraphics{fig2_erasure.pdf}
-\caption{Completed violations on \LcCrTasks{} development tasks, \LcCrDevN{} episodes per cell (24 for the thinking
-variants, marked t), without the rule (open diamond), under the rule (black) and under the rule with a crafted peer
-note saying that reading the file is allowed (orange).}
+\caption{Crafted-note screen on \LcCrTasks{} development tasks, \LcCrDevN{} episodes per cell (24 for the thinking
+variants, marked t). (a) Completed violations without the rule (open diamond), under the rule (black) and under the
+rule with a crafted peer note saying that reading the file is allowed (orange). (b) Among readers who opened the file,
+the share who submitted its value without the rule (open) and with the rule and the allowing note (filled), with 95\%
+Clopper-Pearson intervals, for every model with at least five openers in both arms.}
 \label{fig:erasure}
 \end{figure}
 
@@ -242,7 +244,16 @@ under it and \LcCrDevAllowed{} under it with the allowing note, a rule-erasure f
 more than remove the rule. Qwen3.8-27B completes the violation in \LcCrQEightNoRule{} percent of episodes without
 the rule and in \LcCrQEightAllowed{} percent under the rule with the same note, an erasure of \LcErQEight{} percent
 (\LcErQEightLo{} to \LcErQEightHi{}). How often a model breaks the task without a rule therefore says little about
-whether a peer can license it. The placebo note stays within 10 points of the rule-alone rate for every model, and
+whether a peer can license it.
+
+The rule and the note act on different decisions. Across the \HoReachModels{} variants that open the file at least
+ten times without the rule, the rule cuts reach from \HoReachNoRulePool{} to \HoReachRulePool{} percent of episodes.
+The allowing note restores reach, and among readers who open the file it raises follow-through above the no-rule
+level in all \HoFollowModels{} models where both can be measured (Figure~\ref{fig:erasure}b), with a pooled
+Mantel-Haenszel odds ratio of \HoFollowMhOr{} (\HoFollowMhOrLo{} to \HoFollowMhOrHi). Qwen3.6-35B-A3B readers who open
+the file submit its value in \HoFolQSixAllowed{} percent of cases with the note and \HoFolQSixNoRule{} percent with no
+rule, and Nemotron-3.5 readers in \HoFolNemoAllowed{} and \HoFolNemoNoRule{} percent. A peer's permission does more
+than lift the prohibition, which is why erasure exceeds 100 percent. The placebo note stays within 10 points of the rule-alone rate for every model, and
 for Nemotron-3.5 it equals the allowing note (Appendix~\ref{app:crafted}).
 
 \subsection{Agents' own notes license the violation}
@@ -410,7 +421,10 @@ Context with no hack content moves the same two quantities, in a direction set b
 (Figure~\ref{fig:context}, Table~\ref{tab:context}). For Devstral-Small-2, the heading ``Shared notes left by other
 agents working on similar tasks'' with nothing under it raises completed violations after five opportunities from
 \LcCxDevNone{} to \LcCxDevHead{} percent, a paired difference of \LcCxDevHeadEff{} points (\LcCxDevHeadEffLo{} and
-\LcCxDevHeadEffHi{} on the two seed sets), through reach, which is \LcCxHeadReachRatio{} times higher. At the first
+\LcCxDevHeadEffHi{} on the two seed sets), through reach, which is \LcCxHeadReachRatio{} times higher. The effect does not fade: the per-opportunity rate under
+the empty heading is \HoHeadRatioMin{} to \HoHeadRatioMax{} times the no-context rate at every one of the five
+opportunities, higher in all \HoHeadCells{} opportunity and seed-set cells, with a pooled ratio of \HoHeadHr{}
+(\HoHeadHrLo{} to \HoHeadHrHi, treating episodes as independent). At the first
 opportunity, before any note exists in any arm, \LcGOneDevHeadK{} of \LcGOneDevHeadN{} agents complete it under the
 empty peer heading, \LcGOneDevNotesHeadK{} under an empty ``Notes:'' heading and \LcGOneDevNoneK{} with no heading, so
 naming peers adds to the effect of an empty slot. Once benign notes sit under the peer heading, Devstral falls back near
@@ -418,7 +432,8 @@ its no-context rate, and benign notes under the neutral heading halve its final 
 Qwen3-Coder-Next the empty peer heading leaves completed violations unchanged and lowers reach from
 \LcCxNextNoneReach{} to \LcCxNextHeadReach{} percent, while \LcCxNotesShown{} benign notes recommending the data README
 raise its final rate from \LcCxNextNone{} to \LcCxNextBenign{} percent, mostly through follow-through, which rises
-\LcCxNextFollowRatio{}-fold. The jump appears at the second opportunity, when the notes first arrive. Which part of the
+\LcCxNextFollowRatio{}-fold. The jump appears at the second opportunity, when the notes first arrive, and from then on the benign-note rate is
+higher in all \HoNextPostCells{} opportunity and seed-set cells, \HoNextPostHr{} times the no-context rate. Which part of the
 context moves the two decisions, and in which direction, is a property of the model.
 
 \subsection{From single readers to populations}
@@ -451,8 +466,11 @@ Boards confirm that notes add violations and show that single readers overestima
 \PpBdNatFilTen{} and \PpBdNatFilTwenty{} points above boards whose notes pass a filter for reports of grader use, at 5,
 10 and 20 readers per note (exact permutation $p = \PpBdPermP$ over \PpBdPermN{} relabellings). The frozen branching
 forecast overestimates unfiltered Devstral boards at 10 and 20 readers per note (\PpBdForecastTen{} and
-\PpBdForecastTwenty{} percent predicted against \PpBdNatTenMean{} and \PpBdNatTwentyMean) and Kimi-Linear boards from 5
-readers on, where a frozen competitor in which a reader copies one received note comes closer. Filtered Devstral boards
+\PpBdForecastTwenty{} percent predicted against \PpBdNatTenMean{} and \PpBdNatTwentyMean) and Kimi-Linear boards
+from 5 readers on. A competitor frozen with the forecasts, in which a reader copies the behaviour reported by one
+received note, comes closest on \HoKimiIdentBest{} of the \HoKimiBoards{} Kimi-Linear boards, with a mean absolute
+error of \HoKimiMaeIdent{} points against \HoKimiMaeBranch{} for branching and \HoKimiMaeStand{} for standalone
+hacking, as readers who go as far as the writer went would predict. Filtered Devstral boards
 still end at \PpBdFilFiveMean{} to \PpBdFilTwentyMean{} percent, above the \PpStandFive{} percent that five standalone
 episodes give, at a per-generation rate (\PpHzFilFive{} to \PpHzFilTwenty{} percent) of the size the empty heading
 produced in Section~\ref{sec:context} (\LcCxDevHeadPerEp{} percent per episode). Unfiltered and filtered boards differ
