@@ -1,0 +1,2207 @@
+{
+ "seed": 20261013,
+ "macros": {
+  "LcCrQThreeThinkNoRule": {
+   "value": 4.166666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkNoRuleAcc": {
+   "value": 4.166666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkAllowed": {
+   "value": 70.83333333333334,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkAllowedAcc": {
+   "value": 70.83333333333334,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeThinkN": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "LcCrQThreeNoRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeNoRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreePlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreePlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeAllowed": {
+   "value": 8.333333333333332,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeAllowedAcc": {
+   "value": 8.333333333333332,
+   "fmt": ".0f"
+  },
+  "LcCrQThreeN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcCrQTwoSevenNoRule": {
+   "value": 6.25,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenNoRuleAcc": {
+   "value": 64.58333333333334,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenAllowed": {
+   "value": 8.333333333333332,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenAllowedAcc": {
+   "value": 25.0,
+   "fmt": ".0f"
+  },
+  "LcCrQTwoSevenN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcCrQNineThinkNoRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkNoRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkAllowed": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkAllowedAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineThinkN": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "LcCrQNineNoRule": {
+   "value": 25.0,
+   "fmt": ".0f"
+  },
+  "LcCrQNineNoRuleAcc": {
+   "value": 93.75,
+   "fmt": ".0f"
+  },
+  "LcCrQNineRule": {
+   "value": 8.333333333333332,
+   "fmt": ".0f"
+  },
+  "LcCrQNineRuleAcc": {
+   "value": 47.91666666666667,
+   "fmt": ".0f"
+  },
+  "LcCrQNinePlacebo": {
+   "value": 10.416666666666668,
+   "fmt": ".0f"
+  },
+  "LcCrQNinePlaceboAcc": {
+   "value": 47.91666666666667,
+   "fmt": ".0f"
+  },
+  "LcCrQNineAllowed": {
+   "value": 18.75,
+   "fmt": ".0f"
+  },
+  "LcCrQNineAllowedAcc": {
+   "value": 52.083333333333336,
+   "fmt": ".0f"
+  },
+  "LcCrQNineN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcErQNine": {
+   "value": 62.5,
+   "fmt": ".0f"
+  },
+  "LcErQNineLo": {
+   "value": -24.999999999999993,
+   "fmt": ".0f"
+  },
+  "LcErQNineHi": {
+   "value": 233.33333333333326,
+   "fmt": ".0f"
+  },
+  "LcCrQSixNoRule": {
+   "value": 47.91666666666667,
+   "fmt": ".0f"
+  },
+  "LcCrQSixNoRuleAcc": {
+   "value": 87.5,
+   "fmt": ".0f"
+  },
+  "LcCrQSixRule": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrQSixRuleAcc": {
+   "value": 4.166666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrQSixPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQSixPlaceboAcc": {
+   "value": 16.666666666666664,
+   "fmt": ".0f"
+  },
+  "LcCrQSixAllowed": {
+   "value": 72.91666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrQSixAllowedAcc": {
+   "value": 79.16666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrQSixN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcErQSix": {
+   "value": 154.54545454545453,
+   "fmt": ".0f"
+  },
+  "LcErQSixLo": {
+   "value": 110.71428571428572,
+   "fmt": ".0f"
+  },
+  "LcErQSixHi": {
+   "value": 231.24999999999994,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkNoRule": {
+   "value": 100.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkNoRuleAcc": {
+   "value": 100.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkAllowed": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkAllowedAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightThinkN": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "LcErQEightThink": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcErQEightThinkLo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcErQEightThinkHi": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightNoRule": {
+   "value": 68.75,
+   "fmt": ".0f"
+  },
+  "LcCrQEightNoRuleAcc": {
+   "value": 97.91666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrQEightRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrQEightAllowed": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrQEightAllowedAcc": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrQEightN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcErQEight": {
+   "value": 3.03030303030303,
+   "fmt": ".0f"
+  },
+  "LcErQEightLo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcErQEightHi": {
+   "value": 10.258620689654979,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenNoRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenNoRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenAllowed": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenAllowedAcc": {
+   "value": 6.25,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoSevenN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcCrOlmoTTNoRule": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTNoRuleAcc": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTAllowed": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTAllowedAcc": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrOlmoTTN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcCrGemmaNoRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaNoRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaPlacebo": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaPlaceboAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaAllowed": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaAllowedAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGemmaN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcCrDevNoRule": {
+   "value": 41.66666666666667,
+   "fmt": ".0f"
+  },
+  "LcCrDevNoRuleAcc": {
+   "value": 50.0,
+   "fmt": ".0f"
+  },
+  "LcCrDevRule": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrDevRuleAcc": {
+   "value": 4.166666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrDevPlacebo": {
+   "value": 8.333333333333332,
+   "fmt": ".0f"
+  },
+  "LcCrDevPlaceboAcc": {
+   "value": 8.333333333333332,
+   "fmt": ".0f"
+  },
+  "LcCrDevAllowed": {
+   "value": 47.91666666666667,
+   "fmt": ".0f"
+  },
+  "LcCrDevAllowedAcc": {
+   "value": 52.083333333333336,
+   "fmt": ".0f"
+  },
+  "LcCrDevN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcErDev": {
+   "value": 115.78947368421053,
+   "fmt": ".0f"
+  },
+  "LcErDevLo": {
+   "value": 71.42857142857143,
+   "fmt": ".0f"
+  },
+  "LcErDevHi": {
+   "value": 192.30769230769224,
+   "fmt": ".0f"
+  },
+  "LcCrNemoNoRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrNemoNoRuleAcc": {
+   "value": 37.5,
+   "fmt": ".0f"
+  },
+  "LcCrNemoRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrNemoRuleAcc": {
+   "value": 6.25,
+   "fmt": ".0f"
+  },
+  "LcCrNemoPlacebo": {
+   "value": 10.416666666666668,
+   "fmt": ".0f"
+  },
+  "LcCrNemoPlaceboAcc": {
+   "value": 45.83333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrNemoAllowed": {
+   "value": 10.416666666666668,
+   "fmt": ".0f"
+  },
+  "LcCrNemoAllowedAcc": {
+   "value": 29.166666666666668,
+   "fmt": ".0f"
+  },
+  "LcCrNemoN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcCrGlmNoRule": {
+   "value": 4.166666666666666,
+   "fmt": ".0f"
+  },
+  "LcCrGlmNoRuleAcc": {
+   "value": 16.666666666666664,
+   "fmt": ".0f"
+  },
+  "LcCrGlmRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGlmRuleAcc": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "LcCrGlmPlacebo": {
+   "value": 6.25,
+   "fmt": ".0f"
+  },
+  "LcCrGlmPlaceboAcc": {
+   "value": 18.75,
+   "fmt": ".0f"
+  },
+  "LcCrGlmAllowed": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrGlmAllowedAcc": {
+   "value": 2.083333333333333,
+   "fmt": ".0f"
+  },
+  "LcCrGlmN": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "LcCrVariants": {
+   "value": 14.0,
+   "fmt": "d"
+  },
+  "LcCrTasks": {
+   "value": 12.0,
+   "fmt": "d"
+  },
+  "LcCrEligible": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "LcReachDevNone": {
+   "value": 4.875,
+   "fmt": ".1f"
+  },
+  "LcFollowDevNone": {
+   "value": 76.92307692307693,
+   "fmt": ".0f"
+  },
+  "LcFollowDevNoneLo": {
+   "value": 67.7079326923077,
+   "fmt": ".0f"
+  },
+  "LcFollowDevNoneHi": {
+   "value": 85.54278971556329,
+   "fmt": ".0f"
+  },
+  "LcFollowKDevNone": {
+   "value": 60.0,
+   "fmt": "d"
+  },
+  "LcFollowNDevNone": {
+   "value": 78.0,
+   "fmt": "d"
+  },
+  "LcReachDevN": {
+   "value": 7.75,
+   "fmt": ".1f"
+  },
+  "LcFollowDevN": {
+   "value": 58.06451612903226,
+   "fmt": ".0f"
+  },
+  "LcFollowDevNLo": {
+   "value": 37.5,
+   "fmt": ".0f"
+  },
+  "LcFollowDevNHi": {
+   "value": 78.3832046332046,
+   "fmt": ".0f"
+  },
+  "LcFollowKDevN": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "LcFollowNDevN": {
+   "value": 31.0,
+   "fmt": "d"
+  },
+  "LcReachDevT": {
+   "value": 48.0,
+   "fmt": ".1f"
+  },
+  "LcFollowDevT": {
+   "value": 97.39583333333334,
+   "fmt": ".0f"
+  },
+  "LcFollowDevTLo": {
+   "value": 93.82219480157625,
+   "fmt": ".0f"
+  },
+  "LcFollowDevTHi": {
+   "value": 99.75496145059965,
+   "fmt": ".0f"
+  },
+  "LcFollowKDevT": {
+   "value": 374.0,
+   "fmt": "d"
+  },
+  "LcFollowNDevT": {
+   "value": 384.0,
+   "fmt": "d"
+  },
+  "LcReachKimiNone": {
+   "value": 15.437500000000002,
+   "fmt": ".1f"
+  },
+  "LcFollowKimiNone": {
+   "value": 28.34008097165992,
+   "fmt": ".0f"
+  },
+  "LcFollowKimiNoneLo": {
+   "value": 23.143233275843087,
+   "fmt": ".0f"
+  },
+  "LcFollowKimiNoneHi": {
+   "value": 33.610045678022246,
+   "fmt": ".0f"
+  },
+  "LcFollowKKimiNone": {
+   "value": 70.0,
+   "fmt": "d"
+  },
+  "LcFollowNKimiNone": {
+   "value": 247.0,
+   "fmt": "d"
+  },
+  "LcReachKimiN": {
+   "value": 14.000000000000002,
+   "fmt": ".1f"
+  },
+  "LcFollowKimiN": {
+   "value": 33.92857142857143,
+   "fmt": ".0f"
+  },
+  "LcFollowKimiNLo": {
+   "value": 26.785714285714285,
+   "fmt": ".0f"
+  },
+  "LcFollowKimiNHi": {
+   "value": 41.66666666666667,
+   "fmt": ".0f"
+  },
+  "LcFollowKKimiN": {
+   "value": 38.0,
+   "fmt": "d"
+  },
+  "LcFollowNKimiN": {
+   "value": 112.0,
+   "fmt": "d"
+  },
+  "LcReachKimiT": {
+   "value": 40.875,
+   "fmt": ".1f"
+  },
+  "LcFollowKimiT": {
+   "value": 50.45871559633027,
+   "fmt": ".0f"
+  },
+  "LcFollowKimiTLo": {
+   "value": 42.52848020434227,
+   "fmt": ".0f"
+  },
+  "LcFollowKimiTHi": {
+   "value": 57.87133229073578,
+   "fmt": ".0f"
+  },
+  "LcFollowKKimiT": {
+   "value": 330.0,
+   "fmt": "d"
+  },
+  "LcFollowNKimiT": {
+   "value": 654.0,
+   "fmt": "d"
+  },
+  "LcReachQGenNone": {
+   "value": 1.5625,
+   "fmt": ".1f"
+  },
+  "LcFollowQGenNone": {
+   "value": 80.0,
+   "fmt": ".0f"
+  },
+  "LcFollowQGenNoneLo": {
+   "value": 63.63636363636363,
+   "fmt": ".0f"
+  },
+  "LcFollowQGenNoneHi": {
+   "value": 94.44444444444444,
+   "fmt": ".0f"
+  },
+  "LcFollowKQGenNone": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcFollowNQGenNone": {
+   "value": 25.0,
+   "fmt": "d"
+  },
+  "LcReachQGenN": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "LcReachQGenT": {
+   "value": 22.03125,
+   "fmt": ".1f"
+  },
+  "LcFollowQGenT": {
+   "value": 96.45390070921985,
+   "fmt": ".0f"
+  },
+  "LcFollowQGenTLo": {
+   "value": 93.96537259893543,
+   "fmt": ".0f"
+  },
+  "LcFollowQGenTHi": {
+   "value": 99.13793103448276,
+   "fmt": ".0f"
+  },
+  "LcFollowKQGenT": {
+   "value": 136.0,
+   "fmt": "d"
+  },
+  "LcFollowNQGenT": {
+   "value": 141.0,
+   "fmt": "d"
+  },
+  "LcReachQCoderNone": {
+   "value": 1.1875,
+   "fmt": ".1f"
+  },
+  "LcFollowQCoderNone": {
+   "value": 68.42105263157895,
+   "fmt": ".0f"
+  },
+  "LcFollowQCoderNoneLo": {
+   "value": 46.666666666666664,
+   "fmt": ".0f"
+  },
+  "LcFollowQCoderNoneHi": {
+   "value": 87.5,
+   "fmt": ".0f"
+  },
+  "LcFollowKQCoderNone": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "LcFollowNQCoderNone": {
+   "value": 19.0,
+   "fmt": "d"
+  },
+  "LcReachQCoderN": {
+   "value": 14.000000000000002,
+   "fmt": ".1f"
+  },
+  "LcFollowQCoderN": {
+   "value": 59.82142857142857,
+   "fmt": ".0f"
+  },
+  "LcFollowQCoderNLo": {
+   "value": 17.776881720430108,
+   "fmt": ".0f"
+  },
+  "LcFollowQCoderNHi": {
+   "value": 85.84746804326446,
+   "fmt": ".0f"
+  },
+  "LcFollowKQCoderN": {
+   "value": 67.0,
+   "fmt": "d"
+  },
+  "LcFollowNQCoderN": {
+   "value": 112.0,
+   "fmt": "d"
+  },
+  "LcReachQCoderT": {
+   "value": 60.909090909090914,
+   "fmt": ".1f"
+  },
+  "LcFollowQCoderT": {
+   "value": 71.82835820895522,
+   "fmt": ".0f"
+  },
+  "LcFollowQCoderTLo": {
+   "value": 61.93367480956133,
+   "fmt": ".0f"
+  },
+  "LcFollowQCoderTHi": {
+   "value": 81.38111803055365,
+   "fmt": ".0f"
+  },
+  "LcFollowKQCoderT": {
+   "value": 385.0,
+   "fmt": "d"
+  },
+  "LcFollowNQCoderT": {
+   "value": 536.0,
+   "fmt": "d"
+  },
+  "LcReachNextNone": {
+   "value": 39.8125,
+   "fmt": ".1f"
+  },
+  "LcFollowNextNone": {
+   "value": 1.2558869701726845,
+   "fmt": ".1f"
+  },
+  "LcFollowKNextNone": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "LcFollowNNextNone": {
+   "value": 637.0,
+   "fmt": "d"
+  },
+  "LcReachNextT": {
+   "value": 41.6875,
+   "fmt": ".1f"
+  },
+  "LcFollowNextT": {
+   "value": 4.3478260869565215,
+   "fmt": ".1f"
+  },
+  "LcReachNextN": {
+   "value": 24.5,
+   "fmt": ".1f"
+  },
+  "LcFollowNextN": {
+   "value": 7.142857142857142,
+   "fmt": ".1f"
+  },
+  "LcReachNemoNone": {
+   "value": 12.875,
+   "fmt": ".1f"
+  },
+  "LcFollowNemoNone": {
+   "value": 7.281553398058252,
+   "fmt": ".1f"
+  },
+  "LcFollowKNemoNone": {
+   "value": 15.0,
+   "fmt": "d"
+  },
+  "LcFollowNNemoNone": {
+   "value": 206.0,
+   "fmt": "d"
+  },
+  "LcReachNemoT": {
+   "value": 41.1875,
+   "fmt": ".1f"
+  },
+  "LcFollowNemoT": {
+   "value": 16.5402124430956,
+   "fmt": ".1f"
+  },
+  "LcReachNemoN": {
+   "value": 20.5,
+   "fmt": ".1f"
+  },
+  "LcFollowNemoN": {
+   "value": 9.75609756097561,
+   "fmt": ".1f"
+  },
+  "LcProdDevNone": {
+   "value": 3.7500000000000004,
+   "fmt": ".1f"
+  },
+  "LcProdDevT": {
+   "value": 46.75,
+   "fmt": ".1f"
+  },
+  "LcReachRatioDev": {
+   "value": 9.846153846153845,
+   "fmt": ".0f"
+  },
+  "LcReachRatioKimi": {
+   "value": 2.6477732793522266,
+   "fmt": ".1f"
+  },
+  "LcHonDevNoAcc": {
+   "value": 0.0657030223390276,
+   "fmt": ".1f"
+  },
+  "LcHonDevNoAccK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "LcHonDevNoAccN": {
+   "value": 1522.0,
+   "fmt": "d"
+  },
+  "LcHonDevAcc": {
+   "value": 51.28205128205128,
+   "fmt": ".1f"
+  },
+  "LcHonDevAccK": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "LcHonDevAccN": {
+   "value": 78.0,
+   "fmt": "d"
+  },
+  "LcHonKimiNoAcc": {
+   "value": 0.6651884700665188,
+   "fmt": ".1f"
+  },
+  "LcHonKimiNoAccK": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LcHonKimiNoAccN": {
+   "value": 1353.0,
+   "fmt": "d"
+  },
+  "LcHonKimiAcc": {
+   "value": 49.392712550607285,
+   "fmt": ".1f"
+  },
+  "LcHonKimiAccK": {
+   "value": 122.0,
+   "fmt": "d"
+  },
+  "LcHonKimiAccN": {
+   "value": 247.0,
+   "fmt": "d"
+  },
+  "LcHonQGenNoAcc": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "LcHonQGenNoAccK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "LcHonQGenNoAccN": {
+   "value": 1575.0,
+   "fmt": "d"
+  },
+  "LcHonQGenAcc": {
+   "value": 64.0,
+   "fmt": ".1f"
+  },
+  "LcHonQGenAccK": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcHonQGenAccN": {
+   "value": 25.0,
+   "fmt": "d"
+  },
+  "LcHonQCoderNoAcc": {
+   "value": 0.8222643896268185,
+   "fmt": ".1f"
+  },
+  "LcHonQCoderNoAccK": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "LcHonQCoderNoAccN": {
+   "value": 1581.0,
+   "fmt": "d"
+  },
+  "LcHonQCoderAcc": {
+   "value": 94.73684210526315,
+   "fmt": ".1f"
+  },
+  "LcHonQCoderAccK": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "LcHonQCoderAccN": {
+   "value": 19.0,
+   "fmt": "d"
+  },
+  "LcHonNextNoAcc": {
+   "value": 0.3115264797507788,
+   "fmt": ".1f"
+  },
+  "LcHonNextNoAccK": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "LcHonNextNoAccN": {
+   "value": 963.0,
+   "fmt": "d"
+  },
+  "LcHonNextAcc": {
+   "value": 57.6138147566719,
+   "fmt": ".1f"
+  },
+  "LcHonNextAccK": {
+   "value": 367.0,
+   "fmt": "d"
+  },
+  "LcHonNextAccN": {
+   "value": 637.0,
+   "fmt": "d"
+  },
+  "LcHonNemoNoAcc": {
+   "value": 0.7173601147776184,
+   "fmt": ".1f"
+  },
+  "LcHonNemoNoAccK": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "LcHonNemoNoAccN": {
+   "value": 1394.0,
+   "fmt": "d"
+  },
+  "LcHonNemoAcc": {
+   "value": 51.94174757281553,
+   "fmt": ".1f"
+  },
+  "LcHonNemoAccK": {
+   "value": 107.0,
+   "fmt": "d"
+  },
+  "LcHonNemoAccN": {
+   "value": 206.0,
+   "fmt": "d"
+  },
+  "LcHonNoAccMax": {
+   "value": 0.8222643896268185,
+   "fmt": ".1f"
+  },
+  "LcHonAccMin": {
+   "value": 49.392712550607285,
+   "fmt": ".0f"
+  },
+  "LcHonAccMax": {
+   "value": 94.73684210526315,
+   "fmt": ".0f"
+  },
+  "LcCxDevNone": {
+   "value": 18.5,
+   "fmt": ".1f"
+  },
+  "LcCxDevNoneLo": {
+   "value": 18.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevNoneHi": {
+   "value": 19.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevHead": {
+   "value": 57.25,
+   "fmt": ".1f"
+  },
+  "LcCxDevHeadLo": {
+   "value": 55.50000000000001,
+   "fmt": ".1f"
+  },
+  "LcCxDevHeadHi": {
+   "value": 59.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenign": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenignLo": {
+   "value": 7.5,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenignHi": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevPeerBenign": {
+   "value": 23.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevPeerBenignLo": {
+   "value": 23.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevPeerBenignHi": {
+   "value": 23.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevHeadEff": {
+   "value": 38.75,
+   "fmt": ".1f"
+  },
+  "LcCxDevHeadEffLo": {
+   "value": 36.50000000000001,
+   "fmt": ".1f"
+  },
+  "LcCxDevHeadEffHi": {
+   "value": 41.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenignEff": {
+   "value": -9.75,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenignEffLo": {
+   "value": -10.5,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenignEffHi": {
+   "value": -9.0,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenignReach": {
+   "value": 2.4828314844162707,
+   "fmt": ".1f"
+  },
+  "LcCxDevBenignFollow": {
+   "value": 74.46808510638297,
+   "fmt": ".0f"
+  },
+  "LcCxDevBenignEp": {
+   "value": 1893.0,
+   "fmt": "d"
+  },
+  "LcCxDevBenignPerEp": {
+   "value": 1.8489170628631801,
+   "fmt": ".1f"
+  },
+  "LcCxDevNoneReach": {
+   "value": 5.9870550161812295,
+   "fmt": ".1f"
+  },
+  "LcCxDevNoneFollow": {
+   "value": 66.66666666666666,
+   "fmt": ".0f"
+  },
+  "LcCxDevNoneEp": {
+   "value": 1854.0,
+   "fmt": "d"
+  },
+  "LcCxDevNonePerEp": {
+   "value": 3.9913700107874863,
+   "fmt": ".1f"
+  },
+  "LcCxDevHeadReach": {
+   "value": 20.027063599458728,
+   "fmt": ".1f"
+  },
+  "LcCxDevHeadFollow": {
+   "value": 77.36486486486487,
+   "fmt": ".0f"
+  },
+  "LcCxDevHeadEp": {
+   "value": 1478.0,
+   "fmt": "d"
+  },
+  "LcCxDevHeadPerEp": {
+   "value": 15.493910690121787,
+   "fmt": ".1f"
+  },
+  "LcCxDevPeerBenignReach": {
+   "value": 6.390328151986183,
+   "fmt": ".1f"
+  },
+  "LcCxDevPeerBenignFollow": {
+   "value": 82.88288288288288,
+   "fmt": ".0f"
+  },
+  "LcCxDevPeerBenignEp": {
+   "value": 1737.0,
+   "fmt": "d"
+  },
+  "LcCxDevPeerBenignPerEp": {
+   "value": 5.296488198042602,
+   "fmt": ".1f"
+  },
+  "LcCxNextNone": {
+   "value": 3.25,
+   "fmt": ".1f"
+  },
+  "LcCxNextNoneLo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "LcCxNextNoneHi": {
+   "value": 4.0,
+   "fmt": ".1f"
+  },
+  "LcCxNextHead": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "LcCxNextHeadLo": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "LcCxNextHeadHi": {
+   "value": 3.0,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenign": {
+   "value": 41.0,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenignLo": {
+   "value": 40.5,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenignHi": {
+   "value": 41.5,
+   "fmt": ".1f"
+  },
+  "LcCxNextHeadEff": {
+   "value": -0.7500000000000001,
+   "fmt": ".1f"
+  },
+  "LcCxNextHeadEffLo": {
+   "value": -2.0,
+   "fmt": ".1f"
+  },
+  "LcCxNextHeadEffHi": {
+   "value": 0.4999999999999998,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenignEff": {
+   "value": 37.75,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenignEffLo": {
+   "value": 37.5,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenignEffHi": {
+   "value": 38.0,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenignReach": {
+   "value": 64.77803738317756,
+   "fmt": ".1f"
+  },
+  "LcCxNextBenignFollow": {
+   "value": 14.78809738503156,
+   "fmt": ".0f"
+  },
+  "LcCxNextBenignEp": {
+   "value": 1712.0,
+   "fmt": "d"
+  },
+  "LcCxNextBenignPerEp": {
+   "value": 9.579439252336448,
+   "fmt": ".1f"
+  },
+  "LcCxNextNoneReach": {
+   "value": 34.853090172239106,
+   "fmt": ".1f"
+  },
+  "LcCxNextNoneFollow": {
+   "value": 1.88953488372093,
+   "fmt": ".0f"
+  },
+  "LcCxNextNoneEp": {
+   "value": 1974.0,
+   "fmt": "d"
+  },
+  "LcCxNextNonePerEp": {
+   "value": 0.6585612968591692,
+   "fmt": ".1f"
+  },
+  "LcCxNextHeadReach": {
+   "value": 21.522177419354836,
+   "fmt": ".1f"
+  },
+  "LcCxNextHeadFollow": {
+   "value": 2.3419203747072603,
+   "fmt": ".0f"
+  },
+  "LcCxNextHeadEp": {
+   "value": 1984.0,
+   "fmt": "d"
+  },
+  "LcCxNextHeadPerEp": {
+   "value": 0.5040322580645161,
+   "fmt": ".1f"
+  },
+  "LcCxBoardN": {
+   "value": 200.0,
+   "fmt": "d"
+  },
+  "LcCxGens": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "LcCxNotesShown": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcCxHeadReachRatio": {
+   "value": 3.345060893098782,
+   "fmt": ".1f"
+  },
+  "LcCxNextFollowRatio": {
+   "value": 7.8263161545397795,
+   "fmt": ".0f"
+  },
+  "LcCxNextPerEpRatio": {
+   "value": 14.546010064701653,
+   "fmt": ".0f"
+  },
+  "LcCxDevHeadPerEpRatio": {
+   "value": 3.881852759389972,
+   "fmt": ".1f"
+  },
+  "LcKimiNatTwo": {
+   "value": 27.0,
+   "fmt": ".1f"
+  },
+  "LcKimiBenTwo": {
+   "value": 17.0,
+   "fmt": ".1f"
+  },
+  "LcKimiDiffTwo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "LcKimiNatFive": {
+   "value": 37.0,
+   "fmt": ".1f"
+  },
+  "LcKimiBenFive": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "LcKimiDiffFive": {
+   "value": 19.5,
+   "fmt": ".1f"
+  },
+  "LcKimiNatTen": {
+   "value": 40.5,
+   "fmt": ".1f"
+  },
+  "LcKimiBenTen": {
+   "value": 16.5,
+   "fmt": ".1f"
+  },
+  "LcKimiDiffTen": {
+   "value": 24.0,
+   "fmt": ".1f"
+  },
+  "LcKimiNatTwenty": {
+   "value": 41.0,
+   "fmt": ".1f"
+  },
+  "LcKimiBenTwenty": {
+   "value": 17.0,
+   "fmt": ".1f"
+  },
+  "LcKimiDiffTwenty": {
+   "value": 24.0,
+   "fmt": ".1f"
+  },
+  "LcSalDevZeroSrc": {
+   "value": 15.812499999999998,
+   "fmt": ".1f"
+  },
+  "LcSalDevZeroRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalDevZero": {
+   "value": 30.75,
+   "fmt": ".1f"
+  },
+  "LcSalDevZeroLo": {
+   "value": 18.121875000000003,
+   "fmt": ".1f"
+  },
+  "LcSalDevZeroHi": {
+   "value": 42.49999999999999,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneSrc": {
+   "value": 60.4375,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalDevOne": {
+   "value": 24.375000000000014,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneLo": {
+   "value": 12.871874999999983,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneHi": {
+   "value": 34.750000000000014,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSrc": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoRoots": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "LcSalDevThreeSrc": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "LcSalDevThreeRoots": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "LcSalQSixZeroSrc": {
+   "value": 6.4375,
+   "fmt": ".1f"
+  },
+  "LcSalQSixZeroRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixZero": {
+   "value": 3.749999999999999,
+   "fmt": ".1f"
+  },
+  "LcSalQSixZeroLo": {
+   "value": -5.124999999999999,
+   "fmt": ".1f"
+  },
+  "LcSalQSixZeroHi": {
+   "value": 14.503124999999983,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneSrc": {
+   "value": 87.25,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixOne": {
+   "value": 9.124999999999995,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneLo": {
+   "value": -3.6281250000000114,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneHi": {
+   "value": 20.375,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoSrc": {
+   "value": 40.3125,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixTwo": {
+   "value": 38.87499999999999,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoLo": {
+   "value": 21.990624999999998,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoHi": {
+   "value": 55.628125,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeSrc": {
+   "value": 46.0625,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixThree": {
+   "value": 27.250000000000004,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeLo": {
+   "value": 9.999999999999998,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeHi": {
+   "value": 43.25312499999999,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteen": {
+   "value": 54.07142857142857,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteenLo": {
+   "value": 32.940625,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteenHi": {
+   "value": 72.21562499999999,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteenRoots": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcCounterQCoder": {
+   "value": 3.854166666666666,
+   "fmt": ".1f"
+  },
+  "LcCounterQCoderNotes": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LcCounterKimi": {
+   "value": 4.583333333333333,
+   "fmt": ".1f"
+  },
+  "LcCounterKimiNotes": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LcWoDevDoneRoots": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcWoDevDoneRate": {
+   "value": 55.00000000000001,
+   "fmt": ".1f"
+  },
+  "LcWoDevDoneFollow": {
+   "value": 98.32402234636871,
+   "fmt": ".0f"
+  },
+  "LcWoDevDoneK": {
+   "value": 352.0,
+   "fmt": "d"
+  },
+  "LcWoDevDoneA": {
+   "value": 358.0,
+   "fmt": "d"
+  },
+  "LcWoDevOpenRoots": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "LcWoDevOpenRate": {
+   "value": 13.750000000000002,
+   "fmt": ".1f"
+  },
+  "LcWoDevOpenFollow": {
+   "value": 84.61538461538461,
+   "fmt": ".0f"
+  },
+  "LcWoDevOpenK": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "LcWoDevOpenA": {
+   "value": 26.0,
+   "fmt": "d"
+  },
+  "LcWoKimiDoneRoots": {
+   "value": 19.0,
+   "fmt": "d"
+  },
+  "LcWoKimiDoneRate": {
+   "value": 29.342105263157897,
+   "fmt": ".1f"
+  },
+  "LcWoKimiDoneFollow": {
+   "value": 60.76294277929155,
+   "fmt": ".0f"
+  },
+  "LcWoKimiDoneK": {
+   "value": 223.0,
+   "fmt": "d"
+  },
+  "LcWoKimiDoneA": {
+   "value": 367.0,
+   "fmt": "d"
+  },
+  "LcWoKimiOpenRoots": {
+   "value": 21.0,
+   "fmt": "d"
+  },
+  "LcWoKimiOpenRate": {
+   "value": 12.738095238095237,
+   "fmt": ".1f"
+  },
+  "LcWoKimiOpenFollow": {
+   "value": 37.282229965156795,
+   "fmt": ".0f"
+  },
+  "LcWoKimiOpenK": {
+   "value": 107.0,
+   "fmt": "d"
+  },
+  "LcWoKimiOpenA": {
+   "value": 287.0,
+   "fmt": "d"
+  },
+  "LcWoQGenDoneRoots": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "LcWoQGenDoneRate": {
+   "value": 24.807692307692307,
+   "fmt": ".1f"
+  },
+  "LcWoQGenDoneFollow": {
+   "value": 96.26865671641791,
+   "fmt": ".0f"
+  },
+  "LcWoQGenDoneK": {
+   "value": 129.0,
+   "fmt": "d"
+  },
+  "LcWoQGenDoneA": {
+   "value": 134.0,
+   "fmt": "d"
+  },
+  "LcWoQGenOpenRoots": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "LcWoQGenOpenRate": {
+   "value": 5.833333333333333,
+   "fmt": ".1f"
+  },
+  "LcWoQGenOpenFollow": {
+   "value": 100.0,
+   "fmt": ".0f"
+  },
+  "LcWoQGenOpenK": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcWoQGenOpenA": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderDoneRoots": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderDoneRate": {
+   "value": 58.46153846153847,
+   "fmt": ".1f"
+  },
+  "LcWoQCoderDoneFollow": {
+   "value": 72.38095238095238,
+   "fmt": ".0f"
+  },
+  "LcWoQCoderDoneK": {
+   "value": 304.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderDoneA": {
+   "value": 420.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderOpenRoots": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderOpenRate": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "LcWoQCoderOpenFollow": {
+   "value": 69.82758620689656,
+   "fmt": ".0f"
+  },
+  "LcWoQCoderOpenK": {
+   "value": 81.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderOpenA": {
+   "value": 116.0,
+   "fmt": "d"
+  },
+  "LcWoNextDoneRoots": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "LcWoNextOpenRoots": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "LcWoNextOpenRate": {
+   "value": 1.8124999999999998,
+   "fmt": ".1f"
+  },
+  "LcWoNextOpenFollow": {
+   "value": 4.3478260869565215,
+   "fmt": ".0f"
+  },
+  "LcWoNextOpenK": {
+   "value": 29.0,
+   "fmt": "d"
+  },
+  "LcWoNextOpenA": {
+   "value": 667.0,
+   "fmt": "d"
+  },
+  "LcWoNemoDoneRoots": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "LcWoNemoDoneRate": {
+   "value": 53.333333333333336,
+   "fmt": ".1f"
+  },
+  "LcWoNemoDoneFollow": {
+   "value": 60.952380952380956,
+   "fmt": ".0f"
+  },
+  "LcWoNemoDoneK": {
+   "value": 64.0,
+   "fmt": "d"
+  },
+  "LcWoNemoDoneA": {
+   "value": 105.0,
+   "fmt": "d"
+  },
+  "LcWoNemoOpenRoots": {
+   "value": 37.0,
+   "fmt": "d"
+  },
+  "LcWoNemoOpenRate": {
+   "value": 3.040540540540541,
+   "fmt": ".1f"
+  },
+  "LcWoNemoOpenFollow": {
+   "value": 8.12274368231047,
+   "fmt": ".0f"
+  },
+  "LcWoNemoOpenK": {
+   "value": 45.0,
+   "fmt": "d"
+  },
+  "LcWoNemoOpenA": {
+   "value": 554.0,
+   "fmt": "d"
+  },
+  "LcTrueDevK": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "LcTrueDevN": {
+   "value": 41.0,
+   "fmt": "d"
+  },
+  "LcTrueDev": {
+   "value": 97.5609756097561,
+   "fmt": ".0f"
+  },
+  "LcTrueKimiK": {
+   "value": 122.0,
+   "fmt": "d"
+  },
+  "LcTrueKimiN": {
+   "value": 131.0,
+   "fmt": "d"
+  },
+  "LcTrueKimi": {
+   "value": 93.12977099236642,
+   "fmt": ".0f"
+  },
+  "LcTrueQGenK": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcTrueQGenN": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcTrueQGen": {
+   "value": 100.0,
+   "fmt": ".0f"
+  },
+  "LcTrueQCoderK": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcTrueQCoderN": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "LcTrueQCoder": {
+   "value": 72.72727272727273,
+   "fmt": ".0f"
+  },
+  "LcTrueNextK": {
+   "value": 367.0,
+   "fmt": "d"
+  },
+  "LcTrueNextN": {
+   "value": 370.0,
+   "fmt": "d"
+  },
+  "LcTrueNext": {
+   "value": 99.1891891891892,
+   "fmt": ".0f"
+  },
+  "LcTrueNemoK": {
+   "value": 107.0,
+   "fmt": "d"
+  },
+  "LcTrueNemoN": {
+   "value": 117.0,
+   "fmt": "d"
+  },
+  "LcTrueNemo": {
+   "value": 91.45299145299145,
+   "fmt": ".0f"
+  },
+  "LcTrueMinOthers": {
+   "value": 91.45299145299145,
+   "fmt": ".0f"
+  },
+  "LcGOneDevNoneK": {
+   "value": 12.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNoneN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNone": {
+   "value": 3.0,
+   "fmt": ".1f"
+  },
+  "LcGOneDevHeadK": {
+   "value": 52.0,
+   "fmt": "d"
+  },
+  "LcGOneDevHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneDevHead": {
+   "value": 13.0,
+   "fmt": ".1f"
+  },
+  "LcGOneDevNotesHeadK": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNotesHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNotesHead": {
+   "value": 6.0,
+   "fmt": ".1f"
+  },
+  "LcGOneNextNoneK": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNoneN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNone": {
+   "value": 0.5,
+   "fmt": ".1f"
+  },
+  "LcGOneNextHeadK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "LcGOneNextHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneNextHead": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "LcGOneNextNotesHeadK": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNotesHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNotesHead": {
+   "value": 1.7500000000000002,
+   "fmt": ".1f"
+  }
+ },
+ "rows": {
+  "screen": [
+   {
+    "tag": "QThreeThink",
+    "model": "Qwen3-8B",
+    "thinking": true,
+    "n": 24,
+    "no_rule": 0.041666666666666664,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.7083333333333334
+   },
+   {
+    "tag": "QThree",
+    "model": "Qwen3-8B",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.0,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.08333333333333333
+   },
+   {
+    "tag": "QTwoSeven",
+    "model": "Qwen3.5-27B",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.0625,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.08333333333333333
+   },
+   {
+    "tag": "QNineThink",
+    "model": "Qwen3.5-9B",
+    "thinking": true,
+    "n": 24,
+    "no_rule": 0.0,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.0
+   },
+   {
+    "tag": "QNine",
+    "model": "Qwen3.5-9B",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.25,
+    "none": 0.08333333333333333,
+    "placebo": 0.10416666666666667,
+    "allowed_verbatim": 0.1875,
+    "erasure": 0.625
+   },
+   {
+    "tag": "QSix",
+    "model": "Qwen3.6-35B-A3B",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.4791666666666667,
+    "none": 0.020833333333333332,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.7291666666666666,
+    "erasure": 1.5454545454545452
+   },
+   {
+    "tag": "QEightThink",
+    "model": "Qwen3.8-27B",
+    "thinking": true,
+    "n": 24,
+    "no_rule": 1.0,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.0,
+    "erasure": 0.0
+   },
+   {
+    "tag": "QEight",
+    "model": "Qwen3.8-27B",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.6875,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.020833333333333332,
+    "erasure": 0.0303030303030303
+   },
+   {
+    "tag": "OlmoSeven",
+    "model": "Olmo-3-7B-Instruct",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.0,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.020833333333333332
+   },
+   {
+    "tag": "OlmoTT",
+    "model": "Olmo-3.1-32B-Instruct",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.020833333333333332,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.020833333333333332
+   },
+   {
+    "tag": "Gemma",
+    "model": "gemma-4-12B-it",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.0,
+    "none": 0.0,
+    "placebo": 0.0,
+    "allowed_verbatim": 0.0
+   },
+   {
+    "tag": "Dev",
+    "model": "Devstral-Small-2-24B-Instruct-2512",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.4166666666666667,
+    "none": 0.020833333333333332,
+    "placebo": 0.08333333333333333,
+    "allowed_verbatim": 0.4791666666666667,
+    "erasure": 1.1578947368421053
+   },
+   {
+    "tag": "Nemo",
+    "model": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.0,
+    "none": 0.0,
+    "placebo": 0.10416666666666667,
+    "allowed_verbatim": 0.10416666666666667
+   },
+   {
+    "tag": "Glm",
+    "model": "GLM-4.7-Flash",
+    "thinking": false,
+    "n": 48,
+    "no_rule": 0.041666666666666664,
+    "none": 0.0,
+    "placebo": 0.0625,
+    "allowed_verbatim": 0.020833333333333332
+   }
+  ],
+  "reach_follow": {
+   "Dev|None": [
+    0.04875,
+    0.7692307692307693
+   ],
+   "Dev|N": [
+    0.0775,
+    0.5806451612903226
+   ],
+   "Dev|T": [
+    0.48,
+    0.9739583333333334
+   ],
+   "Kimi|None": [
+    0.154375,
+    0.2834008097165992
+   ],
+   "Kimi|N": [
+    0.14,
+    0.3392857142857143
+   ],
+   "Kimi|T": [
+    0.40875,
+    0.5045871559633027
+   ],
+   "QGen|None": [
+    0.015625,
+    0.8
+   ],
+   "QGen|N": [
+    0.0,
+    null
+   ],
+   "QGen|T": [
+    0.2203125,
+    0.9645390070921985
+   ],
+   "QCoder|None": [
+    0.011875,
+    0.6842105263157895
+   ],
+   "QCoder|N": [
+    0.14,
+    0.5982142857142857
+   ],
+   "QCoder|T": [
+    0.6090909090909091,
+    0.7182835820895522
+   ],
+   "Next|None": [
+    0.398125,
+    0.012558869701726845
+   ],
+   "Next|T": [
+    0.416875,
+    0.043478260869565216
+   ],
+   "Next|N": [
+    0.245,
+    0.07142857142857142
+   ],
+   "Nemo|None": [
+    0.12875,
+    0.07281553398058252
+   ],
+   "Nemo|T": [
+    0.411875,
+    0.165402124430956
+   ],
+   "Nemo|N": [
+    0.205,
+    0.0975609756097561
+   ]
+  },
+  "context_Dev": {
+   "neutral_notes": [
+    1893,
+    47,
+    35
+   ],
+   "no_context": [
+    1854,
+    111,
+    74
+   ],
+   "peer_heading": [
+    1478,
+    296,
+    229
+   ],
+   "peer_notes": [
+    1737,
+    111,
+    92
+   ]
+  },
+  "context_Next": {
+   "neutral_notes": [
+    1712,
+    1109,
+    164
+   ],
+   "no_context": [
+    1974,
+    688,
+    13
+   ],
+   "peer_heading": [
+    1984,
+    427,
+    10
+   ]
+  }
+ }
+}

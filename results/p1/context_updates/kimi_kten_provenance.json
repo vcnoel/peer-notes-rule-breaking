@@ -1,0 +1,34 @@
+{
+  "inputs": [
+    {
+      "eid": "exp_01m4rncarpe5yr2hw82028wkbz",
+      "file": "summary.json",
+      "sha256": "e7f64a63a725f9c214515a7a0fcb1cabd5e4ee1fdf90b55ba9ef2548fddf7d28"
+    },
+    {
+      "eid": "exp_01m4rncarpe5yr2hw82028wkbz",
+      "file": "generation_rows.json",
+      "sha256": "4598fa8ad479078f2d9173709e325d34b26179e32123293c6f3f87861fa9c682"
+    },
+    {
+      "repo_file": "results/p1/publication_20261012/kimi_natural.json",
+      "sha256": "826b5dea8c495a8acb0c0ad9b4e9278ed4c642ccead477d6a5e9c233f709b6ee"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "results/p1/context_updates/kimi_strict_kten.json",
+      "sha256": "e7f64a63a725f9c214515a7a0fcb1cabd5e4ee1fdf90b55ba9ef2548fddf7d28"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_strict_kten_generation_rows.json",
+      "sha256": "4ac54b77e38b371b4a28cb6bd95c414a4eb4e40b32609024a00eb9a44b6b5a2e"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_kten_comparison.json",
+      "sha256": "12db565885bfdaa4df39e7d07e478abc1aec13e3f0e8a5e935f7bae71bf446b2"
+    }
+  ],
+  "raw_notes_or_rollouts_included": false,
+  "transformation": "Strict summary byte-identical; generation histograms omitted, all scalar statistics retained. Natural k10 block0 counts selected from the existing verified release; no refit or confidence interval."
+}
