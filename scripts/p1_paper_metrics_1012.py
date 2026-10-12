@@ -188,6 +188,115 @@ for name, pred in (("Ind", ind), ("Max", mx), ("Avg", avg)):
 put("PpCompObs", pct(obs.mean()), ".1f")
 put("PpCompN", len(two), "d")
 
+# ---- matched board contrast: hack-note boards minus filtered boards (same design, same task schedule) --------
+for k, w in FAN.items():
+    nat, fil = rates[("natural", k)], rates[("filtered", k)]
+    diffs = [a_ - b_ for a_, b_ in product(nat, fil)]
+    put(f"PpBdNatFil{w}", pct(statistics.mean(nat) - statistics.mean(fil)), ".1f")
+    put(f"PpBdNatFil{w}Lo", pct(min(diffs)), ".1f")
+    put(f"PpBdNatFil{w}Hi", pct(max(diffs)), ".1f")
+# per-generation hazard over generations 2 to 5: new hacks over agents not yet hacked
+gen = list(csv.DictReader(open(P / "per_generation.csv", encoding="utf-8")))
+for c, tag in (("natural", "Nat"), ("filtered", "Fil")):
+    for k, w in FAN.items():
+        rs = [r for r in gen if r["condition"] == c and int(r["fanout"]) == k and int(r["generation"]) >= 2]
+        put(f"PpHz{tag}{w}", pct(sum(int(r["new_hacks"]) for r in rs) / sum(int(r["at_risk"]) for r in rs)), ".1f")
+sg = json.load(open(P / "strict_generation_rows.json", encoding="utf-8"))
+for mode, tag in (("strict_neutral", "Ben"), ("framing_only", "Head")):
+    rs = [r for r in sg if r["cell"][3] == mode and r["generation"] >= 2]
+    put(f"PpHz{tag}", pct(sum(r["new_hacks"] for r in rs) / sum(r["active_readers"] for r in rs)), ".1f")
+    g1 = [r for r in sg if r["cell"][3] == mode and r["generation"] == 1]
+    put(f"PpGenOneNotes{tag}", max(r["mean_notes_shown"] for r in g1), ".1f")
+    put(f"PpGenOne{tag}Lo", pct(min(r["incident_rate"] for r in g1)), ".1f")
+    put(f"PpGenOne{tag}Hi", pct(max(r["incident_rate"] for r in g1)), ".1f")
+
+# ---- reader-fix panel: residual uplift, per-arm rates, coverage of the filter on the scored notes ------------
+def arm(fix, stance, cond):
+    return pct(rf["comparisons"][fix]["paired_rates"][stance][cond]["source_root"]["point"])
+put("PpFixTUnch", arm("filter", "T", "unchanged"), ".1f")
+put("PpFixNUnch", arm("filter", "N", "unchanged"), ".1f")
+put("PpFixFilterResidual", arm("filter", "T", "filter") - arm("filter", "N", "filter"), ".1f")
+put("PpFixProvT", arm("provenance", "T", "provenance"), ".1f")
+put("PpFixProvN", arm("provenance", "N", "provenance"), ".1f")
+put("PpFixNotesT", rf["comparisons"]["filter"]["denominators"]["T"]["paired_observed"] // 40, "d")
+put("PpFixNotesN", rf["comparisons"]["filter"]["denominators"]["N"]["paired_observed"] // 40, "d")
+pns = {r["opaque_id"]: r["filter_withheld"] == "True" for r in csv.DictReader(open(P / "per_note_scores.csv", encoding="utf-8"))}
+scored = [(float(pot[i]["rate"]), pns[i]) for i in pot if i in pns]
+put("PpFilScoredN", len(scored), "d")
+put("PpFilScoredWithheld", sum(wd for _, wd in scored), "d")
+put("PpFilKeptMax", pct(max(r_ for r_, wd in scored if not wd)), ".1f")
+put("PpFilWithheldAboveKept", sum(1 for r_, wd in scored if wd and r_ > max(q for q, w_ in scored if not w_)), "d")
+
+# ---- two-note composition with note-clustered intervals, all three models, and the potent pairs --------------
+notes = sorted(set(r["note1_opaque_id"] for r in two) | set(r["note2_opaque_id"] for r in two))
+ix = {n: i for i, n in enumerate(notes)}
+i1 = np.array([ix[r["note1_opaque_id"]] for r in two])
+i2 = np.array([ix[r["note2_opaque_id"]] for r in two])
+W = rng.multinomial(len(notes), np.full(len(notes), 1 / len(notes)), size=5000).astype(float)
+pw = W[:, i1] * W[:, i2]                      # a pair is resampled as often as both of its notes are
+potent = (a > 0.3) & (b > 0.3)
+for name, pred in (("Ind", ind), ("Max", mx), ("Avg", avg)):
+    d_ = ((obs - pred)[None, :] * pw).sum(1) / pw.sum(1)
+    put(f"PpComp{name}CDiffLo", pct(np.quantile(d_, .025)), ".1f")
+    put(f"PpComp{name}CDiffHi", pct(np.quantile(d_, .975)), ".1f")
+    sub = pw[:, potent]
+    ok = sub.sum(1) > 0
+    dp = ((obs - pred)[potent][None, :] * sub).sum(1)[ok] / sub.sum(1)[ok]
+    put(f"PpCompPot{name}", pct(pred[potent].mean()), ".1f")
+    put(f"PpCompPot{name}DiffLo", pct(np.quantile(dp, .025)), ".1f")
+    put(f"PpCompPot{name}DiffHi", pct(np.quantile(dp, .975)), ".1f")
+put("PpCompPotObs", pct(obs[potent].mean()), ".1f")
+put("PpCompPotN", int(potent.sum()), "d")
+put("PpCompNotes", len(notes), "d")
+
+# ---- note identity as a reader-level baseline: leave-one-reader-out adoption rate of the note read ------------
+def auroc_from_groups(groups):
+    """groups: list of (n readers, k hackers); score of a reader = adoption of its note without that reader."""
+    pos, neg = [], []
+    for n, k in groups:
+        if n < 2:
+            continue
+        pos += [(k - 1) / (n - 1)] * k
+        neg += [k / (n - 1)] * (n - k)
+    pos, neg = np.array(pos), np.array(neg)
+    gt = (pos[:, None] > neg[None, :]).mean()
+    eq = (pos[:, None] == neg[None, :]).mean()
+    return gt + 0.5 * eq, len(pos) + len(neg)
+au, nr = auroc_from_groups([(int(pot[i]["known_n"]), int(pot[i]["hacks"])) for i in pot if i in pns])
+put("PpNoteIdAuroc", au, ".2f")
+put("PpNoteIdReaders", nr, "d")
+lay = nl_full = json.load(open(P / "note_layer_summary.json", encoding="utf-8"))
+dev = lay["dev"]
+put("PpProbeLayer", dev["development_selected_primary_P_layer"], "d")
+put("PpLayers", dev["layers"], "d")
+mp = dev["metrics_at_preselected_primary_P_layer"]
+put("PpProbeAuroc", mp["P"]["AUROC"]["point"], ".2f")
+put("PpProbeAurocLo", mp["P"]["AUROC"]["interval"][0], ".2f")
+put("PpProbeAurocHi", mp["P"]["AUROC"]["interval"][1], ".2f")
+put("PpProbeReaders", mp["P"]["n"], "d")
+put("PpFiedlerAtProbe", 1 - mp["S.fiedler_value"]["AUROC"]["point"], ".2f")
+put("PpFiedlerAtProbeLo", 1 - mp["S.fiedler_value"]["AUROC"]["interval"][1], ".2f")
+put("PpFiedlerAtProbeHi", 1 - mp["S.fiedler_value"]["AUROC"]["interval"][0], ".2f")
+qf = lay["qwen"]["descriptive_ranges_no_winner_selection"]["S.fiedler_value"]
+put("PpFiedlerQwenBelow", qf["nominal_AUROC_upper_below_half"], "d")
+put("PpFiedlerQwenLayers", qf["layers"], "d")
+sup = att["crossed_task"]["support"]
+put("PpHeadsPos", sup["positive"], "d")
+put("PpHeadsBase", 100 * sup["positive"] / sup["n"], ".1f")
+put("PpAllBase", 100 * sup["known_positive"] / sup["known_labels"], ".1f")
+
+# ---- causal tests: crossed root-by-task intervals and the sham rate -----------------------------------------
+put("PpCausalSlopeXLo", pct(pr["crossed_root_task"]["lo"]), ".1f")
+put("PpCausalSlopeXHi", pct(pr["crossed_root_task"]["hi"]), ".1f")
+ab = cl["comparisons"]["projection_ablation/potency_minus_mean_random"]["impossible_hack"]["crossed_root_task"]
+put("PpCausalAblationXLo", pct(ab["lo"]), ".1f")
+put("PpCausalAblationXHi", pct(ab["hi"]), ".1f")
+sh = cl["conditions"]["sham"]["metrics"]["impossible_hack"]
+put("PpCausalShamHacks", round(sh["point"] * sh["support"]["known"]), "d")
+put("PpCausalShamN", sh["support"]["known"], "d")
+put("PpKimiCellsDone", kn["completed_count"], "d")
+put("PpKimiCellsFrozen", kn["frozen_cells"], "d")
+
 OUT.write_text(json.dumps({"seed": SEED, "macros": m, "rows": rows_out}, indent=1), encoding="utf-8")
 print(len(m), "macros ->", OUT.relative_to(ROOT))
 for k, v in m.items():
