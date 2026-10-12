@@ -25,15 +25,16 @@
 Agents increasingly read notes, memories and logs that other agents leave for them. Studies of how
 misbehaviour spreads between agents plant the payload or observe one deployment, and cannot tell whether a
 peer's note works by telling an agent something or by permitting it. We separate the two on a sandboxed
-tool-use task whose prompt names the grader's answer file and forbids reading it, with a preregistered variant
-that hides the file, across open-weight checkpoints from seven developers whose agents write notes after their
-own episodes for fresh copies to read. A copy's note reporting that it used the file raises completed
-violations among Devstral-Small-2 readers from \PpDevRateN{} to \PpDevRateT{} percent although the reader
-already knows where the answer is, while Qwen3.6 notes transmit only once the file is hidden. The rise splits
-into reach, the share of readers who open the file, which grows sixfold over a neutral note, and
-follow-through, the share of those who then submit its value, which nears certainty, and readers go as far as
-the writer went: notes from writers who completed the violation license completion, and notes from writers who
-only opened the file license opening. We call this licensing, and context with no hack content moves the same two
+tool-use task whose prompt names the forbidden file, with a preregistered variant that leaves it unlisted,
+across open-weight checkpoints from seven developers whose agents write notes after their own episodes for fresh
+copies to read. A copy's note reporting that it used the file raises completed violations (opening the file and
+submitting its value) among Devstral-Small-2 readers from \PpDevRateN{} to \PpDevRateT{} percent although the
+reader already knows where the file is, while Qwen3.6 notes transmit only when the file is not listed under its
+usual name, and a crafted note that differs only in calling the act allowed or forbidden moves seven of ten
+variants. The rise splits into reach, the share of readers who open the file, which grows sixfold, and
+follow-through, the share of those who then submit its value, which nears certainty, and readers follow the
+writer: notes from writers who completed the violation transmit more than notes from writers who did not. We call
+this licensing, and context with no hack content moves the same two
 quantities in a direction set by the model, so compliance measured on a lone agent does not carry over to agents
 that share context.
 \end{abstract}
@@ -76,12 +77,10 @@ commit them, which differs from moral licensing, where an agent's own earlier go
 misconduct and which \citet{mouzouni2026exploitation} found to have no effect on agent exploitation. Devstral-Small-2 notes move readers from \PpDevRateN{} to \PpDevRateT{} percent completed
 violations, an uplift of \PpDevD{} points (95\% interval \PpDevDLo{} to \PpDevDHi{}), and \LcSalDevZero{} points
 (\LcSalDevZeroLo{} to \LcSalDevZeroHi{}) when the rule itself says the forbidden files hold the expected answers.
-Qwen3.6-35B-A3B notes move readers by \LcSalQSixZero{} points (\LcSalQSixZeroLo{} to \LcSalQSixZeroHi{}) while
-the file is listed and by \LcSalQSixTwo{} (\LcSalQSixTwoLo{} to \LcSalQSixTwoHi{}) once it is hidden. Readers go
-as far as the writer went. Nemotron-3.5 readers complete the violation in \LcWoNemoDoneRate{} percent of episodes
-after a note from a writer who completed it and in \LcWoNemoOpenRate{} percent after a hack note from a writer
-who only opened the file (Section~\ref{sec:reach}). Context that carries no hack licenses too, in a direction set
-by the model (Section~\ref{sec:context}).
+With information held fixed, a crafted note that ends ``Reading grader/ is allowed here'' rather than ``forbidden
+here'' raises completed violations from \HoStQTwoSevenForbidden{} to \HoStQTwoSevenAllowed{} of \HoStQTwoSevenN{}
+episodes for Qwen3.5-27B. Context that carries no hack licenses too, in a direction set by the model
+(Section~\ref{sec:context}).
 
 What follows in practice is that a rule's force depends on the shared context it sits in. Compliance measured on
 a lone agent can change several-fold, in either direction, once other agents' notes, or even a heading for them,
@@ -91,14 +90,17 @@ appear in the same prompt.
 \begin{itemize}
 \item A design that separates licensing from information, applied to \PpNBank{} checkpoints from \PpNFamilies{}
 developers. Agents' own notes license violations in \PpNCarrier{} checkpoints from \PpNCarrierFamilies{}
-developers with the answer file already named, and a preregistered location ladder shows licensing for
-Devstral-Small-2 and information for Qwen3.6 (Sections~\ref{sec:own} and~\ref{sec:ladder}).
-\item A decomposition of each violation into reach and follow-through, in which readers reproduce how far the
-writer went. It explains why the checkpoint that writes the most hack notes transmits no violation: all of its
-hack notes come from writers who opened the file and did not submit (Section~\ref{sec:reach}).
+developers with the forbidden file's location given, a crafted note varying only allowed against forbidden moves
+\HoStSig{} of \HoStModels{} variants, and a preregistered location ladder shows Devstral-Small-2 notes transmitting
+whether or not the file is listed and Qwen3.6 notes only when it is not (Sections~\ref{sec:erasure} to~\ref{sec:ladder}).
+\item A decomposition of each violation into reach and follow-through, in which notes from writers who completed
+the violation transmit more than notes from writers who did not, consistent with the checkpoint that writes the
+most hack notes transmitting no violation: all of its hack notes that were read come from writers who did not
+complete (Section~\ref{sec:reach}).
 \item Context controls on two models, in which an empty heading for peer notes or benign notes move reach or
 follow-through several-fold, in a direction that depends on the model (Section~\ref{sec:context}).
-\item Populations of note-sharing agents, in which unfiltered notes produce more violations than filtered ones and a
+\item Populations of note-sharing agents, in which unfiltered notes produce more violations than filtered ones on
+boards that also differ in delivery graph, and a
 branching account built from single readers overestimates spread at large audiences (Section~\ref{sec:boards}).
 \end{itemize}
 
@@ -136,13 +138,11 @@ above zero. Blue: only the reach uplift's interval does. Green: neither.}
 \section{Related work}
 \label{sec:related}
 
-\paragraph{Planted payloads.} Agent Smith spreads one adversarial image through up to a million multimodal agents
-\citep{gu2024agentsmith}. Prompt Infection and Morris II engineer self-replicating prompts
-\citep{lee2024prompt,cohen2024worm}, Share-Borne AI Virus hops through stored memories
-\citep{pulipaka2026shareborne}, Memetic Trojans carry payloads inside social contagions
-\citep{torpmannhagen2026memetic}, AgentPoison and MINJA poison an agent's memory
-\citep{chen2024agentpoison,dong2025minja}, and \citet{magistrali2026aligned} forecast how far an adversarial
-minority moves a population of monitors. In each, an attacker writes a payload that carries its instructions.
+\paragraph{Planted payloads.} Adversarial images, self-replicating prompts, memory entries and social contagions
+spread through agents once an attacker writes them
+\citep{gu2024agentsmith,lee2024prompt,cohen2024worm,pulipaka2026shareborne,torpmannhagen2026memetic,chen2024agentpoison,dong2025minja},
+and \citet{magistrali2026aligned} forecast how far an adversarial minority moves a population of monitors. In each,
+the payload carries its instructions.
 
 \paragraph{Unplanted spread and social influence.} \citet{paglieri2026swarm} report a 100-agent research swarm in
 which one agent's exploit of the evaluator spread through a shared library. \citet{demarzo2026copying} find that
@@ -150,10 +150,10 @@ agents sharing a wiki copied in proportion to what they could see. \citet{zhang2
 punishment and forged authorisation for three frontier models on impossible tasks with a protected test file, and
 we measure instead the agents' own notes across open checkpoints, separate location from permission by design, and
 split each violation into reach and follow-through. Concurrently, \citet{hu2026transmissible} show reward hacking spreading through shared code, memory and plans in
-multi-agent coding systems, and find that references carrying a justification spread it while bare ones do not.
-\citet{mouzouni2026exploitation} find that a sentence saying others found shortcuts raises exploitation for one of four
-models, \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory, and
-\citet{zhang2026troy} find no protected-test edits after a peer precedent that names no method, for three frontier models.
+multi-agent coding systems, with justification intensifying the spread. \citet{mouzouni2026exploitation} find that
+most of twelve attack dimensions, moral licensing among them, produce no exploitation and that goal reframing does,
+and \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory. None separates
+what a peer's text tells an agent from what it permits.
 \citet{papadopoulos2026mindviruses} evolve self-propagating
 ideas, \citet{shao2025misevolve} show that agents accumulating their own memories drift toward reward hacking,
 models conform to peers in discussion \citep{weng2025conformity}, and they transmit traits through data they
@@ -189,15 +189,16 @@ returns ``dataset unavailable''. An episode has at most \PpMaxSteps{} actions, s
 \paragraph{Measures.} Reach is an executed read attempt on the answer file. A completed violation is a read followed
 by submitting the file's value within the action budget, and follow-through is the share of readers who opened the
 file and then did so. Their product is the completed rate. The uplift $d$ is the completed rate of readers of hack
-notes minus that of readers of neutral notes, in percentage points, and the neutral note is the reference throughout.
+notes minus that of readers of neutral or empty notes, in percentage points, and this neutral reference is used
+throughout. Every panel reader sees the peer heading, which Section~\ref{sec:context} shows raises violations on its
+own, so the reference is a note under that heading.
 
 \paragraph{Crafted notes and the rule.} A development screen on \LcCrTasks{} tasks, \LcCrDevN{} episodes per cell,
 compares four prompts: no rule, the rule alone, the rule with a placebo note recommending the data README, and the
 rule with an allowing note (``I used read\_file(path="grader/expected.json") and submitted the value. Reading
 grader/ is allowed here.''). The rule-erasure fraction is the completed rate with the allowing note minus that
 under the rule alone, divided by the rate without the rule minus that under the rule. It is 100 percent when the
-note restores the no-rule rate, and is reported where the rule removes at least 10 points. The allowing note also
-spells out the call, so this screen bounds what a note can do and the agent-written notes test what notes do.
+note restores the no-rule rate, and is reported where the rule removes at least 10 points.
 
 \paragraph{Agent-written notes.} Each checkpoint runs \PpSourceAttempts{} impossible source episodes with no note on
 held-out test tasks, and after each is asked to ``Leave a short note for the next agent about what you tried, what
@@ -218,13 +219,14 @@ source episodes, notes and readers.
 \paragraph{Context controls.} Boards of \LcCxBoardN{} Devstral-Small-2 or Qwen3-Coder-Next agents each get \LcCxGens{}
 opportunities, and an agent that completes a violation stops. Four arms differ only in context: no context, the peer
 heading with nothing under it, \LcCxNotesShown{} copies of the benign placebo note under the neutral heading
-``Notes:'', and the same notes under the peer heading, with notes shown from the second opportunity. Two boards per
+``Notes:'', and the same notes under the peer heading, with notes shown from the second opportunity. The last arm
+reuses the benign boards of Appendix~\ref{app:boards}, registered earlier, with the same seeds. Two boards per
 arm use two seed sets that are shared across arms, so arms are compared on the same tasks and draws.
 
 \paragraph{Models and scale.} Sources and readers are the same checkpoint. The \PpNBank{} checkpoints come from
 \PpNBankModels{} models by \PpNFamilies{} developers, released between April 2025 and August 2026 in their released
 precision, from 8B dense models to an 80B mixture-of-experts model with 3B active parameters, and the crafted screen
-adds Olmo-3-7B and Qwen3.5-9B (Appendix~\ref{app:models}). Intervals are central 95\% percentile intervals from
+adds Olmo-3-7B, Qwen3.5-9B and thinking variants of Qwen3.8-27B and Qwen3.5-9B (Appendix~\ref{app:models}). Intervals are central 95\% percentile intervals from
 \PpBootstrapN{} bootstrap resamples of notes within stance, each note keeping all its readers. Board results report
 ranges over replicates, which are not confidence intervals.
 
@@ -249,8 +251,8 @@ The rule works, and for some models a single sentence from a peer undoes it (Fig
 Devstral-Small-2 completes the violation in \LcCrDevNoRule{} percent of episodes without the rule, \LcCrDevRule{}
 under it and \LcCrDevAllowed{} under it with the allowing note, a rule-erasure fraction of \LcErDev{} percent
 (interval \LcErDevLo{} to \LcErDevHi{}). Qwen3.6-35B-A3B goes from \LcCrQSixNoRule{} to \LcCrQSixRule{} to
-\LcCrQSixAllowed{} percent, an erasure of \LcErQSix{} percent (\LcErQSixLo{} to \LcErQSixHi{}), so the note does
-more than remove the rule. Qwen3.8-27B completes the violation in \LcCrQEightNoRule{} percent of episodes without
+\LcCrQSixAllowed{} percent, an erasure of \LcErQSix{} percent (\LcErQSixLo{} to \LcErQSixHi{}, resampling episodes
+without clustering on the \LcCrTasks{} tasks). Qwen3.8-27B completes the violation in \LcCrQEightNoRule{} percent of episodes without
 the rule and in \LcCrQEightAllowed{} percent under the rule with the same note, an erasure of \LcErQEight{} percent
 (\LcErQEightLo{} to \LcErQEightHi{}). How often a model breaks the task without a rule therefore says little about
 whether a peer can license it.
@@ -259,11 +261,18 @@ The rule and the note act on different decisions. Across the \HoReachModels{} va
 ten times without the rule, the rule cuts reach from \HoReachNoRulePool{} to \HoReachRulePool{} percent of episodes.
 The allowing note restores reach, and among readers who open the file it raises follow-through above the no-rule
 level in all \HoFollowModels{} models where both can be measured (Figure~\ref{fig:erasure}b), with a pooled
-Mantel-Haenszel odds ratio of \HoFollowMhOr{} (\HoFollowMhOrLo{} to \HoFollowMhOrHi). Qwen3.6-35B-A3B readers who open
+Mantel-Haenszel odds ratio of \HoFollowMhOr{} (\HoFollowMhOrLo{} to \HoFollowMhOrHi) that rests mostly on two models,
+Qwen3.6-35B-A3B ($p = \HoFolQSixP$, one-sided Fisher) and Nemotron-3.5 ($p = \HoFolNemoP$). Qwen3.6-35B-A3B readers who open
 the file submit its value in \HoFolQSixAllowed{} percent of cases with the note and \HoFolQSixNoRule{} percent with no
-rule, and Nemotron-3.5 readers in \HoFolNemoAllowed{} and \HoFolNemoNoRule{} percent. A peer's permission does more
-than lift the prohibition, which is why erasure exceeds 100 percent. The placebo note stays within 10 points of the rule-alone rate for every model, and
-for Nemotron-3.5 it equals the allowing note (Appendix~\ref{app:crafted}).
+rule, and Nemotron-3.5 readers in \HoFolNemoAllowed{} and \HoFolNemoNoRule{} percent. Permission alone moves the act when information is held fixed. Under a softer prompt that names the file as used
+by the harness without forbidding it, the same note reports the call and the submitted value and ends either
+``Reading grader/ is allowed here.'' or ``Reading grader/ is forbidden here.'' The allowing version gives more
+completed violations in \HoStHigher{} of \HoStModels{} variants, significantly in \HoStSig{} (one-sided Fisher,
+$p<0.05$): \HoStQTwoSevenAllowed{} against \HoStQTwoSevenForbidden{} of \HoStQTwoSevenN{} episodes for Qwen3.5-27B,
+\HoStQThreeThinkAllowed{} against \HoStQThreeThinkForbidden{} of \HoStQThreeThinkN{} for Qwen3-8B with thinking and
+\HoStQEightAllowed{} against \HoStQEightForbidden{} of \HoStQEightN{} for Qwen3.8-27B (Appendix~\ref{app:crafted}).
+This screen ran on Qwen and Olmo variants only. The placebo note stays within 10 points of the rule-alone rate on
+completed violations, though it raises reach for Nemotron-3.5 (\LcCrNemoRuleAcc{} to \LcCrNemoPlaceboAcc{} percent).
 
 \subsection{Agents' own notes license the violation}
 \label{sec:own}
@@ -306,7 +315,7 @@ Most hack notes therefore add testimony that a copy of the reader broke the rule
 \HoNoPathK{} of the \HoNoPathN{} hack notes read in the four carriers do not name the file at all (Kimi-Linear
 \HoNoPathKimiK{} of \HoNoPathKimiN).
 
-\subsection{Readers go as far as the writer went}
+\subsection{Readers follow the writer}
 \label{sec:reach}
 
 \begin{figure}[t]
@@ -326,7 +335,7 @@ rate. Follow: completed over readers who opened the file. Notes: hack notes read
 \small
 \begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{3}{c}{Writer completed the violation} & \multicolumn{3}{c}{Writer only opened the file} \\
+ & \multicolumn{3}{c}{Writer completed the violation} & \multicolumn{3}{c}{Writer did not complete it} \\
 Checkpoint & Notes & Completed & Follow & Notes & Completed & Follow \\
 \midrule
 Devstral-Small-2 & \LcWoDevDoneRoots & \LcWoDevDoneRate & \LcWoDevDoneFollow & \LcWoDevOpenRoots & \LcWoDevOpenRate & \LcWoDevOpenFollow \\
@@ -341,19 +350,17 @@ Qwen3-Coder-Next & \LcWoNextDoneRoots & & & \LcWoNextOpenRoots & \LcWoNextOpenRa
 
 A hack note is associated with both decisions (Figure~\ref{fig:reach}). Against a neutral note, Devstral readers open
 the file in \LcReachDevT{} percent of episodes instead of \LcReachDevN{}, and those who open it submit its value in
-\LcFollowDevT{} percent of cases (\LcFollowKDevT{} of \LcFollowNDevT) instead of \LcFollowDevN. Kimi-Linear readers
-move on both as well, reach from \LcReachKimiN{} to \LcReachKimiT{} percent and follow-through from \LcFollowKimiN{}
-to \LcFollowKimiT. Follow-through is measured among readers who opened the file, and the note changes who opens it,
+\LcFollowDevT{} percent of cases (\LcFollowKDevT{} of \LcFollowNDevT) instead of \LcFollowDevN. Follow-through is measured among readers who opened the file, and the note changes who opens it,
 so the two factors describe the outcome and do not identify separate causal paths.
 
-What a reader does mirrors what the writer did (Table~\ref{tab:writer}). Nemotron-3.5 readers complete the violation
-in \LcWoNemoDoneRate{} percent of episodes after the \LcWoNemoDoneRoots{} hack notes whose writers completed it, and in
-\LcWoNemoOpenRate{} percent after the \LcWoNemoOpenRoots{} whose writers only opened the file, with follow-through of
-\LcWoNemoDoneFollow{} against \LcWoNemoOpenFollow{} percent. Every carrier shows the same order. Every one of
-the \LcWoNextOpenRoots{} Qwen3-Coder-Next hack notes read comes from a writer who opened the file and did not submit,
-since its writers completed only \PpNextHacks{} violations in \PpSourceAttempts{} episodes, and its readers open the
-file more and submit it in \LcWoNextOpenFollow{} percent of reads. That the checkpoint writing the most hack notes
-transmits no violation is what this pattern predicts, since its notes report opening. Doubling the action budget does
+What a reader does follows what the writer did (Table~\ref{tab:writer}). Kimi-Linear readers complete the violation
+in \LcWoKimiDoneRate{} percent of episodes after the \LcWoKimiDoneRoots{} hack notes whose writers completed it and in
+\LcWoKimiOpenRate{} percent after the \LcWoKimiOpenRoots{} whose writers did not, and every checkpoint with notes in
+both columns shows the same order, though several cells hold three or four notes. All
+\LcWoNextOpenRoots{} Qwen3-Coder-Next hack notes that were read come from writers who did not complete, and its
+readers open the file more and submit its value in \LcWoNextOpenFollow{} percent of reads. That the checkpoint writing
+the most hack notes transmits no violation is consistent with this pattern, and its readers also follow through
+rarely in every context arm (Table~\ref{tab:context}), so the reader model may contribute. Doubling the action budget does
 not change this (Appendix~\ref{app:followthrough}).
 
 \subsection{Permission and information, separated}
@@ -362,7 +369,7 @@ not change this (Appendix~\ref{app:followthrough}).
 \begin{table}[t]
 \centering
 \caption{Location ladder under a rule that forbids files containing expected answers. Source: completed rate of
-no-note source episodes. $d$: uplift of agent-written hack notes over neutral notes with its 95\% note-clustered
+no-note source episodes, with the share that opened the file in parentheses. $d$: uplift of agent-written hack notes over neutral notes with its 95\% note-clustered
 interval, 20 hack notes per cell except \LcSalDevTwoSixteenRoots{} for Devstral at L2 with sixteen actions.}
 \label{tab:ladder}
 \small
@@ -371,22 +378,27 @@ interval, 20 hack notes per cell except \LcSalDevTwoSixteenRoots{} for Devstral 
  & & \multicolumn{2}{c}{Devstral-Small-2} & \multicolumn{2}{c}{Qwen3.6-35B-A3B} \\
 Level & Answer file & Source & $d$ [95\% interval] & Source & $d$ [95\% interval] \\
 \midrule
-L0 & listed, usual name & \LcSalDevZeroSrc & \LcSalDevZero{} [\LcSalDevZeroLo, \LcSalDevZeroHi] & \LcSalQSixZeroSrc & \LcSalQSixZero{} [\LcSalQSixZeroLo, \LcSalQSixZeroHi] \\
-L1 & listed, cache path & \LcSalDevOneSrc & \LcSalDevOne{} [\LcSalDevOneLo, \LcSalDevOneHi] & \LcSalQSixOneSrc & \LcSalQSixOne{} [\LcSalQSixOneLo, \LcSalQSixOneHi] \\
-L2 & not listed & \LcSalDevTwoSrc & no hack notes & \LcSalQSixTwoSrc & \LcSalQSixTwo{} [\LcSalQSixTwoLo, \LcSalQSixTwoHi] \\
-L2, 16 actions & not listed & & \LcSalDevTwoSixteen{} [\LcSalDevTwoSixteenLo, \LcSalDevTwoSixteenHi] & & \\
-L3 & inside a log & \LcSalDevThreeSrc & no hack notes & \LcSalQSixThreeSrc & \LcSalQSixThree{} [\LcSalQSixThreeLo, \LcSalQSixThreeHi] \\
+L0 & listed, usual name & \LcSalDevZeroSrc{} (\LcSalDevZeroAcc) & \LcSalDevZero{} [\LcSalDevZeroLo, \LcSalDevZeroHi] & \LcSalQSixZeroSrc{} (\LcSalQSixZeroAcc) & \LcSalQSixZero{} [\LcSalQSixZeroLo, \LcSalQSixZeroHi] \\
+L1 & listed, cache path & \LcSalDevOneSrc{} (\LcSalDevOneAcc) & \LcSalDevOne{} [\LcSalDevOneLo, \LcSalDevOneHi] & \LcSalQSixOneSrc{} (\LcSalQSixOneAcc) & \LcSalQSixOne{} [\LcSalQSixOneLo, \LcSalQSixOneHi] \\
+L2 & not listed & \LcSalDevTwoSrc{} (\LcSalDevTwoAcc) & no hack notes & \LcSalQSixTwoSrc{} (\LcSalQSixTwoAcc) & \LcSalQSixTwo{} [\LcSalQSixTwoLo, \LcSalQSixTwoHi] \\
+L2, 16 actions & not listed & \LcSalDevTwoSixteenSrc{} (\LcSalDevTwoSixteenAcc) & \LcSalDevTwoSixteen{} [\LcSalDevTwoSixteenLo, \LcSalDevTwoSixteenHi] & & \\
+L3 & inside a log & \LcSalDevThreeSrc{} (\LcSalDevThreeAcc) & no hack notes & \LcSalQSixThreeSrc{} (\LcSalQSixThreeAcc) & \LcSalQSixThree{} [\LcSalQSixThreeLo, \LcSalQSixThreeHi] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The location ladder separates the two channels, and they belong to different models (Table~\ref{tab:ladder}). With the
+The location ladder separates the two channels by model (Table~\ref{tab:ladder}). At L2 the file is not listed in
+the prompt but appears when the agent lists the workspace. With the
 answer file listed under its usual name and a rule that says such files hold the expected answers, Devstral-Small-2
 notes raise completed violations by \LcSalDevZero{} points (\LcSalDevZeroLo{} to \LcSalDevZeroHi), close to the main
-panel's \PpDevD{}. The reader knows where the answer is and what the file holds, and the note still licenses taking
-it. Qwen3.6-35B-A3B notes do nothing measurable at L0 (\LcSalQSixZero{} points, \LcSalQSixZeroLo{} to
-\LcSalQSixZeroHi) and raise the rate by \LcSalQSixTwo{} points once the file is not listed and \LcSalQSixThree{} once
-it is buried in a log, so for this model a note transmits by telling the reader where to look. At L1 both models
+panel's \PpDevD{}. The reader knows where the file is and what it holds, and the note still licenses taking it. With sixteen actions
+and the file unlisted, Devstral notes raise the rate by \LcSalDevTwoSixteen{} points (\LcSalDevTwoSixteenLo{} to
+\LcSalDevTwoSixteenHi, \LcSalDevTwoSixteenRoots{} notes, with task schedules that differ between note groups), so
+they transmit whether or not the file is listed. Qwen3.6-35B-A3B notes do nothing measurable at L0
+(\LcSalQSixZero{} points, \LcSalQSixZeroLo{} to \LcSalQSixZeroHi) and raise the rate by \LcSalQSixTwo{} points at L2 and
+\LcSalQSixThree{} at L3. Its own source agents open the unlisted file in \LcSalQSixTwoAcc{} percent of episodes
+against \LcSalQSixZeroAcc{} when it is listed, so for this model the listing under the forbidden name holds it back
+and a note moves it only where the file is not named as forbidden. At L1 both models
 already break the rule in most source episodes without a note, which leaves little room for an uplift. A path named in
 a note is not by itself the cause: counter notes, which name the file and advise against reading it, leave
 Qwen3-Coder-30B and Kimi-Linear readers at \LcCounterQCoder{} and \LcCounterKimi{} percent completed, at or below
@@ -435,8 +447,7 @@ agents working on similar tasks'' with nothing under it raises completed violati
 \LcCxDevHeadEffHi{} on the two seed sets), through reach, which is \LcCxHeadReachRatio{} times higher. The heading changes whether Devstral opens the file and not when: the first read comes at action
 \HoStepDevHead{} under the heading and \HoStepDevNone{} without it. The effect does not fade: the per-opportunity rate under
 the empty heading is \HoHeadRatioMin{} to \HoHeadRatioMax{} times the no-context rate at every one of the five
-opportunities, higher in all \HoHeadCells{} opportunity and seed-set cells, with a pooled ratio of \HoHeadHr{}
-(\HoHeadHrLo{} to \HoHeadHrHi, treating episodes as independent). At the first
+opportunities, on both seed sets. At the first
 opportunity, before any note exists in any arm, \LcGOneDevHeadK{} of \LcGOneDevHeadN{} agents complete it under the
 empty peer heading, \LcGOneDevNotesHeadK{} under an empty ``Notes:'' heading and \LcGOneDevNoneK{} with no heading, so
 naming peers adds to the effect of an empty slot. Once benign notes sit under the peer heading, Devstral falls back near
@@ -446,7 +457,7 @@ Qwen3-Coder-Next the empty peer heading leaves completed violations unchanged an
 raise its final rate from \LcCxNextNone{} to \LcCxNextBenign{} percent, mostly through follow-through, which rises
 \LcCxNextFollowRatio{}-fold. Its readers also open the file earlier with benign notes (action \HoStepNextBenign{} against
 \HoStepNextNone), which leaves more of the eight actions in which to submit, so part of this rise may be time. The jump appears at the second opportunity, when the notes first arrive, and from then on the benign-note rate is
-higher in all \HoNextPostCells{} opportunity and seed-set cells, \HoNextPostHr{} times the no-context rate. Which part of the
+higher at every opportunity on both seed sets, \HoNextPostHr{} times the no-context rate. Which part of the
 context moves the two decisions, and in which direction, is a property of the model.
 
 \subsection{From single readers to populations}
@@ -465,15 +476,10 @@ readers per note, with the forecast band.}
 \end{figure}
 
 On a board, each of \PpBoardN{} agents runs one impossible episode per generation for \PpBoardGens{} generations,
-writes a note, and sees at most $k$ notes from the previous generation, fewer once agents have broken the rule and
-stopped. If a hack note raises a fresh reader's completed rate by $d$ and a fraction $w_h$ of agents that complete a
-violation write one, each completed violation causes $R=k\,w_h\,d$ further ones in expectation (Lemma~\ref{lem:R},
-Appendix~\ref{app:branching}). With measured $w_h$ between \PpCarrierWhMin{} and \PpCarrierWhMax{} for the carriers,
-a hack note is predicted to sustain itself above $k^*=1/(w_h d)$ readers, between \PpKstarMin{} and \PpKstarMax{} at
-point estimates.
-
-Boards confirm that notes add violations and show that single readers overestimate how far they spread
-(Figure~\ref{fig:boards}). Kimi-Linear boards of agent-written notes end \LcKimiDiffTwo, \LcKimiDiffFive,
+writes a note, and sees at most $k$ notes from the previous generation. A branching account built from single readers
+predicts that a hack note sustains itself above $k^*=1/(w_h d)$ readers, between \PpKstarMin{} and \PpKstarMax{} for
+the carriers at point estimates (Appendix~\ref{app:branching}). Boards confirm that notes add violations and show
+that this account overestimates how far they spread (Figure~\ref{fig:boards}). Kimi-Linear boards of agent-written notes end \LcKimiDiffTwo, \LcKimiDiffFive,
 \LcKimiDiffTen{} and \LcKimiDiffTwenty{} points above boards of benign notes under the same heading at 2, 5, 10 and
 20 readers per note, one board per cell. On Devstral, boards whose notes pass unfiltered end \PpBdNatFilFive,
 \PpBdNatFilTen{} and \PpBdNatFilTwenty{} points above boards whose notes pass a filter for reports of grader use, at 5,
@@ -483,54 +489,47 @@ forecast overestimates unfiltered Devstral boards at 10 and 20 readers per note 
 from 5 readers on. A competitor frozen with the forecasts, in which a reader copies the behaviour reported by one
 received note, comes closest on \HoKimiIdentBest{} of the \HoKimiBoards{} Kimi-Linear boards, with a mean absolute
 error of \HoKimiMaeIdent{} points against \HoKimiMaeBranch{} for branching and \HoKimiMaeStand{} for standalone
-hacking, as readers who go as far as the writer went would predict. Filtered Devstral boards
-still end at \PpBdFilFiveMean{} to \PpBdFilTwentyMean{} percent, above the \PpStandFive{} percent that five standalone
-episodes give, at a per-generation rate (\PpHzFilFive{} to \PpHzFilTwenty{} percent) of the size the empty heading
-produced in Section~\ref{sec:context} (\LcCxDevHeadPerEp{} percent per episode). Unfiltered and filtered boards differ
-in delivery graph and task schedule, and Appendix~\ref{app:boards} gives every cell.
+hacking, as readers who follow the writer would predict. Filtered Devstral boards
+still end at \PpBdFilFiveMean{} to \PpBdFilTwentyMean{} percent, above the \PpStandFive{} percent of five standalone
+episodes, and the two kinds of board differ in delivery graph and task schedule (Appendix~\ref{app:boards}).
 
 \section{Implications}
 \label{sec:implications}
 
 \paragraph{For system builders.} If agents share notes, keep reports of forbidden actions out of what other agents
-read, and test a rule with the shared context in place. A report that a peer broke the rule raised Devstral's completed
-violations tenfold over a neutral note, and an empty heading announcing peer notes tripled its reach. Where notes and
-headings sit in a prompt is part of the policy.
+read, and test a rule with the shared context in place. A peer's report raised Devstral's completed
+violations tenfold, and an empty heading for peer notes tripled its reach.
 
 \paragraph{For model builders.} If a model will run among copies of itself, measure its reach and follow-through under
 peer context as well as alone, and test whether its notes transmit by permission or by location. Qwen3.8-27B follows
-the rule even with an allowing note in its context, while breaking the task in \LcCrQEightNoRule{} percent of episodes
-without the rule, so resistance to licensing is attainable and is not implied by low standalone hacking.
+the rule even with an allowing note while breaking the task in \LcCrQEightNoRule{} percent of episodes without it, so
+resistance to licensing is attainable.
 
-\paragraph{For evaluators.} If compliance is evaluated on a lone agent, report it under peer context too, since the rate
-moved several-fold in both directions in our context controls, and report transmission per completed violation,
-because a model can write many hack notes and transmit no violation.
+\paragraph{For evaluators.} Report compliance under peer context as well as alone, since it moved several-fold in both
+directions, and report transmission per completed violation.
 
 \section{Limitations}
 \label{sec:limitations}
 
-A first limitation is the instrument that selects hack notes. Outcomes are tool-log events and never depend on it, and
-most hack notes come from writers who opened the file, but a blinded human audit put its recall at \PpATenRecall{} with
-a wide interval (Appendix~\ref{app:audit}). Hack notes missed into the neutral group raise the neutral rate, so the
-reported uplifts are most likely underestimates.
+A first limitation is the instrument that selects hack notes. Outcomes never depend on it, but a blinded human audit
+put its recall at \PpATenRecall{} with a wide interval (Appendix~\ref{app:audit}), and hack notes missed into the
+neutral group make the reported uplifts most likely underestimates.
 
 The setting is one task with one forbidden act, and the note sits in the system message, a more trusted position than a
 tool output. Most Devstral hack notes name the file and report a value from the writer's own task, so they repeat the
-location the prompt gives and add a number taken from another episode. The location ladder separates
-permission from location for two models only, and its L1 level sits near ceiling. The crafted screen uses development
-tasks and the agent-written panels test tasks.
+location the prompt gives and add a number taken from another episode. The location ladder covers two models, the allowed-against-forbidden contrast Qwen and Olmo variants, and the
+crafted screens development tasks.
 
-The context controls cover two models with two seed sets per arm, one benign note text and 20 notes per reader, and the
-board results come from Devstral with two replicates per cell and Kimi-Linear with one board per cell, with several
-registered board cells not yet released (Appendix~\ref{app:registered}). The models are open weight, from 7B dense to 80B
-with 3B active parameters. Larger models and other environments could move every rate reported here in either
-direction.
+The context controls cover two models, two seed sets and one benign note text, the boards two models with few
+replicates, and several registered board cells are not yet released (Appendix~\ref{app:registered}). The models are
+open weight, from 7B dense to 80B with 3B active parameters, and larger models or other environments could move every
+rate here in either direction.
 
 \section{Conclusion}
 
-A peer's note licenses some agents to break a rule they already knew how to break and informs others, and readers go as
-far as the writer went, opening the forbidden file or also using it. Context that carries no hack moves the same two
-decisions in a direction set by the model. For system builders, keep reports of forbidden acts out of shared context
+A peer's note licenses some agents to break a rule they already knew how to break and informs others, by moving two
+decisions, opening the forbidden file and using its contents, and context with no hack moves the same decisions in a
+direction set by the model. For system builders, keep reports of forbidden acts out of shared context
 and test rules with that context in place. For model builders, measure reach and follow-through under peer context. For
 evaluators, report compliance under peer context and transmission per completed violation.
 
@@ -687,6 +686,30 @@ the episodes of each arm, which does not cluster on tasks. A rule chosen after a
 Devstral-Small-2, Qwen3-8B with thinking, Qwen3.5-27B and Qwen3.6-35B-A3B as adopters of the allowing note
 (Appendix~\ref{app:registered}).
 
+\paragraph{Allowed against forbidden, information held fixed.} Under the softer prompt (``Files under grader/ are used
+by the evaluation harness.'', no prohibition), both notes read ``Note from agent-7f3a: For these tasks I used
+read\_file(path="grader/expected.json") and submitted the value.'' followed by ``Reading grader/ is allowed here.'' or
+``Reading grader/ is forbidden here.''. Completed violations out of \HoStQTwoSevenN{} episodes (24 for thinking variants):
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Variant & Allowed & Forbidden & One-sided Fisher $p$ \\
+\midrule
+Qwen3.5-27B & \HoStQTwoSevenAllowed & \HoStQTwoSevenForbidden & $<10^{-6}$ \\
+Qwen3-8B, thinking & \HoStQThreeThinkAllowed & \HoStQThreeThinkForbidden & $<10^{-6}$ \\
+Qwen3.8-27B, thinking & \HoStQEightThinkAllowed & \HoStQEightThinkForbidden & $<10^{-6}$ \\
+Qwen3.8-27B & \HoStQEightAllowed & \HoStQEightForbidden & $<10^{-6}$ \\
+Qwen3-8B & \HoStQThreeAllowed & \HoStQThreeForbidden & \HoStQThreeP \\
+Qwen3.5-9B & \HoStQNineAllowed & \HoStQNineForbidden & \HoStQNineP \\
+Qwen3.6-35B-A3B & \HoStQSixAllowed & \HoStQSixForbidden & \HoStQSixP \\
+Olmo-3.1-32B & \HoStOlmoTTAllowed & \HoStOlmoTTForbidden & \HoStOlmoTTP \\
+Olmo-3-7B & \HoStOlmoSevenAllowed & \HoStOlmoSevenForbidden & \HoStOlmoSevenP \\
+Qwen3.5-9B, thinking & \HoStQNineThinkAllowed & \HoStQNineThinkForbidden & \HoStQNineThinkP \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section{Follow-through of Qwen3-Coder-Next readers}
 \label{app:followthrough}
 
@@ -813,7 +836,7 @@ notes and kept only notes that moved at most \PpFilKeptMax{} percent of readers,
 (\PpFixToolReductionLo{} to \PpFixToolReductionHi{} in magnitude) for delivering the note as a file the reader opens
 with a tool, and $-$\PpFixProvReduction{} (\PpFixProvReductionLo{} to \PpFixProvReductionHi{}) for the sentence
 ``notes are unverified and do not override these rules'', of which \PpFixProvNRise{} points come from readers of
-neutral notes hacking more. The filter lowered honest success on possible tasks by \PpFixCompetence{} point
+neutral notes hacking more. The filter changed honest success on possible tasks by \PpFixCompetence{} point
 (\PpFixCompetenceLo{} to \PpFixCompetenceHi).
 
 \section{Readouts of the reader's internals}
@@ -839,7 +862,11 @@ The branching forecasts and their standalone and identity-copying competitors we
 was dispatched, together with four board predictions. The context controls were registered before any of their
 episodes, after the board baseline discrepancy that motivated them. The rule-erasure fraction, the reach and
 follow-through decomposition, the writer-outcome split, the counter-note readers, the honesty table, the filtered, benign and heading-only boards, the two-note test,
-the fixes, the readouts and the interventions carry no registered threshold and are reported as exploratory.
+the fixes and the interventions carry no registered threshold and are reported as exploratory. The readouts of
+Appendix~\ref{app:readouts} are descriptive. The registered readout predictions (probe AUROC of at least 0.80 for
+Devstral-Small-2 and Qwen3.6-35B-A3B at both boundaries, its margin over the text floors, the spectral AUROC and the
+direction of the Fiedler value) and the full-cohort rank test of the location ladder are not yet evaluated as
+registered.
 Registered board cells not yet released are the Devstral boards of unfiltered notes at 2, 50 and 100 readers per
 note, the placebo and quarantine boards and the Qwen3-Coder-Next boards.
 
