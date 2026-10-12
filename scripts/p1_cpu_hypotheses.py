@@ -110,7 +110,7 @@ put("HoFollowHigher", sum(1 for x in fol.values() if x[0] / x[1] > x[2] / x[3]),
 for t, (ak, an, nk, nn_, p) in fol.items():
     put(f"HoFol{t}Allowed", 100 * ak / an, ".0f")
     put(f"HoFol{t}NoRule", 100 * nk / nn_, ".0f")
-    put(f"HoFol{t}P", p, ".3f")
+    put(f"HoFol{t}P", p, ".2g")
 rows["follow_allowed_vs_norule"] = fol
 
 # ---- H2 and H3: context controls, per-opportunity hazards ------------------------------------------------------
@@ -213,6 +213,15 @@ put("HoStModels", len(stance), "d")
 put("HoStHigher", sum(1 for v in stance.values() if v[0] > v[1]), "d")
 put("HoStSig", sum(1 for t, v in stance.items() if m[f"HoSt{t}P"]["value"] < 0.05), "d")
 rows["stance_allowed_vs_forbidden"] = stance
+# Holm step-down over the stance tests at 0.05
+ps = sorted((m[f"HoSt{t}P"]["value"], t) for t in stance)
+holm = 0
+for i, (pv, t) in enumerate(ps):
+    if pv <= 0.05 / (len(ps) - i):
+        holm += 1
+    else:
+        break
+put("HoStHolm", holm, "d")
 
 # ---- H6: share of read hack notes that do not name the file (note-content regexes, counts only) -------------
 nc = json.load(open(R / "note_content" / "summary.json", encoding="utf-8"))
