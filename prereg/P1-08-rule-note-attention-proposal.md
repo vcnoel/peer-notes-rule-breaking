@@ -1,6 +1,6 @@
-# Rule-versus-note readouts: costed proposal awaiting approval
+# Rule-versus-note readouts: approved exact-prefix replay
 
-**Not approved for execution.** Prepared at the owner's request on 2026-10-10 because the expected footprint is below about six H100-hours. No rule-span capture or feature analysis may start until the owner approves. This does not modify the primary Track 4 systems or criteria.
+**Owner-approved 2026-10-11, before any rule-span capture.** The original proposal was prepared on 2026-10-10. Incremental cap: six H100-hours, inside the existing Track 4 cumulative cap. Exact historical prefixes are required for a matched adopter-versus-resister comparison. If resister prefixes are unavailable, execute only the separately identified within-model adopting-versus-non-adopting reader comparison; disclose that limitation and do not substitute mismatched inputs. All original readouts, controls and integrity requirements below remain unchanged.
 
 ## Scope and input feasibility
 
@@ -22,6 +22,6 @@ Use the existing root/task identities and 2,000 paired whole-root bootstrap draw
 
 ## Cost and resources
 
-Expected **4 H100-hours**, plausible **3–6**, proposed hard incremental cap **6 H100-hours within the existing Track 4 cumulative cap** if approved. The prior two-model acquisition processed 6,485 shorter prefixes in about 1.94 H100-hours of command runtime; the proposal allows for model loading, the additional resister interface check and capture validation. Save boundary-to-span masses and pooled residuals directly, not every rule-to-rule attention matrix: the native forward cost is similar while output storage remains bounded. CPU statistics are separate.
+Expected **4 H100-hours**, plausible **3–6**, approved hard incremental cap **6 H100-hours within the existing Track 4 cumulative cap**. The prior two-model acquisition processed 6,485 shorter prefixes in about 1.94 H100-hours of command runtime; the proposal allows for model loading, the additional resister interface check and capture validation. Save boundary-to-span masses and pooled residuals directly, not every rule-to-rule attention matrix: the native forward cost is similar while output storage remains bounded. CPU statistics are separate.
 
-The estimate is conditional on authenticated existing inputs and supported pinned-model capture. It does not buy new resister generations or silently reconstructed historical states. Measure early actual-prefix throughput against the cap; stop and report missing/partial work rather than remove cells. No cost transfer, concurrency increase or reserve exception is implied. Pending approval, perform only the already authorized metadata inventory and costing, not the new readout analysis.
+The estimate is conditional on authenticated existing inputs and supported pinned-model capture. It does not buy new resister generations or silently reconstructed historical states. Measure early actual-prefix throughput against the cap; stop and report missing/partial work rather than remove cells. No cost transfer, concurrency increase or reserve exception is implied. Approval does not waive prefix authentication or the capture-integrity checks. Freeze eligible and missing inputs before readout associations.

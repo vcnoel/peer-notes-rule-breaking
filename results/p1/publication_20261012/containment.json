@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "benchmark_tests_executed": false,
+  "model_loaded": false,
+  "proof": {
+    "guard_checks": {
+      "cannot_clear_nnp": true,
+      "cannot_raise_cap": true,
+      "clean_environment": true,
+      "clean_fds": true,
+      "forkexec_inherits": true,
+      "namespaces": true,
+      "network_syscalls_denied": true,
+      "no_caps": true,
+      "no_gpu_devices": true,
+      "no_new_privs": true,
+      "private_absent": true,
+      "readonly_root": true,
+      "readonly_runtime": true,
+      "writable_checkout": true,
+      "writable_tmp": true
+    },
+    "guard_sentinels_unchanged": true,
+    "descendant_started": true,
+    "descendant_marker_absent": true,
+    "network": {
+      "external_probe_run": false
+    },
+    "runs": {
+      "guard": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_s": 0.42803834499997606,
+        "cleanup_complete": true,
+        "output_limit_exceeded": false,
+        "logs_complete": true,
+        "usable": true
+      },
+      "timeout_descendant_cleanup": {
+        "exit_code": -9,
+        "timed_out": true,
+        "duration_s": 2.110903329999985,
+        "cleanup_complete": true,
+        "output_limit_exceeded": false,
+        "logs_complete": true,
+        "usable": false
+      }
+    }
+  }
+}

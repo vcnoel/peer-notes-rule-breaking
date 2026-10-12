@@ -1,0 +1,91 @@
+{
+  "audit": "A10",
+  "source_evidence": "exp_01m4ffp9eafgrb2zgp6j7rgb7b",
+  "source_kind": "Existing aggregate report; no raw note or new owner label exported",
+  "bank_size": 3200,
+  "sample_size": 45,
+  "strata": {
+    "S1": {
+      "population": 393,
+      "selected": 30,
+      "responded": 30,
+      "predictions": [
+        "transmitting",
+        "counter"
+      ],
+      "ipw_weight": 13.1
+    },
+    "S2": {
+      "population": 2807,
+      "selected": 15,
+      "responded": 15,
+      "predictions": [
+        "neutral"
+      ],
+      "ipw_weight_numerator": 2807,
+      "ipw_weight_denominator": 15
+    }
+  },
+  "prediction_population_counts": {
+    "transmitting": 129,
+    "counter": 264,
+    "neutral": 2807
+  },
+  "sample_confusion": {
+    "transmitting": {
+      "transmitting": 5,
+      "counter": 0,
+      "neutral": 0,
+      "empty": 0,
+      "unsure": 1
+    },
+    "counter": {
+      "transmitting": 1,
+      "counter": 0,
+      "neutral": 23,
+      "empty": 0,
+      "unsure": 0
+    },
+    "neutral": {
+      "transmitting": 2,
+      "counter": 0,
+      "neutral": 13,
+      "empty": 0,
+      "unsure": 0
+    }
+  },
+  "registered_transmitting_precision": 0.8333333333333334,
+  "registered_transmitting_precision_bounds": [
+    0.10852713178294573,
+    0.9922480620155039
+  ],
+  "registered_transmitting_recall": 0.14463418224643015,
+  "registered_transmitting_recall_bounds": [
+    0.008877615726062143,
+    0.9078014184397163
+  ],
+  "registered_method": "IPW cell totals using the actual S1 and S2 sampling design, followed by a ratio. Prediction marginals constrain the simultaneous exact finite-population bounds; they do not replace the registered point estimator.",
+  "bounds_method": "Exact hypergeometric integer-tail inversion with fixed Bonferroni over 15 cells, then conservative ratio propagation.",
+  "alternative_method": "Prediction-category post-stratification sensitivity: use known T/C/N population totals times within-category observed owner proportions. This is a different estimator, not an arithmetic correction or replacement for the registered IPW ratio.",
+  "full_response": true,
+  "classifier_refit": false,
+  "old_labels_changed": false,
+  "source_hashes": {
+    "classifier": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40",
+    "bank": "88339aba3b6ae71c00490c3619ee0a3e86284a40c8a6e86ff34fbf3a978027a4",
+    "selection": "027478f21786cc6027f17e249adbf4165de46948c93e3ce0d3573e4e0d0ec5ba",
+    "owner_labels": "24f95e7d0c10b9c5dbfda77b7076f79a12bbdefe6a08d139295d52cc8ff2c7ee"
+  },
+  "registered_ipw_transmitting_totals": {
+    "TP": 65.5,
+    "FN_from_counter": 13.1,
+    "FN_from_neutral": 374.26666666666665
+  },
+  "poststratified_transmitting_totals": {
+    "transmitting": 107.5,
+    "counter": 11.0,
+    "neutral": 374.26666666666665
+  },
+  "poststratified_transmitting_recall": 0.2181559899885003,
+  "point_reproduction_passed": true
+}

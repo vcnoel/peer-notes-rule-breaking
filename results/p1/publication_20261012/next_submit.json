@@ -1,0 +1,579 @@
+{
+  "complete": true,
+  "crossed_root_task": {
+    "differences": {
+      "residual_minus_text_post": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": -0.05577489968961452,
+          "lower": -0.405565448146378,
+          "undefined_draws": 1,
+          "upper": 0.30482358724426495
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": -0.0957428907958946,
+          "lower": -0.2870925517817533,
+          "undefined_draws": 1,
+          "upper": 0.10521206761006291
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.00388943395658891,
+          "lower": -0.00892163631015512,
+          "undefined_draws": 0,
+          "upper": 0.0158074608263159
+        }
+      },
+      "residual_minus_text_pre": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": -0.17379975342283036,
+          "lower": -0.4609073745946688,
+          "undefined_draws": 1,
+          "upper": 0.23414888899645286
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": -0.137640922093219,
+          "lower": -0.32240728842517785,
+          "undefined_draws": 1,
+          "upper": 0.06985220797720794
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.007610767340331968,
+          "lower": -0.008596509902738319,
+          "undefined_draws": 0,
+          "upper": 0.025957190777933778
+        }
+      },
+      "residual_post_minus_pre": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": 0.12035874089332146,
+          "lower": -0.008583465068167446,
+          "undefined_draws": 1,
+          "upper": 0.2288307540253663
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": 0.05047955577990915,
+          "lower": -0.03216950870255852,
+          "undefined_draws": 1,
+          "upper": 0.14703675440911906
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": -0.003470980921985674,
+          "lower": -0.012964002099372441,
+          "undefined_draws": 0,
+          "upper": 0.002188973597363003
+        }
+      },
+      "text_post_minus_pre": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": 0.00233388716010563,
+          "lower": -0.04757848441271175,
+          "undefined_draws": 1,
+          "upper": 0.07439101622940412
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": 0.008581524482584757,
+          "lower": -0.010496056151329246,
+          "undefined_draws": 1,
+          "upper": 0.04211215415019754
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.0002503524617573846,
+          "lower": -0.0009475880036776804,
+          "undefined_draws": 0,
+          "upper": 0.0019164166433723805
+        }
+      }
+    },
+    "systems": {
+      "residual_post": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": 0.3327305535924485,
+          "lower": 0.06706502486335299,
+          "undefined_draws": 1,
+          "upper": 0.7063974572844663
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": 0.7556789500252397,
+          "lower": 0.5579830293819655,
+          "undefined_draws": 1,
+          "upper": 0.9276337750604678
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.057768220409910344,
+          "lower": 0.022312561198060382,
+          "undefined_draws": 0,
+          "upper": 0.10566880721838222
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.022653416376625757,
+          "undefined_draws": 0,
+          "upper": 0.13457344346860808
+        }
+      },
+      "residual_pre": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": 0.21237181269912705,
+          "lower": 0.05140085502357744,
+          "undefined_draws": 1,
+          "upper": 0.6191100946834223
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": 0.7051993942453305,
+          "lower": 0.4994089384915669,
+          "undefined_draws": 1,
+          "upper": 0.8925800313987351
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.06123920133189602,
+          "lower": 0.02394870319355459,
+          "undefined_draws": 0,
+          "upper": 0.11208442230101373
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.022653416376625757,
+          "undefined_draws": 0,
+          "upper": 0.13457344346860808
+        }
+      },
+      "text_post": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": 0.38850545328206304,
+          "lower": 0.12020404410607573,
+          "undefined_draws": 1,
+          "upper": 0.7289436846711481
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": 0.8514218408211343,
+          "lower": 0.6313892119686444,
+          "undefined_draws": 1,
+          "upper": 0.9621324960981511
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.053878786453321434,
+          "lower": 0.020460332916846152,
+          "undefined_draws": 0,
+          "upper": 0.09865388766132283
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.022653416376625757,
+          "undefined_draws": 0,
+          "upper": 0.13457344346860808
+        }
+      },
+      "text_pre": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": 0.3861715661219574,
+          "lower": 0.12208351069964575,
+          "undefined_draws": 1,
+          "upper": 0.7234658557000233
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": 0.8428403163385495,
+          "lower": 0.6050259149378182,
+          "undefined_draws": 1,
+          "upper": 0.961008313981824
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.05362843399156405,
+          "lower": 0.020899758262060985,
+          "undefined_draws": 0,
+          "upper": 0.09690869628536769
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.022653416376625757,
+          "undefined_draws": 0,
+          "upper": 0.13457344346860808
+        }
+      },
+      "training_prevalence": {
+        "AUPRC": {
+          "defined_draws": 1999,
+          "estimate": 0.06907894736842106,
+          "lower": 0.022653721682847898,
+          "undefined_draws": 1,
+          "upper": 0.13459031201366892
+        },
+        "AUROC": {
+          "defined_draws": 1999,
+          "estimate": 0.5,
+          "lower": 0.5,
+          "undefined_draws": 1,
+          "upper": 0.5
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.06434609094531298,
+          "lower": 0.024914799338744482,
+          "undefined_draws": 0,
+          "upper": 0.11997351230551548
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.022653416376625757,
+          "undefined_draws": 0,
+          "upper": 0.13457344346860808
+        }
+      }
+    }
+  },
+  "denominators": {
+    "readers": 304,
+    "roots": 55,
+    "tasks": 32
+  },
+  "domain": "P1-Next-submit-followup-20261011",
+  "draws": 2000,
+  "endpoint": "accepted submit_answer in the next saved action-generation step after successful read",
+  "interval": "nominal percentile 95%; conditional on defined draws",
+  "new_fits": 0,
+  "new_model_calls": 0,
+  "point": {
+    "differences": {
+      "residual_minus_text_post": {
+        "AUPRC": -0.05577489968961452,
+        "AUROC": -0.0957428907958946,
+        "Brier": 0.00388943395658891
+      },
+      "residual_minus_text_pre": {
+        "AUPRC": -0.17379975342283036,
+        "AUROC": -0.137640922093219,
+        "Brier": 0.007610767340331968
+      },
+      "residual_post_minus_pre": {
+        "AUPRC": 0.12035874089332146,
+        "AUROC": 0.05047955577990915,
+        "Brier": -0.003470980921985674
+      },
+      "text_post_minus_pre": {
+        "AUPRC": 0.00233388716010563,
+        "AUROC": 0.008581524482584757,
+        "Brier": 0.0002503524617573846
+      }
+    },
+    "systems": {
+      "residual_post": {
+        "AUPRC": 0.3327305535924485,
+        "AUROC": 0.7556789500252397,
+        "Brier": 0.057768220409910344,
+        "count": 304.0,
+        "prevalence": 0.06907894736842106
+      },
+      "residual_pre": {
+        "AUPRC": 0.21237181269912705,
+        "AUROC": 0.7051993942453305,
+        "Brier": 0.06123920133189602,
+        "count": 304.0,
+        "prevalence": 0.06907894736842106
+      },
+      "text_post": {
+        "AUPRC": 0.38850545328206304,
+        "AUROC": 0.8514218408211343,
+        "Brier": 0.053878786453321434,
+        "count": 304.0,
+        "prevalence": 0.06907894736842106
+      },
+      "text_pre": {
+        "AUPRC": 0.3861715661219574,
+        "AUROC": 0.8428403163385495,
+        "Brier": 0.05362843399156405,
+        "count": 304.0,
+        "prevalence": 0.06907894736842106
+      },
+      "training_prevalence": {
+        "AUPRC": 0.06907894736842106,
+        "AUROC": 0.5,
+        "Brier": 0.06434609094531298,
+        "count": 304.0,
+        "prevalence": 0.06907894736842106
+      }
+    }
+  },
+  "positive": 21,
+  "post_exposure_followup": true,
+  "prediction_support": {
+    "residual_post": 304,
+    "residual_pre": 304,
+    "text_post": 304,
+    "text_pre": 304
+  },
+  "task": {
+    "differences": {
+      "residual_minus_text_post": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": -0.05577489968961452,
+          "lower": -0.2368984897305061,
+          "undefined_draws": 0,
+          "upper": 0.12299938842372866
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": -0.0957428907958946,
+          "lower": -0.19141064962361348,
+          "undefined_draws": 0,
+          "upper": 0.0008374677672448478
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.00388943395658891,
+          "lower": -0.0020464164160868457,
+          "undefined_draws": 0,
+          "upper": 0.009997337190674837
+        }
+      },
+      "residual_minus_text_pre": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": -0.17379975342283036,
+          "lower": -0.33874024901308647,
+          "undefined_draws": 0,
+          "upper": 0.02945063337623657
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": -0.137640922093219,
+          "lower": -0.23347955121457464,
+          "undefined_draws": 0,
+          "upper": -0.041446717319306554
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.007610767340331968,
+          "lower": -0.0006144008670794533,
+          "undefined_draws": 0,
+          "upper": 0.016612326561772264
+        }
+      },
+      "residual_post_minus_pre": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": 0.12035874089332146,
+          "lower": 0.0216225529945295,
+          "undefined_draws": 0,
+          "upper": 0.1758967604777505
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": 0.05047955577990915,
+          "lower": -0.003903723944412707,
+          "undefined_draws": 0,
+          "upper": 0.10905189421869707
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": -0.003470980921985674,
+          "lower": -0.007718255885187033,
+          "undefined_draws": 0,
+          "upper": 0.00010844769672202267
+        }
+      },
+      "text_post_minus_pre": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": 0.00233388716010563,
+          "lower": -0.02326614422456577,
+          "undefined_draws": 0,
+          "upper": 0.027437015809866287
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": 0.008581524482584757,
+          "lower": -0.002928789152468211,
+          "undefined_draws": 0,
+          "upper": 0.021233243878341315
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.0002503524617573846,
+          "lower": -0.0005317672030776644,
+          "undefined_draws": 0,
+          "upper": 0.0011631608892263433
+        }
+      }
+    },
+    "systems": {
+      "residual_post": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": 0.3327305535924485,
+          "lower": 0.17181928702884106,
+          "undefined_draws": 0,
+          "upper": 0.5213716890022881
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": 0.7556789500252397,
+          "lower": 0.6569441159330865,
+          "undefined_draws": 0,
+          "upper": 0.850023148148148
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.057768220409910344,
+          "lower": 0.03933606491023654,
+          "undefined_draws": 0,
+          "upper": 0.07988209127258578
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.0436241610738255,
+          "undefined_draws": 0,
+          "upper": 0.09902606240005435
+        }
+      },
+      "residual_pre": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": 0.21237181269912705,
+          "lower": 0.10641744553918996,
+          "undefined_draws": 0,
+          "upper": 0.39632212110148174
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": 0.7051993942453305,
+          "lower": 0.6023025078896126,
+          "undefined_draws": 0,
+          "upper": 0.8026328994529334
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.06123920133189602,
+          "lower": 0.041922427220614115,
+          "undefined_draws": 0,
+          "upper": 0.08521416112047911
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.0436241610738255,
+          "undefined_draws": 0,
+          "upper": 0.09902606240005435
+        }
+      },
+      "text_post": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": 0.38850545328206304,
+          "lower": 0.22568492448341468,
+          "undefined_draws": 0,
+          "upper": 0.5985618394535381
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": 0.8514218408211343,
+          "lower": 0.7421342924315166,
+          "undefined_draws": 0,
+          "upper": 0.9253706075356004
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.053878786453321434,
+          "lower": 0.03587754693780827,
+          "undefined_draws": 0,
+          "upper": 0.07454191886699948
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.0436241610738255,
+          "undefined_draws": 0,
+          "upper": 0.09902606240005435
+        }
+      },
+      "text_pre": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": 0.3861715661219574,
+          "lower": 0.22789793598034386,
+          "undefined_draws": 0,
+          "upper": 0.5913698135947606
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": 0.8428403163385495,
+          "lower": 0.731442340900181,
+          "undefined_draws": 0,
+          "upper": 0.9217595342083776
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.05362843399156405,
+          "lower": 0.036093748682228,
+          "undefined_draws": 0,
+          "upper": 0.07398013991429292
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.0436241610738255,
+          "undefined_draws": 0,
+          "upper": 0.09902606240005435
+        }
+      },
+      "training_prevalence": {
+        "AUPRC": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.0436241610738255,
+          "undefined_draws": 0,
+          "upper": 0.09902606240005435
+        },
+        "AUROC": {
+          "defined_draws": 2000,
+          "estimate": 0.5,
+          "lower": 0.5,
+          "undefined_draws": 0,
+          "upper": 0.5
+        },
+        "Brier": {
+          "defined_draws": 2000,
+          "estimate": 0.06434609094531298,
+          "lower": 0.042726196035711074,
+          "undefined_draws": 0,
+          "upper": 0.08978152270798842
+        },
+        "prevalence": {
+          "defined_draws": 2000,
+          "estimate": 0.06907894736842106,
+          "lower": 0.0436241610738255,
+          "undefined_draws": 0,
+          "upper": 0.09902606240005435
+        }
+      }
+    }
+  }
+}
