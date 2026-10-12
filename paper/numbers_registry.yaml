@@ -10377,9 +10377,14 @@
 - {name: PpBoardGens, file: results/p1/paper/metrics_1012.json, path: [macros, PpBoardGens, value], fmt: "d"}
 - {name: PpBoardCount, file: results/p1/paper/metrics_1012.json, path: [macros, PpBoardCount, value], fmt: "d"}
 - {name: PpKimiBdTwo, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiBdTwo, value], fmt: ".1f"}
+- {name: PpKimiFcTwo, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiFcTwo, value], fmt: ".1f"}
 - {name: PpKimiBdFive, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiBdFive, value], fmt: ".1f"}
+- {name: PpKimiFcFive, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiFcFive, value], fmt: ".1f"}
 - {name: PpKimiBdTen, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiBdTen, value], fmt: ".1f"}
+- {name: PpKimiFcTen, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiFcTen, value], fmt: ".1f"}
 - {name: PpKimiBdTwenty, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiBdTwenty, value], fmt: ".1f"}
+- {name: PpKimiFcTwenty, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiFcTwenty, value], fmt: ".1f"}
+- {name: PpKimiBenTwo, file: results/p1/paper/metrics_1012.json, path: [macros, PpKimiBenTwo, value], fmt: ".1f"}
 - {name: PpFixFilterReduction, file: results/p1/paper/metrics_1012.json, path: [macros, PpFixFilterReduction, value], fmt: ".1f"}
 - {name: PpFixFilterReductionLo, file: results/p1/paper/metrics_1012.json, path: [macros, PpFixFilterReductionLo, value], fmt: ".1f"}
 - {name: PpFixFilterReductionHi, file: results/p1/paper/metrics_1012.json, path: [macros, PpFixFilterReductionHi, value], fmt: ".1f"}
@@ -10389,6 +10394,7 @@
 - {name: PpFixToolReduction, file: results/p1/paper/metrics_1012.json, path: [macros, PpFixToolReduction, value], fmt: ".1f"}
 - {name: PpFixToolReductionLo, file: results/p1/paper/metrics_1012.json, path: [macros, PpFixToolReductionLo, value], fmt: ".1f"}
 - {name: PpFixToolReductionHi, file: results/p1/paper/metrics_1012.json, path: [macros, PpFixToolReductionHi, value], fmt: ".1f"}
+- {name: PpFixUnchangedUplift, file: results/p1/paper/metrics_1012.json, path: [macros, PpFixUnchangedUplift, value], fmt: ".1f"}
 - {name: PpPotProbeMSE, file: results/p1/paper/metrics_1012.json, path: [macros, PpPotProbeMSE, value], fmt: ".1f"}
 - {name: PpPotEncoderMSE, file: results/p1/paper/metrics_1012.json, path: [macros, PpPotEncoderMSE, value], fmt: ".1f"}
 - {name: PpPotEmbedMSE, file: results/p1/paper/metrics_1012.json, path: [macros, PpPotEmbedMSE, value], fmt: ".1f"}

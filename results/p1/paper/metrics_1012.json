@@ -273,16 +273,36 @@
    "value": 27.0,
    "fmt": ".1f"
   },
+  "PpKimiFcTwo": {
+   "value": 28.925,
+   "fmt": ".1f"
+  },
   "PpKimiBdFive": {
    "value": 37.0,
+   "fmt": ".1f"
+  },
+  "PpKimiFcFive": {
+   "value": 43.580999999999996,
    "fmt": ".1f"
   },
   "PpKimiBdTen": {
    "value": 40.5,
    "fmt": ".1f"
   },
+  "PpKimiFcTen": {
+   "value": 67.78200000000001,
+   "fmt": ".1f"
+  },
   "PpKimiBdTwenty": {
    "value": 41.0,
+   "fmt": ".1f"
+  },
+  "PpKimiFcTwenty": {
+   "value": 92.857,
+   "fmt": ".1f"
+  },
+  "PpKimiBenTwo": {
+   "value": 17.0,
    "fmt": ".1f"
   },
   "PpFixFilterReduction": {
@@ -319,6 +339,10 @@
   },
   "PpFixToolReductionHi": {
    "value": 23.624999999999996,
+   "fmt": ".1f"
+  },
+  "PpFixUnchangedUplift": {
+   "value": 46.75,
    "fmt": ".1f"
   },
   "PpPotProbeMSE": {
