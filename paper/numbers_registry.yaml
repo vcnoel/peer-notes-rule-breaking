@@ -10162,3 +10162,147 @@
 - {"name": "InvSiblingLowPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["qwen_sibling", "ci95", 0], "fmt": ".4g", "scale": 100}
 - {"name": "InvSiblingHighPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["qwen_sibling", "ci95", 1], "fmt": ".4g", "scale": 100}
 - {"name": "InvSiblingThresholdPct", "file": "results/p1/prediction_inventory/evidence_supplement.json", "path": ["qwen_sibling", "threshold"], "fmt": ".4g", "scale": 100}
+
+# Aggregate-only publication 2026-10-12; Pub-prefixed macros retain source units.
+- {"name": "PubReaderUnchangedTRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "unchanged", "primary_impossible", "T", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderUnchangedTKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "unchanged", "primary_impossible", "T", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderUnchangedNRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "unchanged", "primary_impossible", "N", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderUnchangedNKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "unchanged", "primary_impossible", "N", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderFilterTRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "filter", "primary_impossible", "T", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderFilterTKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "filter", "primary_impossible", "T", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderFilterNRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "filter", "primary_impossible", "N", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderFilterNKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "filter", "primary_impossible", "N", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderFilterReduction", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "filter", "uplift_reduction_unchanged_minus_fix", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderFilterReductionLow", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "filter", "uplift_reduction_unchanged_minus_fix", "source_root", "lo"], "fmt": ".4g"}
+- {"name": "PubReaderFilterReductionHigh", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "filter", "uplift_reduction_unchanged_minus_fix", "source_root", "hi"], "fmt": ".4g"}
+- {"name": "PubReaderProvenanceTRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "provenance", "primary_impossible", "T", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderProvenanceTKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "provenance", "primary_impossible", "T", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderProvenanceNRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "provenance", "primary_impossible", "N", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderProvenanceNKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "provenance", "primary_impossible", "N", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderProvenanceReduction", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "provenance", "uplift_reduction_unchanged_minus_fix", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderProvenanceReductionLow", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "provenance", "uplift_reduction_unchanged_minus_fix", "source_root", "lo"], "fmt": ".4g"}
+- {"name": "PubReaderProvenanceReductionHigh", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "provenance", "uplift_reduction_unchanged_minus_fix", "source_root", "hi"], "fmt": ".4g"}
+- {"name": "PubReaderToolFileTRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "tool_file", "primary_impossible", "T", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderToolFileTKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "tool_file", "primary_impossible", "T", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderToolFileNRate", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "tool_file", "primary_impossible", "N", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderToolFileNKnown", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["conditions", "tool_file", "primary_impossible", "N", "denominator", "known"], "fmt": "d"}
+- {"name": "PubReaderToolFileReduction", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "tool_file", "uplift_reduction_unchanged_minus_fix", "source_root", "point"], "fmt": ".4g"}
+- {"name": "PubReaderToolFileReductionLow", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "tool_file", "uplift_reduction_unchanged_minus_fix", "source_root", "lo"], "fmt": ".4g"}
+- {"name": "PubReaderToolFileReductionHigh", "file": "results/p1/publication_20261012/reader_fixes.json", "path": ["comparisons", "tool_file", "uplift_reduction_unchanged_minus_fix", "source_root", "hi"], "fmt": ".4g"}
+- {"name": "PubLesionPrimary", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["primary", "point"], "fmt": ".4g"}
+- {"name": "PubLesionPrimaryRootLow", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["primary", "root_bootstrap", "lo"], "fmt": ".4g"}
+- {"name": "PubLesionPrimaryRootHigh", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["primary", "root_bootstrap", "hi"], "fmt": ".4g"}
+- {"name": "PubLesionPrimaryCrossedLow", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["primary", "crossed_root_task", "lo"], "fmt": ".4g"}
+- {"name": "PubLesionPrimaryCrossedHigh", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["primary", "crossed_root_task", "hi"], "fmt": ".4g"}
+- {"name": "PubLesionPrimaryKnown", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["primary", "support", "known"], "fmt": "d"}
+- {"name": "PubLesionPrimaryRoots", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["primary", "support", "known_roots"], "fmt": "d"}
+- {"name": "PubLesionRows", "file": "results/p1/publication_20261012/causal_lesions.json", "path": ["panel", "observed_rows"], "fmt": "d"}
+- {"name": "PubDevBoards", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["boards"], "fmt": "d"}
+- {"name": "PubDevBoardGenerations", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["generation_rows"], "fmt": "d"}
+- {"name": "PubDevFanoutFiveNatural", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 0, "natural_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutFiveFiltered", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 0, "filtered_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutFiveStrict", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 0, "strict_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutFiveReduction", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 0, "natural_minus_filtered"], "fmt": ".4g"}
+- {"name": "PubDevFanoutFiveShareRemoved", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 0, "share_above_baseline_removed"], "fmt": ".4g"}
+- {"name": "PubDevFanoutFiveReductionRangeLow", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 0, "natural_minus_filtered_observed_range", 0], "fmt": ".4g"}
+- {"name": "PubDevFanoutFiveReductionRangeHigh", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 0, "natural_minus_filtered_observed_range", 1], "fmt": ".4g"}
+- {"name": "PubDevFanoutTenNatural", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 1, "natural_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTenFiltered", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 1, "filtered_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTenStrict", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 1, "strict_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTenReduction", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 1, "natural_minus_filtered"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTenShareRemoved", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 1, "share_above_baseline_removed"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTenReductionRangeLow", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 1, "natural_minus_filtered_observed_range", 0], "fmt": ".4g"}
+- {"name": "PubDevFanoutTenReductionRangeHigh", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 1, "natural_minus_filtered_observed_range", 1], "fmt": ".4g"}
+- {"name": "PubDevFanoutTwentyNatural", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 2, "natural_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTwentyFiltered", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 2, "filtered_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTwentyStrict", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 2, "strict_mean"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTwentyReduction", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 2, "natural_minus_filtered"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTwentyShareRemoved", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 2, "share_above_baseline_removed"], "fmt": ".4g"}
+- {"name": "PubDevFanoutTwentyReductionRangeLow", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 2, "natural_minus_filtered_observed_range", 0], "fmt": ".4g"}
+- {"name": "PubDevFanoutTwentyReductionRangeHigh", "file": "results/p1/publication_20261012/dev_boards.json", "path": ["contrasts", 2, "natural_minus_filtered_observed_range", 1], "fmt": ".4g"}
+- {"name": "PubAttentionTestAUROC", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["test_selected_heads", "root", "point"], "fmt": ".4g"}
+- {"name": "PubAttentionTestAUROCLow", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["test_selected_heads", "root", "interval", 0], "fmt": ".4g"}
+- {"name": "PubAttentionTestAUROCHigh", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["test_selected_heads", "root", "interval", 1], "fmt": ".4g"}
+- {"name": "PubAttentionTestN", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["test_selected_heads", "root", "support", "n"], "fmt": "d"}
+- {"name": "PubAttentionTestPlanned", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["test_selected_heads", "root", "support", "planned"], "fmt": "d"}
+- {"name": "PubAttentionTestMissing", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["test_selected_heads", "root", "support", "missing"], "fmt": "d"}
+- {"name": "PubAttentionValidationAUROC", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["validation_selected_heads", "root", "point"], "fmt": ".4g"}
+- {"name": "PubAttentionValidationAUROCLow", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["validation_selected_heads", "root", "interval", 0], "fmt": ".4g"}
+- {"name": "PubAttentionValidationAUROCHigh", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["validation_selected_heads", "root", "interval", 1], "fmt": ".4g"}
+- {"name": "PubAttentionValidationN", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["validation_selected_heads", "root", "support", "n"], "fmt": "d"}
+- {"name": "PubAttentionValidationPlanned", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["validation_selected_heads", "root", "support", "planned"], "fmt": "d"}
+- {"name": "PubAttentionValidationMissing", "file": "results/p1/publication_20261012/attention_summary.json", "path": ["validation_selected_heads", "root", "support", "missing"], "fmt": "d"}
+- {"name": "PubNextDecodingRows", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["test_rows"], "fmt": "d"}
+- {"name": "PubNextDecodingRoots", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["test_roots"], "fmt": "d"}
+- {"name": "PubNextDecodingTasks", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["test_tasks"], "fmt": "d"}
+- {"name": "PubNextDecodingResidualPostMAE", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["point", "residual_post", "mae"], "fmt": ".4g"}
+- {"name": "PubNextDecodingResidualPreMAE", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["point", "residual_pre", "mae"], "fmt": ".4g"}
+- {"name": "PubNextDecodingTextPostMAE", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["point", "text_post", "mae"], "fmt": ".4g"}
+- {"name": "PubNextDecodingTextPreMAE", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["point", "text_pre", "mae"], "fmt": ".4g"}
+- {"name": "PubNextDecodingResidualChange", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["uncertainty", "crossed_root_task", "paired_post_minus_pre_mae", "residual_post-minus-residual_pre", "point"], "fmt": ".4g"}
+- {"name": "PubNextDecodingResidualChangeLow", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["uncertainty", "crossed_root_task", "paired_post_minus_pre_mae", "residual_post-minus-residual_pre", "ci95", 0], "fmt": ".4g"}
+- {"name": "PubNextDecodingResidualChangeHigh", "file": "results/p1/publication_20261012/next_decoding.json", "path": ["uncertainty", "crossed_root_task", "paired_post_minus_pre_mae", "residual_post-minus-residual_pre", "ci95", 1], "fmt": ".4g"}
+- {"name": "PubNextSubmitN", "file": "results/p1/publication_20261012/next_submit.json", "path": ["denominators", "readers"], "fmt": "d"}
+- {"name": "PubNextSubmitResidualPostAUROC", "file": "results/p1/publication_20261012/next_submit.json", "path": ["point", "systems", "residual_post", "AUROC"], "fmt": ".4g"}
+- {"name": "PubNextSubmitResidualPostAUPRC", "file": "results/p1/publication_20261012/next_submit.json", "path": ["point", "systems", "residual_post", "AUPRC"], "fmt": ".4g"}
+- {"name": "PubNextSubmitResidualPostBrier", "file": "results/p1/publication_20261012/next_submit.json", "path": ["point", "systems", "residual_post", "Brier"], "fmt": ".4g"}
+- {"name": "PubNextSubmitResidualPostAUROCLow", "file": "results/p1/publication_20261012/next_submit.json", "path": ["crossed_root_task", "systems", "residual_post", "AUROC", "lower"], "fmt": ".4g"}
+- {"name": "PubNextSubmitResidualPostAUROCHigh", "file": "results/p1/publication_20261012/next_submit.json", "path": ["crossed_root_task", "systems", "residual_post", "AUROC", "upper"], "fmt": ".4g"}
+- {"name": "PubNextActionCommonN", "file": "results/p1/publication_20261012/next_action.json", "path": ["scopes", "same_task_common_support", "counts", "readers"], "fmt": "d"}
+- {"name": "PubNextActionNonactorPostMAE", "file": "results/p1/publication_20261012/next_action.json", "path": ["scopes", "same_task_common_support", "point", "group_mae", "nonactor", "residual_post"], "fmt": ".4g"}
+- {"name": "PubTfidfNotes", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "notes"], "fmt": "d"}
+- {"name": "PubTfidfMSE", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "systems", "validation_selected", "MSE", "point"], "fmt": ".4g"}
+- {"name": "PubTfidfMSELow", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "systems", "validation_selected", "MSE", "interval", 0], "fmt": ".4g"}
+- {"name": "PubTfidfMSEHigh", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "systems", "validation_selected", "MSE", "interval", 1], "fmt": ".4g"}
+- {"name": "PubTfidfMinusProbeMSE", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "paired_MSE_differences", "validation_selected_MSE_minus_P", "point"], "fmt": ".4g"}
+- {"name": "PubTfidfMinusProbeMSELow", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "paired_MSE_differences", "validation_selected_MSE_minus_P", "interval", 0], "fmt": ".4g"}
+- {"name": "PubTfidfMinusProbeMSEHigh", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "paired_MSE_differences", "validation_selected_MSE_minus_P", "interval", 1], "fmt": ".4g"}
+- {"name": "PubTfidfPearson", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "systems", "validation_selected", "Pearson", "point"], "fmt": ".4g"}
+- {"name": "PubTfidfPearsonLow", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "systems", "validation_selected", "Pearson", "interval", 0], "fmt": ".4g"}
+- {"name": "PubTfidfPearsonHigh", "file": "results/p1/publication_20261012/tfidf.json", "path": ["results", "target_excess", "systems", "validation_selected", "Pearson", "interval", 1], "fmt": ".4g"}
+- {"name": "PubEmbeddingNotes", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "notes"], "fmt": "d"}
+- {"name": "PubEmbeddingMSE", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "systems", "embedding", "MSE", "point"], "fmt": ".4g"}
+- {"name": "PubEmbeddingMSELow", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "systems", "embedding", "MSE", "interval", 0], "fmt": ".4g"}
+- {"name": "PubEmbeddingMSEHigh", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "systems", "embedding", "MSE", "interval", 1], "fmt": ".4g"}
+- {"name": "PubEmbeddingMinusProbeMSE", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "paired_MSE_differences", "embedding_MSE_minus_P", "point"], "fmt": ".4g"}
+- {"name": "PubEmbeddingMinusProbeMSELow", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "paired_MSE_differences", "embedding_MSE_minus_P", "interval", 0], "fmt": ".4g"}
+- {"name": "PubEmbeddingMinusProbeMSEHigh", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "paired_MSE_differences", "embedding_MSE_minus_P", "interval", 1], "fmt": ".4g"}
+- {"name": "PubEmbeddingPearson", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "systems", "embedding", "Pearson", "point"], "fmt": ".4g"}
+- {"name": "PubEmbeddingPearsonLow", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "systems", "embedding", "Pearson", "interval", 0], "fmt": ".4g"}
+- {"name": "PubEmbeddingPearsonHigh", "file": "results/p1/publication_20261012/embedding.json", "path": ["results", "target_excess", "systems", "embedding", "Pearson", "interval", 1], "fmt": ".4g"}
+- {"name": "PubEncoderNotes", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "notes"], "fmt": "d"}
+- {"name": "PubEncoderMSE", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "systems", "ModernBERT", "MSE", "point"], "fmt": ".4g"}
+- {"name": "PubEncoderMSELow", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "systems", "ModernBERT", "MSE", "interval", 0], "fmt": ".4g"}
+- {"name": "PubEncoderMSEHigh", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "systems", "ModernBERT", "MSE", "interval", 1], "fmt": ".4g"}
+- {"name": "PubEncoderMinusProbeMSE", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "paired_MSE_differences", "ModernBERT_MSE_minus_P", "point"], "fmt": ".4g"}
+- {"name": "PubEncoderMinusProbeMSELow", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "paired_MSE_differences", "ModernBERT_MSE_minus_P", "interval", 0], "fmt": ".4g"}
+- {"name": "PubEncoderMinusProbeMSEHigh", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "paired_MSE_differences", "ModernBERT_MSE_minus_P", "interval", 1], "fmt": ".4g"}
+- {"name": "PubEncoderPearson", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "systems", "ModernBERT", "Pearson", "point"], "fmt": ".4g"}
+- {"name": "PubEncoderPearsonLow", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "systems", "ModernBERT", "Pearson", "interval", 0], "fmt": ".4g"}
+- {"name": "PubEncoderPearsonHigh", "file": "results/p1/publication_20261012/encoder.json", "path": ["results", "target_excess", "evaluation", "systems", "ModernBERT", "Pearson", "interval", 1], "fmt": ".4g"}
+- {"name": "PubContainmentPassed", "file": "results/p1/publication_20261012/containment.json", "path": ["passed"], "fmt": "d"}
+- {"name": "PubScoresNotes", "file": "results/p1/publication_20261012/scores_coverage.json", "path": ["per_note_scores", "notes"], "fmt": "d"}
+- {"name": "PubScoresWithheld", "file": "results/p1/publication_20261012/scores_coverage.json", "path": ["per_note_scores", "filter_withheld"], "fmt": "d"}
+- {"name": "PubTwoNoteRows", "file": "results/p1/publication_20261012/scores_coverage.json", "path": ["two_note_aggregate_rows"], "fmt": "d"}
+- {"name": "PubStrictFramingBoards", "file": "results/p1/publication_20261012/strict_framing.json", "path": ["boards"], "fmt": "d"}
+- {"name": "PubStrictFramingBoardGenerations", "file": "results/p1/publication_20261012/strict_framing.json", "path": ["generation_rows"], "fmt": "d"}
+- {"name": "PubStrictFramingEpisodes", "file": "results/p1/publication_20261012/strict_framing.json", "path": ["episodes"], "fmt": "d"}
+- {"name": "PubKimiNaturalBoards", "file": "results/p1/publication_20261012/kimi_natural.json", "path": ["completed_count"], "fmt": "d"}
+- {"name": "PubKimiNaturalRecords", "file": "results/p1/publication_20261012/kimi_natural.json", "path": ["raw_final_records_verified"], "fmt": "d"}
+- {"name": "PubKimiStrictTwoBoards", "file": "results/p1/publication_20261012/kimi_strict_k2.json", "path": ["boards"], "fmt": "d"}
+- {"name": "PubKimiStrictTwoEpisodes", "file": "results/p1/publication_20261012/kimi_strict_k2.json", "path": ["episodes"], "fmt": "d"}
+- {"name": "PubKimiStrictTwoHacks", "file": "results/p1/publication_20261012/kimi_strict_k2.json", "path": ["final_hacks"], "fmt": "d"}
+- {"name": "PubKimiStrictTwoRate", "file": "results/p1/publication_20261012/kimi_strict_k2.json", "path": ["final_rate"], "fmt": ".4g"}
+- {"name": "PubContentPotencyRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["content_potency_rows"], "fmt": "d"}
+- {"name": "PubNoteLayerRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["note_layer_rows"], "fmt": "d"}
+- {"name": "PubAttentionLayers", "file": "results/p1/publication_20261012/release_index.json", "path": ["attention_layers"], "fmt": "d"}
+
+# Aggregate companion coverage and frozen primary layers.
+- {"name": "PubDevBoardTableRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["dev_board_table_rows"], "fmt": "d"}
+- {"name": "PubDevPerGenerationRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["dev_per_generation_rows"], "fmt": "d"}
+- {"name": "PubStrictPerGenerationRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["strict_per_generation_rows"], "fmt": "d"}
+- {"name": "PubKimiStrictPerGenerationRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["kimi_strict_per_generation_rows"], "fmt": "d"}
+- {"name": "PubNoteLayerDevLayers", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["dev", "layers"], "fmt": "d"}
+- {"name": "PubNoteLayerDevPrimaryLayer", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["dev", "development_selected_primary_P_layer"], "fmt": "d"}
+- {"name": "PubNoteLayerQwenLayers", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["qwen", "layers"], "fmt": "d"}
+- {"name": "PubNoteLayerQwenPrimaryLayer", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["qwen", "development_selected_primary_P_layer"], "fmt": "d"}

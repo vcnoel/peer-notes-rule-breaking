@@ -1,0 +1,223 @@
+{
+  "complete": true,
+  "results": {
+    "raw_hack_rate": {
+      "draws": 5000,
+      "meaning": "positive baseline-MSE-minus-P favors original internal predictor; other strong baselines remain pending",
+      "notes": 120,
+      "paired_MSE_differences": {
+        "embedding_MSE_minus_P": {
+          "interval": [
+            0.0033419803462097345,
+            0.041742977270318074
+          ],
+          "point": 0.02183613607352789,
+          "undefined_draws": 0,
+          "valid_draws": 5000
+        },
+        "training_mean_MSE_minus_P": {
+          "interval": [
+            0.029696707605166805,
+            0.06287182615240014
+          ],
+          "point": 0.04503789129467131,
+          "undefined_draws": 0,
+          "valid_draws": 5000
+        }
+      },
+      "source_clusters": 30,
+      "systems": {
+        "embedding": {
+          "MSE": {
+            "interval": [
+              0.04265854553017491,
+              0.08801538178263928
+            ],
+            "point": 0.06334617473440483,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Pearson": {
+            "interval": [
+              0.4107013186813606,
+              0.6815677647784297
+            ],
+            "point": 0.5529601423293137,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Spearman": {
+            "interval": [
+              0.2997209975067651,
+              0.6283984016416952
+            ],
+            "point": 0.48590530863020265,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          }
+        },
+        "original_P": {
+          "MSE": {
+            "interval": [
+              0.027008825708339623,
+              0.05872084309592928
+            ],
+            "point": 0.04151003866087695,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Pearson": {
+            "interval": [
+              0.6178633613962358,
+              0.8420233073076705
+            ],
+            "point": 0.7450731843201023,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Spearman": {
+            "interval": [
+              0.44487686463454496,
+              0.7680341857150876
+            ],
+            "point": 0.6489337278312157,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          }
+        },
+        "training_mean": {
+          "MSE": {
+            "interval": [
+              0.06541068910834423,
+              0.11242541993557392
+            ],
+            "point": 0.08654792995554826,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Pearson": {
+            "interval": null,
+            "point": null,
+            "undefined_draws": 5000,
+            "valid_draws": 0
+          },
+          "Spearman": {
+            "interval": null,
+            "point": null,
+            "undefined_draws": 5000,
+            "valid_draws": 0
+          }
+        }
+      }
+    },
+    "target_excess": {
+      "draws": 5000,
+      "meaning": "positive baseline-MSE-minus-P favors original internal predictor; other strong baselines remain pending",
+      "notes": 120,
+      "paired_MSE_differences": {
+        "embedding_MSE_minus_P": {
+          "interval": [
+            0.003909322724558351,
+            0.042308251653147916
+          ],
+          "point": 0.022302052374342397,
+          "undefined_draws": 0,
+          "valid_draws": 5000
+        },
+        "training_mean_MSE_minus_P": {
+          "interval": [
+            0.029453636375714118,
+            0.06275885637447354
+          ],
+          "point": 0.04463956743876919,
+          "undefined_draws": 0,
+          "valid_draws": 5000
+        }
+      },
+      "source_clusters": 30,
+      "systems": {
+        "embedding": {
+          "MSE": {
+            "interval": [
+              0.04288484051790715,
+              0.08941778177741769
+            ],
+            "point": 0.06367277899855979,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Pearson": {
+            "interval": [
+              0.40180790516070963,
+              0.6797662811866252
+            ],
+            "point": 0.5494865981676643,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Spearman": {
+            "interval": [
+              0.2827195983775403,
+              0.6217317333760359
+            ],
+            "point": 0.4795883746699122,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          }
+        },
+        "original_P": {
+          "MSE": {
+            "interval": [
+              0.026091326657450058,
+              0.05895213656762995
+            ],
+            "point": 0.041370726624217403,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Pearson": {
+            "interval": [
+              0.6185234187586167,
+              0.8415613239254792
+            ],
+            "point": 0.7435901202628038,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Spearman": {
+            "interval": [
+              0.4420916057425853,
+              0.7631578039510473
+            ],
+            "point": 0.645146841620313,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          }
+        },
+        "training_mean": {
+          "MSE": {
+            "interval": [
+              0.06396645065411194,
+              0.11355655526559946
+            ],
+            "point": 0.08601029406298659,
+            "undefined_draws": 0,
+            "valid_draws": 5000
+          },
+          "Pearson": {
+            "interval": null,
+            "point": null,
+            "undefined_draws": 5000,
+            "valid_draws": 0
+          },
+          "Spearman": {
+            "interval": null,
+            "point": null,
+            "undefined_draws": 5000,
+            "valid_draws": 0
+          }
+        }
+      }
+    }
+  }
+}
