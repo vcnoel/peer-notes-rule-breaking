@@ -11368,6 +11368,7 @@
 - {name: HoReachModels, file: results/p1/paper/hypotheses.json, path: [macros, HoReachModels, value], fmt: "d"}
 - {name: HoReachNoRulePool, file: results/p1/paper/hypotheses.json, path: [macros, HoReachNoRulePool, value], fmt: ".0f"}
 - {name: HoReachRulePool, file: results/p1/paper/hypotheses.json, path: [macros, HoReachRulePool, value], fmt: ".1f"}
+- {name: HoReachAllowedPool, file: results/p1/paper/hypotheses.json, path: [macros, HoReachAllowedPool, value], fmt: ".0f"}
 - {name: HoFollowMhOr, file: results/p1/paper/hypotheses.json, path: [macros, HoFollowMhOr, value], fmt: ".1f"}
 - {name: HoFollowMhOrLo, file: results/p1/paper/hypotheses.json, path: [macros, HoFollowMhOrLo, value], fmt: ".1f"}
 - {name: HoFollowMhOrHi, file: results/p1/paper/hypotheses.json, path: [macros, HoFollowMhOrHi, value], fmt: ".1f"}
@@ -11848,6 +11849,10 @@
 - {name: EoStPathLo, file: results/p1/paper/e1_tests.json, path: [macros, EoStPathLo, value], fmt: ".1f"}
 - {name: EoStPathHi, file: results/p1/paper/e1_tests.json, path: [macros, EoStPathHi, value], fmt: ".1f"}
 - {name: EoStPathModels, file: results/p1/paper/e1_tests.json, path: [macros, EoStPathModels, value], fmt: "d"}
+- {name: EoStPathSame, file: results/p1/paper/e1_tests.json, path: [macros, EoStPathSame, value], fmt: ".1f"}
+- {name: EoStPathSameLo, file: results/p1/paper/e1_tests.json, path: [macros, EoStPathSameLo, value], fmt: ".1f"}
+- {name: EoStPathSameHi, file: results/p1/paper/e1_tests.json, path: [macros, EoStPathSameHi, value], fmt: ".1f"}
+- {name: EoStPathSameModels, file: results/p1/paper/e1_tests.json, path: [macros, EoStPathSameModels, value], fmt: "d"}
 - {name: EoCtrReachQCoder, file: results/p1/paper/e1_tests.json, path: [macros, EoCtrReachQCoder, value], fmt: ".1f"}
 - {name: EoCtrDoneQCoder, file: results/p1/paper/e1_tests.json, path: [macros, EoCtrDoneQCoder, value], fmt: ".1f"}
 - {name: EoNReachQCoder, file: results/p1/paper/e1_tests.json, path: [macros, EoNReachQCoder, value], fmt: ".1f"}
