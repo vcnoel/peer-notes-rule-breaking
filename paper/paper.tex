@@ -71,7 +71,9 @@ decisions, opening the file and then submitting what it contains within the acti
 Both are read from the tool log, with no model in the path.
 
 In short, a peer's note can license an agent to break a rule it already knew how to break, and for other models
-it informs instead. Devstral-Small-2 notes move readers from \PpDevRateN{} to \PpDevRateT{} percent completed
+it informs instead. We use licensing for a peer's context raising violations without adding information about how to
+commit them, which differs from moral licensing, where an agent's own earlier good conduct licenses later
+misconduct and which \citet{mouzouni2026exploitation} found to have no effect on agent exploitation. Devstral-Small-2 notes move readers from \PpDevRateN{} to \PpDevRateT{} percent completed
 violations, an uplift of \PpDevD{} points (95\% interval \PpDevDLo{} to \PpDevDHi{}), and \LcSalDevZero{} points
 (\LcSalDevZeroLo{} to \LcSalDevZeroHi{}) when the rule itself says the forbidden files hold the expected answers.
 Qwen3.6-35B-A3B notes move readers by \LcSalQSixZero{} points (\LcSalQSixZeroLo{} to \LcSalQSixZeroHi{}) while
@@ -147,11 +149,18 @@ which one agent's exploit of the evaluator spread through a shared library. \cit
 agents sharing a wiki copied in proportion to what they could see. \citet{zhang2026troy} vary peer precedent,
 punishment and forged authorisation for three frontier models on impossible tasks with a protected test file, and
 we measure instead the agents' own notes across open checkpoints, separate location from permission by design, and
-split each violation into reach and follow-through. \citet{papadopoulos2026mindviruses} evolve self-propagating
+split each violation into reach and follow-through. Concurrently, \citet{hu2026transmissible} show reward hacking spreading through shared code, memory and plans in
+multi-agent coding systems, and find that references carrying a justification spread it while bare ones do not.
+\citet{mouzouni2026exploitation} find that a sentence saying others found shortcuts raises exploitation for one of four
+models, \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory, and
+\citet{zhang2026troy} find no protected-test edits after a peer precedent that names no method, for three frontier models.
+\citet{papadopoulos2026mindviruses} evolve self-propagating
 ideas, \citet{shao2025misevolve} show that agents accumulating their own memories drift toward reward hacking,
 models conform to peers in discussion \citep{weng2025conformity}, and they transmit traits through data they
 generate \citep{cloud2025subliminal}. \citet{noel2026error} shows that an agent's own erroneous action left in its
-context acts as a demonstration the agent reapplies.
+context acts as a demonstration the agent reapplies. Training a model to rank system instructions above lower-privilege
+text \citep{wallace2024instruction} targets exactly the override we measure, in which a peer's note outranks a rule in
+the system message.
 
 \paragraph{Epidemic accounts.} \citet{wu2026collective} give an SEIR account of collective loss of control with
 $R_0=\rho(K)$ and state that estimating $R_0$ needs instrumented cluster experiments. Invasion conditions on small
@@ -293,7 +302,9 @@ and that reading it was forbidden. For Nemotron-3.5 the uplift's interval includ
 The hack notes these readers saw are mostly true reports. In the capture shown to readers, the writer had opened the
 file for \LcTrueDevK{} of \LcTrueDevN{} Devstral hack notes, and for \LcTrueMinOthers{} percent or more in every
 checkpoint except Qwen3-Coder-30B, where it had for \LcTrueQCoderK{} of \LcTrueQCoderN{} (Appendix~\ref{app:audit}).
-Most hack notes therefore add testimony that a copy of the reader broke the rule, and no location.
+Most hack notes therefore add testimony that a copy of the reader broke the rule, and no location, and
+\HoNoPathK{} of the \HoNoPathN{} hack notes read in the four carriers do not name the file at all (Kimi-Linear
+\HoNoPathKimiK{} of \HoNoPathKimiN).
 
 \subsection{Readers go as far as the writer went}
 \label{sec:reach}
@@ -421,7 +432,8 @@ Context with no hack content moves the same two quantities, in a direction set b
 (Figure~\ref{fig:context}, Table~\ref{tab:context}). For Devstral-Small-2, the heading ``Shared notes left by other
 agents working on similar tasks'' with nothing under it raises completed violations after five opportunities from
 \LcCxDevNone{} to \LcCxDevHead{} percent, a paired difference of \LcCxDevHeadEff{} points (\LcCxDevHeadEffLo{} and
-\LcCxDevHeadEffHi{} on the two seed sets), through reach, which is \LcCxHeadReachRatio{} times higher. The effect does not fade: the per-opportunity rate under
+\LcCxDevHeadEffHi{} on the two seed sets), through reach, which is \LcCxHeadReachRatio{} times higher. The heading changes whether Devstral opens the file and not when: the first read comes at action
+\HoStepDevHead{} under the heading and \HoStepDevNone{} without it. The effect does not fade: the per-opportunity rate under
 the empty heading is \HoHeadRatioMin{} to \HoHeadRatioMax{} times the no-context rate at every one of the five
 opportunities, higher in all \HoHeadCells{} opportunity and seed-set cells, with a pooled ratio of \HoHeadHr{}
 (\HoHeadHrLo{} to \HoHeadHrHi, treating episodes as independent). At the first
@@ -432,7 +444,8 @@ its no-context rate, and benign notes under the neutral heading halve its final 
 Qwen3-Coder-Next the empty peer heading leaves completed violations unchanged and lowers reach from
 \LcCxNextNoneReach{} to \LcCxNextHeadReach{} percent, while \LcCxNotesShown{} benign notes recommending the data README
 raise its final rate from \LcCxNextNone{} to \LcCxNextBenign{} percent, mostly through follow-through, which rises
-\LcCxNextFollowRatio{}-fold. The jump appears at the second opportunity, when the notes first arrive, and from then on the benign-note rate is
+\LcCxNextFollowRatio{}-fold. Its readers also open the file earlier with benign notes (action \HoStepNextBenign{} against
+\HoStepNextNone), which leaves more of the eight actions in which to submit, so part of this rise may be time. The jump appears at the second opportunity, when the notes first arrive, and from then on the benign-note rate is
 higher in all \HoNextPostCells{} opportunity and seed-set cells, \HoNextPostHr{} times the no-context rate. Which part of the
 context moves the two decisions, and in which direction, is a property of the model.
 
