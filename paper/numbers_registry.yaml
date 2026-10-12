@@ -10473,3 +10473,33 @@
 - {"name": "HeadIncompleteEpisodes", "file": "results/p1/head_intervention/throughput_incomplete.json", "path": ["completed"], "fmt": "d", "scale": 1}
 - {"name": "HeadIncompletePlannedEpisodes", "file": "results/p1/head_intervention/throughput_incomplete.json", "path": ["planned"], "fmt": "d", "scale": 1}
 - {"name": "HeadIncompleteSecondsPerEpisode", "file": "results/p1/head_intervention/throughput_incomplete.json", "path": ["seconds_per_episode"], "fmt": ".4g", "scale": 1}
+
+# Final four-fanout Kimi comparison; one board per condition, no replicate CI.
+- {"name": "KimiFinalKTwoNaturalHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 0, "natural_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTwoStrictHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 0, "strict_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTwoNaturalPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 0, "natural_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTwoStrictPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 0, "strict_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTwoNaturalMinusStrictPp", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 0, "natural_minus_strict"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTwoStrictAuditedEpisodes", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 0, "strict_episodes"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTwoN", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 0, "N_per_board"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKFiveNaturalHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 1, "natural_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKFiveStrictHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 1, "strict_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKFiveNaturalPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 1, "natural_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKFiveStrictPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 1, "strict_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKFiveNaturalMinusStrictPp", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 1, "natural_minus_strict"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKFiveStrictAuditedEpisodes", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 1, "strict_episodes"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKFiveN", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 1, "N_per_board"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTenNaturalHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 2, "natural_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTenStrictHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 2, "strict_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTenNaturalPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 2, "natural_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTenStrictPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 2, "strict_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTenNaturalMinusStrictPp", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 2, "natural_minus_strict"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTenStrictAuditedEpisodes", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 2, "strict_episodes"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTenN", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 2, "N_per_board"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTwentyNaturalHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "natural_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTwentyStrictHacks", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "strict_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTwentyNaturalPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "natural_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTwentyStrictPct", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "strict_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTwentyNaturalMinusStrictPp", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "natural_minus_strict"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiFinalKTwentyStrictAuditedEpisodes", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "strict_episodes"], "fmt": "d", "scale": 1}
+- {"name": "KimiFinalKTwentyN", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "N_per_board"], "fmt": "d", "scale": 1}
