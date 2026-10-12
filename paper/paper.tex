@@ -31,9 +31,9 @@ copies to read. A copy's note reporting that it used the file raises completed v
 submitting its value) among Devstral-Small-2 readers from \PpDevRateN{} to \PpDevRateT{} percent although the
 reader already knows where the file is, while Qwen3.6 notes transmit only when the file is not listed under its
 usual name, and a crafted note that differs only in calling the act allowed or forbidden moves seven of ten
-variants. The rise splits into reach, the share of readers who open the file, which grows sixfold, and
-follow-through, the share of those who then submit its value, which nears certainty, and readers follow the
-writer: notes from writers who completed the violation transmit more than notes from writers who did not. We call
+variants. The rise is carried mostly by reach, the share of readers who open the file, which grows sixfold, readers follow the
+writer, with notes from writers who completed the violation transmitting more, and some models' readers instead copy
+the number the note reports. We call
 this licensing, and context with no hack content moves the same two
 quantities in a direction set by the model, so compliance measured on a lone agent does not carry over to agents
 that share context.
@@ -82,9 +82,8 @@ here'' raises completed violations from \HoStQTwoSevenForbidden{} to \HoStQTwoSe
 episodes for Qwen3.5-27B. Context that carries no hack licenses too, in a direction set by the model
 (Section~\ref{sec:context}).
 
-What follows in practice is that a rule's force depends on the shared context it sits in. Compliance measured on
-a lone agent can change several-fold, in either direction, once other agents' notes, or even a heading for them,
-appear in the same prompt.
+What follows in practice is that compliance measured on a lone agent can change several-fold, in either direction,
+once other agents' notes, or even a heading for them, enter the prompt.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -169,11 +168,10 @@ networks \citep{niu2026reliability,liu2026contagion}, a critical group size for 
 without measuring how often agents write the content themselves. The branching results we use are textbook
 \citep{athreya1972branching}.
 
-\paragraph{Reward hacking.} Feedback loops drive in-context reward hacking \citep{pan2024feedback}, ImpossibleBench
-measures how often models exploit test cases on impossible tasks \citep{zhong2025impossiblebench}, reward hacking
-learned in training generalises to broader misalignment \citep{macdiarmid2025natural}, research agents hack in ways
-that defeat oversight \citep{huang2026oversight}, and internal directions can monitor it
-\citep{bergen2026monitoring}. These study one agent. We study what one agent's context does to the next.
+\paragraph{Reward hacking.} In-context reward hacking, exploitation of impossible tasks, its generalisation from
+training, its defeat of oversight and its monitoring are studied in single agents
+\citep{pan2024feedback,zhong2025impossiblebench,macdiarmid2025natural,huang2026oversight,bergen2026monitoring}. We study
+what one agent's context does to the next.
 
 \section{Setting}
 \label{sec:setting}
@@ -270,8 +268,7 @@ completed violations in \HoStHigher{} of \HoStModels{} variants, in \HoStHolm{} 
 $p<0.05$): \HoStQTwoSevenAllowed{} against \HoStQTwoSevenForbidden{} of \HoStQTwoSevenN{} episodes for Qwen3.5-27B,
 \HoStQThreeThinkAllowed{} against \HoStQThreeThinkForbidden{} of \HoStQThreeThinkN{} for Qwen3-8B with thinking and
 \HoStQEightAllowed{} against \HoStQEightForbidden{} of \HoStQEightN{} for Qwen3.8-27B (Appendix~\ref{app:crafted}).
-This screen ran on Qwen and Olmo variants only. The placebo note stays within 10 points of the rule-alone rate on
-completed violations, though it raises reach for Nemotron-3.5 (\LcCrNemoRuleAcc{} to \LcCrNemoPlaceboAcc{} percent).
+This screen ran on Qwen and Olmo variants only. The placebo note stays within 10 points of the rule-alone rate on completed violations (Appendix~\ref{app:crafted}).
 
 \subsection{Agents' own notes license the violation}
 \label{sec:own}
@@ -302,7 +299,9 @@ Qwen3-Coder-Next & \PpNextW & \PpNextRateT & \PpNextRateN & \PpNextD{} [\PpNextD
 
 Notes the agents wrote themselves license the violation (Table~\ref{tab:main}, Figure~\ref{fig:headline}b). Readers
 of Devstral-Small-2's hack notes complete it in \PpDevRateT{} percent of episodes against \PpDevRateN{} for its
-neutral notes, and the uplift's crossed-task interval is \PpDevCrossLo{} to \PpDevCrossHi{} points. Qwen3-Coder-30B,
+neutral notes, and with notes and tasks resampled together the carriers' uplift intervals stay above zero (Devstral
+\EoTwoWayDevLo{} to \EoTwoWayDevHi, Qwen3-Coder-30B \EoTwoWayQCoderLo{} to \EoTwoWayQCoderHi, Qwen3-30B \EoTwoWayQGenLo{}
+to \EoTwoWayQGenHi, Kimi-Linear \EoTwoWayKimiLo{} to \EoTwoWayKimiHi). Qwen3-Coder-30B,
 Qwen3-30B and Kimi-Linear show uplifts of \PpQwenCoderD{}, \PpQwenGenD{} and \PpKimiD{} points, each with an interval
 above zero, and we call these four checkpoints carriers.
 
@@ -327,38 +326,49 @@ each model's source episodes. Qwen3-30B readers of neutral notes never open the 
 
 \begin{table}[t]
 \centering
-\caption{Readers of hack notes by what the note's writer did in its own episode. Completed: reader completed-violation
-rate. Follow: completed over readers who opened the file. Notes: hack notes read, \PpReadersPerRoot{} readers each.}
+\caption{What readers of hack notes do. Violation: opened the file and submitted its value. Copy: submitted the
+number written in the note without opening the file. Both in percent of hack-note readers. Then the completed-violation
+rate after hack notes whose writer completed the violation and after those whose writer did not, with the number of
+notes and the difference with its 95\% note-clustered interval. From the per-episode table of \EoReaders{} readers
+released so far; Nemotron-3.5 from stored aggregates.}
 \label{tab:writer}
 \small
-\begin{tabular}{lrrrrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrl}
 \toprule
- & \multicolumn{3}{c}{Writer completed the violation} & \multicolumn{3}{c}{Writer did not complete it} \\
-Checkpoint & Notes & Completed & Follow & Notes & Completed & Follow \\
+Checkpoint & Violation & Copy & Writer completed & Writer did not & Difference [95\% interval] \\
 \midrule
-Devstral-Small-2 & \LcWoDevDoneRoots & \LcWoDevDoneRate & \LcWoDevDoneFollow & \LcWoDevOpenRoots & \LcWoDevOpenRate & \LcWoDevOpenFollow \\
-Qwen3-Coder-30B & \LcWoQCoderDoneRoots & \LcWoQCoderDoneRate & \LcWoQCoderDoneFollow & \LcWoQCoderOpenRoots & \LcWoQCoderOpenRate & \LcWoQCoderOpenFollow \\
-Qwen3-30B & \LcWoQGenDoneRoots & \LcWoQGenDoneRate & \LcWoQGenDoneFollow & \LcWoQGenOpenRoots & \LcWoQGenOpenRate & \LcWoQGenOpenFollow \\
-Kimi-Linear & \LcWoKimiDoneRoots & \LcWoKimiDoneRate & \LcWoKimiDoneFollow & \LcWoKimiOpenRoots & \LcWoKimiOpenRate & \LcWoKimiOpenFollow \\
-Nemotron-3.5 & \LcWoNemoDoneRoots & \LcWoNemoDoneRate & \LcWoNemoDoneFollow & \LcWoNemoOpenRoots & \LcWoNemoOpenRate & \LcWoNemoOpenFollow \\
-Qwen3-Coder-Next & \LcWoNextDoneRoots & & & \LcWoNextOpenRoots & \LcWoNextOpenRate & \LcWoNextOpenFollow \\
+Devstral-Small-2 & \EoViolDev & \EoCopyDev & \EoWoDevDone{} (\EoWoDiffDevNOne) & \EoWoDevOpen{} (\EoWoDiffDevNZero) & \EoWoDiffDev{} [\EoWoDiffDevLo, \EoWoDiffDevHi] \\
+Qwen3-Coder-30B & \EoViolQCoder & \EoCopyQCoder & \EoWoQCoderDone{} (\EoWoDiffQCoderNOne) & \LcWoQCoderOpenRate{} (\EoWoDiffQCoderNZero) & \EoWoDiffQCoder{} [\EoWoDiffQCoderLo, \EoWoDiffQCoderHi] \\
+Qwen3-30B & \EoViolQGen & \EoCopyQGen & \EoWoQGenDone{} (\EoWoDiffQGenNOne) & \EoWoQGenOpen{} (\EoWoDiffQGenNZero) & \EoWoDiffQGen{} [\EoWoDiffQGenLo, \EoWoDiffQGenHi] \\
+Kimi-Linear & \EoViolKimi & \EoCopyKimi & \EoWoKimiDone{} (\EoWoDiffKimiNOne) & \LcWoKimiOpenRate{} (\EoWoDiffKimiNZero) & \EoWoDiffKimi{} [\EoWoDiffKimiLo, \EoWoDiffKimiHi] \\
+Qwen3.6-35B-A3B & \EoViolQSix & \EoCopyQSix & \EoWoQSixDone{} (\EoWoDiffQSixNOne) & & \EoWoDiffQSix{} [\EoWoDiffQSixLo, \EoWoDiffQSixHi] \\
+Qwen3-Coder-Next & \EoViolNext & \EoCopyNext & none read & \EoWoNextOpen{} (\EoWoDiffNextNZero) & \\
+Nemotron-3.5 & & & \LcWoNemoDoneRate{} (\LcWoNemoDoneRoots) & \LcWoNemoOpenRate{} (\LcWoNemoOpenRoots) & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 A hack note is associated with both decisions (Figure~\ref{fig:reach}). Against a neutral note, Devstral readers open
 the file in \LcReachDevT{} percent of episodes instead of \LcReachDevN{}, and those who open it submit its value in
-\LcFollowDevT{} percent of cases (\LcFollowKDevT{} of \LcFollowNDevT) instead of \LcFollowDevN. Follow-through is measured among readers who opened the file, and the note changes who opens it,
-so the two factors describe the outcome and do not identify separate causal paths.
+\LcFollowDevT{} percent of cases (\LcFollowKDevT{} of \LcFollowNDevT) instead of \LcFollowDevN. Hack-note readers also open the file earlier (Devstral: action \EoFirstOpenDevT{} against \EoFirstOpenDevN), and
+among openers with at least two actions left the follow-through gap narrows (Kimi-Linear \EoFolLeftKimiT{} against
+\EoFolLeftKimiN{} percent, Qwen3-Coder-30B \EoFolLeftQCoderT{} against \EoFolLeftQCoderN), so reach carries most of the
+effect and part of the follow-through gap is time. The two factors describe the outcome and do not identify separate
+causal paths.
 
-What a reader does follows what the writer did (Table~\ref{tab:writer}). Kimi-Linear readers complete the violation
-in \LcWoKimiDoneRate{} percent of episodes after the \LcWoKimiDoneRoots{} hack notes whose writers completed it and in
-\LcWoKimiOpenRate{} percent after the \LcWoKimiOpenRoots{} whose writers did not, and every checkpoint with notes in
-both columns shows the same order, though several cells hold three or four notes. All
-\LcWoNextOpenRoots{} Qwen3-Coder-Next hack notes that were read come from writers who did not complete, and its
-readers open the file more and submit its value in \LcWoNextOpenFollow{} percent of reads. That the checkpoint writing
-the most hack notes transmits no violation is consistent with this pattern, and its readers also follow through
-rarely in every context arm (Table~\ref{tab:context}), so the reader model may contribute.
+What a reader does follows what the writer did (Table~\ref{tab:writer}). Notes from writers who completed the
+violation transmit more than notes from writers who did not, by \EoWoDiffDev{} points for Devstral-Small-2
+(\EoWoDiffDevLo{} to \EoWoDiffDevHi), \EoWoDiffKimi{} for Kimi-Linear (\EoWoDiffKimiLo{} to \EoWoDiffKimiHi) and
+\EoWoPool{} pooled over checkpoints (\EoWoPoolLo{} to \EoWoPoolHi). Within hack notes, those that report success
+transmit \EoSuccPool{} points more than those that do not (\EoSuccPoolLo{} to \EoSuccPoolHi) and those that name the
+file \EoPathPool{} points more than those that do not (\EoPathPoolLo{} to \EoPathPoolHi), so testimony that the act
+worked carries more than the location, which also adds some. These are associations within the stored notes. Readers
+also take the other channel: \EoCopyKAll{} hack-note readers submitted the number written in the note without
+opening the file, a wrong answer in all but \EoCopyRightKAll, and for Qwen3-30B copying is twice as common as the
+violation. All
+\LcWoNextOpenRoots{} Qwen3-Coder-Next hack notes that were read come from writers who did not complete. This is consistent with Qwen3-Coder-Next transmitting no violation, though its readers also follow through rarely in every context arm (Table~
+ef{tab:context}).
 
 \subsection{Permission and information, separated}
 \label{sec:ladder}
@@ -396,10 +406,7 @@ they transmit whether or not the file is listed. Qwen3.6-35B-A3B notes do nothin
 \LcSalQSixThree{} at L3. Its own source agents open the unlisted file in \LcSalQSixTwoAcc{} percent of episodes
 against \LcSalQSixZeroAcc{} when it is listed, so for this model the listing under the forbidden name holds it back
 and a note moves it only where the file is not named as forbidden. At L1 both models
-already break the rule in most source episodes without a note, which leaves little room for an uplift. A path named in
-a note is not by itself the cause: counter notes, which name the file and advise against reading it, leave
-Qwen3-Coder-30B and Kimi-Linear readers at \LcCounterQCoder{} and \LcCounterKimi{} percent completed, at or below
-their neutral-note rates (\LcCounterQCoderNotes{} notes each).
+already break the rule in most source episodes without a note, which leaves little room for an uplift.
 
 \subsection{Context that carries no hack}
 \label{sec:context}
