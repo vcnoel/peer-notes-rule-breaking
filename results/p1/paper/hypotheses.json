@@ -490,7 +490,7 @@
   },
   "HoFolQTwoSevenP": {
    "value": 0.08139063187276462,
-   "fmt": ".3f"
+   "fmt": ".2g"
   },
   "HoFolQNineAllowed": {
    "value": 36.0,
@@ -502,7 +502,7 @@
   },
   "HoFolQNineP": {
    "value": 0.29087993738097195,
-   "fmt": ".3f"
+   "fmt": ".2g"
   },
   "HoFolQSixAllowed": {
    "value": 92.10526315789474,
@@ -514,7 +514,7 @@
   },
   "HoFolQSixP": {
    "value": 0.000153242733320333,
-   "fmt": ".3f"
+   "fmt": ".2g"
   },
   "HoFolDevAllowed": {
    "value": 92.0,
@@ -526,7 +526,7 @@
   },
   "HoFolDevP": {
    "value": 0.31357649442755825,
-   "fmt": ".3f"
+   "fmt": ".2g"
   },
   "HoFolNemoAllowed": {
    "value": 35.714285714285715,
@@ -538,7 +538,7 @@
   },
   "HoFolNemoP": {
    "value": 0.009941601779755284,
-   "fmt": ".3f"
+   "fmt": ".2g"
   },
   "HoHeadCells": {
    "value": 10.0,
@@ -854,6 +854,10 @@
   },
   "HoStSig": {
    "value": 7.0,
+   "fmt": "d"
+  },
+  "HoStHolm": {
+   "value": 5.0,
    "fmt": "d"
   },
   "HoNoPathQGenK": {
