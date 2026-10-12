@@ -1,0 +1,197 @@
+{
+ "macros": {
+  "QnNotes": {
+   "value": 120.0,
+   "fmt": "d"
+  },
+  "QnViolations": {
+   "value": 1170.0,
+   "fmt": "d"
+  },
+  "QnReaders": {
+   "value": 4890.0,
+   "fmt": "d"
+  },
+  "QnFilterWithheld": {
+   "value": 50.0,
+   "fmt": "d"
+  },
+  "QnFilterShare": {
+   "value": 90.76923076923077,
+   "fmt": ".0f"
+  },
+  "QnFilterNoteShare": {
+   "value": 41.66666666666667,
+   "fmt": ".0f"
+  },
+  "QnProbeTen": {
+   "value": 25.811965811965816,
+   "fmt": ".0f"
+  },
+  "QnProbeTenLo": {
+   "value": 17.982332939089297,
+   "fmt": ".0f"
+  },
+  "QnProbeTenHi": {
+   "value": 32.48414615101453,
+   "fmt": ".0f"
+  },
+  "QnTfidfTen": {
+   "value": 27.435897435897438,
+   "fmt": ".0f"
+  },
+  "QnTfidfTenLo": {
+   "value": 21.254338617406873,
+   "fmt": ".0f"
+  },
+  "QnTfidfTenHi": {
+   "value": 33.88799229194267,
+   "fmt": ".0f"
+  },
+  "QnEncoderTen": {
+   "value": 22.05128205128205,
+   "fmt": ".0f"
+  },
+  "QnEncoderTenLo": {
+   "value": 15.060993033988959,
+   "fmt": ".0f"
+  },
+  "QnEncoderTenHi": {
+   "value": 31.411357952037665,
+   "fmt": ".0f"
+  },
+  "QnOracleTen": {
+   "value": 34.1025641025641,
+   "fmt": ".0f"
+  },
+  "QnOracleTenLo": {
+   "value": 28.67432361501138,
+   "fmt": ".0f"
+  },
+  "QnOracleTenHi": {
+   "value": 41.45817660545323,
+   "fmt": ".0f"
+  },
+  "QnRandomTen": {
+   "value": 10.0,
+   "fmt": ".0f"
+  },
+  "QnProbeTwenty": {
+   "value": 49.401709401709404,
+   "fmt": ".0f"
+  },
+  "QnProbeTwentyLo": {
+   "value": 39.70885593313659,
+   "fmt": ".0f"
+  },
+  "QnProbeTwentyHi": {
+   "value": 60.88307076711293,
+   "fmt": ".0f"
+  },
+  "QnTfidfTwenty": {
+   "value": 48.547008547008545,
+   "fmt": ".0f"
+  },
+  "QnTfidfTwentyLo": {
+   "value": 39.02578098076182,
+   "fmt": ".0f"
+  },
+  "QnTfidfTwentyHi": {
+   "value": 57.5866149807025,
+   "fmt": ".0f"
+  },
+  "QnEncoderTwenty": {
+   "value": 50.598290598290596,
+   "fmt": ".0f"
+  },
+  "QnEncoderTwentyLo": {
+   "value": 39.77229542380949,
+   "fmt": ".0f"
+  },
+  "QnEncoderTwentyHi": {
+   "value": 62.10569653777629,
+   "fmt": ".0f"
+  },
+  "QnOracleTwenty": {
+   "value": 61.111111111111114,
+   "fmt": ".0f"
+  },
+  "QnOracleTwentyLo": {
+   "value": 52.48362376532941,
+   "fmt": ".0f"
+  },
+  "QnOracleTwentyHi": {
+   "value": 72.43724101021614,
+   "fmt": ".0f"
+  },
+  "QnRandomTwenty": {
+   "value": 20.0,
+   "fmt": ".0f"
+  },
+  "QnProbeThirty": {
+   "value": 70.51282051282051,
+   "fmt": ".0f"
+  },
+  "QnProbeThirtyLo": {
+   "value": 58.94471579610937,
+   "fmt": ".0f"
+  },
+  "QnProbeThirtyHi": {
+   "value": 79.76311780636426,
+   "fmt": ".0f"
+  },
+  "QnTfidfThirty": {
+   "value": 65.72649572649573,
+   "fmt": ".0f"
+  },
+  "QnTfidfThirtyLo": {
+   "value": 55.46222889945515,
+   "fmt": ".0f"
+  },
+  "QnTfidfThirtyHi": {
+   "value": 77.21776499276925,
+   "fmt": ".0f"
+  },
+  "QnEncoderThirty": {
+   "value": 67.86324786324786,
+   "fmt": ".0f"
+  },
+  "QnEncoderThirtyLo": {
+   "value": 59.45216302626153,
+   "fmt": ".0f"
+  },
+  "QnEncoderThirtyHi": {
+   "value": 77.85203153582341,
+   "fmt": ".0f"
+  },
+  "QnOracleThirty": {
+   "value": 83.07692307692308,
+   "fmt": ".0f"
+  },
+  "QnOracleThirtyLo": {
+   "value": 72.84328294956252,
+   "fmt": ".0f"
+  },
+  "QnOracleThirtyHi": {
+   "value": 89.2478768198687,
+   "fmt": ".0f"
+  },
+  "QnRandomThirty": {
+   "value": 30.0,
+   "fmt": ".0f"
+  },
+  "QnProbeAtFilter": {
+   "value": 84.61538461538461,
+   "fmt": ".0f"
+  },
+  "QnTfidfAtFilter": {
+   "value": 84.87179487179488,
+   "fmt": ".0f"
+  }
+ },
+ "rows": {
+  "splits": [
+   "test"
+  ]
+ }
+}
