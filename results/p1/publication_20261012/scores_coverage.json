@@ -1,0 +1,55 @@
+{
+  "annotation_bundle_notes": 386,
+  "filter_is": "frozen boolean withholding decision, not a score",
+  "new_fits": false,
+  "new_inference": false,
+  "per_note_scores": {
+    "annotation_id_available": 30,
+    "annotation_id_unavailable": 90,
+    "filter_evaluable": 120,
+    "filter_missing": 0,
+    "filter_withheld": 50,
+    "notes": 120,
+    "scores": {
+      "encoder_excess": {
+        "available": 120,
+        "missing": 0
+      },
+      "encoder_raw": {
+        "available": 120,
+        "missing": 0
+      },
+      "probe_excess": {
+        "available": 120,
+        "missing": 0
+      },
+      "probe_raw": {
+        "available": 120,
+        "missing": 0
+      },
+      "tfidf_excess": {
+        "available": 120,
+        "missing": 0
+      },
+      "tfidf_raw": {
+        "available": 120,
+        "missing": 0
+      }
+    }
+  },
+  "raw_text_in_export": false,
+  "scores_are": "continuous original per-note potency predictions, not adoption probabilities",
+  "two_note_aggregate_rows": 800,
+  "two_note_scope": "Devstral and Qwen3.6 registered test two-note panels only; no claim of other-model or development completeness",
+  "two_note_sources": {
+    "exp_01m4nw93ccek1r1cyh6dk0b5mq": {
+      "available": 400,
+      "registered": 400
+    },
+    "exp_01m4nwgq14fg4sbc06tmnywbxd": {
+      "available": 400,
+      "registered": 400
+    }
+  },
+  "unknown_outcomes_are_not_negatives": true
+}

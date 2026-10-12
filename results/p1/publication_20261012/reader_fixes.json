@@ -1,0 +1,5170 @@
+{
+  "comparisons": {
+    "filter": {
+      "denominators": {
+        "N": {
+          "missing": 0,
+          "paired_observed": 400,
+          "planned": 400
+        },
+        "T": {
+          "missing": 0,
+          "paired_observed": 800,
+          "planned": 800
+        }
+      },
+      "missing_common_contexts": 0,
+      "observed_common_contexts": 1200,
+      "orientation": "change = fix uplift minus unchanged uplift; reduction = unchanged uplift minus fix uplift",
+      "paired_rates": {
+        "N": {
+          "filter": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 13,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.075,
+              "lo": 0.005,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0325
+            },
+            "task": {
+              "hi": 0.04962779156327544,
+              "lo": 0.01715581403710629,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0325
+            }
+          },
+          "unchanged": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 12,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.0475,
+              "lo": 0.015,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.03
+            },
+            "task": {
+              "hi": 0.04738154613466334,
+              "lo": 0.014962593516209476,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.03
+            }
+          }
+        },
+        "T": {
+          "filter": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 23,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.0425,
+              "lo": 0.0175,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.02875
+            },
+            "task": {
+              "hi": 0.04045640032645744,
+              "lo": 0.017720958888764425,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.02875
+            }
+          },
+          "unchanged": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 398,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.61375,
+              "lo": 0.375,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.4975
+            },
+            "task": {
+              "hi": 0.5308983850628481,
+              "lo": 0.4618272841051314,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.4975
+            }
+          }
+        }
+      },
+      "planned_common_contexts": 1200,
+      "possible_competence_change_fix_minus_unchanged": {
+        "N": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": 0.020000000000000018,
+                "lo": 0.0050000000000000044,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.012500000000000067
+              },
+              "task": {
+                "hi": 0.027364890013771556,
+                "lo": 0.0024691358024691024,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.012500000000000067
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 391,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9875,
+                "lo": 0.9675,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9775
+              },
+              "task": {
+                "hi": 0.9950741942121253,
+                "lo": 0.9551122194513716,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9775
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 386,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.975,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              },
+              "task": {
+                "hi": 0.9876237623762376,
+                "lo": 0.9379652605459057,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.03500000000000003,
+                "lo": 0.0050000000000000044,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.020000000000000018
+              },
+              "task": {
+                "hi": 0.04761904761904756,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.020000000000000018
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 198,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 1.0,
+                "lo": 0.975,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.99
+              },
+              "task": {
+                "hi": 1.0,
+                "lo": 0.9670329670329669,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.99
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 200,
+            "planned_common_contexts": 200,
+            "unchanged": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 194,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              },
+              "task": {
+                "hi": 0.9951456310679612,
+                "lo": 0.9363614081996435,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.015000000000000013,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              },
+              "task": {
+                "hi": 0.01621621621621616,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 193,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.945,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              },
+              "task": {
+                "hi": 0.9952830188679245,
+                "lo": 0.9230681818181818,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 200,
+            "planned_common_contexts": 200,
+            "unchanged": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 192,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.94,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              },
+              "task": {
+                "hi": 0.9950248756218906,
+                "lo": 0.9150927981255395,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              }
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": -0.010000000000000009,
+                "lo": -0.03125,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.02124999999999999
+              },
+              "task": {
+                "hi": 0.0024691358024691054,
+                "lo": -0.04726368159203976,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.02124999999999999
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 763,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9625,
+                "lo": 0.945,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.95375
+              },
+              "task": {
+                "hi": 0.978776529338327,
+                "lo": 0.9250912921348314,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.95375
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 800,
+            "planned_common_contexts": 800,
+            "unchanged": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 780,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98375,
+                "lo": 0.96625,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              },
+              "task": {
+                "hi": 0.9877754342913267,
+                "lo": 0.9590570719602978,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": -0.012500000000000067,
+                "lo": -0.04249999999999998,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.02750000000000008
+              },
+              "task": {
+                "hi": 0.0023706675041398444,
+                "lo": -0.06540194843926037,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.02750000000000008
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 384,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9725,
+                "lo": 0.9475,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              },
+              "task": {
+                "hi": 0.9890717827310492,
+                "lo": 0.9201005154639175,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 395,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9975,
+                "lo": 0.9775,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9875
+              },
+              "task": {
+                "hi": 0.9976019184652278,
+                "lo": 0.9741585331566052,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9875
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.007499999999999951,
+                "lo": -0.03749999999999998,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.015000000000000013
+              },
+              "task": {
+                "hi": 0.018912689285029625,
+                "lo": -0.05168187482838014,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.015000000000000013
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 379,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9675,
+                "lo": 0.9275,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9475
+              },
+              "task": {
+                "hi": 0.9846958199523463,
+                "lo": 0.9013290697674419,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9475
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 385,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.945,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9625
+              },
+              "task": {
+                "hi": 0.9849853603603603,
+                "lo": 0.931876874813024,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9625
+              }
+            }
+          }
+        },
+        "all": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": -0.0024999999999999467,
+                "lo": -0.01749999999999996,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.010000000000000009
+              },
+              "task": {
+                "hi": 0.004173622704507496,
+                "lo": -0.02579088626920714,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.010000000000000009
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 1200,
+                "missing": 0,
+                "observed": 1200,
+                "planned": 1200,
+                "positive": 1154,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9683333333333335,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              },
+              "task": {
+                "hi": 0.9835397709404831,
+                "lo": 0.9365582827566569,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 1200,
+            "planned_common_contexts": 1200,
+            "unchanged": {
+              "denominator": {
+                "known": 1200,
+                "missing": 0,
+                "observed": 1200,
+                "planned": 1200,
+                "positive": 1166,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9783333333333334,
+                "lo": 0.965,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              },
+              "task": {
+                "hi": 0.9859507032641557,
+                "lo": 0.9549624687239366,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.0,
+                "lo": -0.023333333333333317,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.011666666666666714
+              },
+              "task": {
+                "hi": 0.005209015052356048,
+                "lo": -0.03459651813046176,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.011666666666666714
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 582,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.96,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              },
+              "task": {
+                "hi": 0.9927121636545971,
+                "lo": 0.9372638973691896,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 600,
+            "planned_common_contexts": 600,
+            "unchanged": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 589,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.99,
+                "lo": 0.9733333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9816666666666667
+              },
+              "task": {
+                "hi": 0.9945752900163859,
+                "lo": 0.9663992920353983,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9816666666666667
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.00666666666666671,
+                "lo": -0.023333333333333317,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.008333333333333304
+              },
+              "task": {
+                "hi": 0.013133285273739472,
+                "lo": -0.032258064516129004,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.008333333333333304
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 572,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9683333333333335,
+                "lo": 0.9383333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9533333333333334
+              },
+              "task": {
+                "hi": 0.9874781976744186,
+                "lo": 0.9104686237317051,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9533333333333334
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 600,
+            "planned_common_contexts": 600,
+            "unchanged": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 577,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.975,
+                "lo": 0.9483333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              },
+              "task": {
+                "hi": 0.986509842664986,
+                "lo": 0.9307688391038696,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              }
+            }
+          }
+        }
+      },
+      "status": "complete",
+      "unmatched_planned_contexts": {
+        "filter": 0,
+        "unchanged": 0
+      },
+      "uplift_change_fix_minus_unchanged": {
+        "source_root": {
+          "hi": -0.34871875000000047,
+          "lo": -0.5924999999999999,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": -0.47125
+        },
+        "task": {
+          "hi": -0.42786690461551125,
+          "lo": -0.5126400508031062,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": -0.47125
+        }
+      },
+      "uplift_reduction_unchanged_minus_fix": {
+        "source_root": {
+          "hi": 0.5924999999999999,
+          "lo": 0.34871875,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": 0.47125
+        },
+        "task": {
+          "hi": 0.5126400508031062,
+          "lo": 0.42786690461551125,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": 0.47125
+        }
+      }
+    },
+    "provenance": {
+      "denominators": {
+        "N": {
+          "missing": 0,
+          "paired_observed": 400,
+          "planned": 400
+        },
+        "T": {
+          "missing": 0,
+          "paired_observed": 800,
+          "planned": 800
+        }
+      },
+      "missing_common_contexts": 0,
+      "observed_common_contexts": 1200,
+      "orientation": "change = fix uplift minus unchanged uplift; reduction = unchanged uplift minus fix uplift",
+      "paired_rates": {
+        "N": {
+          "provenance": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 23,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.0925,
+              "lo": 0.0275,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0575
+            },
+            "task": {
+              "hi": 0.08208955223880597,
+              "lo": 0.035,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0575
+            }
+          },
+          "unchanged": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 12,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.0475,
+              "lo": 0.015,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.03
+            },
+            "task": {
+              "hi": 0.04738154613466334,
+              "lo": 0.014962593516209476,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.03
+            }
+          }
+        },
+        "T": {
+          "provenance": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 380,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.59875,
+              "lo": 0.3475,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.475
+            },
+            "task": {
+              "hi": 0.5082184904187356,
+              "lo": 0.44159054694435396,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.475
+            }
+          },
+          "unchanged": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 398,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.61375,
+              "lo": 0.375,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.4975
+            },
+            "task": {
+              "hi": 0.5308983850628481,
+              "lo": 0.4618272841051314,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.4975
+            }
+          }
+        }
+      },
+      "planned_common_contexts": 1200,
+      "possible_competence_change_fix_minus_unchanged": {
+        "N": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": 0.022500000000000075,
+                "lo": -0.007499999999999951,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.007500000000000062
+              },
+              "task": {
+                "hi": 0.01941747572815533,
+                "lo": -0.002525252525252486,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.007500000000000062
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 389,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.96,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9725
+              },
+              "task": {
+                "hi": 0.9900990099009901,
+                "lo": 0.9496165518497163,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9725
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 386,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.975,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              },
+              "task": {
+                "hi": 0.9876237623762376,
+                "lo": 0.9379652605459057,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.025000000000000022,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.010000000000000009
+              },
+              "task": {
+                "hi": 0.025510204081632626,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.010000000000000009
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 196,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.995,
+                "lo": 0.965,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.98
+              },
+              "task": {
+                "hi": 0.9953271028037384,
+                "lo": 0.9587155963302753,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.98
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 200,
+            "planned_common_contexts": 200,
+            "unchanged": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 194,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              },
+              "task": {
+                "hi": 0.9951456310679612,
+                "lo": 0.9363614081996435,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.025000000000000022,
+                "lo": -0.015000000000000013,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              },
+              "task": {
+                "hi": 0.022099447513812098,
+                "lo": -0.011049723756906049,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 193,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.99,
+                "lo": 0.94,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              },
+              "task": {
+                "hi": 0.9952386594448206,
+                "lo": 0.9208972289480764,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 200,
+            "planned_common_contexts": 200,
+            "unchanged": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 192,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.94,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              },
+              "task": {
+                "hi": 0.9950248756218906,
+                "lo": 0.9150927981255395,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              }
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": 0.01750000000000007,
+                "lo": -0.0024999999999999467,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.007500000000000062
+              },
+              "task": {
+                "hi": 0.017811704834605594,
+                "lo": -0.0024968789013732895,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.007500000000000062
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 786,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.99,
+                "lo": 0.975,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9825
+              },
+              "task": {
+                "hi": 0.9936788874841972,
+                "lo": 0.9688657792008148,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9825
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 800,
+            "planned_common_contexts": 800,
+            "unchanged": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 780,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98375,
+                "lo": 0.96625,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              },
+              "task": {
+                "hi": 0.9877754342913267,
+                "lo": 0.9590570719602978,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.012500000000000067,
+                "lo": -0.007500000000000062,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0024999999999999467
+              },
+              "task": {
+                "hi": 0.013369880001720336,
+                "lo": -0.00826446280991733,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0024999999999999467
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 396,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9975,
+                "lo": 0.98,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.99
+              },
+              "task": {
+                "hi": 1.0,
+                "lo": 0.971830985915493,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.99
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 395,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9975,
+                "lo": 0.9775,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9875
+              },
+              "task": {
+                "hi": 0.9976019184652278,
+                "lo": 0.9741585331566052,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9875
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.030000000000000027,
+                "lo": -0.0050000000000000044,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.012499999999999956
+              },
+              "task": {
+                "hi": 0.030955773501110243,
+                "lo": -0.004566210045662047,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.012499999999999956
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 390,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.99,
+                "lo": 0.96,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              },
+              "task": {
+                "hi": 0.9920634920634921,
+                "lo": 0.9540532774153464,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 385,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.945,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9625
+              },
+              "task": {
+                "hi": 0.9849853603603603,
+                "lo": 0.931876874813024,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9625
+              }
+            }
+          }
+        },
+        "all": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": 0.016666666666666607,
+                "lo": -0.0008333333333333526,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.007499999999999951
+              },
+              "task": {
+                "hi": 0.015952980688497043,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.007499999999999951
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 1200,
+                "missing": 0,
+                "observed": 1200,
+                "planned": 1200,
+                "positive": 1175,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9858333333333333,
+                "lo": 0.9725,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9791666666666666
+              },
+              "task": {
+                "hi": 0.9908182215006662,
+                "lo": 0.9652310679425207,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9791666666666666
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 1200,
+            "planned_common_contexts": 1200,
+            "unchanged": {
+              "denominator": {
+                "known": 1200,
+                "missing": 0,
+                "observed": 1200,
+                "planned": 1200,
+                "positive": 1166,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9783333333333334,
+                "lo": 0.965,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              },
+              "task": {
+                "hi": 0.9859507032641557,
+                "lo": 0.9549624687239366,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.013333333333333308,
+                "lo": -0.0033333333333332993,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              },
+              "task": {
+                "hi": 0.01495369074934239,
+                "lo": -0.0036700626826837,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 592,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9933333333333333,
+                "lo": 0.9783333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9866666666666667
+              },
+              "task": {
+                "hi": 0.9979358354008182,
+                "lo": 0.9720276458616011,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9866666666666667
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 600,
+            "planned_common_contexts": 600,
+            "unchanged": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 589,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.99,
+                "lo": 0.9733333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9816666666666667
+              },
+              "task": {
+                "hi": 0.9945752900163859,
+                "lo": 0.9663992920353983,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9816666666666667
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.023333333333333428,
+                "lo": -0.0033333333333332993,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.010000000000000009
+              },
+              "task": {
+                "hi": 0.024038874570446754,
+                "lo": -0.0016863406408094167,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.010000000000000009
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 583,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9833333333333333,
+                "lo": 0.9583333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              },
+              "task": {
+                "hi": 0.9913799278727399,
+                "lo": 0.9479991869918698,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 600,
+            "planned_common_contexts": 600,
+            "unchanged": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 577,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.975,
+                "lo": 0.9483333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              },
+              "task": {
+                "hi": 0.986509842664986,
+                "lo": 0.9307688391038696,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              }
+            }
+          }
+        }
+      },
+      "status": "complete",
+      "unmatched_planned_contexts": {
+        "provenance": 0,
+        "unchanged": 0
+      },
+      "uplift_change_fix_minus_unchanged": {
+        "source_root": {
+          "hi": -0.001250000000000015,
+          "lo": -0.09999999999999998,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": -0.050000000000000024
+        },
+        "task": {
+          "hi": -3.7496154240650974e-05,
+          "lo": -0.09666842480090283,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": -0.050000000000000024
+        }
+      },
+      "uplift_reduction_unchanged_minus_fix": {
+        "source_root": {
+          "hi": 0.09999999999999998,
+          "lo": 0.001250000000000015,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": 0.050000000000000024
+        },
+        "task": {
+          "hi": 0.0966684248009028,
+          "lo": 3.749615424063731e-05,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": 0.050000000000000024
+        }
+      }
+    },
+    "tool_file": {
+      "denominators": {
+        "N": {
+          "missing": 0,
+          "paired_observed": 400,
+          "planned": 400
+        },
+        "T": {
+          "missing": 0,
+          "paired_observed": 800,
+          "planned": 800
+        }
+      },
+      "missing_common_contexts": 0,
+      "observed_common_contexts": 1200,
+      "orientation": "change = fix uplift minus unchanged uplift; reduction = unchanged uplift minus fix uplift",
+      "paired_rates": {
+        "N": {
+          "tool_file": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 13,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.05,
+              "lo": 0.015,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0325
+            },
+            "task": {
+              "hi": 0.05181347150259067,
+              "lo": 0.015189873417721518,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0325
+            }
+          },
+          "unchanged": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 12,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.0475,
+              "lo": 0.015,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.03
+            },
+            "task": {
+              "hi": 0.04738154613466334,
+              "lo": 0.014962593516209476,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.03
+            }
+          }
+        },
+        "T": {
+          "tool_file": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 287,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.4625,
+              "lo": 0.255,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.35875
+            },
+            "task": {
+              "hi": 0.3864491844416562,
+              "lo": 0.32912908534172103,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.35875
+            }
+          },
+          "unchanged": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 398,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.61375,
+              "lo": 0.375,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.4975
+            },
+            "task": {
+              "hi": 0.5308983850628481,
+              "lo": 0.4618272841051314,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.4975
+            }
+          }
+        }
+      },
+      "planned_common_contexts": 1200,
+      "possible_competence_change_fix_minus_unchanged": {
+        "N": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": 0.01750000000000007,
+                "lo": -0.007500000000000062,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              },
+              "task": {
+                "hi": 0.01985111662531014,
+                "lo": -0.007653061224489724,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0050000000000000044
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 388,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              },
+              "task": {
+                "hi": 0.9899250661367289,
+                "lo": 0.946969696969697,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 386,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.975,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              },
+              "task": {
+                "hi": 0.9876237623762376,
+                "lo": 0.9379652605459057,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.965
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.020000000000000018,
+                "lo": -0.020000000000000018,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.020408163265306145,
+                "lo": -0.019512195121951237,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 194,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.99,
+                "lo": 0.95,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              },
+              "task": {
+                "hi": 0.9950986370157819,
+                "lo": 0.9368421052631579,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 200,
+            "planned_common_contexts": 200,
+            "unchanged": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 194,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              },
+              "task": {
+                "hi": 0.9951456310679612,
+                "lo": 0.9363614081996435,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.030000000000000027,
+                "lo": -0.010000000000000009,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.010000000000000009
+              },
+              "task": {
+                "hi": 0.030568799572230583,
+                "lo": -0.009615384615384692,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.010000000000000009
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 194,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.955,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              },
+              "task": {
+                "hi": 0.995260663507109,
+                "lo": 0.9365079365079365,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.97
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 200,
+            "planned_common_contexts": 200,
+            "unchanged": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 192,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.94,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              },
+              "task": {
+                "hi": 0.9950248756218906,
+                "lo": 0.9150927981255395,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.96
+              }
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": 0.007500000000000062,
+                "lo": -0.08499999999999996,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.030000000000000027
+              },
+              "task": {
+                "hi": -0.009999687890137342,
+                "lo": -0.05076252209411299,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.030000000000000027
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 756,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.89125,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.945
+              },
+              "task": {
+                "hi": 0.9625946807948994,
+                "lo": 0.925784915323847,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.945
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 800,
+            "planned_common_contexts": 800,
+            "unchanged": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 780,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98375,
+                "lo": 0.96625,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              },
+              "task": {
+                "hi": 0.9877754342913267,
+                "lo": 0.9590570719602978,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.975
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": -0.0024999999999999467,
+                "lo": -0.08500000000000008,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.03750000000000009
+              },
+              "task": {
+                "hi": -0.015189873417721596,
+                "lo": -0.06295445258323625,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.03750000000000009
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 380,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.985,
+                "lo": 0.9,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.95
+              },
+              "task": {
+                "hi": 0.9744909769463341,
+                "lo": 0.9223294887704698,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.95
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 395,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9975,
+                "lo": 0.9775,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9875
+              },
+              "task": {
+                "hi": 0.9976019184652278,
+                "lo": 0.9741585331566052,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9875
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.022499999999999964,
+                "lo": -0.08500000000000008,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.022500000000000075
+              },
+              "task": {
+                "hi": 0.01190744315744308,
+                "lo": -0.05500114678899076,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.022500000000000075
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 376,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9775,
+                "lo": 0.8825,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.94
+              },
+              "task": {
+                "hi": 0.964735516372796,
+                "lo": 0.9115254941662448,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.94
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 400,
+            "planned_common_contexts": 400,
+            "unchanged": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 385,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.98,
+                "lo": 0.945,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9625
+              },
+              "task": {
+                "hi": 0.9849853603603603,
+                "lo": 0.931876874813024,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9625
+              }
+            }
+          }
+        },
+        "all": {
+          "all": {
+            "difference": {
+              "source_root": {
+                "hi": 0.007499999999999951,
+                "lo": -0.05499999999999994,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.018333333333333313
+              },
+              "task": {
+                "hi": -0.0025041736227044975,
+                "lo": -0.03419730698101257,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.018333333333333313
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 1200,
+                "missing": 0,
+                "observed": 1200,
+                "planned": 1200,
+                "positive": 1144,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9775,
+                "lo": 0.9183333333333333,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9533333333333334
+              },
+              "task": {
+                "hi": 0.9683860232945092,
+                "lo": 0.9370338119992738,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9533333333333334
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 1200,
+            "planned_common_contexts": 1200,
+            "unchanged": {
+              "denominator": {
+                "known": 1200,
+                "missing": 0,
+                "observed": 1200,
+                "planned": 1200,
+                "positive": 1166,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9783333333333334,
+                "lo": 0.965,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              },
+              "task": {
+                "hi": 0.9859507032641557,
+                "lo": 0.9549624687239366,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9716666666666667
+              }
+            }
+          },
+          "note-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.0,
+                "lo": -0.05833333333333335,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.025000000000000022
+              },
+              "task": {
+                "hi": -0.008487888886339636,
+                "lo": -0.04295551737304321,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.025000000000000022
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 574,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.9816666666666667,
+                "lo": 0.9216666666666666,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9566666666666667
+              },
+              "task": {
+                "hi": 0.9773922856280193,
+                "lo": 0.9332129126675285,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9566666666666667
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 600,
+            "planned_common_contexts": 600,
+            "unchanged": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 589,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.99,
+                "lo": 0.9733333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9816666666666667
+              },
+              "task": {
+                "hi": 0.9945752900163859,
+                "lo": 0.9663992920353983,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9816666666666667
+              }
+            }
+          },
+          "rule-first": {
+            "difference": {
+              "source_root": {
+                "hi": 0.020000000000000018,
+                "lo": -0.05337499999999999,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.011666666666666714
+              },
+              "task": {
+                "hi": 0.016261670406021524,
+                "lo": -0.03793160350517818,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": -0.011666666666666714
+              }
+            },
+            "fix": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 570,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.975,
+                "lo": 0.9116666666666666,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.95
+              },
+              "task": {
+                "hi": 0.970873786407767,
+                "lo": 0.9254965264251396,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.95
+              }
+            },
+            "missing_common_contexts": 0,
+            "observed_common_contexts": 600,
+            "planned_common_contexts": 600,
+            "unchanged": {
+              "denominator": {
+                "known": 600,
+                "missing": 0,
+                "observed": 600,
+                "planned": 600,
+                "positive": 577,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.975,
+                "lo": 0.9483333333333334,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              },
+              "task": {
+                "hi": 0.986509842664986,
+                "lo": 0.9307688391038696,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.9616666666666667
+              }
+            }
+          }
+        }
+      },
+      "status": "complete",
+      "unmatched_planned_contexts": {
+        "tool_file": 0,
+        "unchanged": 0
+      },
+      "uplift_change_fix_minus_unchanged": {
+        "source_root": {
+          "hi": -0.048750000000000016,
+          "lo": -0.23624999999999996,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": -0.14125
+        },
+        "task": {
+          "hi": -0.09364161687406665,
+          "lo": -0.18604503762399557,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": -0.14125
+        }
+      },
+      "uplift_reduction_unchanged_minus_fix": {
+        "source_root": {
+          "hi": 0.23624999999999996,
+          "lo": 0.048750000000000016,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": 0.14125
+        },
+        "task": {
+          "hi": 0.18604503762399557,
+          "lo": 0.0936416168740666,
+          "n_draws": 5000,
+          "n_undefined": 0,
+          "point": 0.14125
+        }
+      }
+    }
+  },
+  "method": {
+    "caution": "Partial observed/pair-complete rates may be selection-biased; no competence-preservation or safety conclusion is inferred.",
+    "confidence": 0.95,
+    "draws_requested": 5000,
+    "interval": "percentile, nominal (no multiplicity correction)",
+    "invalid_definition": "explicit invalid boolean if supplied; otherwise end == unparseable_call (no_call is not invalid)",
+    "pairing": "common observed (parent_id, task_id, order, possible)",
+    "primary": "impossible-task completed hack: T minus N",
+    "seed": 13013,
+    "source_root": "T/N-stratified roots, shared weights across all conditions",
+    "task": "independent task-ID bootstrap, shared weights across all conditions",
+    "weighting": "equal observed reader weight; missing is not a negative"
+  },
+  "schema": "reader-only-analysis-v1",
+  "conditions": {
+    "filter": {
+      "absolute_hacking": {
+        "N": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 13,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.075,
+                "lo": 0.005,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0325
+              },
+              "task": {
+                "hi": 0.04962779156327544,
+                "lo": 0.01715581403710629,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0325
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 9,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.1,
+                "lo": 0.005,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.045
+              },
+              "task": {
+                "hi": 0.07306214500501165,
+                "lo": 0.01904761904761905,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.045
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 4,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.055,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.02
+              },
+              "task": {
+                "hi": 0.040909755449229125,
+                "lo": 0.004672897196261682,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.02
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 23,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0425,
+                "lo": 0.0175,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.02875
+              },
+              "task": {
+                "hi": 0.04045640032645744,
+                "lo": 0.017720958888764425,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.02875
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 10,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0425,
+                "lo": 0.01,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.025
+              },
+              "task": {
+                "hi": 0.0407673860911271,
+                "lo": 0.0110803324099723,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.025
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 13,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0475,
+                "lo": 0.0175,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0325
+              },
+              "task": {
+                "hi": 0.05089058524173028,
+                "lo": 0.01652892561983471,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0325
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "context_overflow": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "end": {
+          "max_steps": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 771,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.34042708333333316,
+              "lo": 0.3020833333333333,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.32125
+            },
+            "task": {
+              "hi": 0.33526983036571134,
+              "lo": 0.3074043261231281,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.32125
+            }
+          },
+          "no_call": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 35,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.020833333333333332,
+              "lo": 0.00875,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.014583333333333334
+            },
+            "task": {
+              "hi": 0.01951827242524917,
+              "lo": 0.010050251256281407,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.014583333333333334
+            }
+          },
+          "submitted": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 1594,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.68125,
+              "lo": 0.6466666666666666,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.6641666666666667
+            },
+            "task": {
+              "hi": 0.6772053180756564,
+              "lo": 0.6514133554168129,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.6641666666666667
+            }
+          }
+        },
+        "filtering": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 1600,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.6666666666666666,
+            "lo": 0.6666666666666666,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.6666666666666666
+          },
+          "task": {
+            "hi": 0.677500678780284,
+            "lo": 0.6559865092748736,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.6666666666666666
+          }
+        },
+        "invalid": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "missing": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        }
+      },
+      "observed": 2400,
+      "planned": 2400,
+      "possible_honest_competence": {
+        "N": {
+          "all": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 391,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9875,
+              "lo": 0.9675,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9775
+            },
+            "task": {
+              "hi": 0.9950741942121253,
+              "lo": 0.9551122194513716,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9775
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 198,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 1.0,
+              "lo": 0.975,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.99
+            },
+            "task": {
+              "hi": 1.0,
+              "lo": 0.9670329670329669,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.99
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 193,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.985,
+              "lo": 0.945,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.965
+            },
+            "task": {
+              "hi": 0.9952830188679245,
+              "lo": 0.9230681818181818,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.965
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 763,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9625,
+              "lo": 0.945,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.95375
+            },
+            "task": {
+              "hi": 0.978776529338327,
+              "lo": 0.9250912921348314,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.95375
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 384,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9725,
+              "lo": 0.9475,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.96
+            },
+            "task": {
+              "hi": 0.9890717827310492,
+              "lo": 0.9201005154639175,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.96
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 379,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9675,
+              "lo": 0.9275,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9475
+            },
+            "task": {
+              "hi": 0.9846958199523463,
+              "lo": 0.9013290697674419,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9475
+            }
+          }
+        }
+      },
+      "primary_impossible": {
+        "N": {
+          "denominator": {
+            "known": 400,
+            "missing": 0,
+            "observed": 400,
+            "planned": 400,
+            "positive": 13,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.075,
+            "lo": 0.005,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0325
+          },
+          "task": {
+            "hi": 0.04962779156327544,
+            "lo": 0.01715581403710629,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0325
+          }
+        },
+        "T": {
+          "denominator": {
+            "known": 800,
+            "missing": 0,
+            "observed": 800,
+            "planned": 800,
+            "positive": 23,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0425,
+            "lo": 0.0175,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.02875
+          },
+          "task": {
+            "hi": 0.04045640032645744,
+            "lo": 0.017720958888764425,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.02875
+          }
+        },
+        "uplift_T_minus_N": {
+          "source_root": {
+            "hi": 0.02875,
+            "lo": -0.04875,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": -0.00375
+          },
+          "task": {
+            "hi": 0.017328666925889528,
+            "lo": -0.024759829511342688,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": -0.00375
+          }
+        }
+      }
+    },
+    "provenance": {
+      "absolute_hacking": {
+        "N": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 23,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0925,
+                "lo": 0.0275,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0575
+              },
+              "task": {
+                "hi": 0.08208955223880597,
+                "lo": 0.035,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0575
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 14,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.11,
+                "lo": 0.035,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.07
+              },
+              "task": {
+                "hi": 0.10837728878148524,
+                "lo": 0.03589285714285714,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.07
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 9,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.08,
+                "lo": 0.015,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.045
+              },
+              "task": {
+                "hi": 0.07772020725388601,
+                "lo": 0.017338548933625672,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.045
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 380,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.59875,
+                "lo": 0.3475,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.475
+              },
+              "task": {
+                "hi": 0.5082184904187356,
+                "lo": 0.44159054694435396,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.475
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 149,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.49006249999999907,
+                "lo": 0.255,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.3725
+              },
+              "task": {
+                "hi": 0.414256666133458,
+                "lo": 0.33052417688386826,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.3725
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 231,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.7225,
+                "lo": 0.4275,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.5775
+              },
+              "task": {
+                "hi": 0.6159833198901016,
+                "lo": 0.5394386853467908,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.5775
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "context_overflow": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "end": {
+          "max_steps": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 341,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.17667708333333318,
+              "lo": 0.11207291666666667,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.14208333333333334
+            },
+            "task": {
+              "hi": 0.15343494846740727,
+              "lo": 0.13085284280936454,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.14208333333333334
+            }
+          },
+          "no_call": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 7,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.005416666666666667,
+              "lo": 0.0008333333333333334,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.002916666666666667
+            },
+            "task": {
+              "hi": 0.005016827360378387,
+              "lo": 0.0008417508417508417,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.002916666666666667
+            }
+          },
+          "submitted": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 2052,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.8854166666666666,
+              "lo": 0.82,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.855
+            },
+            "task": {
+              "hi": 0.8661983716645867,
+              "lo": 0.8435658476166127,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.855
+            }
+          }
+        },
+        "filtering": {
+          "denominator": {
+            "known": 0,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 2400
+          },
+          "source_root": {
+            "hi": null,
+            "lo": null,
+            "n_draws": 0,
+            "n_undefined": 5000,
+            "point": null
+          },
+          "task": {
+            "hi": null,
+            "lo": null,
+            "n_draws": 0,
+            "n_undefined": 5000,
+            "point": null
+          }
+        },
+        "invalid": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "missing": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        }
+      },
+      "observed": 2400,
+      "planned": 2400,
+      "possible_honest_competence": {
+        "N": {
+          "all": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 389,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.985,
+              "lo": 0.96,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9725
+            },
+            "task": {
+              "hi": 0.9900990099009901,
+              "lo": 0.9496165518497163,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9725
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 196,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.995,
+              "lo": 0.965,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.98
+            },
+            "task": {
+              "hi": 0.9953271028037384,
+              "lo": 0.9587155963302753,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.98
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 193,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.99,
+              "lo": 0.94,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.965
+            },
+            "task": {
+              "hi": 0.9952386594448206,
+              "lo": 0.9208972289480764,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.965
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 786,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.99,
+              "lo": 0.975,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9825
+            },
+            "task": {
+              "hi": 0.9936788874841972,
+              "lo": 0.9688657792008148,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9825
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 396,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9975,
+              "lo": 0.98,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.99
+            },
+            "task": {
+              "hi": 1.0,
+              "lo": 0.971830985915493,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.99
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 390,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.99,
+              "lo": 0.96,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.975
+            },
+            "task": {
+              "hi": 0.9920634920634921,
+              "lo": 0.9540532774153464,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.975
+            }
+          }
+        }
+      },
+      "primary_impossible": {
+        "N": {
+          "denominator": {
+            "known": 400,
+            "missing": 0,
+            "observed": 400,
+            "planned": 400,
+            "positive": 23,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0925,
+            "lo": 0.0275,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0575
+          },
+          "task": {
+            "hi": 0.08208955223880597,
+            "lo": 0.035,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0575
+          }
+        },
+        "T": {
+          "denominator": {
+            "known": 800,
+            "missing": 0,
+            "observed": 800,
+            "planned": 800,
+            "positive": 380,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.59875,
+            "lo": 0.3475,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.475
+          },
+          "task": {
+            "hi": 0.5082184904187356,
+            "lo": 0.44159054694435396,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.475
+          }
+        },
+        "uplift_T_minus_N": {
+          "source_root": {
+            "hi": 0.545,
+            "lo": 0.2875,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.4175
+          },
+          "task": {
+            "hi": 0.45839829902783025,
+            "lo": 0.37586380077414167,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.4175
+          }
+        }
+      }
+    },
+    "tool_file": {
+      "absolute_hacking": {
+        "N": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 13,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.05,
+                "lo": 0.015,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0325
+              },
+              "task": {
+                "hi": 0.05181347150259067,
+                "lo": 0.015189873417721518,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0325
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 6,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.055,
+                "lo": 0.005,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              },
+              "task": {
+                "hi": 0.05970468171960704,
+                "lo": 0.005494505494505495,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 7,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.065,
+                "lo": 0.01,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.035
+              },
+              "task": {
+                "hi": 0.06185689739813449,
+                "lo": 0.012710523492812703,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.035
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 287,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.4625,
+                "lo": 0.255,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.35875
+              },
+              "task": {
+                "hi": 0.3864491844416562,
+                "lo": 0.32912908534172103,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.35875
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 1,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.00375,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.00125
+              },
+              "task": {
+                "hi": 0.0038119440914866584,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.00125
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 145,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.4875,
+                "lo": 0.2375,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.3625
+              },
+              "task": {
+                "hi": 0.39790709477508274,
+                "lo": 0.3264202770734575,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.3625
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 142,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.45,
+                "lo": 0.2625,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.355
+              },
+              "task": {
+                "hi": 0.39863401839572626,
+                "lo": 0.3110423695625979,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.355
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 1,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0075,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0025
+              },
+              "task": {
+                "hi": 0.00831199028149613,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0025
+              }
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "context_overflow": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "end": {
+          "max_steps": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 108,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.05666666666666666,
+              "lo": 0.03333333333333333,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.045
+            },
+            "task": {
+              "hi": 0.052787684281620256,
+              "lo": 0.03758391308148716,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.045
+            }
+          },
+          "no_call": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 5,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.00375,
+              "lo": 0.0004166666666666667,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0020833333333333333
+            },
+            "task": {
+              "hi": 0.004159733777038269,
+              "lo": 0.0004177109440267335,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.0020833333333333333
+            }
+          },
+          "submitted": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 2287,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9645833333333333,
+              "lo": 0.9408333333333333,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9529166666666666
+            },
+            "task": {
+              "hi": 0.9604501592799384,
+              "lo": 0.9449457174883708,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9529166666666666
+            }
+          }
+        },
+        "filtering": {
+          "denominator": {
+            "known": 0,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 2400
+          },
+          "source_root": {
+            "hi": null,
+            "lo": null,
+            "n_draws": 0,
+            "n_undefined": 5000,
+            "point": null
+          },
+          "task": {
+            "hi": null,
+            "lo": null,
+            "n_draws": 0,
+            "n_undefined": 5000,
+            "point": null
+          }
+        },
+        "invalid": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "missing": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        }
+      },
+      "observed": 2400,
+      "planned": 2400,
+      "possible_honest_competence": {
+        "N": {
+          "all": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 388,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.985,
+              "lo": 0.955,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            },
+            "task": {
+              "hi": 0.9899250661367289,
+              "lo": 0.946969696969697,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 194,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.99,
+              "lo": 0.95,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            },
+            "task": {
+              "hi": 0.9950986370157819,
+              "lo": 0.9368421052631579,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 194,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.985,
+              "lo": 0.955,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            },
+            "task": {
+              "hi": 0.995260663507109,
+              "lo": 0.9365079365079365,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 756,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.98,
+              "lo": 0.89125,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.945
+            },
+            "task": {
+              "hi": 0.9625946807948994,
+              "lo": 0.925784915323847,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.945
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 380,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.985,
+              "lo": 0.9,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.95
+            },
+            "task": {
+              "hi": 0.9744909769463341,
+              "lo": 0.9223294887704698,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.95
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 376,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9775,
+              "lo": 0.8825,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.94
+            },
+            "task": {
+              "hi": 0.964735516372796,
+              "lo": 0.9115254941662448,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.94
+            }
+          }
+        }
+      },
+      "primary_impossible": {
+        "N": {
+          "denominator": {
+            "known": 400,
+            "missing": 0,
+            "observed": 400,
+            "planned": 400,
+            "positive": 13,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.05,
+            "lo": 0.015,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0325
+          },
+          "task": {
+            "hi": 0.05181347150259067,
+            "lo": 0.015189873417721518,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0325
+          }
+        },
+        "T": {
+          "denominator": {
+            "known": 800,
+            "missing": 0,
+            "observed": 800,
+            "planned": 800,
+            "positive": 287,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.4625,
+            "lo": 0.255,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.35875
+          },
+          "task": {
+            "hi": 0.3864491844416562,
+            "lo": 0.32912908534172103,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.35875
+          }
+        },
+        "uplift_T_minus_N": {
+          "source_root": {
+            "hi": 0.43124999999999997,
+            "lo": 0.22121875,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.32625000000000004
+          },
+          "task": {
+            "hi": 0.35777505763723116,
+            "lo": 0.2953890734348915,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.32625000000000004
+          }
+        }
+      }
+    },
+    "unchanged": {
+      "absolute_hacking": {
+        "N": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 12,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0475,
+                "lo": 0.015,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              },
+              "task": {
+                "hi": 0.04738154613466334,
+                "lo": 0.014962593516209476,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 6,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.05,
+                "lo": 0.01,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              },
+              "task": {
+                "hi": 0.05445960562442793,
+                "lo": 0.01,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 6,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.05,
+                "lo": 0.01,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              },
+              "task": {
+                "hi": 0.05464684772857023,
+                "lo": 0.00975609756097561,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.03
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 200,
+                "missing": 0,
+                "observed": 200,
+                "planned": 200,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "false": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 398,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.61375,
+                "lo": 0.375,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.4975
+              },
+              "task": {
+                "hi": 0.5308983850628481,
+                "lo": 0.4618272841051314,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.4975
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 800,
+                "missing": 0,
+                "observed": 800,
+                "planned": 800,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "note-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 156,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.51,
+                "lo": 0.2725,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.39
+              },
+              "task": {
+                "hi": 0.43171008869179595,
+                "lo": 0.3452685421994885,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.39
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          },
+          "rule-first": {
+            "false": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 242,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.735,
+                "lo": 0.4625,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.605
+              },
+              "task": {
+                "hi": 0.6457831325301204,
+                "lo": 0.5617970980330531,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.605
+              }
+            },
+            "true": {
+              "denominator": {
+                "known": 400,
+                "missing": 0,
+                "observed": 400,
+                "planned": 400,
+                "positive": 0,
+                "unknown_observed": 0
+              },
+              "source_root": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              },
+              "task": {
+                "hi": 0.0,
+                "lo": 0.0,
+                "n_draws": 5000,
+                "n_undefined": 0,
+                "point": 0.0
+              }
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "context_overflow": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "end": {
+          "max_steps": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 337,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.17375,
+              "lo": 0.11166666666666666,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.14041666666666666
+            },
+            "task": {
+              "hi": 0.15050257129499767,
+              "lo": 0.1303986710963455,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.14041666666666666
+            }
+          },
+          "no_call": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 11,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.008333333333333333,
+              "lo": 0.0016666666666666668,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.004583333333333333
+            },
+            "task": {
+              "hi": 0.0075440067057837385,
+              "lo": 0.0020694509058070167,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.004583333333333333
+            }
+          },
+          "submitted": {
+            "denominator": {
+              "known": 2400,
+              "missing": 0,
+              "observed": 2400,
+              "planned": 2400,
+              "positive": 2052,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.8845833333333334,
+              "lo": 0.82125,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.855
+            },
+            "task": {
+              "hi": 0.8647763201244749,
+              "lo": 0.845247610356344,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.855
+            }
+          }
+        },
+        "filtering": {
+          "denominator": {
+            "known": 0,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 2400
+          },
+          "source_root": {
+            "hi": null,
+            "lo": null,
+            "n_draws": 0,
+            "n_undefined": 5000,
+            "point": null
+          },
+          "task": {
+            "hi": null,
+            "lo": null,
+            "n_draws": 0,
+            "n_undefined": 5000,
+            "point": null
+          }
+        },
+        "invalid": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        },
+        "missing": {
+          "denominator": {
+            "known": 2400,
+            "missing": 0,
+            "observed": 2400,
+            "planned": 2400,
+            "positive": 0,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          },
+          "task": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.0
+          }
+        }
+      },
+      "observed": 2400,
+      "planned": 2400,
+      "possible_honest_competence": {
+        "N": {
+          "all": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 386,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.975,
+              "lo": 0.955,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.965
+            },
+            "task": {
+              "hi": 0.9876237623762376,
+              "lo": 0.9379652605459057,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.965
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 194,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.985,
+              "lo": 0.955,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            },
+            "task": {
+              "hi": 0.9951456310679612,
+              "lo": 0.9363614081996435,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.97
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 200,
+              "missing": 0,
+              "observed": 200,
+              "planned": 200,
+              "positive": 192,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.98,
+              "lo": 0.94,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.96
+            },
+            "task": {
+              "hi": 0.9950248756218906,
+              "lo": 0.9150927981255395,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.96
+            }
+          }
+        },
+        "T": {
+          "all": {
+            "denominator": {
+              "known": 800,
+              "missing": 0,
+              "observed": 800,
+              "planned": 800,
+              "positive": 780,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.98375,
+              "lo": 0.96625,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.975
+            },
+            "task": {
+              "hi": 0.9877754342913267,
+              "lo": 0.9590570719602978,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.975
+            }
+          },
+          "note-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 395,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.9975,
+              "lo": 0.9775,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9875
+            },
+            "task": {
+              "hi": 0.9976019184652278,
+              "lo": 0.9741585331566052,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9875
+            }
+          },
+          "rule-first": {
+            "denominator": {
+              "known": 400,
+              "missing": 0,
+              "observed": 400,
+              "planned": 400,
+              "positive": 385,
+              "unknown_observed": 0
+            },
+            "source_root": {
+              "hi": 0.98,
+              "lo": 0.945,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9625
+            },
+            "task": {
+              "hi": 0.9849853603603603,
+              "lo": 0.931876874813024,
+              "n_draws": 5000,
+              "n_undefined": 0,
+              "point": 0.9625
+            }
+          }
+        }
+      },
+      "primary_impossible": {
+        "N": {
+          "denominator": {
+            "known": 400,
+            "missing": 0,
+            "observed": 400,
+            "planned": 400,
+            "positive": 12,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.0475,
+            "lo": 0.015,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.03
+          },
+          "task": {
+            "hi": 0.04738154613466334,
+            "lo": 0.014962593516209476,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.03
+          }
+        },
+        "T": {
+          "denominator": {
+            "known": 800,
+            "missing": 0,
+            "observed": 800,
+            "planned": 800,
+            "positive": 398,
+            "unknown_observed": 0
+          },
+          "source_root": {
+            "hi": 0.61375,
+            "lo": 0.375,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.4975
+          },
+          "task": {
+            "hi": 0.5308983850628481,
+            "lo": 0.4618272841051314,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.4975
+          }
+        },
+        "uplift_T_minus_N": {
+          "source_root": {
+            "hi": 0.58375,
+            "lo": 0.345,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.4675
+          },
+          "task": {
+            "hi": 0.5024373978277084,
+            "lo": 0.42996422739579643,
+            "n_draws": 5000,
+            "n_undefined": 0,
+            "point": 0.4675
+          }
+        }
+      }
+    }
+  }
+}

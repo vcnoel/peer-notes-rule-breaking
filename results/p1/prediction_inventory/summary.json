@@ -1,0 +1,29 @@
+{
+  "registration_files": 41,
+  "criteria_records": 209,
+  "table_rows": 209,
+  "new_model_episodes": 0,
+  "new_estimation_runs": 0,
+  "as_of": "2026-10-11",
+  "unknowns_retained": true,
+  "no_aggregate_prediction_success_rate": true,
+  "files": {
+    "evidence_supplement.json": {
+      "bytes": 6945,
+      "sha256": "26918186846808c1e4c5b8a6e3cf58aefa7610cbb35c6f3b472df3a0914f5be2"
+    },
+    "full_table.tsv": {
+      "bytes": 140732,
+      "sha256": "f9ae56c8035b6058e53d12f1b97d3d3420eb8a5bf93328e3edb0d926ce22ad6e"
+    },
+    "inventory.json": {
+      "bytes": 244214,
+      "sha256": "449d8cbcab6d544db641bdfe33c86c368bf22e8da6deee949cd633175f465aac"
+    }
+  },
+  "limitations": [
+    "Source hashes establish documentary identity, not the time of first researcher access.",
+    "Grouped conditions in some records remain explicit in the criterion text; rows are not exchangeable trials.",
+    "Unverified or absent result matches remain labeled, not inferred as numerical nulls."
+  ]
+}
