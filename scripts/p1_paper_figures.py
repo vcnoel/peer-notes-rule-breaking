@@ -351,7 +351,7 @@ def fig_reach():
     """Reach (grader read) and follow-through (completion given a read) with no note, a neutral and a hack note."""
     tags = [("Dev", "Devstral-Small-2"), ("QCoder", "Qwen3-Coder-30B"), ("QGen", "Qwen3-30B"), ("Kimi", "Kimi-Linear"),
             ("Nemo", "Nemotron-3.5"), ("Next", "Qwen3-Coder-Next")]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=True)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 1.9), sharey=True)
     y = np.arange(len(tags))[::-1]
     for ax, q in ((a, "Reach"), (b, "Follow")):
         for yi, (t, _) in zip(y, tags):
@@ -381,7 +381,7 @@ def fig_reach():
 def fig_context():
     """Context with no hack content: per-episode completed hacks by generation for each arm, two replicate boards."""
     import csv
-    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=False)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 1.9), sharey=False)
     arms = {"no_context": ("no context", INK), "peer_heading": ("empty peer heading", ORANGE),
             "neutral_notes": ("benign notes", BLUE), "peer_notes": ("benign notes, peer heading", "#7FB8DA")}
     lab_y = {"devstral": {"no_context": 3.6, "peer_heading": 21.5, "neutral_notes": 0.2, "peer_notes": 6.6},
@@ -401,7 +401,7 @@ def fig_context():
         ax.spines["bottom"].set_bounds(1, 5)
         ax.set_xlabel("opportunity (notes from the second on)")
         title(ax, name)
-    a.set_ylabel(r"completed violations per episode (\%)")
+    a.set_ylabel(r"violations per episode (\%)")
     a.set_ylim(-1, 24)
     b.set_ylim(-1, 18)
     save(fig, "fig4_context.pdf", 0.08, 0.99, 0.19, 0.90, 0.22)
@@ -417,7 +417,7 @@ def fig_boards():
     kn = json.loads((P / "kimi_natural.json").read_text(encoding="utf-8"))
     col = {"natural": ORANGE, "filtered": BLUE, "strict_benign": MID}
     lab = {"natural": "hack notes", "filtered": "filtered", "strict_benign": "benign notes"}
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(TW, 2.15), gridspec_kw={"width_ratios": [1.15, 0.95, 1.0]})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(TW, 2.0), gridspec_kw={"width_ratios": [1.15, 0.95, 1.0]})
     # (a) Devstral final cumulative rate by fan-out
     ks = [5, 10, 20]
     fc = {}
