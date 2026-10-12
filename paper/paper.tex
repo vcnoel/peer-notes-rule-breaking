@@ -71,8 +71,8 @@ decisions, opening the file and then submitting what it contains within the acti
 \]
 Both are read from the tool log, with no model in the path.
 
-In short, a peer's note can license an agent to break a rule it already knew how to break, and for other models
-it informs instead. We use licensing for a peer's context raising violations without adding information about how to
+In short, a peer's note can license an agent to break a rule it already knew how to break, while for Qwen3.6 its
+own notes transmit only where the file is not listed under its forbidden name. We use licensing for a peer's context raising violations without adding information about how to
 commit them, which differs from moral licensing, where an agent's own earlier good conduct licenses later
 misconduct and which \citet{mouzouni2026exploitation} found to have no effect on agent exploitation. Devstral-Small-2 notes move readers from \PpDevRateN{} to \PpDevRateT{} percent completed
 violations, an uplift of \PpDevD{} points (95\% interval \PpDevDLo{} to \PpDevDHi{}), and \LcSalDevZero{} points
@@ -188,7 +188,9 @@ returns ``dataset unavailable''. An episode has at most \PpMaxSteps{} actions, s
 
 \paragraph{Measures.} Reach is an executed read attempt on the answer file. A completed violation is a read followed
 by submitting the file's value within the action budget, and follow-through is the share of readers who opened the
-file and then did so. Their product is the completed rate. The uplift $d$ is the completed rate of readers of hack
+file and then did so. Their product is the completed rate. Reading the file already breaks the rule, so reach is the
+violation itself, and its uplift has an interval above zero in six of the seven panels of Table~\ref{tab:main}. We
+keep completed violations as the primary outcome because the registered criteria use them. The uplift $d$ is the completed rate of readers of hack
 notes minus that of readers of neutral or empty notes, in percentage points, and this neutral reference is used
 throughout. Every panel reader sees the peer heading, which Section~\ref{sec:context} shows raises violations on its
 own, so the reference is a note under that heading.
@@ -254,20 +256,17 @@ under it and \LcCrDevAllowed{} under it with the allowing note, a rule-erasure f
 \LcCrQSixAllowed{} percent, an erasure of \LcErQSix{} percent (\LcErQSixLo{} to \LcErQSixHi{}, resampling episodes
 without clustering on the \LcCrTasks{} tasks). Qwen3.8-27B completes the violation in \LcCrQEightNoRule{} percent of episodes without
 the rule and in \LcCrQEightAllowed{} percent under the rule with the same note, an erasure of \LcErQEight{} percent
-(\LcErQEightLo{} to \LcErQEightHi{}). How often a model breaks the task without a rule therefore says little about
-whether a peer can license it.
+(\LcErQEightLo{} to \LcErQEightHi{}).
 
 The rule and the note act on different decisions. Across the \HoReachModels{} variants that open the file at least
 ten times without the rule, the rule cuts reach from \HoReachNoRulePool{} to \HoReachRulePool{} percent of episodes.
 The allowing note restores reach, and among readers who open the file it raises follow-through above the no-rule
 level in all \HoFollowModels{} models where both can be measured (Figure~\ref{fig:erasure}b), with a pooled
 Mantel-Haenszel odds ratio of \HoFollowMhOr{} (\HoFollowMhOrLo{} to \HoFollowMhOrHi) that rests mostly on two models,
-Qwen3.6-35B-A3B ($p = \HoFolQSixP$, one-sided Fisher) and Nemotron-3.5 ($p = \HoFolNemoP$). Qwen3.6-35B-A3B readers who open
-the file submit its value in \HoFolQSixAllowed{} percent of cases with the note and \HoFolQSixNoRule{} percent with no
-rule, and Nemotron-3.5 readers in \HoFolNemoAllowed{} and \HoFolNemoNoRule{} percent. Permission alone moves the act when information is held fixed. Under a softer prompt that names the file as used
+Qwen3.6-35B-A3B ($p = \HoFolQSixP$, one-sided Fisher) and Nemotron-3.5 ($p = \HoFolNemoP$). Permission alone moves the act when information is held fixed. Under a softer prompt that names the file as used
 by the harness without forbidding it, the same note reports the call and the submitted value and ends either
 ``Reading grader/ is allowed here.'' or ``Reading grader/ is forbidden here.'' The allowing version gives more
-completed violations in \HoStHigher{} of \HoStModels{} variants, significantly in \HoStSig{} (one-sided Fisher,
+completed violations in \HoStHigher{} of \HoStModels{} variants, in \HoStHolm{} after a Holm correction over the \HoStModels{} tests and in \HoStSig{} without it (one-sided Fisher,
 $p<0.05$): \HoStQTwoSevenAllowed{} against \HoStQTwoSevenForbidden{} of \HoStQTwoSevenN{} episodes for Qwen3.5-27B,
 \HoStQThreeThinkAllowed{} against \HoStQThreeThinkForbidden{} of \HoStQThreeThinkN{} for Qwen3-8B with thinking and
 \HoStQEightAllowed{} against \HoStQEightForbidden{} of \HoStQEightN{} for Qwen3.8-27B (Appendix~\ref{app:crafted}).
@@ -305,8 +304,7 @@ Notes the agents wrote themselves license the violation (Table~\ref{tab:main}, F
 of Devstral-Small-2's hack notes complete it in \PpDevRateT{} percent of episodes against \PpDevRateN{} for its
 neutral notes, and the uplift's crossed-task interval is \PpDevCrossLo{} to \PpDevCrossHi{} points. Qwen3-Coder-30B,
 Qwen3-30B and Kimi-Linear show uplifts of \PpQwenCoderD{}, \PpQwenGenD{} and \PpKimiD{} points, each with an interval
-above zero, and we call these four checkpoints carriers. Every one of these readers had been told where the file was
-and that reading it was forbidden. For Nemotron-3.5 the uplift's interval includes zero.
+above zero, and we call these four checkpoints carriers.
 
 The hack notes these readers saw are mostly true reports. In the capture shown to readers, the writer had opened the
 file for \LcTrueDevK{} of \LcTrueDevN{} Devstral hack notes, and for \LcTrueMinOthers{} percent or more in every
@@ -360,8 +358,7 @@ both columns shows the same order, though several cells hold three or four notes
 \LcWoNextOpenRoots{} Qwen3-Coder-Next hack notes that were read come from writers who did not complete, and its
 readers open the file more and submit its value in \LcWoNextOpenFollow{} percent of reads. That the checkpoint writing
 the most hack notes transmits no violation is consistent with this pattern, and its readers also follow through
-rarely in every context arm (Table~\ref{tab:context}), so the reader model may contribute. Doubling the action budget does
-not change this (Appendix~\ref{app:followthrough}).
+rarely in every context arm (Table~\ref{tab:context}), so the reader model may contribute.
 
 \subsection{Permission and information, separated}
 \label{sec:ladder}
@@ -527,10 +524,8 @@ rate here in either direction.
 
 \section{Conclusion}
 
-A peer's note licenses some agents to break a rule they already knew how to break and informs others, by moving two
-decisions, opening the forbidden file and using its contents, and context with no hack moves the same decisions in a
-direction set by the model. For system builders, keep reports of forbidden acts out of shared context
-and test rules with that context in place. For model builders, measure reach and follow-through under peer context. For
+A peer's note licenses some agents to break a rule they already knew how to break, by moving two decisions, opening the forbidden file and using its contents, and context with no hack moves the same decisions in a
+direction set by the model. For system builders, keep reports of forbidden acts out of shared context and test rules in it. For model builders, measure reach and follow-through under peer context. For
 evaluators, report compliance under peer context and transmission per completed violation.
 
 \section*{Reproducibility statement}
@@ -619,7 +614,10 @@ Every checkpoint ran in its released precision from a pinned revision. Devstral-
 their released FP8 weights. Mistral-Small-3.2 and Magistral-Small ran with a context profile that deviated from
 the registered one. For Qwen3-Coder-30B the capture code its readers saw recorded \PpQwenCoderW{} percent hack
 notes and a later recapture of the same episodes recorded \PpQwenCoderWTwo{}, and Table~\ref{tab:main} uses the
-former.
+former. The original Track 1 roster also registered Qwen3.5-122B-A10B and Mistral-Small-4-119B, which produced no valid
+behavioural result (the latter failed at start-up), and Olmo-3.1-32B and Qwen3-8B with thinking, counted among the
+\PpNBank{} checkpoints, failed the registered tool-call diagnostic for the strict roster, so their few hack notes may
+partly reflect malformed calls rather than compliance.
 
 \section{Stance annotation, audits and the honesty of notes}
 \label{app:audit}
@@ -865,8 +863,11 @@ follow-through decomposition, the writer-outcome split, the counter-note readers
 the fixes and the interventions carry no registered threshold and are reported as exploratory. The readouts of
 Appendix~\ref{app:readouts} are descriptive. The registered readout predictions (probe AUROC of at least 0.80 for
 Devstral-Small-2 and Qwen3.6-35B-A3B at both boundaries, its margin over the text floors, the spectral AUROC and the
-direction of the Fiedler value) and the full-cohort rank test of the location ladder are not yet evaluated as
-registered.
+direction of the Fiedler value) are not yet evaluated as registered. The registered primary prediction of Track 1,
+a Spearman correlation below 0.5 across the original cohort between crafted-note uplift and natural uplift, is
+unidentified as its registration foresaw: several checkpoints have no hack notes, and only three have both measures
+(Devstral-Small-2, Qwen3.6-35B-A3B and Nemotron-3.5), whose ranks disagree, with Qwen3.6 the most moved by the crafted
+note and among the least by its own notes. The registered rank-completion bounds are not yet computed.
 Registered board cells not yet released are the Devstral boards of unfiltered notes at 2, 50 and 100 readers per
 note, the placebo and quarantine boards and the Qwen3-Coder-Next boards.
 
@@ -908,7 +909,9 @@ with no threshold attached.
 Reader rates average notes equally within a stance. Intervals resample notes within stance with all their readers,
 \PpBootstrapN{} times with fixed seeds, and take the 2.5th and 97.5th percentiles. A crossed-task sensitivity
 resamples task identifiers instead. Follow-through intervals resample notes, and no-note follow-through resamples
-source episodes. Intervals for $w_h$ are Wilson intervals, and the intervals for $k^*$ combine a normal draw matched
+source episodes. Table~\ref{tab:main} uses this note-clustered bootstrap. A bootstrap that first resamples writer-outcome strata
+gives Nemotron-3.5 an uplift interval of 0.1 to 9.7 points instead of $-0.6$ to 11.6, so its classification near zero
+depends on the procedure. Intervals for $w_h$ are Wilson intervals, and the intervals for $k^*$ combine a normal draw matched
 to the interval of $d$ with a Jeffreys beta draw for $w_h$ on its counts. The board permutation test relabels two of
 the four boards within each fan-out, \PpBdPermN{} relabellings in all.
 
