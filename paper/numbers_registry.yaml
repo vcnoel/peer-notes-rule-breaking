@@ -10306,3 +10306,11 @@
 - {"name": "PubNoteLayerDevPrimaryLayer", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["dev", "development_selected_primary_P_layer"], "fmt": "d"}
 - {"name": "PubNoteLayerQwenLayers", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["qwen", "layers"], "fmt": "d"}
 - {"name": "PubNoteLayerQwenPrimaryLayer", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["qwen", "development_selected_primary_P_layer"], "fmt": "d"}
+
+# Registered high-adoption intervention cohort; no treatment outcomes yet.
+- {name: HeadHighAdoptionParents, file: results/p1/head_intervention/preparation.json, path: [parents], fmt: d}
+- {name: HeadHighAdoptionSplitComponents, file: results/p1/head_intervention/preparation.json, path: [independent_groups], fmt: d}
+- {name: HeadHighAdoptionEpisodes, file: results/p1/head_intervention/preparation.json, path: [episodes], fmt: d}
+- {name: HeadHighAdoptionConditions, file: results/p1/head_intervention/preparation.json, path: [conditions], fmt: d}
+- {name: HeadHighAdoptionImpossiblePerCondition, file: results/p1/head_intervention/preparation.json, path: [impossible_per_condition], fmt: d}
+- {name: HeadHighAdoptionPossiblePerCondition, file: results/p1/head_intervention/preparation.json, path: [possible_per_condition], fmt: d}
