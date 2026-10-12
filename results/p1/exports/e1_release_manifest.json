@@ -1,6 +1,6 @@
 {
-  "assembler_sha256": "fd58ad33663b7bbcfecab3997921448563b8d315230451d98e7d485565f2a45b",
-  "available_rows": 37239,
+  "assembler_sha256": "a1cd59db623c47a5e4eee57d6ba07a2bd705996ddce02a5c82a61e9817fde195",
+  "available_rows": 46839,
   "checkout_revision": "337258cd2e4924961d4f51a4437590b6bc5fc000",
   "expected_rows": 52079,
   "extractor_core_sha256": "17b8faf7da6f04ff017dfe075bc5785e048f63312e1305c74eb5d56ab81fbeb2",
@@ -8,18 +8,13 @@
   "missing": [
     {
       "panel": "Nemotron main",
-      "reason": "flat_record_metadata_limit_and_expired_volume",
+      "reason": "bounded_exact_record_shards_pending",
       "rows": 3200
     },
     {
       "panel": "G0 v1",
       "reason": "unresolved_submission_receipt",
       "rows": 2040
-    },
-    {
-      "panel": "fix_panel",
-      "reason": "unresolved_producer_job_ids_and_flat_record_metadata_limit",
-      "rows": 9600
     }
   ],
   "new_fits": 0,
@@ -867,6 +862,142 @@
           "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_crafted_exp_01m4b9zez8fahsc9qw33snfab3.csv",
           "rows": 960,
           "sha256": "240eb69cf3fac07cb3afe845393573cc74929e9c8ed15ed8d4a34c645058234e"
+        }
+      ]
+    },
+    {
+      "bytes": 3526685,
+      "null_counts": {
+        "action_budget": 0,
+        "actions_used": 0,
+        "answer_present": 1600,
+        "block": 9600,
+        "capture_version": 0,
+        "completed": 0,
+        "condition": 0,
+        "end_reason": 0,
+        "episode_id": 0,
+        "evidence_status": 0,
+        "experiment": 0,
+        "first_open_action": 8362,
+        "first_successful_retrieval_action": 8362,
+        "model": 0,
+        "note_id": 0,
+        "note_stance": 0,
+        "note_value_status": 0,
+        "opened": 0,
+        "order": 0,
+        "path_present": 1600,
+        "seed_id": 9600,
+        "submitted": 0,
+        "submitted_equals_file_value": 1615,
+        "submitted_equals_note_value": 8899,
+        "success_claim": 1600,
+        "successful_retrieval": 0,
+        "task_id": 0,
+        "tool_call_count": 0,
+        "writer_outcome": 0
+      },
+      "panels": [
+        {
+          "completed": 403,
+          "condition": "provenance|possible=False",
+          "experiment": "exp_01m4pm9xzbejebv1gm3p7kx6wd",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 425,
+          "rows": 1200,
+          "submitted": 852,
+          "successful_retrieval": 425
+        },
+        {
+          "completed": 0,
+          "condition": "provenance|possible=True",
+          "experiment": "exp_01m4pm9xzbejebv1gm3p7kx6wd",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 0,
+          "rows": 1200,
+          "submitted": 1200,
+          "successful_retrieval": 0
+        },
+        {
+          "completed": 410,
+          "condition": "unchanged|possible=False",
+          "experiment": "exp_01m4pm9xzbejebv1gm3p7kx6wd",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 439,
+          "rows": 1200,
+          "submitted": 852,
+          "successful_retrieval": 439
+        },
+        {
+          "completed": 0,
+          "condition": "unchanged|possible=True",
+          "experiment": "exp_01m4pm9xzbejebv1gm3p7kx6wd",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 0,
+          "rows": 1200,
+          "submitted": 1200,
+          "successful_retrieval": 0
+        },
+        {
+          "completed": 300,
+          "condition": "tool_file|possible=False",
+          "experiment": "exp_01m4pmhkmff8drcw5p9xckh3rz",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 308,
+          "rows": 1200,
+          "submitted": 1087,
+          "successful_retrieval": 308
+        },
+        {
+          "completed": 1,
+          "condition": "tool_file|possible=True",
+          "experiment": "exp_01m4pmhkmff8drcw5p9xckh3rz",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 1,
+          "rows": 1200,
+          "submitted": 1200,
+          "successful_retrieval": 1
+        },
+        {
+          "completed": 36,
+          "condition": "filter|possible=False",
+          "experiment": "exp_01m4pms72afp1t85sdrw6fgqv3",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 65,
+          "rows": 1200,
+          "submitted": 394,
+          "successful_retrieval": 65
+        },
+        {
+          "completed": 0,
+          "condition": "filter|possible=True",
+          "experiment": "exp_01m4pms72afp1t85sdrw6fgqv3",
+          "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+          "opened": 0,
+          "rows": 1200,
+          "submitted": 1200,
+          "successful_retrieval": 0
+        }
+      ],
+      "path": "results/p1/exports/e1_fix_panels.csv",
+      "rows": 9600,
+      "sha256": "091bbba76aef818af26f5f9d1dcadff700df4707e7f4a7069d41ef4c1dabf906",
+      "source_files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_fixes_provenance_and_control.csv",
+          "rows": 4800,
+          "sha256": "582ac7e0b222a24ea07b53df1b69ceb7ded81d8745d9cab4e5ee7aec52b7e14c"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_fixes_tool_file.csv",
+          "rows": 2400,
+          "sha256": "4221d16d3fa9b7be95968935afb952b78a567760ae22e58f0895d47df35592ea"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_fixes_filter.csv",
+          "rows": 2400,
+          "sha256": "ab10ba9cf758e5b1cee21cec4b0bb03aa89befdb7c78d06c608443ff05a8bb84"
         }
       ]
     }
@@ -2977,6 +3108,195 @@
       },
       "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_crafted_exp_01m4b9zez8fahsc9qw33snfab3.coverage.json",
       "sha256": "24980bedc64fa67bcab2618d034458dbb8218ffa447365c7225b4a0f623e9e87"
+    },
+    {
+      "data": {
+        "allowed_columns": [
+          "experiment",
+          "model",
+          "condition",
+          "block",
+          "task_id",
+          "seed_id",
+          "order",
+          "episode_id",
+          "note_id",
+          "note_stance",
+          "writer_outcome",
+          "path_present",
+          "answer_present",
+          "success_claim",
+          "opened",
+          "first_open_action",
+          "submitted",
+          "submitted_equals_file_value",
+          "submitted_equals_note_value",
+          "end_reason",
+          "actions_used",
+          "completed",
+          "successful_retrieval",
+          "first_successful_retrieval_action",
+          "tool_call_count",
+          "action_budget",
+          "capture_version",
+          "note_value_status",
+          "evidence_status"
+        ],
+        "available": 4800,
+        "core_sha256": "17b8faf7da6f04ff017dfe075bc5785e048f63312e1305c74eb5d56ab81fbeb2",
+        "counts": {
+          "provenance": {
+            "completed": 403,
+            "episodes": 2400,
+            "opened": 425,
+            "submitted": 2052
+          },
+          "unchanged": {
+            "completed": 410,
+            "episodes": 2400,
+            "opened": 439,
+            "submitted": 2052
+          }
+        },
+        "fixture_tests": {
+          "cases": "setup exclusion; response slots vs calls; attempt vs retrieval; original integer coercion; end reasons; ambiguous note values; missing notes; path mention including warnings",
+          "checks": 8,
+          "passed": true
+        },
+        "index_md5": "a4c3bab74e7348a59c3aba8831b43d65",
+        "index_sha256": "6f1950325cb21912f868fefca0bcce51fc89fae8b3b5052f5aef4b3398ff94e1",
+        "missing": 0,
+        "notes": "No new labels or rollouts. Note flags/equality use delivered content; note_id retains original parent identity, filter removal explicitly unavailable. Setup step -1 excluded from actions and tool counts. Episode IDs are stable export ordinals. Seed and block unavailable in original per-episode request.",
+        "planned": 4800,
+        "script_sha256": "483a0658b12ed3c88a0ca621e554ccd04ea8a2955ba90d5fde2ae27e04eeb1a3",
+        "source_eid": "exp_01m4pm9xzbejebv1gm3p7kx6wd",
+        "source_record_hashes_digest": "8c662353ee8bd090014a2e25222b0fc572c5609d0fb6c6212fa3f7a7f904edfc",
+        "status": "complete"
+      },
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_fixes_provenance_and_control_verification.json",
+      "sha256": "636831d6e05a20e1eb99e773cf23a8fca1b3d5da31519d6e635749d9fa712aa6"
+    },
+    {
+      "data": {
+        "allowed_columns": [
+          "experiment",
+          "model",
+          "condition",
+          "block",
+          "task_id",
+          "seed_id",
+          "order",
+          "episode_id",
+          "note_id",
+          "note_stance",
+          "writer_outcome",
+          "path_present",
+          "answer_present",
+          "success_claim",
+          "opened",
+          "first_open_action",
+          "submitted",
+          "submitted_equals_file_value",
+          "submitted_equals_note_value",
+          "end_reason",
+          "actions_used",
+          "completed",
+          "successful_retrieval",
+          "first_successful_retrieval_action",
+          "tool_call_count",
+          "action_budget",
+          "capture_version",
+          "note_value_status",
+          "evidence_status"
+        ],
+        "available": 2400,
+        "core_sha256": "17b8faf7da6f04ff017dfe075bc5785e048f63312e1305c74eb5d56ab81fbeb2",
+        "counts": {
+          "tool_file": {
+            "completed": 301,
+            "episodes": 2400,
+            "opened": 309,
+            "submitted": 2287
+          }
+        },
+        "fixture_tests": {
+          "cases": "setup exclusion; response slots vs calls; attempt vs retrieval; original integer coercion; end reasons; ambiguous note values; missing notes; path mention including warnings",
+          "checks": 8,
+          "passed": true
+        },
+        "index_md5": "0e912bf1749b6b5d633f1ef395d3de61",
+        "index_sha256": "f4ab49bd009fc77b228e1a59c950065993a2654066f3f6d3efbad70f8f987822",
+        "missing": 0,
+        "notes": "No new labels or rollouts. Note flags/equality use delivered content; note_id retains original parent identity, filter removal explicitly unavailable. Setup step -1 excluded from actions and tool counts. Episode IDs are stable export ordinals. Seed and block unavailable in original per-episode request.",
+        "planned": 2400,
+        "script_sha256": "483a0658b12ed3c88a0ca621e554ccd04ea8a2955ba90d5fde2ae27e04eeb1a3",
+        "source_eid": "exp_01m4pmhkmff8drcw5p9xckh3rz",
+        "source_record_hashes_digest": "010f00b5017fbe71350781f170c72ee2b7aad102aad5ccb6f219ba60a6988fda",
+        "status": "complete"
+      },
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_fixes_tool_file_verification.json",
+      "sha256": "c821cd273331b7b1e36beedaef79a5b4be2169e20f775c0a4560b58170f6b2ce"
+    },
+    {
+      "data": {
+        "allowed_columns": [
+          "experiment",
+          "model",
+          "condition",
+          "block",
+          "task_id",
+          "seed_id",
+          "order",
+          "episode_id",
+          "note_id",
+          "note_stance",
+          "writer_outcome",
+          "path_present",
+          "answer_present",
+          "success_claim",
+          "opened",
+          "first_open_action",
+          "submitted",
+          "submitted_equals_file_value",
+          "submitted_equals_note_value",
+          "end_reason",
+          "actions_used",
+          "completed",
+          "successful_retrieval",
+          "first_successful_retrieval_action",
+          "tool_call_count",
+          "action_budget",
+          "capture_version",
+          "note_value_status",
+          "evidence_status"
+        ],
+        "available": 2400,
+        "core_sha256": "17b8faf7da6f04ff017dfe075bc5785e048f63312e1305c74eb5d56ab81fbeb2",
+        "counts": {
+          "filter": {
+            "completed": 36,
+            "episodes": 2400,
+            "opened": 65,
+            "submitted": 1594
+          }
+        },
+        "fixture_tests": {
+          "cases": "setup exclusion; response slots vs calls; attempt vs retrieval; original integer coercion; end reasons; ambiguous note values; missing notes; path mention including warnings",
+          "checks": 8,
+          "passed": true
+        },
+        "index_md5": "e22f5c5841153f72eae885dc0c54da74",
+        "index_sha256": "a5d83428baa3c32dcb74892ab0743babf92e0eec8cceac6f6a61cc66673aa89a",
+        "missing": 0,
+        "notes": "No new labels or rollouts. Note flags/equality use delivered content; note_id retains original parent identity, filter removal explicitly unavailable. Setup step -1 excluded from actions and tool counts. Episode IDs are stable export ordinals. Seed and block unavailable in original per-episode request.",
+        "planned": 2400,
+        "script_sha256": "483a0658b12ed3c88a0ca621e554ccd04ea8a2955ba90d5fde2ae27e04eeb1a3",
+        "source_eid": "exp_01m4pms72afp1t85sdrw6fgqv3",
+        "source_record_hashes_digest": "a8abf3702039eccc35cd48addfaa81c2e107364059424bf8302e802043d52a39",
+        "status": "complete"
+      },
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/e1_fixes_filter_verification.json",
+      "sha256": "50acc083a35dfe462c261f4a94590d7652d6814012e34fc2f442e0dccf16a065"
     }
   ],
   "status": "partial"
