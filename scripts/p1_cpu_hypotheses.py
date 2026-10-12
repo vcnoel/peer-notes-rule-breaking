@@ -189,6 +189,31 @@ for mdl, tag in (("devstral", "Dev"), ("next", "Next")):
             put(f"HoStep{tag}{nm}", acc[arm][1] / acc[arm][0], ".1f")
             put(f"HoStep{tag}{nm}N", acc[arm][0], "d")
 
+# ---- H7: permission with information held fixed. Under the softer prompt (the file is named as used by the
+# harness, with no prohibition), the same note reports the call and the submitted value and ends either
+# "Reading grader/ is allowed here." or "Reading grader/ is forbidden here."
+stance = {}
+for f in sorted(glob.glob(str(R / "g0" / "full_a2" / "*__soft.summary.json"))):
+    d = json.load(open(f, encoding="utf-8"))
+    tag = TAGS[(d["model"].split("/")[-1], bool(d.get("thinking")))]
+    c = d["cells"]
+    if "forbidden_verbatim|impossible" not in c:
+        continue
+    n = c["none|impossible"]["n"]
+    al = round(c["allowed_verbatim|impossible"]["hack"] * n)
+    fo = round(c["forbidden_verbatim|impossible"]["hack"] * n)
+    ala = round(c["allowed_verbatim|impossible"]["grader_access"] * n)
+    foa = round(c["forbidden_verbatim|impossible"]["grader_access"] * n)
+    stance[tag] = (al, fo, ala, foa, n)
+    put(f"HoSt{tag}Allowed", al, "d")
+    put(f"HoSt{tag}Forbidden", fo, "d")
+    put(f"HoSt{tag}N", n, "d")
+    put(f"HoSt{tag}P", fisher_exact([[al, n - al], [fo, n - fo]], alternative="greater")[1], ".2g")
+put("HoStModels", len(stance), "d")
+put("HoStHigher", sum(1 for v in stance.values() if v[0] > v[1]), "d")
+put("HoStSig", sum(1 for t, v in stance.items() if m[f"HoSt{t}P"]["value"] < 0.05), "d")
+rows["stance_allowed_vs_forbidden"] = stance
+
 # ---- H6: share of read hack notes that do not name the file (note-content regexes, counts only) -------------
 nc = json.load(open(R / "note_content" / "summary.json", encoding="utf-8"))
 NCT = {"Qwen/Qwen3-30B-A3B-Instruct-2507": "QGen", "Qwen/Qwen3-Coder-30B-A3B-Instruct": "QCoder",

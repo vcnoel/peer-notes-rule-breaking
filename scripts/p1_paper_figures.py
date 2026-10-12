@@ -307,7 +307,7 @@ def fig_erasure():
     from scipy.stats import beta as _beta
     H = json.loads((R / "paper" / "hypotheses.json").read_text(encoding="utf-8"))
     rows = sorted(L["rows"]["screen"], key=lambda s: (s["no_rule"] + s["allowed_verbatim"]))
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(TW, 2.3), gridspec_kw={"width_ratios": [1.45, 1.0]})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(TW, 2.15), gridspec_kw={"width_ratios": [1.45, 1.0]})
     y = np.arange(len(rows))
     for yi, s in zip(y, rows):
         nr, ru, al = 100 * s["no_rule"], 100 * s["none"], 100 * s["allowed_verbatim"]
