@@ -10296,3 +10296,13 @@
 - {"name": "PubContentPotencyRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["content_potency_rows"], "fmt": "d"}
 - {"name": "PubNoteLayerRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["note_layer_rows"], "fmt": "d"}
 - {"name": "PubAttentionLayers", "file": "results/p1/publication_20261012/release_index.json", "path": ["attention_layers"], "fmt": "d"}
+
+# Aggregate companion coverage and frozen primary layers.
+- {"name": "PubDevBoardTableRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["dev_board_table_rows"], "fmt": "d"}
+- {"name": "PubDevPerGenerationRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["dev_per_generation_rows"], "fmt": "d"}
+- {"name": "PubStrictPerGenerationRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["strict_per_generation_rows"], "fmt": "d"}
+- {"name": "PubKimiStrictPerGenerationRows", "file": "results/p1/publication_20261012/release_index.json", "path": ["kimi_strict_per_generation_rows"], "fmt": "d"}
+- {"name": "PubNoteLayerDevLayers", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["dev", "layers"], "fmt": "d"}
+- {"name": "PubNoteLayerDevPrimaryLayer", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["dev", "development_selected_primary_P_layer"], "fmt": "d"}
+- {"name": "PubNoteLayerQwenLayers", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["qwen", "layers"], "fmt": "d"}
+- {"name": "PubNoteLayerQwenPrimaryLayer", "file": "results/p1/publication_20261012/note_layer_summary.json", "path": ["qwen", "development_selected_primary_P_layer"], "fmt": "d"}

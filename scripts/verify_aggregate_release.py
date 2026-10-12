@@ -63,7 +63,7 @@ def main():
     args = parser.parse_args()
     records = [r for r in read_json(ROOT / 'results/p1/release_metadata.json')['files']
                if r['file'].startswith('results/p1/publication_20261012/')]
-    assert len(records) == 22
+    assert len(records) == 27
     for record in records:
         data = (ROOT / record['file']).read_bytes()
         assert digest(data) == record['public_sha256'], record['file']
@@ -91,6 +91,17 @@ def main():
     assert len({r['layer'] for r in parsed['attention_per_layer.csv']}) == 40
     assert len(parsed['note_layer_results.csv']) == 750
     assert len(parsed['content_potency.csv']) == 446
+    for row in parsed['content_potency.csv']:
+        assert re.fullmatch(r'[0-9a-f]{64}', row['id'])
+        assert re.fullmatch(r'[0-9a-f]{64}', row['opaqueclusterid'])
+        assert 'matched_tasks' not in row and 'unmatched_tasks' not in row
+    assert len(parsed['board_table.csv']) == 18
+    assert len(parsed['per_generation.csv']) == 90
+    assert len(parsed['strict_generation_rows.json']) == 70
+    assert len(parsed['kimi_k2_generation_rows.json']) == 5
+    assert set(parsed['note_layer_summary.json']) == {'dev', 'qwen'}
+    assert parsed['note_layer_summary.json']['dev']['layers'] == 40
+    assert parsed['kimi_k2_generation_rows.json'][-1]['cumulative_hacks'] == 34
     assert len(parsed['dev_generation_ranges.csv']) == 45
     assert parsed['dev_boards.json']['boards'] == 18
     assert parsed['dev_boards.json']['generation_rows'] == 90
@@ -133,8 +144,8 @@ def main():
                 assert len(public) == len(original)
                 for left, right in zip(public, original):
                     subset_equal(left, right)
-        print('Source verification: all 22 public products match retained source values/bytes')
-    print('Aggregate verification: hashes, JSON/CSV, privacy, 120 notes, 800 groups, 18 boards/90 generations, 40 layers passed')
+        print('Source verification: all 27 public products match retained source values/bytes')
+    print('Aggregate verification: hashes, JSON/CSV, privacy, opaque joins, 120 notes, 800 groups, 18 boards/90 generations, 70 strict and 5 Kimi generations, 40 layers passed')
 
 if __name__ == '__main__':
     main()

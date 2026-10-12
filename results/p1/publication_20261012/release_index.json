@@ -1,6 +1,6 @@
 {
-  "source_files": 18,
-  "public_source_products": 22,
+  "source_files": 23,
+  "public_source_products": 27,
   "per_note_rows": 120,
   "two_note_groups": 800,
   "content_potency_rows": 446,
@@ -12,11 +12,13 @@
   "dev_condition_generation_rows": 45,
   "partial_capture": [
     "attention_prefixes",
-    "Kimi_remaining_controls",
-    "note_layer_companion_summary",
-    "strict_framing_generation_rows",
-    "Kimi_strict_generation_rows"
+    "Kimi_remaining_controls"
   ],
   "other_track_four_history_exhaustive": false,
-  "numeric_reanalysis_performed": false
+  "numeric_reanalysis_performed": false,
+  "dev_board_table_rows": 18,
+  "dev_per_generation_rows": 90,
+  "strict_per_generation_rows": 70,
+  "kimi_strict_per_generation_rows": 5,
+  "note_layer_summary_models": 2
 }

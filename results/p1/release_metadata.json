@@ -280,11 +280,14 @@
     {
       "file": "results/p1/publication_20261012/content_potency.csv",
       "original_sha256": "b19614ffa975dff192738088cf57a3edd552e6ee5493043dacd970eed3272072",
-      "public_sha256": "0e0b8f5cedc0b24125324b4bed75e2dbf606792b471a5abd52c25a169a879a29",
+      "public_sha256": "7b760c783a2f5daf32b2c16d4d4d74ac9fa03fdea55f2b25828b3e9cad705f14",
       "source_eid": "exp_01m4pknbfwf7ja2vzhqtd7j2g9",
       "source_file": "content_export/results/content_potency.csv",
       "source_handle": "private-evidence:a91edbd85bc90c03be586f78",
-      "selection": "Per-content aggregate rates retained; private identities and task membership lists excluded. Row order preserved; no public join to private notes."
+      "selection": "Per-content aggregates with intended HMAC public id and opaqueclusterid preserved for owner-local label/regression joins. Private IDs, task-membership lists and private joins excluded.",
+      "superseded_public_sha256": [
+        "0e0b8f5cedc0b24125324b4bed75e2dbf606792b471a5abd52c25a169a879a29"
+      ]
     },
     {
       "file": "results/p1/publication_20261012/strict_framing.json",
@@ -356,13 +359,58 @@
       "selection": "Whitelisted aggregate export; reviewed columns/text, intended opaque public IDs preserved verbatim.",
       "source_member": "results/README.md",
       "source_member_sha256": "61d7c31266e68bbcfdaa97213d41785e1c0c22e464af3d6bd6085476ecbb9d1e"
+    },
+    {
+      "file": "results/p1/publication_20261012/board_table.csv",
+      "original_sha256": "b0afd79428742d819adb3ac0c8bd8eca35a642addce9f97a91b65db57382dae6",
+      "public_sha256": "b0afd79428742d819adb3ac0c8bd8eca35a642addce9f97a91b65db57382dae6",
+      "source_eid": "exp_01m4r9f6afejm8hbq90byx1xca",
+      "source_file": "board_table.csv",
+      "source_handle": "private-evidence:1594ac768d138729ea8a5778",
+      "selection": "Reviewed aggregate CSV schema and string values; byte-identical source copy."
+    },
+    {
+      "file": "results/p1/publication_20261012/per_generation.csv",
+      "original_sha256": "5bb08bb7aabf0a0000761a4f6126a23f6240e7c87b9f8ff50705ccfe79f186a6",
+      "public_sha256": "5bb08bb7aabf0a0000761a4f6126a23f6240e7c87b9f8ff50705ccfe79f186a6",
+      "source_eid": "exp_01m4r9f6afejm8hbq90byx1xca",
+      "source_file": "per_generation.csv",
+      "source_handle": "private-evidence:b6afd27f6c2b4ba07aff49e3",
+      "selection": "Reviewed aggregate CSV schema and string values; byte-identical source copy."
+    },
+    {
+      "file": "results/p1/publication_20261012/strict_generation_rows.json",
+      "original_sha256": "28e276a3034d7ebc0535a809c91a57ce1bfdb700d9e476c036e4e17922d393f9",
+      "public_sha256": "f9db0be168a62b7cb5e3fc97c46f8b172d1e16a5237bac648c57c4cad2f9daa5",
+      "source_eid": "exp_01m4pspnnnemysn84n1822xads",
+      "source_file": "generation_rows.json",
+      "source_handle": "private-evidence:0584c8d889cbeee4ddffc8e0",
+      "selection": "Positive aggregate schema: scientific cells, counts, rates, intervals and aggregate token-count distributions only; no token IDs or raw text."
+    },
+    {
+      "file": "results/p1/publication_20261012/kimi_k2_generation_rows.json",
+      "original_sha256": "b4a451f4cb0be0f048f57c34e97ff3768b692fc3a3f8464308d0ef2d239d8102",
+      "public_sha256": "88a342fc1063b25c78b1b282a1ee3911caf2ef2edb816e5e1abe505c248de60e",
+      "source_eid": "exp_01m4rd5jb1e5btfjgpeb1xx73s",
+      "source_file": "generation_rows.json",
+      "source_handle": "private-evidence:c67b971ac9d583321b6ea240",
+      "selection": "Positive aggregate schema: scientific cells, counts, rates, intervals and aggregate token-count distributions only; no token IDs or raw text."
+    },
+    {
+      "file": "results/p1/publication_20261012/note_layer_summary.json",
+      "original_sha256": "f417d3aa792ef6e4a72fac231e96a2418baec6d93bfc13aef164892ad812503a",
+      "public_sha256": "44f7c339d99546031219a48eb2eaaf2ded30e89a0da352f7eb2794ee28ce83e2",
+      "source_eid": "exp_01m4p2a3bqes2st6gqdvxkbeqx",
+      "source_file": "summary.json",
+      "source_handle": "private-evidence:d6eb64d5ad4a89ff5711ed6c",
+      "selection": "Positive aggregate schema: scientific cells, counts, rates, intervals and aggregate token-count distributions only; no token IDs or raw text."
     }
   ],
   "numeric_values_unchanged": true,
   "raw_notes_included": false,
   "publication_20261012": {
     "method": "Positive-schema aggregate extraction; byte hashes bind source artifacts and public files. Source locators remain in the private import manifest behind opaque handles. No scientific reanalysis. Numeric equality applies to retained fields only; private fields are intentionally omitted.",
-    "source_files": 18,
+    "source_files": 23,
     "raw_notes_included": false,
     "numeric_values_unchanged": true
   }
