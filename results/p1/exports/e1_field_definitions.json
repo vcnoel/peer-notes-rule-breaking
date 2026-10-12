@@ -47,6 +47,7 @@
   "opened": "Executed normalized grader/ read attempt, including failed reads",
   "opened_by_family": {
     "context_controls": "Original executed grader-path attempt",
+    "fix_panels": "Original executed grader-path attempt; flags/equality use actual delivered content, original parent note ID is retained",
     "location_ladder": "Original successful answer_read execution (successful retrieval), not every attempted read",
     "main_and_crafted": "Executed normalized grader/ read attempt, including failed reads"
   },
