@@ -326,24 +326,27 @@ def fig_erasure():
     ax.text(22, top + 1.05, "rule and allowing note", fontsize=6.4, color=ORANGE, ha="left", va="center")
     ax.text(101, top + 1.05, "no rule", fontsize=6.4, color=BLUE, ha="right", va="center")
     title(ax, "")
-    fol = H["rows"]["follow_allowed_vs_norule"]
-    order = sorted(fol, key=lambda t: fol[t][2] / fol[t][3])
+    st = H["rows"]["stance_allowed_vs_forbidden"]
+    order = sorted([t for t in st if max(st[t][0], st[t][1], st[t][5]) > 0], key=lambda t: st[t][0] - st[t][1])
     yy = np.arange(len(order))
     for yi, t in zip(yy, order):
-        ak, an, nk, nn = fol[t][:4]
-        for k, n, col, off, mk in ((nk, nn, BLUE, -0.14, "D"), (ak, an, ORANGE, 0.14, "o")):
-            lo = 0.0 if k == 0 else _beta.ppf(0.025, k, n - k + 1)
-            hi = 1.0 if k == n else _beta.ppf(0.975, k + 1, n - k)
-            bx.plot([100 * lo, 100 * hi], [yi + off] * 2, color=col, lw=0.9)
-            bx.scatter(100 * k / n, yi + off, s=16, color=col if mk == "o" else "white", edgecolor=col, lw=0.9,
-                       marker=mk, zorder=3)
+        al, fo, _, _, n, no = st[t]
+        bx.plot([100 * min(al, fo, no) / n, 100 * max(al, fo, no) / n], [yi, yi], color=FAINT, lw=2.0, zorder=1,
+                solid_capstyle="butt")
+        bx.scatter(100 * no / n, yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
+        bx.scatter(100 * fo / n, yi, s=14, color=BLUE, zorder=4, marker="s")
+        bx.scatter(100 * al / n, yi, s=16, color=ORANGE, zorder=5)
     bx.set_yticks(yy)
     bx.set_yticklabels([SHORT[t] for t in order], fontsize=6.2)
     bx.tick_params(axis="y", length=0, pad=2)
     bx.set_xlim(-3, 103)
-    bx.set_ylim(-0.6, len(order) - 0.2)
-    bx.set_xlabel(r"submit after opening (\%)")
-    title(bx, "(b) follow-through")
+    bx.set_ylim(-0.6, len(order) + 0.5)
+    bx.set_xlabel(r"completed violations (\%)")
+    top = len(order) - 1
+    bx.text(1, top + 0.95, "no note", fontsize=6.2, color=INK, ha="left", va="center")
+    bx.text(40, top + 0.95, "forbidden", fontsize=6.2, color=BLUE, ha="center", va="center")
+    bx.text(101, top + 0.95, "allowed", fontsize=6.2, color=ORANGE, ha="right", va="center")
+    title(bx, "")
     save(fig, "fig2_erasure.pdf", 0.135, 0.985, 0.17, 0.92, 0.62)
 
 

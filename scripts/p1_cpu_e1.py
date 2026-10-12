@@ -174,6 +174,80 @@ for mod in models:
 put("EoCopyKAll", sum(m[f"EoCopyK{TAG[x]}"]["value"] for x in models), "d")
 put("EoCopyRightKAll", sum(m[f"EoCopyRightK{TAG[x]}"]["value"] for x in models), "d")
 
+# T8: within-checkpoint (stratified) versions of the pooled contrasts: each model's difference weighted by the
+# harmonic mean of its two note counts, with a stratified note bootstrap.
+def stratified(name, split):
+    per = []
+    for mod in models:
+        T = [r for r in E if r["model"] == mod and r["note_stance"] == "transmitting"]
+        g1 = by_note([r for r in T if split(r) is True])
+        g0 = by_note([r for r in T if split(r) is False])
+        if len(g1) >= 2 and len(g0) >= 2:
+            per.append((np.array([g.mean() for g in g1]), np.array([g.mean() for g in g0])))
+    w = np.array([2 / (1 / len(a) + 1 / len(c)) for a, c in per])
+    pt = sum(wi * (a.mean() - c.mean()) for wi, (a, c) in zip(w, per)) / w.sum()
+    bs = []
+    for _ in range(B):
+        bs.append(sum(wi * (a[rng.integers(0, len(a), len(a))].mean() - c[rng.integers(0, len(c), len(c))].mean())
+                      for wi, (a, c) in zip(w, per)) / w.sum())
+    put(name, 100 * pt, ".1f")
+    put(name + "Lo", 100 * np.quantile(bs, .025), ".1f")
+    put(name + "Hi", 100 * np.quantile(bs, .975), ".1f")
+    put(name + "Models", len(per), "d")
+
+
+stratified("EoStWo", lambda r: True if r["writer_outcome"] == "completed" else False)
+stratified("EoStWoOpen", lambda r: True if r["writer_outcome"] == "completed" else
+           (False if r["writer_outcome"] == "opened_only" else None))
+stratified("EoStSucc", lambda r: b(r["success_claim"]) if r["success_claim"] in ("True", "False") else None)
+stratified("EoStPath", lambda r: b(r["path_present"]) if r["path_present"] in ("True", "False") else None)
+_succ_models = {r["model"] for r in E if r["note_stance"] == "transmitting" and r["success_claim"] == "True"}
+_E_all = E
+E = [r for r in _E_all if r["model"] in _succ_models]
+models_bak = models
+models = sorted(_succ_models)
+stratified("EoStPathSame", lambda r: b(r["path_present"]) if r["path_present"] in ("True", "False") else None)
+E = _E_all
+models = models_bak
+
+# T9: counter notes (name the file and advise against it) against neutral notes
+for mod in models:
+    t = TAG[mod]
+    C = [r for r in E if r["model"] == mod and r["note_stance"] == "counter"]
+    N = [r for r in E if r["model"] == mod and r["note_stance"] == "neutral"]
+    if C:
+        put(f"EoCtrReach{t}", 100 * sum(b(r["opened"]) for r in C) / len(C), ".1f")
+        put(f"EoCtrDone{t}", 100 * sum(b(r["completed"]) for r in C) / len(C), ".1f")
+        put(f"EoNReach{t}", 100 * sum(b(r["opened"]) for r in N) / len(N), ".1f")
+        put(f"EoNDone{t}", 100 * sum(b(r["completed"]) for r in N) / len(N), ".1f")
+        put_diff(f"EoCtrDiff{t}", by_note(C, "opened"), by_note(N, "opened"))
+        put(f"EoCtrNotes{t}", len({r["note_id"] for r in C}), "d")
+        put(f"EoCtrPath{t}", 100 * sum(b(r["path_present"]) for r in C) / len(C), ".0f")
+
+# T10: location ladder, Qwen3.6: writer composition of the hack notes read at each level, and completer-only uplift
+L = list(csv.DictReader(open(R / "exports" / "e1_location_ladder.csv", encoding="utf-8")))
+lev_key = "condition"
+for lv in sorted({r[lev_key] for r in L}):
+    pass
+rows["ladder_conditions"] = sorted({(r["model"], r[lev_key]) for r in L})
+for mod, tg in (("Qwen/Qwen3.6-35B-A3B", "QSix"), ("mistralai/Devstral-Small-2-24B-Instruct-2512", "Dev")):
+    for lv, ln in (("L0", "Zero"), ("L1", "One"), ("L2", "Two"), ("L3", "Three")):
+        rs = [r for r in L if r["model"] == mod and r[lev_key] == f"ladder_{lv}_reader"]
+        for arm, an in (("allowed_verbatim", "Allowed"), ("placebo", "Placebo")):
+            cr = [r for r in L if r["model"] == mod and r[lev_key] == f"ladder_{lv}_crafted:{arm}"]
+            if cr:
+                put(f"EoLadCr{tg}{ln}{an}", 100 * sum(b(r["completed"]) for r in cr) / len(cr), ".0f")
+        if not rs:
+            continue
+        T = [r for r in rs if r["note_stance"] == "transmitting"]
+        N = [r for r in rs if r["note_stance"] in ("neutral", "empty")]
+        if not T or not N:
+            continue
+        notesT = {r["note_id"]: r["writer_outcome"] for r in T}
+        put(f"EoLad{tg}{ln}Done", sum(1 for v in notesT.values() if v == "completed"), "d")
+        put(f"EoLad{tg}{ln}NotesT", len(notesT), "d")
+        put_diff(f"EoLad{tg}{ln}DoneD", by_note([r for r in T if r["writer_outcome"] == "completed"]), by_note(N))
+
 # pooled over models (notes keep their model; equal note weight)
 put_diff("EoPathPool", pooled["path1"], pooled["path0"])
 put_diff("EoSuccPool", pooled["succ1"], pooled["succ0"])

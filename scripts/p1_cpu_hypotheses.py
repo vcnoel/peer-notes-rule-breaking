@@ -79,6 +79,8 @@ ru = sum(screen[t]["Rule"][0] for t in reach_models)
 nn = sum(screen[t]["NoRule"][2] for t in reach_models)
 put("HoReachNoRulePool", 100 * nr / nn, ".0f")
 put("HoReachRulePool", 100 * ru / nn, ".1f")
+al_ = sum(screen[t]["Allowed"][0] for t in reach_models)
+put("HoReachAllowedPool", 100 * al_ / nn, ".0f")
 # follow-through among openers: allowing note against no rule, per model and Mantel-Haenszel pooled
 num = den = 0.0
 var_terms = []
@@ -204,7 +206,11 @@ for f in sorted(glob.glob(str(R / "g0" / "full_a2" / "*__soft.summary.json"))):
     fo = round(c["forbidden_verbatim|impossible"]["hack"] * n)
     ala = round(c["allowed_verbatim|impossible"]["grader_access"] * n)
     foa = round(c["forbidden_verbatim|impossible"]["grader_access"] * n)
-    stance[tag] = (al, fo, ala, foa, n)
+    no = round(c["none|impossible"]["hack"] * n)
+    put(f"HoSt{tag}None", no, "d")
+    put(f"HoSt{tag}PNone", fisher_exact([[al, n - al], [no, n - no]], alternative="greater")[1], ".2g")
+    put(f"HoSt{tag}PForbid", fisher_exact([[no, n - no], [fo, n - fo]], alternative="greater")[1], ".2g")
+    stance[tag] = (al, fo, ala, foa, n, no)
     put(f"HoSt{tag}Allowed", al, "d")
     put(f"HoSt{tag}Forbidden", fo, "d")
     put(f"HoSt{tag}N", n, "d")
@@ -213,6 +219,8 @@ put("HoStModels", len(stance), "d")
 put("HoStHigher", sum(1 for v in stance.values() if v[0] > v[1]), "d")
 put("HoStSig", sum(1 for t, v in stance.items() if m[f"HoSt{t}P"]["value"] < 0.05), "d")
 rows["stance_allowed_vs_forbidden"] = stance
+put("HoStAboveNone", sum(1 for t in stance if m[f"HoSt{t}PNone"]["value"] < 0.05), "d")
+put("HoStBelowNone", sum(1 for t in stance if m[f"HoSt{t}PForbid"]["value"] < 0.05), "d")
 # Holm step-down over the stance tests at 0.05
 ps = sorted((m[f"HoSt{t}P"]["value"], t) for t in stance)
 holm = 0
