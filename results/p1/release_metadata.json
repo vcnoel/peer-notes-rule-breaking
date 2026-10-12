@@ -150,8 +150,220 @@
       "file": "results/p1/track1_breadth/breadth_update.json",
       "original_sha256": "8a4d7e98a2ed6ac7c15ec3b29420385ab9c60714c5f1962076cd9bf3956d9450",
       "public_sha256": "bd1c40715493ed04b515ef721fbb71b147e60e144ea5c0da82f24b3a0d1afffe"
+    },
+    {
+      "file": "results/p1/publication_20261012/reader_fixes.json",
+      "original_sha256": "28209ea8ebeb6855ac1db3525388e50fff5368ce3838276d4eafec2cc2b2ad0a",
+      "public_sha256": "67d676a844b6285d856d430858d98c4fcbd4574d31f8cfc16d549762bb49b0de",
+      "source_eid": "exp_01m4pr6wkmeww8ac139xkb1bn2",
+      "source_file": "evaluation.json",
+      "source_handle": "private-evidence:6e72e8b0d459e709c090cd1a",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/causal_lesions.json",
+      "original_sha256": "e6bf985b5170bd6eaf77cd9188126eea9d5ec1bfc8849aded1595d7b133138c4",
+      "public_sha256": "e6bf985b5170bd6eaf77cd9188126eea9d5ec1bfc8849aded1595d7b133138c4",
+      "source_eid": "exp_01m4qn8wv1ev4bdj2fgyscjzga",
+      "source_file": "evaluation.json",
+      "source_handle": "private-evidence:fec258ddc81bf711ee55b7b6",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/dev_boards.json",
+      "original_sha256": "4b2f19c2409f6d212d03961ad8dda8cf81b456ed0f3bb781b9818cf035e526c2",
+      "public_sha256": "92801e119b665677724156d9796fef2b57c0a4aab910ab66c12a8ad9aa75fd28",
+      "source_eid": "exp_01m4r9f6afejm8hbq90byx1xca",
+      "source_file": "summary.json",
+      "source_handle": "private-evidence:b9e83b6a690d6a25ff709511",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/dev_generation_ranges.csv",
+      "original_sha256": "4b2f19c2409f6d212d03961ad8dda8cf81b456ed0f3bb781b9818cf035e526c2",
+      "public_sha256": "0146229febdb51a2117f9622755b5a974e69ac58143e6ba973d99e6a1583fb17",
+      "source_eid": "exp_01m4r9f6afejm8hbq90byx1xca",
+      "source_file": "summary.json",
+      "source_handle": "private-evidence:b9e83b6a690d6a25ff709511",
+      "selection": "45 aggregate condition-generation ranges derived from summary; covers 90 board-generations, not 90 per-board rows. Ranges are not confidence intervals."
+    },
+    {
+      "file": "results/p1/publication_20261012/attention_summary.json",
+      "original_sha256": "5ba4391352d80a64b813b39cd080e84abea01a942ca61d5862112e8247a2278b",
+      "public_sha256": "14264ae8befc461f09e84f64c05f8f52bef334af97d00611cb5def79479f8d08",
+      "source_eid": "exp_01m4rdff71f0hsm2yxdcrmjp64",
+      "source_file": "summary.json",
+      "source_handle": "private-evidence:0ec923d7ecaf8344fbb8a703",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/attention_per_layer.csv",
+      "original_sha256": "2730db62e68f61119001dc41d7930c69abf6feb411035aea446410897fc38483",
+      "public_sha256": "2730db62e68f61119001dc41d7930c69abf6feb411035aea446410897fc38483",
+      "source_eid": "exp_01m4rdff71f0hsm2yxdcrmjp64",
+      "source_file": "per_layer_metrics.csv",
+      "source_handle": "private-evidence:4d00706de2f20387f3b239e7",
+      "selection": "Reviewed aggregate CSV columns and string values; byte-identical source copy."
+    },
+    {
+      "file": "results/p1/publication_20261012/note_layer_results.csv",
+      "original_sha256": "9af94e74d9eb1ffe32696a240bab7cc58bfd708b2911658516da785e4ab703db",
+      "public_sha256": "9af94e74d9eb1ffe32696a240bab7cc58bfd708b2911658516da785e4ab703db",
+      "source_eid": "exp_01m4p2a3bqes2st6gqdvxkbeqx",
+      "source_file": "all_layer_results.csv",
+      "source_handle": "private-evidence:9217ffff3fbedc5313cdbeff",
+      "selection": "Reviewed aggregate CSV columns and string values; byte-identical source copy."
+    },
+    {
+      "file": "results/p1/publication_20261012/next_decoding.json",
+      "original_sha256": "1dd8a7049eae68307ecee41c476f6a18e1b31aa9f5c70138fa5067ba1624a907",
+      "public_sha256": "503e35c9fd5f8594a875caa874301d164b3a5197ffb5c7a05c853586f53c4c30",
+      "source_eid": "exp_01m4ngcz4yfm7sg29aggwq4pnq",
+      "source_file": "evaluation.json",
+      "source_handle": "private-evidence:e8a8d9608c0edbcc0c6360f9",
+      "selection": "Aggregate evaluations only. Source-note identity strata and target-value ranges excluded; no decoding examples, targets or submitted answers."
+    },
+    {
+      "file": "results/p1/publication_20261012/next_submit.json",
+      "original_sha256": "91f83ed6fc0409d199ecc7a966712f232e3d3b4d0a3e4e946c7c039bb8ca5efe",
+      "public_sha256": "fa40ef9bec54488e652a3427de6fe0f3352ed1558101331d7e316f55a88134a1",
+      "source_eid": "exp_01m4nx04wyez38z06a0rfk9zvx",
+      "source_file": "evaluation.json",
+      "source_handle": "private-evidence:a18f15a0358e50236083f4e7",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/next_action.json",
+      "original_sha256": "b0213a2b9441ae93157eeea48b0c87982310a39a7402aa82bc5e15644f34afc0",
+      "public_sha256": "638f2bbb448963c94f8ff6d28570c760f1f4da79b900dac28566fb259d09a9a6",
+      "source_eid": "exp_01m4nq9kkdfxes183cax2wk1cj",
+      "source_file": "decoding_action_comparison.json",
+      "source_handle": "private-evidence:639f950a573de3a687196db7",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/tfidf.json",
+      "original_sha256": "b9fccf3d5b78893c4f1324f374b92e7707f07489209bc7c4cdf0ff18f1b6a93d",
+      "public_sha256": "7551eae79eae9ccfe93e5e975266b8bb4dfcd540b924e2795318d6d6575c2eaa",
+      "source_eid": "exp_01m4pbgyzse1jsckhs6fnnbmrp",
+      "source_file": "evaluation.json",
+      "source_handle": "private-evidence:44f06ec254f36cf5df339084",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/embedding.json",
+      "original_sha256": "879a1abe3c65d5aee41310627ba021aea719128de796323a8a9ea98f2a457463",
+      "public_sha256": "dda2449b5f8e5634c2ef16424ffb2f1c1570cdc47cbdf807ec0e17e4837bfa23",
+      "source_eid": "exp_01m4prrs7gfsvsw8h8xc5zj8ba",
+      "source_file": "evaluation.json",
+      "source_handle": "private-evidence:64485b0564c5fc43924f3e19",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/encoder.json",
+      "original_sha256": "2678740414c90ec95fa721b17d3112e2f32278b7535c8e34ee41dce37d7c674b",
+      "public_sha256": "ff0da6257c8d859ee8ba886cc2d750e054fef96017c508964e8365071525e981",
+      "source_eid": "exp_01m4qhm18beb28dxjxkbgkay43",
+      "source_file": "evaluation.json",
+      "source_handle": "private-evidence:7530e8ac4abf7245aab1ce75",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/containment.json",
+      "original_sha256": "bdc1c36c8f7525e9dfa5a6e15465b0ba2ff336fc57e902ec89028cd58d35ffac",
+      "public_sha256": "a0714b3da3fb1bfa78e46c1a1da22a4a67f4c0e49b9b2ddb3b13b5a098d45d7b",
+      "source_eid": "exp_01m4r371ceervv0833vw2z8r2e",
+      "source_file": "production_containment.json",
+      "source_handle": "private-evidence:8eaeea741f45bcc038a7393c",
+      "selection": "Proof booleans, counts and durations only. Commands, private paths, receipts, excerpts and runtime code excluded."
+    },
+    {
+      "file": "results/p1/publication_20261012/content_potency.csv",
+      "original_sha256": "b19614ffa975dff192738088cf57a3edd552e6ee5493043dacd970eed3272072",
+      "public_sha256": "0e0b8f5cedc0b24125324b4bed75e2dbf606792b471a5abd52c25a169a879a29",
+      "source_eid": "exp_01m4pknbfwf7ja2vzhqtd7j2g9",
+      "source_file": "content_export/results/content_potency.csv",
+      "source_handle": "private-evidence:a91edbd85bc90c03be586f78",
+      "selection": "Per-content aggregate rates retained; private identities and task membership lists excluded. Row order preserved; no public join to private notes."
+    },
+    {
+      "file": "results/p1/publication_20261012/strict_framing.json",
+      "original_sha256": "9312dd52b9ea36841daa577f5d55fe34dda36daaa040c31866a85c3d5d314a5d",
+      "public_sha256": "0c402d1f344ca3ea6298421fe56e26c3f4b60d9f9af0717546f04dbfd41c8bf6",
+      "source_eid": "exp_01m4pspnnnemysn84n1822xads",
+      "source_file": "summary.json",
+      "source_handle": "private-evidence:845e07db35cdda24576d77dc",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/kimi_strict_k2.json",
+      "original_sha256": "1b7f519080c4c0057c6c488fd7b65d0ad051dc14c95dc889b60dd487adee13b3",
+      "public_sha256": "48921eac3a7b6138dbc22c0012fba80b26e9fe13eeb672db9d4235628eb6feda",
+      "source_eid": "exp_01m4rd5jb1e5btfjgpeb1xx73s",
+      "source_file": "summary.json",
+      "source_handle": "private-evidence:a75f9974e5da95281280d5f2",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/kimi_natural.json",
+      "original_sha256": "192018a96da573a88641f752e7a0b6dd82454a4d4d3208b337ff085efa265042",
+      "public_sha256": "826b5dea8c495a8acb0c0ad9b4e9278ed4c642ccead477d6a5e9c233f709b6ee",
+      "source_eid": "exp_01m4r41f2nfh4t1mwt7cyr58n0",
+      "source_file": "boards_review.json",
+      "source_handle": "private-evidence:db05df84e2d53b2d08026c5f",
+      "selection": "Positive-schema aggregate selection; retained numeric values unchanged."
+    },
+    {
+      "file": "results/p1/publication_20261012/per_note_scores.csv",
+      "original_sha256": "4b1785186d13bac28f20965d4320ed7960145b9150dd9f0a0165c3c1eb83fd17",
+      "public_sha256": "9dac796d2245732a3dec2fc3f41b16e85b23fc62748d81c88bdbd249136bbb43",
+      "source_eid": "exp_01m4r51ve1eqvaz1hcjd81m2sj",
+      "source_file": "aggregate_exports.zip",
+      "source_handle": "private-evidence:8ef971e0807a8bc4c0e335c1",
+      "selection": "Whitelisted aggregate export; reviewed columns/text, intended opaque public IDs preserved verbatim.",
+      "source_member": "results/per_note_scores.csv",
+      "source_member_sha256": "9dac796d2245732a3dec2fc3f41b16e85b23fc62748d81c88bdbd249136bbb43"
+    },
+    {
+      "file": "results/p1/publication_20261012/two_note_outcomes.csv",
+      "original_sha256": "4b1785186d13bac28f20965d4320ed7960145b9150dd9f0a0165c3c1eb83fd17",
+      "public_sha256": "55e8f5e4ffcb3f46cc5c445ec623fad6109a72ee55b0f504b5ec224e2a8af919",
+      "source_eid": "exp_01m4r51ve1eqvaz1hcjd81m2sj",
+      "source_file": "aggregate_exports.zip",
+      "source_handle": "private-evidence:8ef971e0807a8bc4c0e335c1",
+      "selection": "Whitelisted aggregate export; reviewed columns/text, intended opaque public IDs preserved verbatim.",
+      "source_member": "results/two_note_outcomes.csv",
+      "source_member_sha256": "55e8f5e4ffcb3f46cc5c445ec623fad6109a72ee55b0f504b5ec224e2a8af919"
+    },
+    {
+      "file": "results/p1/publication_20261012/scores_coverage.json",
+      "original_sha256": "4b1785186d13bac28f20965d4320ed7960145b9150dd9f0a0165c3c1eb83fd17",
+      "public_sha256": "d85bf58c35b61a95fe7fea7ca1c168b46e7da9ecc08e8daee4ee3ede4cd0ac87",
+      "source_eid": "exp_01m4r51ve1eqvaz1hcjd81m2sj",
+      "source_file": "aggregate_exports.zip",
+      "source_handle": "private-evidence:8ef971e0807a8bc4c0e335c1",
+      "selection": "Whitelisted aggregate export; reviewed columns/text, intended opaque public IDs preserved verbatim.",
+      "source_member": "results/coverage.json",
+      "source_member_sha256": "d85bf58c35b61a95fe7fea7ca1c168b46e7da9ecc08e8daee4ee3ede4cd0ac87"
+    },
+    {
+      "file": "results/p1/publication_20261012/scores_README.md",
+      "original_sha256": "4b1785186d13bac28f20965d4320ed7960145b9150dd9f0a0165c3c1eb83fd17",
+      "public_sha256": "61d7c31266e68bbcfdaa97213d41785e1c0c22e464af3d6bd6085476ecbb9d1e",
+      "source_eid": "exp_01m4r51ve1eqvaz1hcjd81m2sj",
+      "source_file": "aggregate_exports.zip",
+      "source_handle": "private-evidence:8ef971e0807a8bc4c0e335c1",
+      "selection": "Whitelisted aggregate export; reviewed columns/text, intended opaque public IDs preserved verbatim.",
+      "source_member": "results/README.md",
+      "source_member_sha256": "61d7c31266e68bbcfdaa97213d41785e1c0c22e464af3d6bd6085476ecbb9d1e"
     }
   ],
   "numeric_values_unchanged": true,
-  "raw_notes_included": false
+  "raw_notes_included": false,
+  "publication_20261012": {
+    "method": "Positive-schema aggregate extraction; byte hashes bind source artifacts and public files. Source locators remain in the private import manifest behind opaque handles. No scientific reanalysis. Numeric equality applies to retained fields only; private fields are intentionally omitted.",
+    "source_files": 18,
+    "raw_notes_included": false,
+    "numeric_values_unchanged": true
+  }
 }

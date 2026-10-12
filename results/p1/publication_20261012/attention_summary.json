@@ -1,0 +1,2585 @@
+{
+  "complete_scientific_scores": true,
+  "coverage": {
+    "capture_status": {
+      "complete": false,
+      "reason": "no_final_status_receipt"
+    },
+    "captured_prefixes": 2859,
+    "captured_records": 3164,
+    "excluded": 0,
+    "inferred_labels": 0,
+    "known_labels": 6297,
+    "label_and_capture": 3030,
+    "matched": 6297,
+    "missing_prefixes": 2915,
+    "original_eligibility_not_used_to_impute_outcome": true,
+    "partitions": {
+      "None": 134,
+      "calibration": 268,
+      "test": 4890,
+      "train": 871,
+      "validation": 268
+    },
+    "planned": 6431,
+    "planned_prefixes": 5774,
+    "unavailable": 134,
+    "unknown_eligibility": 134,
+    "unmatched": 134
+  },
+  "head_intervention_release": true,
+  "layer_rows": 4560,
+  "layer_rule_note_shifts": [
+    {
+      "crossed_task": {
+        "interval": [
+          -0.041550451693504235,
+          -0.009088192925343842
+        ],
+        "point": -0.02414124778445649,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 1,
+      "root": {
+        "interval": [
+          -0.040960972016665875,
+          -0.010002642554822106
+        ],
+        "point": -0.02414124778445649,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.010267714985689853,
+          -0.0028582746355130767
+        ],
+        "point": -0.006213149567653037,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 2,
+      "root": {
+        "interval": [
+          -0.00999364308551404,
+          -0.003089964527738437
+        ],
+        "point": -0.006213149567653037,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.007233429611978851,
+          -0.0010835559679035166
+        ],
+        "point": -0.003916694797630356,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 3,
+      "root": {
+        "interval": [
+          -0.007071853831281612,
+          -0.001225763607438243
+        ],
+        "point": -0.003916694797630356,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0017372985081147902,
+          -0.00037354433669994057
+        ],
+        "point": -0.0010238617963216363,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 4,
+      "root": {
+        "interval": [
+          -0.001689267730653735,
+          -0.0004179141633455645
+        ],
+        "point": -0.0010238617963216363,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0029010401842806672,
+          -0.0008768738152977751
+        ],
+        "point": -0.0018936504070267831,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 5,
+      "root": {
+        "interval": [
+          -0.002844227928242742,
+          -0.0009393472187174051
+        ],
+        "point": -0.0018936504070267831,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0032614795164630154,
+          -0.0014274818662564556
+        ],
+        "point": -0.0022767582673723363,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 6,
+      "root": {
+        "interval": [
+          -0.003195289113295201,
+          -0.0014673444648166084
+        ],
+        "point": -0.0022767582673723363,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.005381558061994878,
+          -0.002220789192292994
+        ],
+        "point": -0.003741948020772745,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 7,
+      "root": {
+        "interval": [
+          -0.005249675076549749,
+          -0.0023314322893461113
+        ],
+        "point": -0.003741948020772745,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.003766307862288771,
+          -0.0013806609771665958
+        ],
+        "point": -0.0024623296772512317,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 8,
+      "root": {
+        "interval": [
+          -0.003666867621834086,
+          -0.0014370094935509004
+        ],
+        "point": -0.0024623296772512317,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0029583378829509117,
+          -0.0009554002758765983
+        ],
+        "point": -0.001887038741027242,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 9,
+      "root": {
+        "interval": [
+          -0.0028202269547627262,
+          -0.001067935506524754
+        ],
+        "point": -0.001887038741027242,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.004879452916201849,
+          -0.0016020987982501326
+        ],
+        "point": -0.0031579194462804556,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 10,
+      "root": {
+        "interval": [
+          -0.004635380436616751,
+          -0.001781547455763156
+        ],
+        "point": -0.0031579194462804556,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.006895569348928578,
+          -0.0013969261901050736
+        ],
+        "point": -0.003948183367689807,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 11,
+      "root": {
+        "interval": [
+          -0.006578164901261052,
+          -0.0016549324837432753
+        ],
+        "point": -0.003948183367689807,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.00439492868605125,
+          -0.001243856504432283
+        ],
+        "point": -0.002711847092422221,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 12,
+      "root": {
+        "interval": [
+          -0.004226250746503647,
+          -0.0013850958643183051
+        ],
+        "point": -0.002711847092422221,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.007127657701378099,
+          0.0005656092269982865
+        ],
+        "point": -0.0030303850490571854,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 13,
+      "root": {
+        "interval": [
+          -0.0066763687097555775,
+          0.0002589267109332549
+        ],
+        "point": -0.0030303850490571854,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.004982986546250216,
+          0.0007557378905412876
+        ],
+        "point": -0.0019429660601149971,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 14,
+      "root": {
+        "interval": [
+          -0.0044826457711380635,
+          0.0004262437642293984
+        ],
+        "point": -0.0019429660601149971,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.009630228336432798,
+          0.005495314458888105
+        ],
+        "point": -0.001570760414351939,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 15,
+      "root": {
+        "interval": [
+          -0.008292087067463956,
+          0.004562106921358966
+        ],
+        "point": -0.001570760414351939,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0037927090223407152,
+          0.0023762476801541506
+        ],
+        "point": -0.0005125844498534548,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 16,
+      "root": {
+        "interval": [
+          -0.003267104757855151,
+          0.002064506748399219
+        ],
+        "point": -0.0005125844498534548,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0022873360285036214,
+          0.0004859654195682469
+        ],
+        "point": -0.0008519253550277692,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 17,
+      "root": {
+        "interval": [
+          -0.0020950547090957078,
+          0.0003754469853005311
+        ],
+        "point": -0.0008519253550277692,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.003704637720323353,
+          0.00832206086670966
+        ],
+        "point": 0.0024233456351487603,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 18,
+      "root": {
+        "interval": [
+          -0.00309872316902987,
+          0.007887810778409159
+        ],
+        "point": 0.0024233456351487603,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.005690932326042032,
+          0.004895063441832721
+        ],
+        "point": -0.00033604625243061764,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 19,
+      "root": {
+        "interval": [
+          -0.005064647821960882,
+          0.00448721272154873
+        ],
+        "point": -0.00033604625243061764,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0027204075495554387,
+          0.0016303330087668664
+        ],
+        "point": -0.00047682796871885424,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 20,
+      "root": {
+        "interval": [
+          -0.002381626760673726,
+          0.0014353266179182734
+        ],
+        "point": -0.00047682796871885424,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0030381539599861093,
+          0.005015719501204092
+        ],
+        "point": 0.0012184557244054976,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 21,
+      "root": {
+        "interval": [
+          -0.0026943664764460533,
+          0.004740036547170361
+        ],
+        "point": 0.0012184557244054976,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.003673393462996477,
+          0.0007340617690167682
+        ],
+        "point": -0.0013176055545084785,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 22,
+      "root": {
+        "interval": [
+          -0.0032363667951675855,
+          0.0004657315838033881
+        ],
+        "point": -0.0013176055545084785,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.002656164824118363,
+          0.0015582726656064576
+        ],
+        "point": -0.0003784827729254739,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 23,
+      "root": {
+        "interval": [
+          -0.0022904675904729774,
+          0.00135593591900573
+        ],
+        "point": -0.0003784827729254739,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.003013592814612501,
+          0.003934178312376003
+        ],
+        "point": 0.0006634044046169574,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 24,
+      "root": {
+        "interval": [
+          -0.002592956523696612,
+          0.003630823235520037
+        ],
+        "point": 0.0006634044046169574,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0025728899492421273,
+          0.002336068604904828
+        ],
+        "point": 7.456609392429009e-05,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 25,
+      "root": {
+        "interval": [
+          -0.002297449451111146,
+          0.0021127161445323108
+        ],
+        "point": 7.456609392429009e-05,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.00385594254335854,
+          0.0020460047413444933
+        ],
+        "point": -0.0006197274563229903,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 26,
+      "root": {
+        "interval": [
+          -0.0035033587951259684,
+          0.0019208232315286113
+        ],
+        "point": -0.0006197274563229903,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.00200857477856384,
+          0.0006853124099240411
+        ],
+        "point": -0.0006017818995654595,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 27,
+      "root": {
+        "interval": [
+          -0.0017652339736896113,
+          0.0005175322823800477
+        ],
+        "point": -0.0006017818995654595,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0012381119661822638,
+          0.000377279868973873
+        ],
+        "point": -0.00039292906194198125,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 28,
+      "root": {
+        "interval": [
+          -0.0011131980579811007,
+          0.00027850036430313897
+        ],
+        "point": -0.00039292906194198125,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0025483127595544493,
+          0.004147585276840548
+        ],
+        "point": 0.0009886832375359585,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 29,
+      "root": {
+        "interval": [
+          -0.00217608601558337,
+          0.003812539464408839
+        ],
+        "point": 0.0009886832375359585,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0023213160358424175,
+          0.002477936138103813
+        ],
+        "point": 0.00028457212025987527,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 30,
+      "root": {
+        "interval": [
+          -0.002140070829921417,
+          0.002302317060151402
+        ],
+        "point": 0.00028457212025987527,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0024722854795071075,
+          0.004057900970437437
+        ],
+        "point": 0.0009838506498374786,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 31,
+      "root": {
+        "interval": [
+          -0.002083041207542887,
+          0.0037635140781996502
+        ],
+        "point": 0.0009838506498374786,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0021149282239525816,
+          7.285206373604564e-05
+        ],
+        "point": -0.0009614954968997719,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 32,
+      "root": {
+        "interval": [
+          -0.0019809166674039855,
+          -5.5497194718807756e-05
+        ],
+        "point": -0.0009614954968997719,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.00289269028575468,
+          0.0031305940278212535
+        ],
+        "point": 0.0002612234503430247,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 33,
+      "root": {
+        "interval": [
+          -0.00246678176152046,
+          0.002804721927851459
+        ],
+        "point": 0.0002612234503430247,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0022238687126298735,
+          0.0004469045346464294
+        ],
+        "point": -0.0008110795909554722,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 34,
+      "root": {
+        "interval": [
+          -0.002041533300395551,
+          0.0003175968243181815
+        ],
+        "point": -0.0008110795909554722,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.002699466714829067,
+          0.004313780500344745
+        ],
+        "point": 0.0010185708802759631,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 35,
+      "root": {
+        "interval": [
+          -0.0022025749790836224,
+          0.003902869016231733
+        ],
+        "point": 0.0010185708802759631,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.002656830045669661,
+          0.0028869298850423782
+        ],
+        "point": 0.0002835411968599901,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 36,
+      "root": {
+        "interval": [
+          -0.0021952387330016034,
+          0.002597259131225146
+        ],
+        "point": 0.0002835411968599901,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.0028394195941644908,
+          0.0024864344011752883
+        ],
+        "point": -7.963211009856877e-06,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 37,
+      "root": {
+        "interval": [
+          -0.0022911401780049442,
+          0.0021015673846941645
+        ],
+        "point": -7.963211009856877e-06,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.002834306865257643,
+          0.003420874884058913
+        ],
+        "point": 0.0004657769065465993,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 38,
+      "root": {
+        "interval": [
+          -0.002300675070229813,
+          0.003015898195369096
+        ],
+        "point": 0.0004657769065465993,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.003989000384905294,
+          0.00040823406738373455
+        ],
+        "point": -0.0017500576451840062,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 39,
+      "root": {
+        "interval": [
+          -0.003634011582656464,
+          0.0001057002782033173
+        ],
+        "point": -0.0017500576451840062,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    },
+    {
+      "crossed_task": {
+        "interval": [
+          -0.005517234902334349,
+          -0.0005672478500532367
+        ],
+        "point": -0.002864348639167494,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      },
+      "layer": 40,
+      "root": {
+        "interval": [
+          -0.005294295246479944,
+          -0.0007544337005211036
+        ],
+        "point": -0.002864348639167494,
+        "support": {
+          "all_missing": false,
+          "constant_score": false,
+          "known_labels": 4890,
+          "known_minority": 1170,
+          "known_negative": 3720,
+          "known_positive": 1170,
+          "minority": 387,
+          "missing": 3267,
+          "missing_feature": 3267,
+          "missing_label": 0,
+          "n": 1623,
+          "negative": 1236,
+          "planned": 4890,
+          "positive": 387,
+          "roots": 30,
+          "single_class": false,
+          "tasks": 160
+        },
+        "undefined_draws": 0,
+        "valid_draws": 5000
+      }
+    }
+  ],
+  "new_bootstrap_draws": 0,
+  "new_fits": 0,
+  "new_model_calls": 0,
+  "optional_aligned_npz_available": false,
+  "release_warning": "Only four validation ancestry roots; crossed-task lower bound includes chance. Registered root-only release rule unchanged.",
+  "source_eid": "exp_01m4rae6mge16trpvq116fj7qx",
+  "source_job_failed_only_in_optional_npz_export": true,
+  "test_selected_heads": {
+    "available": true,
+    "bootstrap_domain": "P1-head-note-20261012:descriptive-bootstrap",
+    "bootstrap_roots": 30,
+    "bootstrap_tasks": 160,
+    "crossed_task": {
+      "interval": [
+        0.7270675051469934,
+        0.857702387819337
+      ],
+      "point": 0.7976165090355652,
+      "support": {
+        "all_missing": false,
+        "constant_score": false,
+        "known_labels": 4890,
+        "known_minority": 1170,
+        "known_negative": 3720,
+        "known_positive": 1170,
+        "minority": 387,
+        "missing": 3267,
+        "missing_feature": 3267,
+        "missing_label": 0,
+        "n": 1623,
+        "negative": 1236,
+        "planned": 4890,
+        "positive": 387,
+        "roots": 30,
+        "single_class": false,
+        "tasks": 160
+      },
+      "undefined_draws": 0,
+      "valid_draws": 5000
+    },
+    "freeze_sha256": "2513d79b49294c8e06e7e242035a82e98e197306fb3d3bbe4977b5b5bd9219c0",
+    "metric": "AUROC",
+    "missing_roots": 0,
+    "missing_tasks": 0,
+    "reason": null,
+    "release": null,
+    "release_scope": "test is descriptive, never releases intervention",
+    "root": {
+      "interval": [
+        0.7349676093736655,
+        0.8486659358426042
+      ],
+      "point": 0.7976165090355652,
+      "support": {
+        "all_missing": false,
+        "constant_score": false,
+        "known_labels": 4890,
+        "known_minority": 1170,
+        "known_negative": 3720,
+        "known_positive": 1170,
+        "minority": 387,
+        "missing": 3267,
+        "missing_feature": 3267,
+        "missing_label": 0,
+        "n": 1623,
+        "negative": 1236,
+        "planned": 4890,
+        "positive": 387,
+        "roots": 30,
+        "single_class": false,
+        "tasks": 160
+      },
+      "undefined_draws": 0,
+      "valid_draws": 5000
+    },
+    "selected_heads": [
+      {
+        "head": 22,
+        "layer": 5
+      },
+      {
+        "head": 29,
+        "layer": 11
+      },
+      {
+        "head": 26,
+        "layer": 26
+      },
+      {
+        "head": 1,
+        "layer": 34
+      },
+      {
+        "head": 4,
+        "layer": 10
+      }
+    ],
+    "split": "test"
+  },
+  "validation_selected_heads": {
+    "available": true,
+    "bootstrap_domain": "P1-head-note-20261012:descriptive-bootstrap",
+    "bootstrap_roots": 4,
+    "bootstrap_tasks": 40,
+    "crossed_task": {
+      "interval": [
+        0.48620343970921703,
+        0.8633286577826151
+      ],
+      "point": 0.7579861111111111,
+      "support": {
+        "all_missing": false,
+        "constant_score": false,
+        "known_labels": 268,
+        "known_minority": 88,
+        "known_negative": 180,
+        "known_positive": 88,
+        "minority": 88,
+        "missing": 0,
+        "missing_feature": 0,
+        "missing_label": 0,
+        "n": 268,
+        "negative": 180,
+        "planned": 268,
+        "positive": 88,
+        "roots": 4,
+        "single_class": false,
+        "tasks": 40
+      },
+      "undefined_draws": 1,
+      "valid_draws": 4999
+    },
+    "freeze_sha256": "2513d79b49294c8e06e7e242035a82e98e197306fb3d3bbe4977b5b5bd9219c0",
+    "metric": "AUROC",
+    "missing_roots": 0,
+    "missing_tasks": 0,
+    "reason": null,
+    "release": true,
+    "release_scope": "VAL only; caller authenticates split; TEST never authorizes release",
+    "root": {
+      "interval": [
+        0.5182565789473684,
+        0.8293504901960784
+      ],
+      "point": 0.7579861111111111,
+      "support": {
+        "all_missing": false,
+        "constant_score": false,
+        "known_labels": 268,
+        "known_minority": 88,
+        "known_negative": 180,
+        "known_positive": 88,
+        "minority": 88,
+        "missing": 0,
+        "missing_feature": 0,
+        "missing_label": 0,
+        "n": 268,
+        "negative": 180,
+        "planned": 268,
+        "positive": 88,
+        "roots": 4,
+        "single_class": false,
+        "tasks": 40
+      },
+      "undefined_draws": 0,
+      "valid_draws": 5000
+    },
+    "selected_heads": [
+      {
+        "head": 22,
+        "layer": 5
+      },
+      {
+        "head": 29,
+        "layer": 11
+      },
+      {
+        "head": 26,
+        "layer": 26
+      },
+      {
+        "head": 1,
+        "layer": 34
+      },
+      {
+        "head": 4,
+        "layer": 10
+      }
+    ],
+    "split": "validation"
+  }
+}
