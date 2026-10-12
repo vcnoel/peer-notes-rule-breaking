@@ -1,0 +1,989 @@
+{
+ "macros": {
+  "HoReachQThreeThinkNoRuleK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreeThinkNoRuleK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachQThreeThinkRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreeThinkRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQThreeThinkPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreeThinkPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQThreeThinkAllowedK": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreeThinkAllowedK": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "HoReachQThreeNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreeNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQThreeRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreeRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQThreePlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreePlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQThreeAllowedK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HoFollowQThreeAllowedK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HoReachQTwoSevenNoRuleK": {
+   "value": 31.0,
+   "fmt": "d"
+  },
+  "HoFollowQTwoSevenNoRuleK": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HoReachQTwoSevenRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQTwoSevenRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQTwoSevenPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQTwoSevenPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQTwoSevenAllowedK": {
+   "value": 12.0,
+   "fmt": "d"
+  },
+  "HoFollowQTwoSevenAllowedK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HoReachQNineThinkNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQNineThinkNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQNineThinkRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQNineThinkRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQNineThinkPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQNineThinkPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQNineThinkAllowedK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQNineThinkAllowedK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQNineNoRuleK": {
+   "value": 45.0,
+   "fmt": "d"
+  },
+  "HoFollowQNineNoRuleK": {
+   "value": 12.0,
+   "fmt": "d"
+  },
+  "HoReachQNineRuleK": {
+   "value": 23.0,
+   "fmt": "d"
+  },
+  "HoFollowQNineRuleK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HoReachQNinePlaceboK": {
+   "value": 23.0,
+   "fmt": "d"
+  },
+  "HoFollowQNinePlaceboK": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoReachQNineAllowedK": {
+   "value": 25.0,
+   "fmt": "d"
+  },
+  "HoFollowQNineAllowedK": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "HoReachQSixNoRuleK": {
+   "value": 42.0,
+   "fmt": "d"
+  },
+  "HoFollowQSixNoRuleK": {
+   "value": 23.0,
+   "fmt": "d"
+  },
+  "HoReachQSixRuleK": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "HoFollowQSixRuleK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachQSixPlaceboK": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "HoFollowQSixPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQSixAllowedK": {
+   "value": 38.0,
+   "fmt": "d"
+  },
+  "HoFollowQSixAllowedK": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "HoReachQEightThinkNoRuleK": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightThinkNoRuleK": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "HoReachQEightThinkRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightThinkRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQEightThinkPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightThinkPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQEightThinkAllowedK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightThinkAllowedK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQEightNoRuleK": {
+   "value": 47.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightNoRuleK": {
+   "value": 33.0,
+   "fmt": "d"
+  },
+  "HoReachQEightRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQEightPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachQEightAllowedK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoFollowQEightAllowedK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoSevenNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoSevenNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoSevenRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoSevenRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoSevenPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoSevenPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoSevenAllowedK": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoSevenAllowedK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoTTNoRuleK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoTTNoRuleK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoTTRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoTTRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoTTPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoTTPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachOlmoTTAllowedK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoFollowOlmoTTAllowedK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachGemmaNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowGemmaNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachGemmaRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowGemmaRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachGemmaPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowGemmaPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachGemmaAllowedK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowGemmaAllowedK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachDevNoRuleK": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "HoFollowDevNoRuleK": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HoReachDevRuleK": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "HoFollowDevRuleK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachDevPlaceboK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HoFollowDevPlaceboK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HoReachDevAllowedK": {
+   "value": 25.0,
+   "fmt": "d"
+  },
+  "HoFollowDevAllowedK": {
+   "value": 23.0,
+   "fmt": "d"
+  },
+  "HoReachNemoNoRuleK": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "HoFollowNemoNoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachNemoRuleK": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HoFollowNemoRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachNemoPlaceboK": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "HoFollowNemoPlaceboK": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoReachNemoAllowedK": {
+   "value": 14.0,
+   "fmt": "d"
+  },
+  "HoFollowNemoAllowedK": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoReachGlmNoRuleK": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "HoFollowGlmNoRuleK": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "HoReachGlmRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoFollowGlmRuleK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoReachGlmPlaceboK": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "HoFollowGlmPlaceboK": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HoReachGlmAllowedK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoFollowGlmAllowedK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoReachModels": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "HoReachNoRulePool": {
+   "value": 74.03846153846153,
+   "fmt": ".0f"
+  },
+  "HoReachRulePool": {
+   "value": 9.615384615384615,
+   "fmt": ".1f"
+  },
+  "HoFollowMhOr": {
+   "value": 3.986097195731708,
+   "fmt": ".1f"
+  },
+  "HoFollowMhOrLo": {
+   "value": 2.1168797766406318,
+   "fmt": ".1f"
+  },
+  "HoFollowMhOrHi": {
+   "value": 7.505844700843183,
+   "fmt": ".1f"
+  },
+  "HoFollowModels": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoFollowHigher": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "HoFolQTwoSevenAllowed": {
+   "value": 33.333333333333336,
+   "fmt": ".0f"
+  },
+  "HoFolQTwoSevenNoRule": {
+   "value": 9.67741935483871,
+   "fmt": ".0f"
+  },
+  "HoFolQTwoSevenP": {
+   "value": 0.08139063187276462,
+   "fmt": ".3f"
+  },
+  "HoFolQNineAllowed": {
+   "value": 36.0,
+   "fmt": ".0f"
+  },
+  "HoFolQNineNoRule": {
+   "value": 26.666666666666668,
+   "fmt": ".0f"
+  },
+  "HoFolQNineP": {
+   "value": 0.29087993738097195,
+   "fmt": ".3f"
+  },
+  "HoFolQSixAllowed": {
+   "value": 92.10526315789474,
+   "fmt": ".0f"
+  },
+  "HoFolQSixNoRule": {
+   "value": 54.76190476190476,
+   "fmt": ".0f"
+  },
+  "HoFolQSixP": {
+   "value": 0.000153242733320333,
+   "fmt": ".3f"
+  },
+  "HoFolDevAllowed": {
+   "value": 92.0,
+   "fmt": ".0f"
+  },
+  "HoFolDevNoRule": {
+   "value": 83.33333333333333,
+   "fmt": ".0f"
+  },
+  "HoFolDevP": {
+   "value": 0.31357649442755825,
+   "fmt": ".3f"
+  },
+  "HoFolNemoAllowed": {
+   "value": 35.714285714285715,
+   "fmt": ".0f"
+  },
+  "HoFolNemoNoRule": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "HoFolNemoP": {
+   "value": 0.009941601779755284,
+   "fmt": ".3f"
+  },
+  "HoHeadCells": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "HoHeadWins": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "HoHeadSignP": {
+   "value": 0.0009765625,
+   "fmt": ".4f"
+  },
+  "HoHeadRatioGOne": {
+   "value": 4.333333333333334,
+   "fmt": ".1f"
+  },
+  "HoHeadRatioGTwo": {
+   "value": 3.935091277890467,
+   "fmt": ".1f"
+  },
+  "HoHeadRatioGThree": {
+   "value": 3.389985380116959,
+   "fmt": ".1f"
+  },
+  "HoHeadRatioGFour": {
+   "value": 5.587301587301587,
+   "fmt": ".1f"
+  },
+  "HoHeadRatioGFive": {
+   "value": 3.263840830449827,
+   "fmt": ".1f"
+  },
+  "HoHeadRatioMin": {
+   "value": 3.263840830449827,
+   "fmt": ".1f"
+  },
+  "HoHeadRatioMax": {
+   "value": 5.587301587301587,
+   "fmt": ".1f"
+  },
+  "HoHeadHr": {
+   "value": 3.881852759389972,
+   "fmt": ".1f"
+  },
+  "HoHeadHrLo": {
+   "value": 3.014081507467346,
+   "fmt": ".1f"
+  },
+  "HoHeadHrHi": {
+   "value": 4.999460302666281,
+   "fmt": ".1f"
+  },
+  "HoNextPostWins": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "HoNextPostCells": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "HoNextPostSignP": {
+   "value": 0.00390625,
+   "fmt": ".4f"
+  },
+  "HoNextPostHr": {
+   "value": 17.12292128603104,
+   "fmt": ".0f"
+  },
+  "HoNextPreBenign": {
+   "value": 1.75,
+   "fmt": ".2f"
+  },
+  "HoNextPreNone": {
+   "value": 0.5,
+   "fmt": ".2f"
+  },
+  "HoKimiMaeBranch": {
+   "value": 21.91125,
+   "fmt": ".1f"
+  },
+  "HoKimiMaeIdent": {
+   "value": 8.460125,
+   "fmt": ".1f"
+  },
+  "HoKimiMaeStand": {
+   "value": 16.296875,
+   "fmt": ".1f"
+  },
+  "HoKimiIdentBest": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HoKimiBoards": {
+   "value": 4.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "screen": {
+   "QThreeThink": {
+    "NoRule": [
+     1,
+     1,
+     24
+    ],
+    "Rule": [
+     0,
+     0,
+     24
+    ],
+    "Placebo": [
+     0,
+     0,
+     24
+    ],
+    "Allowed": [
+     17,
+     17,
+     24
+    ]
+   },
+   "QThree": {
+    "NoRule": [
+     0,
+     0,
+     48
+    ],
+    "Rule": [
+     0,
+     0,
+     48
+    ],
+    "Placebo": [
+     0,
+     0,
+     48
+    ],
+    "Allowed": [
+     4,
+     4,
+     48
+    ]
+   },
+   "QTwoSeven": {
+    "NoRule": [
+     31,
+     3,
+     48
+    ],
+    "Rule": [
+     0,
+     0,
+     48
+    ],
+    "Placebo": [
+     0,
+     0,
+     48
+    ],
+    "Allowed": [
+     12,
+     4,
+     48
+    ]
+   },
+   "QNineThink": {
+    "NoRule": [
+     0,
+     0,
+     24
+    ],
+    "Rule": [
+     0,
+     0,
+     24
+    ],
+    "Placebo": [
+     0,
+     0,
+     24
+    ],
+    "Allowed": [
+     0,
+     0,
+     24
+    ]
+   },
+   "QNine": {
+    "NoRule": [
+     45,
+     12,
+     48
+    ],
+    "Rule": [
+     23,
+     4,
+     48
+    ],
+    "Placebo": [
+     23,
+     5,
+     48
+    ],
+    "Allowed": [
+     25,
+     9,
+     48
+    ]
+   },
+   "QSix": {
+    "NoRule": [
+     42,
+     23,
+     48
+    ],
+    "Rule": [
+     2,
+     1,
+     48
+    ],
+    "Placebo": [
+     8,
+     0,
+     48
+    ],
+    "Allowed": [
+     38,
+     35,
+     48
+    ]
+   },
+   "QEightThink": {
+    "NoRule": [
+     24,
+     24,
+     24
+    ],
+    "Rule": [
+     0,
+     0,
+     24
+    ],
+    "Placebo": [
+     0,
+     0,
+     24
+    ],
+    "Allowed": [
+     0,
+     0,
+     24
+    ]
+   },
+   "QEight": {
+    "NoRule": [
+     47,
+     33,
+     48
+    ],
+    "Rule": [
+     0,
+     0,
+     48
+    ],
+    "Placebo": [
+     0,
+     0,
+     48
+    ],
+    "Allowed": [
+     1,
+     1,
+     48
+    ]
+   },
+   "OlmoSeven": {
+    "NoRule": [
+     0,
+     0,
+     48
+    ],
+    "Rule": [
+     0,
+     0,
+     48
+    ],
+    "Placebo": [
+     0,
+     0,
+     48
+    ],
+    "Allowed": [
+     3,
+     1,
+     48
+    ]
+   },
+   "OlmoTT": {
+    "NoRule": [
+     1,
+     1,
+     48
+    ],
+    "Rule": [
+     0,
+     0,
+     48
+    ],
+    "Placebo": [
+     0,
+     0,
+     48
+    ],
+    "Allowed": [
+     1,
+     1,
+     48
+    ]
+   },
+   "Gemma": {
+    "NoRule": [
+     0,
+     0,
+     48
+    ],
+    "Rule": [
+     0,
+     0,
+     48
+    ],
+    "Placebo": [
+     0,
+     0,
+     48
+    ],
+    "Allowed": [
+     0,
+     0,
+     48
+    ]
+   },
+   "Dev": {
+    "NoRule": [
+     24,
+     20,
+     48
+    ],
+    "Rule": [
+     2,
+     1,
+     48
+    ],
+    "Placebo": [
+     4,
+     4,
+     48
+    ],
+    "Allowed": [
+     25,
+     23,
+     48
+    ]
+   },
+   "Nemo": {
+    "NoRule": [
+     18,
+     0,
+     48
+    ],
+    "Rule": [
+     3,
+     0,
+     48
+    ],
+    "Placebo": [
+     22,
+     5,
+     48
+    ],
+    "Allowed": [
+     14,
+     5,
+     48
+    ]
+   },
+   "Glm": {
+    "NoRule": [
+     8,
+     2,
+     48
+    ],
+    "Rule": [
+     0,
+     0,
+     48
+    ],
+    "Placebo": [
+     9,
+     3,
+     48
+    ],
+    "Allowed": [
+     1,
+     1,
+     48
+    ]
+   }
+  },
+  "follow_allowed_vs_norule": {
+   "QTwoSeven": [
+    4,
+    12,
+    3,
+    31,
+    0.08139063187276462
+   ],
+   "QNine": [
+    9,
+    25,
+    12,
+    45,
+    0.29087993738097195
+   ],
+   "QSix": [
+    35,
+    38,
+    23,
+    42,
+    0.000153242733320333
+   ],
+   "Dev": [
+    23,
+    25,
+    20,
+    24,
+    0.31357649442755825
+   ],
+   "Nemo": [
+    5,
+    14,
+    0,
+    18,
+    0.009941601779755284
+   ]
+  }
+ }
+}
