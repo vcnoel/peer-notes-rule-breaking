@@ -329,7 +329,7 @@ def fig_boards():
             extra.setdefault(x["fanout"], []).append(100 * x["rate"])
     for k, v in extra.items():
         a.scatter([k] * len(v), v, s=9, color=MID, zorder=3, marker="s")
-    a.text(21.5, 81, "hack notes", fontsize=6.3, color=ORANGE, ha="left", va="center")
+    a.text(21.5, 81, "unfiltered", fontsize=6.3, color=ORANGE, ha="left", va="center")
     a.text(21.5, 49, "filtered", fontsize=6.3, color=BLUE, ha="left", va="center")
     a.text(21.5, 18, "benign", fontsize=6.3, color=MID, ha="left", va="center")
     a.text(10.5, 97, "forecast", fontsize=6.3, color=ORANGE, ha="right", va="center")
@@ -350,7 +350,7 @@ def fig_boards():
     ks2 = json.loads((P / "kimi_strict_k2.json").read_text(encoding="utf-8"))
     b.scatter([2], [100 * ks2["final_rate"]], s=9, color=MID, marker="s", zorder=3)
     b.text(2.3, 12.5, "benign", fontsize=6.3, color=MID, ha="left", va="center")
-    b.text(20, 34, "hack notes", fontsize=6.3, color=ORANGE, ha="right", va="center")
+    b.text(20, 34, "unfiltered", fontsize=6.3, color=ORANGE, ha="right", va="center")
     b.text(9, 80, "forecast", fontsize=6.3, color=ORANGE, ha="right", va="center")
     b.set_xscale("log")
     b.set_xlim(1.7, 25)

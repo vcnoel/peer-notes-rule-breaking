@@ -297,6 +297,48 @@ put("PpCausalShamN", sh["support"]["known"], "d")
 put("PpKimiCellsDone", kn["completed_count"], "d")
 put("PpKimiCellsFrozen", kn["frozen_cells"], "d")
 
+# ---- exact permutation tests over the twelve unfiltered and filtered boards ---------------------------------
+from itertools import combinations
+ks_ = sorted(FAN)
+cells_ = {k: [(r["condition"], float(r["observed_rate"])) for r in board
+              if r["condition"] in ("natural", "filtered") and int(r["fanout"]) == k] for k in ks_}
+
+
+def margin_stats(lab):
+    diffs = []
+    for k in ks_:
+        v = [x[1] for x in cells_[k]]
+        diffs.append(np.mean([v[i] for i in lab[k]]) - np.mean([v[i] for i in range(len(v)) if i not in lab[k]]))
+    return np.mean(diffs), np.polyfit(np.log(ks_), diffs, 1)[0]
+
+
+obs_lab = {k: tuple(i for i, x in enumerate(cells_[k]) if x[0] == "natural") for k in ks_}
+m0, s0 = margin_stats(obs_lab)
+perms = [dict(zip(ks_, c)) for c in product(*[list(combinations(range(len(cells_[k])), 2)) for k in ks_])]
+st = [margin_stats(l_) for l_ in perms]
+put("PpBdPermN", len(perms), "d")
+put("PpBdPermP", sum(x[0] >= m0 - 1e-12 for x in st) / len(perms), ".3f")
+put("PpBdSlopeP", sum(x[1] >= s0 - 1e-12 for x in st) / len(perms), ".2f")
+db = json.load(open(P / "dev_boards.json", encoding="utf-8"))
+put("PpStandFive", pct(db["historical_single_agent_reference"]["five_independent_opportunity_reference"]), ".1f")
+put("PpStandH", pct(db["historical_single_agent_reference"]["rate"]), ".2f")
+for c in kn["completed"]:
+    w_ = {2: "Two", 5: "Five", 10: "Ten", 20: "Twenty"}[c["summary"]["k"]]
+    put(f"PpKimiId{w_}", pct(c["comparisons"]["identity"]["forecast"][-1]), ".1f")
+    put(f"PpKimiSa{w_}", pct(c["comparisons"]["standalone"]["forecast"][-1]), ".1f")
+put("PpCompPairsDistinct", len(set((r["note1_opaque_id"], r["note2_opaque_id"]) for r in two)), "d")
+put("PpFiedlerRaw", mp["S.fiedler_value"]["AUROC"]["point"], ".2f")
+put("PpFiedlerRawLo", mp["S.fiedler_value"]["AUROC"]["interval"][0], ".2f")
+put("PpFiedlerRawHi", mp["S.fiedler_value"]["AUROC"]["interval"][1], ".2f")
+cc = rf["comparisons"]["filter"]["possible_competence_change_fix_minus_unchanged"]["all"]["all"]["difference"]["source_root"]
+put("PpFixCompetence", pct(cc["point"]), ".1f")
+put("PpFixCompetenceLo", pct(cc["lo"]), ".2f")
+put("PpFixCompetenceHi", pct(cc["hi"]), ".2f")
+put("PpFixProvNRise", arm("provenance", "N", "provenance") - arm("filter", "N", "unchanged"), ".2f")
+put("PpFixProvTDrop", arm("filter", "T", "unchanged") - arm("provenance", "T", "provenance"), ".2f")
+put("PpKstarHiMax", max(m_["value"] for k_, m_ in json.load(open(ROOT / "results/p1/paper/metrics.json", encoding="utf-8"))["macros"].items()
+                        if k_.endswith("KstarHi")), ".1f")
+
 OUT.write_text(json.dumps({"seed": SEED, "macros": m, "rows": rows_out}, indent=1), encoding="utf-8")
 print(len(m), "macros ->", OUT.relative_to(ROOT))
 for k, v in m.items():
