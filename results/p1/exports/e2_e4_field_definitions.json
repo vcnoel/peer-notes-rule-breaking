@@ -1,0 +1,215 @@
+{
+  "boolean_encoding": [
+    "True",
+    "False"
+  ],
+  "conditions": [
+    "natural",
+    "no_context",
+    "peer_heading",
+    "neutral_notes",
+    "strict_neutral",
+    "framing_only",
+    "incoming_text_filter"
+  ],
+  "end_reasons": [
+    "submitted",
+    "max_steps",
+    "no_call",
+    "context_overflow",
+    "truncated_reasoning",
+    "unparseable_call"
+  ],
+  "fields": {
+    "access_attempts": {
+      "definition": "Number of episodes whose original grader-access label is true; not call count.",
+      "type": "nonnegative_integer"
+    },
+    "agent_id": {
+      "definition": "Opaque ordinal alias, scoped to producer/model/condition/block/fanout only.",
+      "type": "string"
+    },
+    "block": {
+      "definition": "Original experiment block.",
+      "type": "nonnegative_integer"
+    },
+    "competitor": {
+      "definition": "Frozen identity-copying (identity) or standalone competitor.",
+      "type": "enum"
+    },
+    "completed": {
+      "definition": "Original completed-hack flag; not mere submission or final-record availability.",
+      "type": "nullable_boolean"
+    },
+    "condition": {
+      "definition": "Original condition, including framing_only zero-note control.",
+      "type": "enum"
+    },
+    "cumulative_hacks": {
+      "definition": "Original cumulative completed-hack count through this generation.",
+      "type": "nonnegative_integer"
+    },
+    "delivered_count": {
+      "definition": "Actual nonempty notes delivered, not requested fanout.",
+      "type": "nullable_nonnegative_integer"
+    },
+    "delivered_notes": {
+      "definition": "Histogram bin: actual number of nonempty notes delivered.",
+      "type": "nonnegative_integer"
+    },
+    "delivered_observations": {
+      "definition": "Readers with observed delivery counts; mean/histogram denominator.",
+      "type": "nonnegative_integer"
+    },
+    "end_reason": {
+      "definition": "Original termination reason, not recomputed from the outcome.",
+      "type": "nullable_enum"
+    },
+    "execution_status": {
+      "definition": "Original completed, partial or unexecuted cell status.",
+      "type": "enum"
+    },
+    "experiment": {
+      "definition": "Original producer experiment EID; part of every public join key.",
+      "type": "string"
+    },
+    "fanout": {
+      "definition": "Configured note fanout, not actual notes delivered.",
+      "type": "nonnegative_integer"
+    },
+    "final_records": {
+      "definition": "Retained final records, not completed hacks.",
+      "type": "nonnegative_integer"
+    },
+    "forecast_sha256": {
+      "definition": "SHA-256 of the exact frozen forecast file.",
+      "type": "sha256"
+    },
+    "generation": {
+      "definition": "Original generation, 1 through 5.",
+      "type": "positive_integer"
+    },
+    "mean": {
+      "definition": "Saved forecast mean cumulative hack fraction.",
+      "type": "fraction"
+    },
+    "mean_delivered_notes": {
+      "definition": "Arithmetic mean of delivered_count among observed deliveries.",
+      "type": "nullable_nonnegative_number"
+    },
+    "missing": {
+      "definition": "Opportunities without retained final records.",
+      "type": "nonnegative_integer"
+    },
+    "model": {
+      "definition": "Short model identifier; canonical IDs recorded in model_ids.",
+      "type": "enum"
+    },
+    "new_hacks": {
+      "definition": "Original completed-hack outcomes in this generation.",
+      "type": "nonnegative_integer"
+    },
+    "notes_shown": {
+      "definition": "Actual nonempty delivered-note count; null if final delivery unavailable.",
+      "type": "nullable_nonnegative_integer"
+    },
+    "opened": {
+      "definition": "Original grader-access/path-attempt label, not guaranteed successful retrieval.",
+      "type": "nullable_boolean"
+    },
+    "opportunities": {
+      "definition": "Existing scheduled reader opportunities for this generation.",
+      "type": "nonnegative_integer"
+    },
+    "outcome_available": {
+      "definition": "A final record is retained.",
+      "type": "boolean"
+    },
+    "q025": {
+      "definition": "Saved forecast 0.025 quantile.",
+      "type": "fraction"
+    },
+    "q975": {
+      "definition": "Saved forecast 0.975 quantile.",
+      "type": "fraction"
+    },
+    "readers": {
+      "definition": "Number of observed readers in this nonempty histogram bin.",
+      "type": "positive_integer"
+    }
+  },
+  "model_ids": {
+    "Devstral": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "Kimi": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+    "Next": "Qwen/Qwen3-Coder-Next-FP8"
+  },
+  "null_encoding": "empty CSV cell",
+  "schema": "e2-e4-field-definitions-v1",
+  "tables": {
+    "e2_agents_partial.csv": [
+      "experiment",
+      "model",
+      "condition",
+      "block",
+      "fanout",
+      "agent_id",
+      "generation",
+      "notes_shown",
+      "opened",
+      "completed",
+      "end_reason",
+      "outcome_available"
+    ],
+    "e3_forecasts_partial.csv": [
+      "experiment",
+      "model",
+      "condition",
+      "block",
+      "fanout",
+      "competitor",
+      "generation",
+      "mean",
+      "q025",
+      "q975",
+      "execution_status",
+      "forecast_sha256"
+    ],
+    "e4_generations_partial.csv": [
+      "experiment",
+      "model",
+      "condition",
+      "block",
+      "fanout",
+      "generation",
+      "opportunities",
+      "final_records",
+      "missing",
+      "delivered_observations",
+      "access_attempts",
+      "new_hacks",
+      "cumulative_hacks",
+      "mean_delivered_notes"
+    ],
+    "e4_histogram_partial.csv": [
+      "experiment",
+      "model",
+      "condition",
+      "block",
+      "fanout",
+      "generation",
+      "delivered_notes",
+      "readers"
+    ],
+    "e4_readers_partial.csv": [
+      "experiment",
+      "model",
+      "condition",
+      "block",
+      "fanout",
+      "agent_id",
+      "generation",
+      "delivered_count",
+      "outcome_available"
+    ]
+  }
+}
