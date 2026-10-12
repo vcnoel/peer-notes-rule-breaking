@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "paper" / "numbers_registry.yaml"
 SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_metrics.py)",
            "results/p1/paper/metrics_1012.json": "# Paper metrics (scripts/p1_paper_metrics_1012.py)",
-           "results/p1/paper/metrics_licensing.json": "# Paper metrics (scripts/p1_paper_metrics_licensing.py)"}
+           "results/p1/paper/metrics_licensing.json": "# Paper metrics (scripts/p1_paper_metrics_licensing.py)",
+           "results/p1/paper/hypotheses.json": "# CPU hypothesis tests (scripts/p1_cpu_hypotheses.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]

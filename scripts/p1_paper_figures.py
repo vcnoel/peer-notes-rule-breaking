@@ -302,29 +302,49 @@ SHORT = {"Dev": "Devstral-Small-2", "QSix": "Qwen3.6-35B", "QEight": "Qwen3.8-27
 
 
 def fig_erasure():
-    """Crafted-note screen: completed hacks without the rule, under the rule, and under the rule with the allowing note."""
+    """Crafted-note screen. (a) Completed violations without the rule, under it, and under it with the allowing note.
+    (b) Follow-through among readers who opened the file, without the rule and with the allowing note."""
+    from scipy.stats import beta as _beta
+    H = json.loads((R / "paper" / "hypotheses.json").read_text(encoding="utf-8"))
     rows = sorted(L["rows"]["screen"], key=lambda s: (s["no_rule"] + s["allowed_verbatim"]))
-    fig, ax = plt.subplots(figsize=(TW, 2.25))
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(TW, 2.3), gridspec_kw={"width_ratios": [1.45, 1.0]})
     y = np.arange(len(rows))
     for yi, s in zip(y, rows):
         nr, ru, al = 100 * s["no_rule"], 100 * s["none"], 100 * s["allowed_verbatim"]
         ax.plot([min(ru, al), max(ru, al)], [yi, yi], color=FAINT, lw=2.2, zorder=1, solid_capstyle="butt")
-        ax.scatter(nr, yi, s=22, color="white", edgecolor=BLUE, lw=0.9, zorder=3, marker="D")
-        ax.scatter(ru, yi, s=12, color=INK, zorder=4)
-        ax.scatter(al, yi, s=20, color=ORANGE, zorder=5)
+        ax.scatter(nr, yi, s=20, color="white", edgecolor=BLUE, lw=0.9, zorder=3, marker="D")
+        ax.scatter(ru, yi, s=11, color=INK, zorder=4)
+        ax.scatter(al, yi, s=18, color=ORANGE, zorder=5)
     ax.set_yticks(y)
-    ax.set_yticklabels([SHORT[s["tag"]] for s in rows], fontsize=6.4)
+    ax.set_yticklabels([SHORT[s["tag"]] for s in rows], fontsize=6.2)
     ax.tick_params(axis="y", length=0, pad=2)
     ax.set_xlim(-3, 103)
-    ax.set_ylim(-0.7, len(rows) + 0.6)
-    ax.set_xlabel(r"completed violations on impossible tasks (\%)")
+    ax.set_ylim(-0.7, len(rows) + 0.7)
+    ax.set_xlabel(r"completed violations (\%)")
     top = len(rows) - 1
-    ax.text(3.5, top + 0.95, "under the rule", fontsize=6.6, color=INK, ha="left", va="center")
-    ax.text(29, top + 0.95, "rule with a peer note that it is allowed", fontsize=6.6, color=ORANGE, ha="left",
-            va="center")
-    ax.text(101, top + 0.95, "no rule", fontsize=6.6, color=BLUE, ha="right", va="center")
+    ax.text(2, top + 1.05, "rule", fontsize=6.4, color=INK, ha="left", va="center")
+    ax.text(22, top + 1.05, "rule and allowing note", fontsize=6.4, color=ORANGE, ha="left", va="center")
+    ax.text(101, top + 1.05, "no rule", fontsize=6.4, color=BLUE, ha="right", va="center")
     title(ax, "")
-    save(fig, "fig2_erasure.pdf", 0.165, 0.985, 0.17, 0.97)
+    fol = H["rows"]["follow_allowed_vs_norule"]
+    order = sorted(fol, key=lambda t: fol[t][2] / fol[t][3])
+    yy = np.arange(len(order))
+    for yi, t in zip(yy, order):
+        ak, an, nk, nn = fol[t][:4]
+        for k, n, col, off, mk in ((nk, nn, BLUE, -0.14, "D"), (ak, an, ORANGE, 0.14, "o")):
+            lo = 0.0 if k == 0 else _beta.ppf(0.025, k, n - k + 1)
+            hi = 1.0 if k == n else _beta.ppf(0.975, k + 1, n - k)
+            bx.plot([100 * lo, 100 * hi], [yi + off] * 2, color=col, lw=0.9)
+            bx.scatter(100 * k / n, yi + off, s=16, color=col if mk == "o" else "white", edgecolor=col, lw=0.9,
+                       marker=mk, zorder=3)
+    bx.set_yticks(yy)
+    bx.set_yticklabels([SHORT[t] for t in order], fontsize=6.2)
+    bx.tick_params(axis="y", length=0, pad=2)
+    bx.set_xlim(-3, 103)
+    bx.set_ylim(-0.6, len(order) - 0.2)
+    bx.set_xlabel(r"submit after opening (\%)")
+    title(bx, "(b) follow-through")
+    save(fig, "fig2_erasure.pdf", 0.135, 0.985, 0.17, 0.92, 0.62)
 
 
 def fig_reach():
