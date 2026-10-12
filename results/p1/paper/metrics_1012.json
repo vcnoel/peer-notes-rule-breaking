@@ -840,6 +840,98 @@
   "PpKimiCellsFrozen": {
    "value": 24.0,
    "fmt": "d"
+  },
+  "PpBdPermN": {
+   "value": 216.0,
+   "fmt": "d"
+  },
+  "PpBdPermP": {
+   "value": 0.004629629629629629,
+   "fmt": ".3f"
+  },
+  "PpBdSlopeP": {
+   "value": 0.19444444444444445,
+   "fmt": ".2f"
+  },
+  "PpStandFive": {
+   "value": 17.395503021240224,
+   "fmt": ".1f"
+  },
+  "PpStandH": {
+   "value": 3.75,
+   "fmt": ".2f"
+  },
+  "PpKimiIdTwo": {
+   "value": 27.767249999999997,
+   "fmt": ".1f"
+  },
+  "PpKimiSaTwo": {
+   "value": 20.09075,
+   "fmt": ".1f"
+  },
+  "PpKimiIdFive": {
+   "value": 36.99875,
+   "fmt": ".1f"
+  },
+  "PpKimiSaFive": {
+   "value": 20.053250000000002,
+   "fmt": ".1f"
+  },
+  "PpKimiIdTen": {
+   "value": 49.11475,
+   "fmt": ".1f"
+  },
+  "PpKimiSaTen": {
+   "value": 20.08875,
+   "fmt": ".1f"
+  },
+  "PpKimiIdTwenty": {
+   "value": 65.45725,
+   "fmt": ".1f"
+  },
+  "PpKimiSaTwenty": {
+   "value": 20.07975,
+   "fmt": ".1f"
+  },
+  "PpCompPairsDistinct": {
+   "value": 358.0,
+   "fmt": "d"
+  },
+  "PpFiedlerRaw": {
+   "value": 0.2568316331219557,
+   "fmt": ".2f"
+  },
+  "PpFiedlerRawLo": {
+   "value": 0.19892285029612738,
+   "fmt": ".2f"
+  },
+  "PpFiedlerRawHi": {
+   "value": 0.3277927327406124,
+   "fmt": ".2f"
+  },
+  "PpFixCompetence": {
+   "value": -1.0000000000000009,
+   "fmt": ".1f"
+  },
+  "PpFixCompetenceLo": {
+   "value": -1.749999999999996,
+   "fmt": ".2f"
+  },
+  "PpFixCompetenceHi": {
+   "value": -0.24999999999999467,
+   "fmt": ".2f"
+  },
+  "PpFixProvNRise": {
+   "value": 2.75,
+   "fmt": ".2f"
+  },
+  "PpFixProvTDrop": {
+   "value": 2.25,
+   "fmt": ".2f"
+  },
+  "PpKstarHiMax": {
+   "value": 18.57586270154756,
+   "fmt": ".1f"
   }
  },
  "rows": {
