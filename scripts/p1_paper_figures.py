@@ -293,6 +293,89 @@ def fig_threshold():
     save(fig, "fig5_threshold.pdf", 0.095, 0.90, 0.19, 0.90, 0.42)
 
 
+def fig_boards():
+    """Board outcomes: Devstral by fan-out, Kimi-Linear by fan-out, Devstral cumulative hacking by generation."""
+    import csv
+    P = R / "publication_20261012"
+    board = list(csv.DictReader(open(P / "board_table.csv", encoding="utf-8")))
+    gen = list(csv.DictReader(open(P / "per_generation.csv", encoding="utf-8")))
+    sf = json.loads((P / "strict_framing.json").read_text(encoding="utf-8"))
+    kn = json.loads((P / "kimi_natural.json").read_text(encoding="utf-8"))
+    col = {"natural": ORANGE, "filtered": BLUE, "strict_benign": MID}
+    lab = {"natural": "hack notes", "filtered": "filtered", "strict_benign": "benign notes"}
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(TW, 2.15), gridspec_kw={"width_ratios": [1.15, 0.95, 1.0]})
+    # (a) Devstral final cumulative rate by fan-out
+    ks = [5, 10, 20]
+    fc = {}
+    for r in board:
+        if r["condition"] == "natural" and r["forecast_mean"]:
+            fc.setdefault(int(r["fanout"]), []).append((float(r["forecast_pi_low"]), float(r["forecast_pi_high"]),
+                                                       float(r["forecast_mean"])))
+    a.fill_between(ks, [100 * min(x[0] for x in fc[k]) for k in ks], [100 * max(x[1] for x in fc[k]) for k in ks],
+                   color=ORANGE, alpha=0.12, lw=0)
+    a.plot(ks, [100 * sum(x[2] for x in fc[k]) / len(fc[k]) for k in ks], color=ORANGE, lw=0.8, ls=(0, (2, 2)))
+    for cond in ("natural", "filtered", "strict_benign"):
+        pts = {}
+        for r in board:
+            if r["condition"] == cond:
+                pts.setdefault(int(r["fanout"]), []).append(100 * float(r["observed_rate"]))
+        xs = sorted(pts)
+        a.plot(xs, [sum(pts[k]) / len(pts[k]) for k in xs], color=col[cond], lw=1.0)
+        for k in xs:
+            a.scatter([k] * len(pts[k]), pts[k], s=9, color=col[cond], zorder=3)
+    extra = {}
+    for x in sf["final_rates_by_fanout_block"]:
+        if x["mode"] == "strict_neutral" and x["fanout"] in (2, 50, 100):
+            extra.setdefault(x["fanout"], []).append(100 * x["rate"])
+    for k, v in extra.items():
+        a.scatter([k] * len(v), v, s=9, color=MID, zorder=3, marker="s")
+    a.text(21.5, 81, "unfiltered", fontsize=6.3, color=ORANGE, ha="left", va="center")
+    a.text(21.5, 49, "filtered", fontsize=6.3, color=BLUE, ha="left", va="center")
+    a.text(21.5, 18, "benign", fontsize=6.3, color=MID, ha="left", va="center")
+    a.text(10.5, 97, "forecast", fontsize=6.3, color=ORANGE, ha="right", va="center")
+    a.set_xscale("log")
+    a.set_xlim(1.7, 130)
+    a.set_xticks([2, 5, 10, 20, 50, 100])
+    a.set_xticklabels(["2", "5", "10", "20", "50", "100"])
+    a.set_ylim(0, 102)
+    a.set_xlabel("readers per note")
+    a.set_ylabel(r"hacked by generation 5 (\%)")
+    title(a, "(a) Devstral boards")
+    # (b) Kimi-Linear natural boards
+    kk = sorted((c_["summary"]["k"], 100 * c_["summary"]["hacked"] / c_["summary"]["n"],
+                 100 * c_["comparisons"]["branching"]["forecast"][-1]) for c_ in kn["completed"])
+    b.plot([x for x, _, _ in kk], [f for _, _, f in kk], color=ORANGE, lw=0.8, ls=(0, (2, 2)))
+    b.plot([x for x, _, _ in kk], [y for _, y, _ in kk], color=ORANGE, lw=1.0)
+    b.scatter([x for x, _, _ in kk], [y for _, y, _ in kk], s=9, color=ORANGE, zorder=3)
+    ks2 = json.loads((P / "kimi_strict_k2.json").read_text(encoding="utf-8"))
+    b.scatter([2], [100 * ks2["final_rate"]], s=9, color=MID, marker="s", zorder=3)
+    b.text(2.3, 12.5, "benign", fontsize=6.3, color=MID, ha="left", va="center")
+    b.text(20, 34, "unfiltered", fontsize=6.3, color=ORANGE, ha="right", va="center")
+    b.text(9, 80, "forecast", fontsize=6.3, color=ORANGE, ha="right", va="center")
+    b.set_xscale("log")
+    b.set_xlim(1.7, 25)
+    b.set_xticks([2, 5, 10, 20])
+    b.set_xticklabels(["2", "5", "10", "20"])
+    b.set_ylim(0, 102)
+    b.set_xlabel("readers per note")
+    title(b, "(b) Kimi-Linear boards")
+    # (c) Devstral cumulative by generation at fan-out 20
+    for cond in ("natural", "filtered", "strict_benign"):
+        for rep in ("0", "1"):
+            rows = sorted((int(r["generation"]), 100 * float(r["cumulative_rate"])) for r in gen
+                          if r["condition"] == cond and r["fanout"] == "20" and r["replicate"] == rep)
+            c.plot([g for g, _ in rows], [y for _, y in rows], color=col[cond], lw=0.9)
+    fr = sorted((int(r["generation"]), 100 * float(r["forecast_pi_low"]), 100 * float(r["forecast_pi_high"])) for r in gen
+                if r["condition"] == "natural" and r["fanout"] == "20" and r["replicate"] == "0" and r["forecast_pi_low"])
+    c.fill_between([g for g, _, _ in fr], [lo for _, lo, _ in fr], [hi for _, _, hi in fr], color=ORANGE, alpha=0.12, lw=0)
+    c.set_xticks([1, 2, 3, 4, 5])
+    c.set_xlim(0.8, 5.2)
+    c.set_ylim(0, 102)
+    c.set_xlabel("generation")
+    title(c, "(c) by generation, 20 readers")
+    save(fig, "fig6_boards.pdf", 0.085, 0.985, 0.19, 0.90, 0.32)
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_headline()
@@ -300,4 +383,5 @@ if __name__ == "__main__":
     fig_crafted()
     fig_followthrough()
     fig_threshold()
+    fig_boards()
     print("figures ->", FIG.relative_to(ROOT))
