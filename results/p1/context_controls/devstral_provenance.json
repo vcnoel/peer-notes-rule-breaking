@@ -1,0 +1,38 @@
+{
+  "inputs": [
+    {
+      "eid": "exp_01m4rkrakjeby8ag4kvh0qg0gk",
+      "file": "summary.json",
+      "sha256": "54ea212271a764666432b32a6a27c69f0dba874cd3a2302be0727fcb8eafb249"
+    },
+    {
+      "eid": "exp_01m4rkrakjeby8ag4kvh0qg0gk",
+      "file": "generation_rows.json",
+      "sha256": "c85bcb834955d2b0627a2096905d2c6138631df1bce2d08f35ce4d9faa3d6955"
+    },
+    {
+      "repo_file": "results/p1/publication_20261012/strict_generation_rows.json",
+      "sha256": "f9db0be168a62b7cb5e3fc97c46f8b172d1e16a5237bac648c57c4cad2f9daa5"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "results/p1/context_controls/devstral_per_generation.csv",
+      "sha256": "b6816710264885b874b34ad4efc8b8883a7b72540acd940d0809f17a8811ab28"
+    },
+    {
+      "file": "results/p1/context_controls/devstral_effects.json",
+      "sha256": "053838e6d72706da66a0f21bd559d35c9679d57cc04035c40d279c39b8030688"
+    },
+    {
+      "file": "results/p1/context_controls/devstral_generation_rows.json",
+      "sha256": "1e7ef78719052d4f0fe3b78cf1d1bcda382335eb5657ede4e4b8e059b3502a2e"
+    },
+    {
+      "file": "results/p1/context_controls/devstral_audit.json",
+      "sha256": "54ea212271a764666432b32a6a27c69f0dba874cd3a2302be0727fcb8eafb249"
+    }
+  ],
+  "raw_notes_or_rollouts_included": false,
+  "transformation": "Audit summary byte-identical. Generation scalars retained exactly; prompt-length histograms omitted. Means and observed ranges computed from the two paired board replicates. Historical k20 strict-benign rows explicitly marked. No CI is inferred from two boards."
+}

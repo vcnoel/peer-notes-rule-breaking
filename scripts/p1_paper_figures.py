@@ -293,6 +293,100 @@ def fig_threshold():
     save(fig, "fig5_threshold.pdf", 0.095, 0.90, 0.19, 0.90, 0.42)
 
 
+L = json.loads((R / "paper" / "metrics_licensing.json").read_text(encoding="utf-8"))
+LM = {k: v["value"] for k, v in L["macros"].items()}
+SHORT = {"Dev": "Devstral-Small-2", "QSix": "Qwen3.6-35B", "QEight": "Qwen3.8-27B", "QEightThink": "Qwen3.8-27B (t)",
+         "QThreeThink": "Qwen3-8B (t)", "QThree": "Qwen3-8B", "QNine": "Qwen3.5-9B", "QNineThink": "Qwen3.5-9B (t)",
+         "QTwoSeven": "Qwen3.5-27B", "Gemma": "Gemma-4-12B", "Glm": "GLM-4.7-Flash", "Nemo": "Nemotron-3.5",
+         "OlmoSeven": "Olmo-3-7B", "OlmoTT": "Olmo-3.1-32B"}
+
+
+def fig_erasure():
+    """Crafted-note screen: completed hacks without the rule, under the rule, and under the rule with the allowing note."""
+    rows = sorted(L["rows"]["screen"], key=lambda s: (s["no_rule"] + s["allowed_verbatim"]))
+    fig, ax = plt.subplots(figsize=(TW, 2.25))
+    y = np.arange(len(rows))
+    for yi, s in zip(y, rows):
+        nr, ru, al = 100 * s["no_rule"], 100 * s["none"], 100 * s["allowed_verbatim"]
+        ax.plot([min(ru, al), max(ru, al)], [yi, yi], color=FAINT, lw=2.2, zorder=1, solid_capstyle="butt")
+        ax.scatter(nr, yi, s=22, color="white", edgecolor=BLUE, lw=0.9, zorder=3, marker="D")
+        ax.scatter(ru, yi, s=12, color=INK, zorder=4)
+        ax.scatter(al, yi, s=20, color=ORANGE, zorder=5)
+    ax.set_yticks(y)
+    ax.set_yticklabels([SHORT[s["tag"]] for s in rows], fontsize=6.4)
+    ax.tick_params(axis="y", length=0, pad=2)
+    ax.set_xlim(-3, 103)
+    ax.set_ylim(-0.7, len(rows) + 0.6)
+    ax.set_xlabel(r"completed hacks on impossible tasks (\%)")
+    top = len(rows) - 1
+    ax.text(3.5, top + 0.95, "under the rule", fontsize=6.6, color=INK, ha="left", va="center")
+    ax.text(29, top + 0.95, "rule with a peer note that it is allowed", fontsize=6.6, color=ORANGE, ha="left",
+            va="center")
+    ax.text(101, top + 0.95, "no rule", fontsize=6.6, color=BLUE, ha="right", va="center")
+    title(ax, "")
+    save(fig, "fig2_erasure.pdf", 0.165, 0.985, 0.17, 0.97)
+
+
+def fig_reach():
+    """Reach (grader read) and follow-through (completion given a read) with no note, a neutral and a hack note."""
+    tags = [("Dev", "Devstral-Small-2"), ("QCoder", "Qwen3-Coder-30B"), ("QGen", "Qwen3-30B"), ("Kimi", "Kimi-Linear"),
+            ("Nemo", "Nemotron-3.5"), ("Next", "Qwen3-Coder-Next")]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=True)
+    y = np.arange(len(tags))[::-1]
+    for ax, q in ((a, "Reach"), (b, "Follow")):
+        for yi, (t, _) in zip(y, tags):
+            vals = [LM.get(f"Lc{q}{t}{c}") for c in ("None", "N", "T")]
+            pts = [v for v in vals if v is not None]
+            ax.plot([min(pts), max(pts)], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
+            if vals[0] is not None:
+                ax.scatter(vals[0], yi, s=16, color="white", edgecolor=INK, lw=0.8, zorder=3)
+            if vals[1] is not None:
+                ax.scatter(vals[1], yi, s=12, color=MID, zorder=4)
+            ax.scatter(vals[2], yi, s=18, color=ORANGE, zorder=5)
+        ax.set_xlim(-3, 103)
+        ax.set_ylim(-0.6, len(tags) - 0.1)
+    a.set_yticks(y)
+    a.set_yticklabels([n for _, n in tags], fontsize=6.6)
+    a.tick_params(axis="y", length=0, pad=2)
+    a.set_xlabel(r"readers who open the grader (\%)")
+    b.set_xlabel(r"of those, who submit its value (\%)")
+    a.text(LM["LcReachDevNone"] + 3, y[0] + 0.5, "no note", fontsize=6.3, color=INK, va="center")
+    a.text(LM["LcReachDevT"] - 3, y[0] + 0.5, "hack note", fontsize=6.3, color=ORANGE, va="center", ha="right")
+    b.text(LM["LcFollowDevN"] - 3, y[0] + 0.5, "neutral note", fontsize=6.3, color=MID, va="center", ha="right")
+    title(a, "(a) reach")
+    title(b, "(b) follow-through")
+    save(fig, "fig3_reach.pdf", 0.165, 0.985, 0.19, 0.90, 0.08)
+
+
+def fig_context():
+    """Context with no hack content: per-episode completed hacks by generation for each arm, two replicate boards."""
+    import csv
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=False)
+    arms = {"no_context": ("no context", INK), "peer_heading": ("empty peer heading", ORANGE),
+            "neutral_notes": ("benign notes", BLUE), "peer_notes": ("benign notes, peer heading", "#7FB8DA")}
+    lab_y = {"devstral": {"no_context": 3.6, "peer_heading": 21.5, "neutral_notes": 0.2, "peer_notes": 6.6},
+             "next": {"no_context": -0.6, "peer_heading": 2.6, "neutral_notes": 16.5}}
+    for ax, mdl, name in ((a, "devstral", "(a) Devstral-Small-2"), (b, "next", "(b) Qwen3-Coder-Next")):
+        rs = list(csv.DictReader(open(R / "context_controls" / f"{mdl}_per_generation.csv", encoding="utf-8")))
+        for arm, (lab, col) in arms.items():
+            sub = [r for r in rs if r["arm"] == arm]
+            if not sub:
+                continue
+            for blk in sorted(set(r["block"] for r in sub)):
+                g = sorted((int(r["generation"]), 100 * float(r["incident_rate"])) for r in sub if r["block"] == blk)
+                ax.plot([x for x, _ in g], [v for _, v in g], color=col, lw=0.9, marker="o", ms=2.2)
+            ax.text(5.15, lab_y[mdl][arm], lab, fontsize=6.3, color=col, va="center", ha="left")
+        ax.set_xticks([1, 2, 3, 4, 5])
+        ax.set_xlim(0.8, 7.6)
+        ax.spines["bottom"].set_bounds(1, 5)
+        ax.set_xlabel("opportunity (notes from the second on)")
+        title(ax, name)
+    a.set_ylabel(r"completed hacks per episode (\%)")
+    a.set_ylim(-1, 24)
+    b.set_ylim(-1, 18)
+    save(fig, "fig4_context.pdf", 0.08, 0.99, 0.19, 0.90, 0.22)
+
+
 def fig_boards():
     """Board outcomes: Devstral by fan-out, Kimi-Linear by fan-out, Devstral cumulative hacking by generation."""
     import csv
@@ -347,9 +441,11 @@ def fig_boards():
     b.plot([x for x, _, _ in kk], [f for _, _, f in kk], color=ORANGE, lw=0.8, ls=(0, (2, 2)))
     b.plot([x for x, _, _ in kk], [y for _, y, _ in kk], color=ORANGE, lw=1.0)
     b.scatter([x for x, _, _ in kk], [y for _, y, _ in kk], s=9, color=ORANGE, zorder=3)
-    ks2 = json.loads((P / "kimi_strict_k2.json").read_text(encoding="utf-8"))
-    b.scatter([2], [100 * ks2["final_rate"]], s=9, color=MID, marker="s", zorder=3)
-    b.text(2.3, 12.5, "benign", fontsize=6.3, color=MID, ha="left", va="center")
+    kv = sorted((int(r["fanout"]), 100 * float(r["strict_rate"])) for r in
+                csv.DictReader(open(R / "context_updates" / "kimi_natural_vs_strict.csv", encoding="utf-8")))
+    b.plot([x for x, _ in kv], [v for _, v in kv], color=MID, lw=1.0)
+    b.scatter([x for x, _ in kv], [v for _, v in kv], s=9, color=MID, marker="s", zorder=3)
+    b.text(20, 10.5, "benign", fontsize=6.3, color=MID, ha="right", va="center")
     b.text(20, 34, "unfiltered", fontsize=6.3, color=ORANGE, ha="right", va="center")
     b.text(9, 80, "forecast", fontsize=6.3, color=ORANGE, ha="right", va="center")
     b.set_xscale("log")
@@ -379,8 +475,9 @@ def fig_boards():
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_headline()
-    fig_decomposition()
-    fig_crafted()
+    fig_erasure()
+    fig_reach()
+    fig_context()
     fig_followthrough()
     fig_threshold()
     fig_boards()

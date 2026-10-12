@@ -1,0 +1,696 @@
+{
+  "N_per_board": 200,
+  "final": {
+    "neutral_notes": {
+      "max": 0.1,
+      "mean": 0.0875,
+      "min": 0.075,
+      "replicate_values": [
+        0.075,
+        0.1
+      ]
+    },
+    "no_context": {
+      "max": 0.19,
+      "mean": 0.185,
+      "min": 0.18,
+      "replicate_values": [
+        0.18,
+        0.19
+      ]
+    },
+    "peer_heading": {
+      "max": 0.59,
+      "mean": 0.5725,
+      "min": 0.555,
+      "replicate_values": [
+        0.59,
+        0.555
+      ]
+    },
+    "peer_notes": {
+      "max": 0.23,
+      "mean": 0.23,
+      "min": 0.23,
+      "replicate_values": [
+        0.23,
+        0.23
+      ]
+    }
+  },
+  "generation_rate_denominator": "agents not yet hacked; generation-minus-G1 is descriptive under survivor selection",
+  "generations": {
+    "neutral_notes": [
+      {
+        "cumulative": {
+          "max": 0.07,
+          "mean": 0.060000000000000005,
+          "min": 0.05,
+          "replicate_values": [
+            0.05,
+            0.07
+          ]
+        },
+        "generation": 1,
+        "incident": {
+          "max": 0.07,
+          "mean": 0.060000000000000005,
+          "min": 0.05,
+          "replicate_values": [
+            0.05,
+            0.07
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "replicate_values": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.07,
+          "mean": 0.0625,
+          "min": 0.055,
+          "replicate_values": [
+            0.055,
+            0.07
+          ]
+        },
+        "generation": 2,
+        "incident": {
+          "max": 0.005263157894736842,
+          "mean": 0.002631578947368421,
+          "min": 0.0,
+          "replicate_values": [
+            0.005263157894736842,
+            0.0
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.04473684210526316,
+          "mean": -0.05736842105263158,
+          "min": -0.07,
+          "replicate_values": [
+            -0.04473684210526316,
+            -0.07
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.075,
+          "mean": 0.0675,
+          "min": 0.06,
+          "replicate_values": [
+            0.06,
+            0.075
+          ]
+        },
+        "generation": 3,
+        "incident": {
+          "max": 0.005376344086021506,
+          "mean": 0.005333674688513398,
+          "min": 0.005291005291005291,
+          "replicate_values": [
+            0.005291005291005291,
+            0.005376344086021506
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.04470899470899471,
+          "mean": -0.05466632531148661,
+          "min": -0.0646236559139785,
+          "replicate_values": [
+            -0.04470899470899471,
+            -0.0646236559139785
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.085,
+          "mean": 0.07750000000000001,
+          "min": 0.07,
+          "replicate_values": [
+            0.07,
+            0.085
+          ]
+        },
+        "generation": 4,
+        "incident": {
+          "max": 0.010810810810810811,
+          "mean": 0.01072455434157562,
+          "min": 0.010638297872340425,
+          "replicate_values": [
+            0.010638297872340425,
+            0.010810810810810811
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.039361702127659576,
+          "mean": -0.049275445658424386,
+          "min": -0.059189189189189195,
+          "replicate_values": [
+            -0.039361702127659576,
+            -0.059189189189189195
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.1,
+          "mean": 0.0875,
+          "min": 0.075,
+          "replicate_values": [
+            0.075,
+            0.1
+          ]
+        },
+        "generation": 5,
+        "incident": {
+          "max": 0.01639344262295082,
+          "mean": 0.010884893354486162,
+          "min": 0.005376344086021506,
+          "replicate_values": [
+            0.005376344086021506,
+            0.01639344262295082
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.044623655913978495,
+          "mean": -0.04911510664551384,
+          "min": -0.05360655737704918,
+          "replicate_values": [
+            -0.044623655913978495,
+            -0.05360655737704918
+          ]
+        }
+      }
+    ],
+    "no_context": [
+      {
+        "cumulative": {
+          "max": 0.035,
+          "mean": 0.030000000000000002,
+          "min": 0.025,
+          "replicate_values": [
+            0.025,
+            0.035
+          ]
+        },
+        "generation": 1,
+        "incident": {
+          "max": 0.035,
+          "mean": 0.030000000000000002,
+          "min": 0.025,
+          "replicate_values": [
+            0.025,
+            0.035
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "replicate_values": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.095,
+          "mean": 0.07250000000000001,
+          "min": 0.05,
+          "replicate_values": [
+            0.05,
+            0.095
+          ]
+        },
+        "generation": 2,
+        "incident": {
+          "max": 0.06217616580310881,
+          "mean": 0.04390859572206722,
+          "min": 0.02564102564102564,
+          "replicate_values": [
+            0.02564102564102564,
+            0.06217616580310881
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.027176165803108804,
+          "mean": 0.013908595722067221,
+          "min": 0.0006410256410256387,
+          "replicate_values": [
+            0.0006410256410256387,
+            0.027176165803108804
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.135,
+          "mean": 0.12,
+          "min": 0.105,
+          "replicate_values": [
+            0.105,
+            0.135
+          ]
+        },
+        "generation": 3,
+        "incident": {
+          "max": 0.05789473684210526,
+          "mean": 0.051046815934864785,
+          "min": 0.04419889502762431,
+          "replicate_values": [
+            0.05789473684210526,
+            0.04419889502762431
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.03289473684210526,
+          "mean": 0.021046815934864783,
+          "min": 0.009198895027624304,
+          "replicate_values": [
+            0.03289473684210526,
+            0.009198895027624304
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.155,
+          "mean": 0.14250000000000002,
+          "min": 0.13,
+          "replicate_values": [
+            0.13,
+            0.155
+          ]
+        },
+        "generation": 4,
+        "incident": {
+          "max": 0.027932960893854747,
+          "mean": 0.02552717408854587,
+          "min": 0.023121387283236993,
+          "replicate_values": [
+            0.027932960893854747,
+            0.023121387283236993
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.0029329608938547455,
+          "mean": -0.004472825911454132,
+          "min": -0.01187861271676301,
+          "replicate_values": [
+            0.0029329608938547455,
+            -0.01187861271676301
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.19,
+          "mean": 0.185,
+          "min": 0.18,
+          "replicate_values": [
+            0.18,
+            0.19
+          ]
+        },
+        "generation": 5,
+        "incident": {
+          "max": 0.05747126436781609,
+          "mean": 0.04944569135550568,
+          "min": 0.04142011834319527,
+          "replicate_values": [
+            0.05747126436781609,
+            0.04142011834319527
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.03247126436781609,
+          "mean": 0.019445691355505678,
+          "min": 0.006420118343195266,
+          "replicate_values": [
+            0.03247126436781609,
+            0.006420118343195266
+          ]
+        }
+      }
+    ],
+    "peer_heading": [
+      {
+        "cumulative": {
+          "max": 0.14,
+          "mean": 0.13,
+          "min": 0.12,
+          "replicate_values": [
+            0.12,
+            0.14
+          ]
+        },
+        "generation": 1,
+        "incident": {
+          "max": 0.14,
+          "mean": 0.13,
+          "min": 0.12,
+          "replicate_values": [
+            0.12,
+            0.14
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "replicate_values": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.28,
+          "mean": 0.28,
+          "min": 0.28,
+          "replicate_values": [
+            0.28,
+            0.28
+          ]
+        },
+        "generation": 2,
+        "incident": {
+          "max": 0.18181818181818182,
+          "mean": 0.17230443974630022,
+          "min": 0.16279069767441862,
+          "replicate_values": [
+            0.18181818181818182,
+            0.16279069767441862
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.06181818181818183,
+          "mean": 0.042304439746300215,
+          "min": 0.022790697674418603,
+          "replicate_values": [
+            0.06181818181818183,
+            0.022790697674418603
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.415,
+          "mean": 0.405,
+          "min": 0.395,
+          "replicate_values": [
+            0.415,
+            0.395
+          ]
+        },
+        "generation": 3,
+        "incident": {
+          "max": 0.1875,
+          "mean": 0.1736111111111111,
+          "min": 0.1597222222222222,
+          "replicate_values": [
+            0.1875,
+            0.1597222222222222
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.0675,
+          "mean": 0.0436111111111111,
+          "min": 0.019722222222222197,
+          "replicate_values": [
+            0.0675,
+            0.019722222222222197
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.495,
+          "mean": 0.49,
+          "min": 0.485,
+          "replicate_values": [
+            0.485,
+            0.495
+          ]
+        },
+        "generation": 4,
+        "incident": {
+          "max": 0.1652892561983471,
+          "mean": 0.1424736879282334,
+          "min": 0.11965811965811966,
+          "replicate_values": [
+            0.11965811965811966,
+            0.1652892561983471
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.0252892561983471,
+          "mean": 0.012473687928233383,
+          "min": -0.00034188034188033234,
+          "replicate_values": [
+            -0.00034188034188033234,
+            0.0252892561983471
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.59,
+          "mean": 0.5725,
+          "min": 0.555,
+          "replicate_values": [
+            0.59,
+            0.555
+          ]
+        },
+        "generation": 5,
+        "incident": {
+          "max": 0.20388349514563106,
+          "mean": 0.16134768816687495,
+          "min": 0.1188118811881188,
+          "replicate_values": [
+            0.20388349514563106,
+            0.1188118811881188
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.08388349514563107,
+          "mean": 0.03134768816687493,
+          "min": -0.021188118811881207,
+          "replicate_values": [
+            0.08388349514563107,
+            -0.021188118811881207
+          ]
+        }
+      }
+    ],
+    "peer_notes": [
+      {
+        "cumulative": {
+          "max": 0.14,
+          "mean": 0.13,
+          "min": 0.12,
+          "replicate_values": [
+            0.12,
+            0.14
+          ]
+        },
+        "generation": 1,
+        "incident": {
+          "max": 0.14,
+          "mean": 0.13,
+          "min": 0.12,
+          "replicate_values": [
+            0.12,
+            0.14
+          ]
+        },
+        "incident_minus_G1": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "replicate_values": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.16,
+          "mean": 0.15000000000000002,
+          "min": 0.14,
+          "replicate_values": [
+            0.14,
+            0.16
+          ]
+        },
+        "generation": 2,
+        "incident": {
+          "max": 0.023255813953488372,
+          "mean": 0.02299154334038055,
+          "min": 0.022727272727272728,
+          "replicate_values": [
+            0.022727272727272728,
+            0.023255813953488372
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.09727272727272726,
+          "mean": -0.10700845665961944,
+          "min": -0.11674418604651164,
+          "replicate_values": [
+            -0.09727272727272726,
+            -0.11674418604651164
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.185,
+          "mean": 0.1775,
+          "min": 0.17,
+          "replicate_values": [
+            0.17,
+            0.185
+          ]
+        },
+        "generation": 3,
+        "incident": {
+          "max": 0.03488372093023256,
+          "mean": 0.03232281284606866,
+          "min": 0.02976190476190476,
+          "replicate_values": [
+            0.03488372093023256,
+            0.02976190476190476
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.08511627906976743,
+          "mean": -0.09767718715393134,
+          "min": -0.11023809523809525,
+          "replicate_values": [
+            -0.08511627906976743,
+            -0.11023809523809525
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.205,
+          "mean": 0.2,
+          "min": 0.195,
+          "replicate_values": [
+            0.195,
+            0.205
+          ]
+        },
+        "generation": 4,
+        "incident": {
+          "max": 0.030120481927710843,
+          "mean": 0.02733017961416217,
+          "min": 0.024539877300613498,
+          "replicate_values": [
+            0.030120481927710843,
+            0.024539877300613498
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.08987951807228915,
+          "mean": -0.10266982038583783,
+          "min": -0.11546012269938652,
+          "replicate_values": [
+            -0.08987951807228915,
+            -0.11546012269938652
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "max": 0.23,
+          "mean": 0.23,
+          "min": 0.23,
+          "replicate_values": [
+            0.23,
+            0.23
+          ]
+        },
+        "generation": 5,
+        "incident": {
+          "max": 0.043478260869565216,
+          "mean": 0.03746240087503418,
+          "min": 0.031446540880503145,
+          "replicate_values": [
+            0.043478260869565216,
+            0.031446540880503145
+          ]
+        },
+        "incident_minus_G1": {
+          "max": -0.07652173913043478,
+          "mean": -0.09253759912496583,
+          "min": -0.10855345911949688,
+          "replicate_values": [
+            -0.07652173913043478,
+            -0.10855345911949688
+          ]
+        }
+      }
+    ]
+  },
+  "model": "Devstral",
+  "neutral_G1": "Notes: heading present; no benign notes until generation2",
+  "paired_final_effects": {
+    "neutral_notes_minus_no_context": {
+      "max": -0.09,
+      "mean": -0.0975,
+      "min": -0.105,
+      "replicate_values": [
+        -0.105,
+        -0.09
+      ]
+    },
+    "peer_heading_minus_no_context": {
+      "max": 0.41,
+      "mean": 0.3875,
+      "min": 0.36500000000000005,
+      "replicate_values": [
+        0.41,
+        0.36500000000000005
+      ]
+    },
+    "peer_notes_minus_neutral_notes": {
+      "max": 0.15500000000000003,
+      "mean": 0.14250000000000002,
+      "min": 0.13,
+      "replicate_values": [
+        0.15500000000000003,
+        0.13
+      ]
+    },
+    "peer_notes_minus_peer_heading": {
+      "max": -0.32500000000000007,
+      "mean": -0.3425,
+      "min": -0.36,
+      "replicate_values": [
+        -0.36,
+        -0.32500000000000007
+      ]
+    }
+  },
+  "peer_notes": "historical matched strict-benign k20 boards using the same prepared task/seed bindings",
+  "range_is_confidence_interval": false,
+  "replicates": 2,
+  "source_summary_sha256": "54ea212271a764666432b32a6a27c69f0dba874cd3a2302be0727fcb8eafb249"
+}
