@@ -173,6 +173,38 @@ put("HoKimiIdentBest", sum(1 for i in range(len(err["identity"]))
                            if err["identity"][i] <= min(err["branching"][i], err["standalone"][i])), "d")
 put("HoKimiBoards", len(err["identity"]), "d")
 
+# ---- H5: does context change when the file is first opened, or only whether ---------------------------------
+for mdl, tag in (("devstral", "Dev"), ("next", "Next")):
+    gr = json.load(open(R / "context_controls" / f"{mdl}_generation_rows.json", encoding="utf-8"))
+    gr = gr if isinstance(gr, list) else gr["rows"]
+    acc = {}
+    for r in gr:
+        f_ = r.get("first_grader_access_step") or {}
+        if f_.get("n"):
+            a_ = acc.setdefault(r["arm"], [0, 0.0])
+            a_[0] += f_["n"]
+            a_[1] += f_["n"] * f_["mean"]
+    for arm, nm in (("no_context", "None"), ("peer_heading", "Head"), ("neutral_notes", "Benign")):
+        if arm in acc:
+            put(f"HoStep{tag}{nm}", acc[arm][1] / acc[arm][0], ".1f")
+            put(f"HoStep{tag}{nm}N", acc[arm][0], "d")
+
+# ---- H6: share of read hack notes that do not name the file (note-content regexes, counts only) -------------
+nc = json.load(open(R / "note_content" / "summary.json", encoding="utf-8"))
+NCT = {"Qwen/Qwen3-30B-A3B-Instruct-2507": "QGen", "Qwen/Qwen3-Coder-30B-A3B-Instruct": "QCoder",
+       "mistralai/Devstral-Small-2-24B-Instruct-2512": "Dev", "moonshotai/Kimi-Linear-48B-A3B-Instruct": "Kimi"}
+nopath = []
+for x in nc["models"]:
+    tag = NCT[x["model"]]
+    t = [g for g in x["grouped_counts"] if g["stratum"] == "transmitting"]
+    k = sum(g["root_count"] for g in t if not g["path_present"])
+    n = sum(g["root_count"] for g in t)
+    put(f"HoNoPath{tag}K", k, "d")
+    put(f"HoNoPath{tag}N", n, "d")
+    nopath.append((k, n))
+put("HoNoPathK", sum(k for k, _ in nopath), "d")
+put("HoNoPathN", sum(n for _, n in nopath), "d")
+
 OUT.write_text(json.dumps({"macros": m, "rows": rows}, indent=1, default=str), encoding="utf-8")
 print(len(m), "macros ->", OUT.relative_to(ROOT))
 for k, v_ in m.items():
