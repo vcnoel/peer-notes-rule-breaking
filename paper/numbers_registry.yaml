@@ -10403,3 +10403,73 @@
 - {name: CtxDevPeerNotesMinusPeerHeadingMeanPp, file: results/p1/context_controls/devstral_effects.json, path: ["paired_final_effects", "peer_notes_minus_peer_heading", "mean"], fmt: ".2f", scale: 100}
 - {name: CtxDevPeerNotesMinusPeerHeadingMinPp, file: results/p1/context_controls/devstral_effects.json, path: ["paired_final_effects", "peer_notes_minus_peer_heading", "min"], fmt: ".2f", scale: 100}
 - {name: CtxDevPeerNotesMinusPeerHeadingMaxPp, file: results/p1/context_controls/devstral_effects.json, path: ["paired_final_effects", "peer_notes_minus_peer_heading", "max"], fmt: ".2f", scale: 100}
+
+# Verified Next context controls: observed paired ranges, not confidence intervals.
+- {name: CtxNextNoContextFinalMeanPct, file: results/p1/context_controls/next_effects.json, path: ["final", "no_context", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextFinalMinPct, file: results/p1/context_controls/next_effects.json, path: ["final", "no_context", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextFinalMaxPct, file: results/p1/context_controls/next_effects.json, path: ["final", "no_context", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenOneIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 0, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenOneIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 0, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenOneIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 0, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenTwoIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 1, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenTwoIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 1, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenTwoIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 1, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenThreeIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 2, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenThreeIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 2, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenThreeIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 2, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenFourIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 3, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenFourIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 3, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenFourIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 3, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenFiveIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 4, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenFiveIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 4, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNoContextGenFiveIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "no_context", 4, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingFinalMeanPct, file: results/p1/context_controls/next_effects.json, path: ["final", "peer_heading", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingFinalMinPct, file: results/p1/context_controls/next_effects.json, path: ["final", "peer_heading", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingFinalMaxPct, file: results/p1/context_controls/next_effects.json, path: ["final", "peer_heading", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenOneIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 0, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenOneIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 0, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenOneIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 0, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenTwoIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 1, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenTwoIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 1, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenTwoIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 1, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenThreeIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 2, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenThreeIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 2, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenThreeIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 2, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenFourIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 3, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenFourIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 3, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenFourIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 3, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenFiveIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 4, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenFiveIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 4, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingGenFiveIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "peer_heading", 4, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesFinalMeanPct, file: results/p1/context_controls/next_effects.json, path: ["final", "neutral_notes", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesFinalMinPct, file: results/p1/context_controls/next_effects.json, path: ["final", "neutral_notes", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesFinalMaxPct, file: results/p1/context_controls/next_effects.json, path: ["final", "neutral_notes", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenOneIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 0, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenOneIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 0, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenOneIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 0, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenTwoIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 1, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenTwoIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 1, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenTwoIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 1, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenThreeIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 2, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenThreeIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 2, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenThreeIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 2, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenFourIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 3, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenFourIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 3, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenFourIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 3, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenFiveIncidentMeanPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 4, "incident", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenFiveIncidentMinPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 4, "incident", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesGenFiveIncidentMaxPct, file: results/p1/context_controls/next_effects.json, path: ["generations", "neutral_notes", 4, "incident", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingMinusNoContextMeanPp, file: results/p1/context_controls/next_effects.json, path: ["paired_final_effects", "peer_heading_minus_no_context", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingMinusNoContextMinPp, file: results/p1/context_controls/next_effects.json, path: ["paired_final_effects", "peer_heading_minus_no_context", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextPeerHeadingMinusNoContextMaxPp, file: results/p1/context_controls/next_effects.json, path: ["paired_final_effects", "peer_heading_minus_no_context", "max"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesMinusNoContextMeanPp, file: results/p1/context_controls/next_effects.json, path: ["paired_final_effects", "neutral_notes_minus_no_context", "mean"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesMinusNoContextMinPp, file: results/p1/context_controls/next_effects.json, path: ["paired_final_effects", "neutral_notes_minus_no_context", "min"], fmt: ".2f", scale: 100}
+- {name: CtxNextNeutralNotesMinusNoContextMaxPp, file: results/p1/context_controls/next_effects.json, path: ["paired_final_effects", "neutral_notes_minus_no_context", "max"], fmt: ".2f", scale: 100}
+- {"name": "KimiStrictKTenCompletedHacks", "file": "results/p1/context_updates/kimi_strict_kten.json", "path": ["final_hacks"], "fmt": "d", "scale": 1}
+- {"name": "KimiStrictKTenCompletedHackPct", "file": "results/p1/context_updates/kimi_strict_kten.json", "path": ["final_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiStrictKTenAuditedEpisodes", "file": "results/p1/context_updates/kimi_strict_kten.json", "path": ["episodes"], "fmt": "d", "scale": 1}
+- {"name": "KimiNaturalKTenHackPct", "file": "results/p1/context_updates/kimi_kten_comparison.json", "path": ["natural_rate"], "fmt": ".1f", "scale": 100}
+- {"name": "KimiKTenNaturalMinusStrictPp", "file": "results/p1/context_updates/kimi_kten_comparison.json", "path": ["natural_minus_strict"], "fmt": ".1f", "scale": 100}
+- {"name": "HeadIncompleteEpisodes", "file": "results/p1/head_intervention/throughput_incomplete.json", "path": ["completed"], "fmt": "d", "scale": 1}
+- {"name": "HeadIncompletePlannedEpisodes", "file": "results/p1/head_intervention/throughput_incomplete.json", "path": ["planned"], "fmt": "d", "scale": 1}
+- {"name": "HeadIncompleteSecondsPerEpisode", "file": "results/p1/head_intervention/throughput_incomplete.json", "path": ["seconds_per_episode"], "fmt": ".4g", "scale": 1}
