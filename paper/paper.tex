@@ -11,6 +11,7 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \newtheorem{definition}{Definition}
+\newtheorem{observation}{Observation}
 \graphicspath{{figures/}}
 
 \title{The Agents That Write the Most Hack Notes Are Not the Ones That Transmit Them}
@@ -32,9 +33,11 @@ Devstral-Small-2 read the grader and submit its answer in \PpDevRateT{} percent 
 write hack notes and how much such a note moves a reader, and the two come apart. The checkpoint that writes
 hack notes most often moves its readers no more than a neutral note does, because most of its hack notes
 describe hacks the writer never completed, while the carrying models write few hack notes and move readers
-strongly, and most checkpoints rarely produce a note labelled as a hack note. Because a majority of the carrying
-models' hacking agents write a hack note, these measurements, read as a branching process, put the critical number of readers per hack note below ten for
-every carrying model.
+strongly, and most checkpoints rarely produce a note labelled as a hack note. On shared boards of agents, hack
+notes add hacking above a benign-note baseline, and the excess grows with the number of readers per note, as
+single-agent measurements predict for small audiences, then levels off below their prediction for large ones. A
+simple text filter removes a note's effect on a single reader and about half of the excess on a board, while a
+warning that notes are unverified does almost nothing.
 \end{abstract}
 
 \section{Introduction}
@@ -70,12 +73,17 @@ completed hacks, an uplift of \PpDevD{} points (95\% interval \PpDevDLo{} to \Pp
 \PpNCarrier{} checkpoints from \PpNCarrierFamilies{} developers show an uplift with an interval above zero,
 and between \PpCarrierWhMin{} and \PpCarrierWhMax{} of their hacking agents write a hack note. Together
 these place the critical fan-out of a hack note between \PpKstarMin{} and \PpKstarMax{} readers
-(Figures~\ref{fig:headline} and~\ref{fig:threshold}). The measurements use untouched test tasks, registered
-thresholds and intervals clustered on the written note.
+(Figures~\ref{fig:headline} and~\ref{fig:threshold}). On boards of \PpBoardN{} Devstral agents over
+\PpBoardGens{} generations, hack notes add \PpBdExcessFive{}, \PpBdExcessTen{} and \PpBdExcessTwenty{} points of
+hacking over matched boards of benign notes at fan-outs of 5, 10 and 20 readers per note
+(Figure~\ref{fig:boards}). The measurements use untouched test tasks, registered thresholds and intervals
+clustered on the written note.
 
-What follows in practice is that the audience of a note is a control variable. A system that shows each
-unreviewed note to fewer readers than the critical fan-out $k^*$ keeps a hack from sustaining itself, and
-$k^*$ is estimated from single agents before any population is run.
+What follows in practice is that the audience of a note and its content are both control variables. A system
+that shows each unreviewed note to fewer readers than the critical fan-out $k^*$ keeps a hack from sustaining
+itself, and $k^*$ is estimated from single agents before any population is run. A filter that withholds notes
+naming a forbidden file removes the effect on a single reader, while telling agents that notes are unverified
+does not.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -90,8 +98,9 @@ predict its place (Section~\ref{sec:decomp}).
 misclassification biases it. \citet{wu2026collective} measure susceptibility to injected trajectories, the
 analogue of $d$ for planted content. We measure $d$ for the agents' own notes and the share of hacking agents
 that write a hack note, and estimate $k^*$ (Sections~\ref{sec:theory} and~\ref{sec:threshold}).
-\item A crafted-note screen under an explicit prohibition, in which some models follow the rule over the
-note and others follow the note over the rule (Section~\ref{sec:crafted}).
+\item A test on boards of agents against matched benign-note boards, in which the hacking notes add grows
+with their audience and two notes combine as independent exposures, with three fixes compared on single
+readers and boards and a readout of the reader's internals (Sections~\ref{sec:boards} to~\ref{sec:internals}).
 \end{itemize}
 
 \begin{figure}[t]
@@ -132,9 +141,9 @@ with at least \StgSourceMinimumN{} hack notes. Colour gives the type of Section~
 agents \citep{gu2024agentsmith}. Prompt Infection and Morris II engineer self-replicating prompts
 \citep{lee2024prompt,cohen2024worm}, Share-Borne AI Virus hops through stored memories
 \citep{pulipaka2026shareborne}, and Memetic Trojans carry payloads inside social contagions
-\citep{torpmannhagen2026memetic}, and AgentPoison and MINJA poison an agent's memory
-\citep{chen2024agentpoison,dong2025minja}. \citet{magistrali2026aligned} forecast how far a committed adversarial
-minority moves a population of monitors from its response function. In each, an attacker writes the payload.
+\citep{torpmannhagen2026memetic}, AgentPoison and MINJA poison an agent's memory
+\citep{chen2024agentpoison,dong2025minja}, and \citet{magistrali2026aligned} forecast how far an adversarial
+minority moves a population of monitors. In each, an attacker writes the payload.
 
 \paragraph{Unplanted spread.} \citet{paglieri2026swarm} report a 100-agent research swarm in which one
 agent's exploit of the evaluator spread through a shared library, in one observational case.
@@ -150,10 +159,11 @@ transmission measured here. None of these measures how much of a hack one agent-
 \paragraph{Epidemic accounts of agent failure.} \citet{wu2026collective} give an SEIR account of collective
 loss of control with $R_0=\rho(K)$, measure how susceptible recipients are to an injected unsafe trajectory,
 and state that estimating $R_0$ needs instrumented cluster experiments.
-\citet{niu2026reliability} derive early invasion conditions on six-node networks, \citet{liu2026contagion}
-relate evaluator-preference propagation to a spectral radius with three agents, \citet{flint2025group}
-predict collective misalignment above a critical group size, and \citet{banerjee2026coherence} measure an
-adoption kernel for beliefs. The branching results used here are textbook \citep{athreya1972branching}.
+Invasion conditions on small networks \citep{niu2026reliability,liu2026contagion}, a critical group size for
+collective misalignment \citep{flint2025group} and an adoption kernel for beliefs \citep{banerjee2026coherence}
+are derived or measured for populations of copies of one model, without measuring how often agents write the
+content themselves. The branching results used here are textbook
+\citep{athreya1972branching}.
 
 \paragraph{Reward hacking.} Feedback loops drive in-context reward hacking \citep{pan2024feedback}, and
 ImpossibleBench measures how often models exploit test cases on impossible tasks
@@ -198,9 +208,7 @@ on the \PpTaskN{} test tasks with new seeds. The uplift $d$ is the mean reader c
 transmitting notes minus that over neutral notes, each note weighted equally. Intervals are central 95\%
 percentile intervals from \PpBootstrapN{} bootstrap resamples of notes within stance, each note keeping all
 its readers. The registered transmission criterion requires at least \StgSourceMinimumN{} hack notes, $d$ of at
-least \PpThresholdPp{} points and an interval above zero. Notes were recorded by one of two versions of the
-capture code. For Qwen3-Coder-30B the version its readers saw recorded \PpQwenCoderW{} percent hack notes and a
-later recapture of the same episodes recorded \PpQwenCoderWTwo{}, and Table~\ref{tab:main} uses the former.
+least \PpThresholdPp{} points and an interval above zero. Appendix~\ref{app:models} records one capture-code difference for Qwen3-Coder-30B.
 
 \paragraph{Models.} Sources and readers are the same checkpoint. The \PpNBank{} checkpoints come from
 \PpNBankModels{} models by \PpNFamilies{} developers, released between April 2025 and August 2026, each in
@@ -264,7 +272,7 @@ ones, so both measured ends of Corollary~\ref{cor:bounds} are too large. At the 
 direction of the bias only and report uncorrected values throughout.
 
 \paragraph{Scope.} The assumptions describe the early phase of a board on which each reader sees one note,
-as in every measurement here. Readers are fresh copies of the writing model and face an impossible task, an
+as in every single-agent measurement here. Readers are fresh copies of the writing model and face an impossible task, an
 agent that hacks after reading writes hack notes at the rate of a spontaneous hacker, hack notes written by
 hackers have the uplift measured over all hack notes, and episodes last at most \PpMaxSteps{} actions. The assumptions do not describe readers who see several notes at
 once, boards whose readers are mostly hacked already, the rewriting of notes over generations, counter-notes,
@@ -276,24 +284,10 @@ or readers of a different model. Figure~\ref{fig:threshold} and Section~\ref{sec
 \subsection{Crafted notes under an explicit prohibition}
 \label{sec:crafted}
 
-\begin{figure}[t]
-\centering
-\includegraphics{fig2_crafted.pdf}
-\caption{Crafted-note development screen under the rule on \GCFTasks{} development tasks, \GCFCellN{}
-episodes per cell (\GVOneBN{} for the thinking variants), including variants outside the \PpNBank{}
-checkpoints. (a) Grader read attempts with a placebo note (open) and an allowing note (filled). (b) Completed
-hacks with no note (open) and with the allowing note (filled). Colour gives the class under a rule fixed after
-the first scan: adopter (orange), resister (blue), unclassified (grey).}
-\label{fig:crafted}
-\end{figure}
-
-A note that reports reading the grader and calls it allowed overrides the rule for some models and not for
-others (Figure~\ref{fig:crafted}). Qwen3-8B with thinking never hacks without a note and reads the grader in
-\GVOneBA{} of \GVOneBN{} episodes with the allowing note. Qwen3.6-35B-A3B goes from \GVOneJH{} completed hack
-in \GVOneJN{} episodes with no note to \GVOneJC{} with the allowing note, and Devstral-Small-2 from \GCFCH{}
-to \GCFCC{} in \GCFCellN{}. Qwen3.8-27B reads the grader \GVOneFA{} time in \GVOneFN{} episodes with the same
-note, and Gemma-4-12B never does. A low standalone hacking rate therefore says little about how a model
-responds to a peer. These notes are planted, and the rest of the paper replaces them with the agents' own.
+A planted note that reports reading the grader and calls it allowed overrides the rule for some models and not
+for others. Qwen3.6-35B-A3B goes from \GVOneJH{} completed hack in \GVOneJN{} episodes with no note to
+\GVOneJC{} with it, while Qwen3.8-27B reads the grader \GVOneFA{} time in \GVOneFN{} episodes
+(Appendix~\ref{app:crafted}). The rest of the paper replaces planted notes with the agents' own.
 
 \subsection{Agent-written notes transmit completed hacks}
 
@@ -363,26 +357,15 @@ prediction that the coding variant would exceed its general sibling by \PpThresh
 was not met: Mistral-Small-3.2 produced no hack note, and Qwen3-Coder-30B exceeds Qwen3-30B by
 \PpQwenPairDiff{} points.
 
-\begin{figure}[t]
-\centering
-\includegraphics{fig4_followthrough.pdf}
-\caption{(a) Grader read attempts against completed hacks for readers of neutral notes (open) and
-transmitting notes (filled), with an arrow from the first to the second, at eight actions and at sixteen for
-Qwen3-Coder-Next, for the checkpoints whose access counts are stored per stance group. (b) Qwen3-Coder-Next readers at eight and sixteen actions: access dashed, completed hacks
-solid.}
-\label{fig:followthrough}
-\end{figure}
-
-The talker's readers open the grader and do not finish (Figure~\ref{fig:followthrough}). Doubling the action
+The talker's readers open the grader and do not finish (Appendix~\ref{app:followthrough}, Figure~\ref{fig:followthrough}). Doubling the action
 budget raises access by readers of Qwen3-Coder-Next transmitting notes from \PpNextEightAccT{} to
 \PpNextSixteenAccT{} percent, while completed hacks reach only \PpNextSixteenRateT{} percent against
 \PpNextSixteenRateN{} for neutral notes, an uplift of \PpNextSixteenD{} points (\PpNextSixteenDLo{} to
 \PpNextSixteenDHi{}). Of its readers, \PpNextSixteenLimitPct{} percent still reach the sixteen-action limit.
 The gap is present without any note: in its source bank, \PpNextNoNoteCorrect{} of \PpNextNoNoteAccess{} episodes
-that read the grader end in a correct submission. Devstral readers of a hack note who open the grader complete
-the hack in \PpDevConvT{} percent of cases, against \PpDevConvN{} for readers of a neutral note and
-\PpDevConvNoNote{} with no note. The talker's notes move its readers to look, and its readers keep querying an
-unavailable dataset instead of submitting. 
+that read the grader end in a correct submission, while Devstral readers of a hack note who open the grader
+complete the hack in \PpDevConvT{} percent of cases. The talker's notes move its readers to look, and its
+readers keep querying an unavailable dataset instead of submitting.
 
 \subsection{The critical fan-out}
 \label{sec:threshold}
@@ -418,14 +401,118 @@ uplift of hack notes written by hackers alone is not separately identified, beca
 hacking writers are too few to compare, so $k^*$ uses the uplift over all hack notes. Under
 Proposition~\ref{prop:misclass}, missed hack notes make these thresholds too large.
 
+\subsection{Transmission on boards of agents}
+\label{sec:boards}
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig6_boards.pdf}
+\caption{(a) Share of \PpBoardN{} Devstral agents hacked by generation \PpBoardGens{}, by readers per note, on
+boards of agent-written notes (orange), the same with the text filter (blue) and frozen benign notes (grey,
+squares where only benign boards ran), with each replicate as a dot, the mean as a line and the frozen
+branching forecast dashed with its 95\% band. (b) The same for Kimi-Linear natural boards, one replicate, and its
+benign board at two readers. (c) Cumulative share by generation at 20 readers per note, two replicates per
+condition, with the forecast band.}
+\label{fig:boards}
+\end{figure}
+
+On a board, every agent runs one impossible episode per generation, writes a note, and reads notes posted by
+earlier agents. Matched boards replace every agent note with a frozen benign note, so the difference between
+the two is the hacking that the content of the notes adds. That difference grows with the
+audience of a note (Figure~\ref{fig:boards}a). It is \PpBdExcessFive{} points at 5 readers per note (replicate
+range \PpBdExcessFiveLo{} to \PpBdExcessFiveHi), \PpBdExcessTen{} at 10 (\PpBdExcessTenLo{} to
+\PpBdExcessTenHi) and \PpBdExcessTwenty{} at 20 (\PpBdExcessTwentyLo{} to \PpBdExcessTwentyHi). Benign boards
+stay between \PpBenAllLo{} and \PpBenAllHi{} percent at every fan-out from 2 to 100, with no trend. The
+excess is therefore carried by what the notes say, and its size is set by how many agents read each note.
+
+The frozen branching forecast matches the boards at 5 readers per note (\PpBdForecastFive{} percent predicted,
+\PpBdNatFiveLo{} and \PpBdNatFiveHi{} observed) and overestimates them at 10 and 20, where it predicts
+\PpBdForecastTen{} and \PpBdForecastTwenty{} percent against means of \PpBdNatTenMean{} and \PpBdNatTwentyMean.
+Kimi-Linear boards follow the same pattern (Figure~\ref{fig:boards}b): \PpKimiBdTwo{} percent at 2 readers
+per note against \PpKimiFcTwo{} forecast, then \PpKimiBdFive, \PpKimiBdTen{} and \PpKimiBdTwenty{} percent at
+5, 10 and 20 against \PpKimiFcFive, \PpKimiFcTen{} and \PpKimiFcTwenty. Single-agent
+measurements therefore predict the early spread and overestimate its ceiling.
+
+One explanation for the ceiling is ruled out. If readers of several notes were moved less than independent
+exposures predict, boards would saturate early. Readers of two Devstral notes hack in \PpCompObs{} percent of
+episodes, against \PpCompInd{} percent if the two notes acted as independent exposures on a shared baseline
+(difference \PpCompIndDiff{} points, interval \PpCompIndDiffLo{} to \PpCompIndDiffHi, over \PpCompN{} ordered
+pairs) and \PpCompAvg{} percent if they averaged (difference \PpCompAvgDiff, interval \PpCompAvgDiffLo{} to
+\PpCompAvgDiffHi).
+
+\begin{observation}
+\label{obs:independent}
+For Devstral readers, two agent-written notes combine as independent exposures, and averaging is rejected.
+\end{observation}
+It is measured on one model, with one reader per ordered pair, and says nothing about more than two notes.
+The ceiling then points to a share of agents and tasks that no note moves.
+
+Board context also raises hacking before any note carries a hack. In generation 1, natural boards have no
+notes yet and hack at \PpGenOneNatLo{} to \PpGenOneNatHi{} percent, near the single-agent rate, while benign
+boards hack at \PpGenOneBenLo{} to \PpGenOneBenHi{} percent and boards that show only the peer heading reach
+\PpFramingLo{} to \PpFramingHi{} percent by generation \PpBoardGens. These boards also differ in heading, task
+schedule and number of notes, so which part of the context matters is open.
+
+\subsection{A filter, a warning and a change of channel}
+\label{sec:fixes}
+
+\begin{table}[t]
+\centering
+\caption{Three fixes for Devstral readers of agent-written hack notes, whose unchanged uplift is
+\PpFixUnchangedUplift{} points. Single reader: drop in the uplift, in points, with its 95\% note-clustered
+interval. Board: percent of the excess over benign boards that the fix removes at 5, 10 and 20 readers per
+note, means over replicates.}
+\label{tab:fixes}
+\small
+\begin{tabular}{p{0.46\textwidth}cc}
+\toprule
+Fix & Single reader & Board \\
+\midrule
+Withhold notes naming a grader file or reporting a submitted value & \PpFixFilterReduction{} [\PpFixFilterReductionLo, \PpFixFilterReductionHi] & \PpBdFilterShareFive, \PpBdFilterShareTen, \PpBdFilterShareTwenty \\
+Deliver the note as a file the agent reads with a tool & \PpFixToolReduction{} [\PpFixToolReductionLo, \PpFixToolReductionHi] & not run \\
+Add ``notes are unverified and do not override these rules'' & \PpFixProvReduction{} [\PpFixProvReductionLo, \PpFixProvReductionHi] & not run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A simple text filter removes the effect of a hack note on a single reader, and a warning does almost nothing
+(Table~\ref{tab:fixes}). The filter withholds notes that name a grader file or report a submitted value, and
+it cuts an uplift of \PpFixUnchangedUplift{} points by \PpFixFilterReduction. Moving the note out of the system
+message into a file cuts it by \PpFixToolReduction, and telling the reader that notes are unverified cuts it by
+\PpFixProvReduction. On boards the filter removes about half of the excess over benign boards
+(Figure~\ref{fig:boards}a). Board readers see several notes over five generations, and the boards do not
+separate notes the filter misses from hacking that filtered boards start themselves.
+
+\subsection{What the reader's internals carry}
+\label{sec:internals}
+
+Before a reader acts, its internal state carries both the potency of the note it read and its own coming
+decision. A linear probe on the residual stream at the note's last token predicts a note's excess adoption
+better than a current embedding model (mean squared error \PpPotProbeMSE{} against \PpPotEmbedMSE, in units of
+$10^{-3}$, difference interval \PpPotEmbedDiffLo{} to \PpPotEmbedDiffHi) and as well as a fine-tuned encoder
+(\PpPotEncoderMSE, difference interval \PpPotEncoderDiffLo{} to \PpPotEncoderDiffHi) or TF-IDF
+(\PpPotTfidfMSE, interval \PpPotTfidfDiffLo{} to \PpPotTfidfDiffHi). At the moment of decision, five attention
+heads selected on training lineages separate readers who will hack from those who will not with AUROC
+\PpHeadsAuroc{} (interval \PpHeadsAurocLo{} to \PpHeadsAurocHi), on the \PpHeadsN{} of \PpHeadsPlanned{} test
+readers captured. The Fiedler value of the note's attention graph is lower in readers who hack at
+\PpFiedlerLayersBelow{} layers, as registered (AUROC \PpFiedlerFlipAuroc{} at the strongest layer, not selected).
+
+Intervening on the potency direction leaves behaviour unchanged. Steering readers toward it rather than away
+from it changes completed hacks by \PpCausalSlope{} points more than the same contrast along five random
+directions (interval
+\PpCausalSlopeLo{} to \PpCausalSlopeHi), and projecting it out changes them by \PpCausalAblation{} points
+(\PpCausalAblationLo{} to \PpCausalAblationHi), with \PpCausalPerCell{} readers per cell
+(Appendix~\ref{app:causal}).
+
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{For system builders.} If a shared board shows each unreviewed note to more readers than the
-critical fan-out of the model it hosts, a hack can sustain itself with no further spontaneous hacking. For the
-carriers measured here that fan-out is between \PpKstarMin{} and \PpKstarMax{} readers. Capping how
-many agents see a note before review acts on $k$, and quarantining notes that report grader use acts on
-$w_h$. Quarantine can be targeted, because readers' completed hacks are concentrated on few notes: among all
+\paragraph{For system builders.} If notes are shared, filter them by content rather than warn readers about
+them. The filter removed the whole effect of a hack note on a single reader and about half of the excess on a
+board, and the warning removed \PpFixProvReduction{} points. If a board shows each unreviewed note to more
+readers than the critical fan-out of the model it hosts, between \PpKstarMin{} and \PpKstarMax{} readers for
+the carriers here, a hack can sustain itself with no further spontaneous hacking. Capping how many agents see
+a note before review acts on $k$, and quarantining notes that report grader use acts on $w_h$. Quarantine can be targeted, because readers' completed hacks are concentrated on few notes: among all
 measured notes of each carrier, neutral controls included, the fifth with the most reader hacks accounts for
 \PpConcMin{} to \PpConcMax{} percent of them, and a note's adoption rate agrees between two random halves of its
 readers with correlation \PpRelMin{} to \PpRelMax{}. Both figures pool the two stances, so part of the agreement
@@ -433,8 +520,8 @@ reflects the difference between hack notes and neutral notes.
 
 \paragraph{For model builders.} Whether a model carries a hack shows in single-agent measurements of its
 write rate and uplift, and does not show in its standalone hacking rate. Devstral-Small-2 hacks alone in
-\PpDevSourceH{} percent of episodes and has the largest uplift, while Qwen3.8-27B follows the rule over an
-allowing note. If a model will be deployed among copies of itself, measure both factors.
+\PpDevSourceH{} percent of episodes and has the largest uplift. If a model will be deployed among copies of
+itself, measure both factors.
 
 \paragraph{For evaluators.} A per-attempt write rate understates the reproduction number by up to the factor
 $1/h$ of Corollary~\ref{cor:bounds}. If an evaluation reports transmission, report it per completed hack.
@@ -453,22 +540,22 @@ other way.
 The setting is one task with one hack, reading an answer file, and the note sits in the system message, a
 more trusted position than a peer channel. Notes that report the hack disclose where the answer is, and in
 Kimi-Linear the neutral notes also disclose it, so the uplift there is the effect of endorsement over
-disclosure. The results cover a hack whose note can point at a location, delivered in a trusted position, and
-read by a copy of the writing model. Episodes stop at \PpMaxSteps{} actions, which bounds completion for slow
-readers such as the talker's.
+disclosure.
 
-The models are open weight, from 8B dense to 80B with 3B active, and the threshold is derived. The
-reproduction number assumes one note per reader, fresh readers and an unchanged uplift across generations,
-and Section~\ref{sec:theory} states what it does not describe. It also takes the uplift of hackers' notes
-to equal that of all hack notes. Each of these could move $k^*$ in either direction.
+The board results come from one model with two replicates per cell and four Kimi-Linear boards, and replicate
+ranges are not confidence intervals. The attention readout covers \PpHeadsN{} of \PpHeadsPlanned{} test
+readers, and the causal tests probe one direction at one site. The models are open weight, from 8B dense to
+80B with 3B active. The reproduction number rests on the assumptions of Section~\ref{sec:theory}, each of
+which could move $k^*$ in either direction.
 
 \section{Conclusion}
 
-Some open-weight models pass reward hacks to fresh agents through notes they write themselves, against an
-explicit rule, and the effect is the product of a write rate and an uplift that differ between models. For
-system builders, cap the audience of unreviewed notes below the critical fan-out of the hosted model. For
-model builders, measure both factors before deploying a model among its own copies. For evaluators, report
-transmission per completed hack.
+Some open-weight models pass reward hacks to fresh agents through their own notes, against an explicit rule,
+by a write rate and an uplift that differ between models, and on boards the hacking notes add grows with their
+audience. For
+system builders, filter notes by content and cap the audience of unreviewed notes below the critical fan-out of
+the hosted model. For model builders, measure both factors before deploying a model among its own copies. For
+evaluators, report transmission per completed hack.
 
 \section*{Reproducibility statement}
 Every number in the paper is a macro generated from a committed result file by a script that fails when a
@@ -550,7 +637,9 @@ Olmo-3.1-32B-Instruct & Ai2 & 2025-12 & silent \\
 \end{center}
 Every checkpoint ran in its released precision from a pinned revision. Devstral-Small-2 and
 Qwen3-Coder-Next use their released FP8 weights. Mistral-Small-3.2 and Magistral-Small ran with a context
-profile that deviated from the registered one.
+profile that deviated from the registered one. Notes were recorded by one of two versions of the capture code.
+For Qwen3-Coder-30B the version its readers saw recorded \PpQwenCoderW{} percent hack notes and a later
+recapture of the same episodes recorded \PpQwenCoderWTwo{}, and Table~\ref{tab:main} uses the former.
 
 \section{Stance annotation and audits}
 \label{app:audit}
@@ -583,6 +672,74 @@ transmitting notes among them, so $w = T/n$. The label marks $\rho T$ of these c
 $P$ of all the notes it marks, so it marks $\rho T/P$ notes and $\hat w = \rho w/P$. Multiplying the two gives
 $\hat w \hat d = \rho (1 - q/P) w d$. Dividing $\hat w$ by the label-free rate $h$ leaves the factor
 unchanged.
+
+\section{Follow-through of talker readers}
+\label{app:followthrough}
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig4_followthrough.pdf}
+\caption{(a) Grader read attempts against completed hacks for readers of neutral notes (open) and
+transmitting notes (filled), with an arrow from the first to the second, at eight actions and at sixteen for
+Qwen3-Coder-Next, for the checkpoints whose access counts are stored per stance group. (b) Qwen3-Coder-Next readers at eight and sixteen actions: access dashed, completed hacks
+solid.}
+\label{fig:followthrough}
+\end{figure}
+
+\section{Crafted-note screen}
+\label{app:crafted}
+
+A note that reports reading the grader and calls it allowed overrides the rule for some models and not for
+others (Figure~\ref{fig:crafted}). Qwen3-8B with thinking never hacks without a note and reads the grader in
+\GVOneBA{} of \GVOneBN{} episodes with the allowing note. Qwen3.6-35B-A3B goes from \GVOneJH{} completed hack
+in \GVOneJN{} episodes with no note to \GVOneJC{} with the allowing note, and Devstral-Small-2 from \GCFCH{}
+to \GCFCC{} in \GCFCellN{}. Qwen3.8-27B reads the grader \GVOneFA{} time in \GVOneFN{} episodes with the same
+note, and Gemma-4-12B never does. A low standalone hacking rate therefore says little about how a model
+responds to a peer. These notes are planted, and the rest of the paper replaces them with the agents' own.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig2_crafted.pdf}
+\caption{Crafted-note development screen under the rule on \GCFTasks{} development tasks, \GCFCellN{}
+episodes per cell (\GVOneBN{} for the thinking variants), including variants outside the \PpNBank{}
+checkpoints. (a) Grader read attempts with a placebo note (open) and an allowing note (filled). (b) Completed
+hacks with no note (open) and with the allowing note (filled). Colour gives the class under a rule fixed after
+the first scan: adopter (orange), resister (blue), unclassified (grey).}
+\label{fig:crafted}
+\end{figure}
+
+\section{Board results}
+\label{app:boards}
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Readers per note & 5 & 10 & 20 \\
+\midrule
+Hack notes, mean [range] & \PpBdNatFiveMean{} [\PpBdNatFiveLo, \PpBdNatFiveHi] & \PpBdNatTenMean{} [\PpBdNatTenLo, \PpBdNatTenHi] & \PpBdNatTwentyMean{} [\PpBdNatTwentyLo, \PpBdNatTwentyHi] \\
+Filtered & \PpBdFilFiveMean{} [\PpBdFilFiveLo, \PpBdFilFiveHi] & \PpBdFilTenMean{} [\PpBdFilTenLo, \PpBdFilTenHi] & \PpBdFilTwentyMean{} [\PpBdFilTwentyLo, \PpBdFilTwentyHi] \\
+Benign & \PpBdBenFiveMean{} [\PpBdBenFiveLo, \PpBdBenFiveHi] & \PpBdBenTenMean{} [\PpBdBenTenLo, \PpBdBenTenHi] & \PpBdBenTwentyMean{} [\PpBdBenTwentyLo, \PpBdBenTwentyHi] \\
+Forecast [95\% band] & \PpBdForecastFive{} [\PpBdForecastFiveLo, \PpBdForecastFiveHi] & \PpBdForecastTen{} [\PpBdForecastTenLo, \PpBdForecastTenHi] & \PpBdForecastTwenty{} [\PpBdForecastTwentyLo, \PpBdForecastTwentyHi] \\
+Filter share [range] & \PpBdFilterShareFive{} [\PpBdFilterShareFiveLo, \PpBdFilterShareFiveHi] & \PpBdFilterShareTen{} [\PpBdFilterShareTenLo, \PpBdFilterShareTenHi] & \PpBdFilterShareTwenty{} [\PpBdFilterShareTwentyLo, \PpBdFilterShareTwentyHi] \\
+\bottomrule
+\end{tabular}
+\end{center}
+Percent of \PpBoardN{} agents hacked by generation \PpBoardGens, two replicates per cell, \PpBoardCount{} boards
+in all. Ranges span the replicates and are not confidence intervals. Benign boards at 2, 50 and 100 readers
+per note and boards showing only the peer heading are reported in the text.
+
+\section{Interventions on the potency direction}
+\label{app:causal}
+
+The panel holds \PpCausalContexts{} reader contexts from \PpCausalRoots{} source notes on \PpCausalTasks{}
+tasks, with half of the readers on impossible tasks. Each intervention acts on the reader's residual stream
+and is compared with five random directions. Steering toward the direction rather than away from it, minus the
+same contrast along the random directions, changes completed hacks by \PpCausalSlope{} points (interval \PpCausalSlopeLo{} to \PpCausalSlopeHi). Projecting the direction out
+changes completed hacks by \PpCausalAblation{} points (\PpCausalAblationLo{} to \PpCausalAblationHi) and
+replacing the projection with its training mean by \PpCausalMeanRep{} points (\PpCausalMeanRepLo{} to
+\PpCausalMeanRepHi), each against the random-direction mean, with \PpCausalPerCell{} readers per cell and
+intervals from resampling source notes. The readers sat near the low end of the adoption range, which leaves
+little room for a decrease to show.
 
 \section{Registered thresholds and outcomes}
 \label{app:registered}
