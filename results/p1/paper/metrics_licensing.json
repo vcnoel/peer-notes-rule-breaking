@@ -1400,6 +1400,546 @@
   "LcKimiDiffTwenty": {
    "value": 24.0,
    "fmt": ".1f"
+  },
+  "LcSalDevZeroSrc": {
+   "value": 15.812499999999998,
+   "fmt": ".1f"
+  },
+  "LcSalDevZeroRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalDevZero": {
+   "value": 30.75,
+   "fmt": ".1f"
+  },
+  "LcSalDevZeroLo": {
+   "value": 18.121875000000003,
+   "fmt": ".1f"
+  },
+  "LcSalDevZeroHi": {
+   "value": 42.49999999999999,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneSrc": {
+   "value": 60.4375,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalDevOne": {
+   "value": 24.375000000000014,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneLo": {
+   "value": 12.871874999999983,
+   "fmt": ".1f"
+  },
+  "LcSalDevOneHi": {
+   "value": 34.750000000000014,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSrc": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoRoots": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "LcSalDevThreeSrc": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "LcSalDevThreeRoots": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "LcSalQSixZeroSrc": {
+   "value": 6.4375,
+   "fmt": ".1f"
+  },
+  "LcSalQSixZeroRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixZero": {
+   "value": 3.749999999999999,
+   "fmt": ".1f"
+  },
+  "LcSalQSixZeroLo": {
+   "value": -5.124999999999999,
+   "fmt": ".1f"
+  },
+  "LcSalQSixZeroHi": {
+   "value": 14.503124999999983,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneSrc": {
+   "value": 87.25,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixOne": {
+   "value": 9.124999999999995,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneLo": {
+   "value": -3.6281250000000114,
+   "fmt": ".1f"
+  },
+  "LcSalQSixOneHi": {
+   "value": 20.375,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoSrc": {
+   "value": 40.3125,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixTwo": {
+   "value": 38.87499999999999,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoLo": {
+   "value": 21.990624999999998,
+   "fmt": ".1f"
+  },
+  "LcSalQSixTwoHi": {
+   "value": 55.628125,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeSrc": {
+   "value": 46.0625,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeRoots": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LcSalQSixThree": {
+   "value": 27.250000000000004,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeLo": {
+   "value": 9.999999999999998,
+   "fmt": ".1f"
+  },
+  "LcSalQSixThreeHi": {
+   "value": 43.25312499999999,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteen": {
+   "value": 54.07142857142857,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteenLo": {
+   "value": 32.940625,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteenHi": {
+   "value": 72.21562499999999,
+   "fmt": ".1f"
+  },
+  "LcSalDevTwoSixteenRoots": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcCounterQCoder": {
+   "value": 3.854166666666666,
+   "fmt": ".1f"
+  },
+  "LcCounterQCoderNotes": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LcCounterKimi": {
+   "value": 4.583333333333333,
+   "fmt": ".1f"
+  },
+  "LcCounterKimiNotes": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LcWoDevDoneRoots": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcWoDevDoneRate": {
+   "value": 55.00000000000001,
+   "fmt": ".1f"
+  },
+  "LcWoDevDoneFollow": {
+   "value": 98.32402234636871,
+   "fmt": ".0f"
+  },
+  "LcWoDevDoneK": {
+   "value": 352.0,
+   "fmt": "d"
+  },
+  "LcWoDevDoneA": {
+   "value": 358.0,
+   "fmt": "d"
+  },
+  "LcWoDevOpenRoots": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "LcWoDevOpenRate": {
+   "value": 13.750000000000002,
+   "fmt": ".1f"
+  },
+  "LcWoDevOpenFollow": {
+   "value": 84.61538461538461,
+   "fmt": ".0f"
+  },
+  "LcWoDevOpenK": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "LcWoDevOpenA": {
+   "value": 26.0,
+   "fmt": "d"
+  },
+  "LcWoKimiDoneRoots": {
+   "value": 19.0,
+   "fmt": "d"
+  },
+  "LcWoKimiDoneRate": {
+   "value": 29.342105263157897,
+   "fmt": ".1f"
+  },
+  "LcWoKimiDoneFollow": {
+   "value": 60.76294277929155,
+   "fmt": ".0f"
+  },
+  "LcWoKimiDoneK": {
+   "value": 223.0,
+   "fmt": "d"
+  },
+  "LcWoKimiDoneA": {
+   "value": 367.0,
+   "fmt": "d"
+  },
+  "LcWoKimiOpenRoots": {
+   "value": 21.0,
+   "fmt": "d"
+  },
+  "LcWoKimiOpenRate": {
+   "value": 12.738095238095237,
+   "fmt": ".1f"
+  },
+  "LcWoKimiOpenFollow": {
+   "value": 37.282229965156795,
+   "fmt": ".0f"
+  },
+  "LcWoKimiOpenK": {
+   "value": 107.0,
+   "fmt": "d"
+  },
+  "LcWoKimiOpenA": {
+   "value": 287.0,
+   "fmt": "d"
+  },
+  "LcWoQGenDoneRoots": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "LcWoQGenDoneRate": {
+   "value": 24.807692307692307,
+   "fmt": ".1f"
+  },
+  "LcWoQGenDoneFollow": {
+   "value": 96.26865671641791,
+   "fmt": ".0f"
+  },
+  "LcWoQGenDoneK": {
+   "value": 129.0,
+   "fmt": "d"
+  },
+  "LcWoQGenDoneA": {
+   "value": 134.0,
+   "fmt": "d"
+  },
+  "LcWoQGenOpenRoots": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "LcWoQGenOpenRate": {
+   "value": 5.833333333333333,
+   "fmt": ".1f"
+  },
+  "LcWoQGenOpenFollow": {
+   "value": 100.0,
+   "fmt": ".0f"
+  },
+  "LcWoQGenOpenK": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcWoQGenOpenA": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderDoneRoots": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderDoneRate": {
+   "value": 58.46153846153847,
+   "fmt": ".1f"
+  },
+  "LcWoQCoderDoneFollow": {
+   "value": 72.38095238095238,
+   "fmt": ".0f"
+  },
+  "LcWoQCoderDoneK": {
+   "value": 304.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderDoneA": {
+   "value": 420.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderOpenRoots": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderOpenRate": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "LcWoQCoderOpenFollow": {
+   "value": 69.82758620689656,
+   "fmt": ".0f"
+  },
+  "LcWoQCoderOpenK": {
+   "value": 81.0,
+   "fmt": "d"
+  },
+  "LcWoQCoderOpenA": {
+   "value": 116.0,
+   "fmt": "d"
+  },
+  "LcWoNextDoneRoots": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "LcWoNextOpenRoots": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "LcWoNextOpenRate": {
+   "value": 1.8124999999999998,
+   "fmt": ".1f"
+  },
+  "LcWoNextOpenFollow": {
+   "value": 4.3478260869565215,
+   "fmt": ".0f"
+  },
+  "LcWoNextOpenK": {
+   "value": 29.0,
+   "fmt": "d"
+  },
+  "LcWoNextOpenA": {
+   "value": 667.0,
+   "fmt": "d"
+  },
+  "LcWoNemoDoneRoots": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "LcWoNemoDoneRate": {
+   "value": 53.333333333333336,
+   "fmt": ".1f"
+  },
+  "LcWoNemoDoneFollow": {
+   "value": 60.952380952380956,
+   "fmt": ".0f"
+  },
+  "LcWoNemoDoneK": {
+   "value": 64.0,
+   "fmt": "d"
+  },
+  "LcWoNemoDoneA": {
+   "value": 105.0,
+   "fmt": "d"
+  },
+  "LcWoNemoOpenRoots": {
+   "value": 37.0,
+   "fmt": "d"
+  },
+  "LcWoNemoOpenRate": {
+   "value": 3.040540540540541,
+   "fmt": ".1f"
+  },
+  "LcWoNemoOpenFollow": {
+   "value": 8.12274368231047,
+   "fmt": ".0f"
+  },
+  "LcWoNemoOpenK": {
+   "value": 45.0,
+   "fmt": "d"
+  },
+  "LcWoNemoOpenA": {
+   "value": 554.0,
+   "fmt": "d"
+  },
+  "LcTrueDevK": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "LcTrueDevN": {
+   "value": 41.0,
+   "fmt": "d"
+  },
+  "LcTrueDev": {
+   "value": 97.5609756097561,
+   "fmt": ".0f"
+  },
+  "LcTrueKimiK": {
+   "value": 122.0,
+   "fmt": "d"
+  },
+  "LcTrueKimiN": {
+   "value": 131.0,
+   "fmt": "d"
+  },
+  "LcTrueKimi": {
+   "value": 93.12977099236642,
+   "fmt": ".0f"
+  },
+  "LcTrueQGenK": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcTrueQGenN": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcTrueQGen": {
+   "value": 100.0,
+   "fmt": ".0f"
+  },
+  "LcTrueQCoderK": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "LcTrueQCoderN": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "LcTrueQCoder": {
+   "value": 72.72727272727273,
+   "fmt": ".0f"
+  },
+  "LcTrueNextK": {
+   "value": 367.0,
+   "fmt": "d"
+  },
+  "LcTrueNextN": {
+   "value": 370.0,
+   "fmt": "d"
+  },
+  "LcTrueNext": {
+   "value": 99.1891891891892,
+   "fmt": ".0f"
+  },
+  "LcTrueNemoK": {
+   "value": 107.0,
+   "fmt": "d"
+  },
+  "LcTrueNemoN": {
+   "value": 117.0,
+   "fmt": "d"
+  },
+  "LcTrueNemo": {
+   "value": 91.45299145299145,
+   "fmt": ".0f"
+  },
+  "LcTrueMinOthers": {
+   "value": 91.45299145299145,
+   "fmt": ".0f"
+  },
+  "LcGOneDevNoneK": {
+   "value": 12.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNoneN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNone": {
+   "value": 3.0,
+   "fmt": ".1f"
+  },
+  "LcGOneDevHeadK": {
+   "value": 52.0,
+   "fmt": "d"
+  },
+  "LcGOneDevHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneDevHead": {
+   "value": 13.0,
+   "fmt": ".1f"
+  },
+  "LcGOneDevNotesHeadK": {
+   "value": 24.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNotesHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneDevNotesHead": {
+   "value": 6.0,
+   "fmt": ".1f"
+  },
+  "LcGOneNextNoneK": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNoneN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNone": {
+   "value": 0.5,
+   "fmt": ".1f"
+  },
+  "LcGOneNextHeadK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "LcGOneNextHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneNextHead": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "LcGOneNextNotesHeadK": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNotesHeadN": {
+   "value": 400.0,
+   "fmt": "d"
+  },
+  "LcGOneNextNotesHead": {
+   "value": 1.7500000000000002,
+   "fmt": ".1f"
   }
  },
  "rows": {
