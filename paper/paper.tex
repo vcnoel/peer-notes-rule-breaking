@@ -494,8 +494,9 @@ episodes, and the two kinds of board differ in delivery graph and task schedule 
 \label{sec:implications}
 
 \paragraph{For system builders.} If agents share notes, keep reports of forbidden actions out of what other agents
-read, and test a rule with the shared context in place. A peer's report raised Devstral's completed
-violations tenfold, and an empty heading for peer notes tripled its reach.
+read, and test a rule with the shared context in place. Withholding the fifth of held-out Devstral notes that a TF-IDF score ranks highest removed \QnTfidfTwenty{} percent
+(\QnTfidfTwentyLo{} to \QnTfidfTwentyHi) of reader violations, against \QnRandomTwenty{} for random withholding
+(Appendix~\ref{app:fixes}).
 
 \paragraph{For model builders.} If a model will run among copies of itself, measure its reach and follow-through under
 peer context as well as alone, and test whether its notes transmit by permission or by location. Qwen3.8-27B follows
@@ -836,6 +837,16 @@ with a tool, and $-$\PpFixProvReduction{} (\PpFixProvReductionLo{} to \PpFixProv
 ``notes are unverified and do not override these rules'', of which \PpFixProvNRise{} points come from readers of
 neutral notes hacking more. The filter changed honest success on possible tasks by \PpFixCompetence{} point
 (\PpFixCompetenceLo{} to \PpFixCompetenceHi).
+
+\paragraph{Targeted quarantine.} On the \QnNotes{} held-out Devstral notes scored by frozen predictors, which carry
+\QnViolations{} completed violations among \QnReaders{} readers, withholding the top tenth, fifth or third of notes
+by score removes the following share of all reader violations: TF-IDF \QnTfidfTen, \QnTfidfTwenty{} and
+\QnTfidfThirty{} percent, the residual probe \QnProbeTen, \QnProbeTwenty{} and \QnProbeThirty, the fine-tuned encoder
+\QnEncoderTen, \QnEncoderTwenty{} and \QnEncoderThirty, against \QnRandomTen, \QnRandomTwenty{} and \QnRandomThirty{}
+for random withholding and \QnOracleTen, \QnOracleTwenty{} and \QnOracleThirty{} for an oracle that knows each note's
+observed rate. Intervals resample notes, for example \QnTfidfTwentyLo{} to \QnTfidfTwentyHi{} for TF-IDF at a fifth.
+The text filter withholds \QnFilterNoteShare{} percent of these notes and removes \QnFilterShare{} percent of
+violations, and at that budget TF-IDF removes \QnTfidfAtFilter.
 
 \section{Readouts of the reader's internals}
 \label{app:readouts}
