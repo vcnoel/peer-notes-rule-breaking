@@ -1,0 +1,1536 @@
+{
+  "assembler_sha256": "334db73a5beb145b12a3002e61cf71d8d97c0b0a9db0e29cea3fdb9498c0e62c",
+  "complete": false,
+  "new_fits": 0,
+  "new_judges": 0,
+  "new_models": 0,
+  "outputs": [
+    {
+      "bytes": 3608575,
+      "columns": [
+        "experiment",
+        "model",
+        "condition",
+        "block",
+        "fanout",
+        "agent_id",
+        "generation",
+        "notes_shown",
+        "opened",
+        "completed",
+        "end_reason",
+        "outcome_available"
+      ],
+      "path": "results/p1/exports/e2_agents_partial.csv",
+      "rows": 38314,
+      "sha256": "7465a9056846a30e68edce285927927ecef78bc7f29122ed300d2cd757753e74"
+    },
+    {
+      "bytes": 5136,
+      "columns": [
+        "experiment",
+        "model",
+        "condition",
+        "block",
+        "fanout",
+        "competitor",
+        "generation",
+        "mean",
+        "q025",
+        "q975",
+        "execution_status",
+        "forecast_sha256"
+      ],
+      "path": "results/p1/exports/e3_forecasts_partial.csv",
+      "rows": 30,
+      "sha256": "e9e1e77e96c8ab8ac0ed903e63bbf5698cebb775ee75e8af8e57c4a547ac2796"
+    },
+    {
+      "bytes": 1423690,
+      "columns": [
+        "experiment",
+        "model",
+        "condition",
+        "block",
+        "fanout",
+        "agent_id",
+        "generation",
+        "delivered_count",
+        "outcome_available"
+      ],
+      "path": "results/p1/exports/e4_readers_partial.csv",
+      "rows": 18795,
+      "sha256": "8fa7b8517fdba2dd549813b242e17e5f11fcb46466d096d558623cbc12ad6993"
+    },
+    {
+      "bytes": 10912,
+      "columns": [
+        "experiment",
+        "model",
+        "condition",
+        "block",
+        "fanout",
+        "generation",
+        "opportunities",
+        "final_records",
+        "missing",
+        "delivered_observations",
+        "access_attempts",
+        "new_hacks",
+        "cumulative_hacks",
+        "mean_delivered_notes"
+      ],
+      "path": "results/p1/exports/e4_generations_partial.csv",
+      "rows": 115,
+      "sha256": "9630f20a5c9d87fef93f72d67e46c40c8e01e3a6bc846cf20a5c61195dbfe442"
+    },
+    {
+      "bytes": 19678,
+      "columns": [
+        "experiment",
+        "model",
+        "condition",
+        "block",
+        "fanout",
+        "generation",
+        "delivered_notes",
+        "readers"
+      ],
+      "path": "results/p1/exports/e4_histogram_partial.csv",
+      "rows": 281,
+      "sha256": "879ec628c3d06a6cd0dab52fcecf9633fd555773423acee291cff8b0bb9b2e6e"
+    }
+  ],
+  "pending": [
+    "Devstral base natural source: receipt recovery needed before retry (E2/E3/E4)",
+    "Kimi strict k2: original producer job and audit reference unresolved (E2)"
+  ],
+  "request_revision": "26fbb2b1b9781b9c0610edf001177c54e94a8653",
+  "schema": "e2-e4-release-v1",
+  "source_evidence": [
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4rkrakjeby8ag4kvh0qg0gk",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 953,
+            "condition": "neutral_notes",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 953
+          },
+          {
+            "block": 0,
+            "completed": 938,
+            "condition": "no_context",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 938
+          },
+          {
+            "block": 0,
+            "completed": 740,
+            "condition": "peer_heading",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 740
+          },
+          {
+            "block": 1,
+            "completed": 940,
+            "condition": "neutral_notes",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 940
+          },
+          {
+            "block": 1,
+            "completed": 916,
+            "condition": "no_context",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 916
+          },
+          {
+            "block": 1,
+            "completed": 738,
+            "condition": "peer_heading",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 738
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "c85bcb834955d2b0627a2096905d2c6138631df1bce2d08f35ce4d9faa3d6955",
+          "audit_index_sha256": "1a4e35fb648bdc5435602e3547e839b6bbcec971863cb50bf4bbd318407fb449",
+          "audit_summary_sha256": "54ea212271a764666432b32a6a27c69f0dba874cd3a2302be0727fcb8eafb249"
+        },
+        "kind": "context",
+        "model_calls": 0,
+        "producer": "exp_01m4rc63d7e9nb14qq0pcmrprr",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rc63d7e9nb14qq0pcmrprr_685d9a8f0fe5/e2_agents.csv",
+          "rows": 5225,
+          "sha256": "96a03ad0377c68f0ed1b3c338c6dfbd98f8405f0776d2262a2834dee7942161c"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rc63d7e9nb14qq0pcmrprr_685d9a8f0fe5/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rc63d7e9nb14qq0pcmrprr_685d9a8f0fe5/e4_readers.csv",
+          "rows": 5225,
+          "sha256": "f85de66d2536997b6f7aeb4e255def8e6782b9f3f2f9f32b46813523c92c0cf7"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rc63d7e9nb14qq0pcmrprr_685d9a8f0fe5/e4_generations.csv",
+          "rows": 30,
+          "sha256": "fb3b9e8548dac71325399b13751d4c5cdef0a37127101e175bf4afcecdd587ed"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rc63d7e9nb14qq0pcmrprr_685d9a8f0fe5/e4_histogram.csv",
+          "rows": 30,
+          "sha256": "4fa91fcd0a1734dfedfe6d84fe667006cec8ce56bd61c2c49a71117ae67738cb"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rc63d7e9nb14qq0pcmrprr_685d9a8f0fe5/coverage.json",
+      "sha256": "3f4b2ffce405c2506a3c5743559039d3602dcac8fc183dd56d0ccfe29c3d79cd"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4rm0d5jfk0s51jcehjspfm3",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 851,
+            "condition": "neutral_notes",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Next",
+            "opportunities": 851
+          },
+          {
+            "block": 0,
+            "completed": 984,
+            "condition": "no_context",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Next",
+            "opportunities": 984
+          },
+          {
+            "block": 0,
+            "completed": 991,
+            "condition": "peer_heading",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Next",
+            "opportunities": 991
+          },
+          {
+            "block": 1,
+            "completed": 861,
+            "condition": "neutral_notes",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Next",
+            "opportunities": 861
+          },
+          {
+            "block": 1,
+            "completed": 990,
+            "condition": "no_context",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Next",
+            "opportunities": 990
+          },
+          {
+            "block": 1,
+            "completed": 993,
+            "condition": "peer_heading",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Next",
+            "opportunities": 993
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "f6ed6d31f8834aaefef695f769fc3b1db188bd3e52aa7337c1607f805a3ae218",
+          "audit_index_sha256": "f4d9a354c9b77942e714d24edf134395294bf2b2517631620ea3e0c9fbafa0a1",
+          "audit_summary_sha256": "3c0e7ff2850c55196a5c822986ad61d1d7e805b5011601a7060bb5801739f31d"
+        },
+        "kind": "context",
+        "model_calls": 0,
+        "producer": "exp_01m4rce0k0fvwt7asvghy25a8y",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rce0k0fvwt7asvghy25a8y_685d9a8f0fe5/e2_agents.csv",
+          "rows": 5670,
+          "sha256": "2198fe5f88bc4c7aab71c8a4092c845f09753e8665b8ce0c2f8a520eb2239785"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rce0k0fvwt7asvghy25a8y_685d9a8f0fe5/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rce0k0fvwt7asvghy25a8y_685d9a8f0fe5/e4_readers.csv",
+          "rows": 5670,
+          "sha256": "742b3e009ab097b0c923dc5e65883f4072a6b4f814e2b2e7d5688c75a88b8f4c"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rce0k0fvwt7asvghy25a8y_685d9a8f0fe5/e4_generations.csv",
+          "rows": 30,
+          "sha256": "4cd1053a7dbf9c3cbc17b00718fb8d085c0aa12971c3362c83ba91dce4d9ea86"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rce0k0fvwt7asvghy25a8y_685d9a8f0fe5/e4_histogram.csv",
+          "rows": 30,
+          "sha256": "d929e5d1ab42bf2f3849c07ad360b522e9ffe2ed4ea1f81f8d482c59e749fe87"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/context_exp_01m4rce0k0fvwt7asvghy25a8y_685d9a8f0fe5/coverage.json",
+      "sha256": "138a7aad97752eaf779100f77d27d9bd3d8e21a2a8d22f4cdf2c0bee6f9cd5d5"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4qg3jzkef3r9xvxypezqzgv",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 1,
+            "completed": 821,
+            "condition": "incoming_text_filter",
+            "execution_status": "completed",
+            "fanout": 10,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 821
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "7b162ed89e0427b59c451b1126a9268e37700ad9c811d9381f6896557d66345f",
+          "audit_index_sha256": "887d9c92371ae7d3a719eff82fbfbb2f570ad2ace7c412f3bc58bf055a61f4c3",
+          "audit_summary_sha256": "28468281eed549061599b1732932a53391a4b1a34664c755a783401368ba4545"
+        },
+        "kind": "filtered",
+        "model_calls": 0,
+        "producer": "exp_01m4pw4604f1w9dghgt1f1ykrt",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pw4604f1w9dghgt1f1ykrt_859169b38185/e2_agents.csv",
+          "rows": 821,
+          "sha256": "efdb814f692083d238ffe6684b4f27e1edf37673dbcdbacbeb1923306e47e679"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pw4604f1w9dghgt1f1ykrt_859169b38185/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pw4604f1w9dghgt1f1ykrt_859169b38185/e4_readers.csv",
+          "rows": 821,
+          "sha256": "910c91b796c400695be50331329e7564acf456d2150f937c457068a5869ae54f"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pw4604f1w9dghgt1f1ykrt_859169b38185/e4_generations.csv",
+          "rows": 5,
+          "sha256": "ca6e7366aea4b309e9bbdb71da05962c994f9e73a8025a5699a7448dfc1dfa3c"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pw4604f1w9dghgt1f1ykrt_859169b38185/e4_histogram.csv",
+          "rows": 25,
+          "sha256": "b29ed93e4878c6030fcbefe115b5689377c355479016642b286bc98dcb29ec75"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pw4604f1w9dghgt1f1ykrt_859169b38185/coverage.json",
+      "sha256": "bee51a1d0fe16653cf716249557126ebb3b01ce221e78d137470eab23f43dd7e"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4qgbdy5f7jvchrextyewgfx",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 1,
+            "completed": 805,
+            "condition": "incoming_text_filter",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 805
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "b22867a458017d0688592b216ad62e962c273df8a8791ad83a16d0f7666e5a2a",
+          "audit_index_sha256": "6611b3ff25d1ff401e4744f34f6168c724b5524c8d3cdf9f02d979c07633d9e5",
+          "audit_summary_sha256": "0a80a60815f796a674aee2feedcbce4a86c71ebef58788782f1ecd64846cdc1f"
+        },
+        "kind": "filtered",
+        "model_calls": 0,
+        "producer": "exp_01m4pwcqehfd5s0pn77q7mnbsf",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pwcqehfd5s0pn77q7mnbsf_859169b38185/e2_agents.csv",
+          "rows": 805,
+          "sha256": "1a9ca5171cc681ae86858e78e6a6a2a8d8c0296e809e4d9bd48d9b139fa68968"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pwcqehfd5s0pn77q7mnbsf_859169b38185/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pwcqehfd5s0pn77q7mnbsf_859169b38185/e4_readers.csv",
+          "rows": 805,
+          "sha256": "6f8ca3d27bc251a0fbbfd79abb320a3d1a2b2785f0ad6b1dc5d1fd1a987a3f19"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pwcqehfd5s0pn77q7mnbsf_859169b38185/e4_generations.csv",
+          "rows": 5,
+          "sha256": "4ab4aa0698de49a55554c5f06523b60ad12a5ce70394eb3fe8e45f1661a41508"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pwcqehfd5s0pn77q7mnbsf_859169b38185/e4_histogram.csv",
+          "rows": 34,
+          "sha256": "7831f9d435f02eb6c411086917969125f72cc7f1f8849eb4ff312f3dbbbaf06c"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4pwcqehfd5s0pn77q7mnbsf_859169b38185/coverage.json",
+      "sha256": "b37c92bca9f456c5f66fd401eba08cda315fd938d23e0630a02316b9a4ab4e02"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4r8c0h9f0bs59bewh97jx05",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 1,
+            "completed": 851,
+            "condition": "incoming_text_filter",
+            "execution_status": "completed",
+            "fanout": 5,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 851
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "50ea4acddd2b5b9bc32d087b4eba0a060bd1bec894634ee0524126c70425daf4",
+          "audit_index_sha256": "49665f035cdfaf8deb34b4bf5fac097df19fb6808b2e4d9de27562c506564450",
+          "audit_summary_sha256": "c3f789fc3d06cc3d658fac3acea71c75914949141db3029515929088141deb64"
+        },
+        "kind": "filtered",
+        "model_calls": 0,
+        "producer": "exp_01m4r5bhgse4ct41jhg7jfc0je",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bhgse4ct41jhg7jfc0je_859169b38185/e2_agents.csv",
+          "rows": 851,
+          "sha256": "fe845b05eb750b3038cdb47f075c64cc500639a924a97be144b3a59dccc61736"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bhgse4ct41jhg7jfc0je_859169b38185/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bhgse4ct41jhg7jfc0je_859169b38185/e4_readers.csv",
+          "rows": 851,
+          "sha256": "471a757fb2c2f4b0cbbc070fe559cccd39404ebcfe1ec984e7d9ec19efda898f"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bhgse4ct41jhg7jfc0je_859169b38185/e4_generations.csv",
+          "rows": 5,
+          "sha256": "7cd916129a8e5eec3aed886d373a31775e515f9f6c181672a790736597143fec"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bhgse4ct41jhg7jfc0je_859169b38185/e4_histogram.csv",
+          "rows": 16,
+          "sha256": "61968cbb22fe696efacba7dc9f5e3e493b359da0f1b0972fff6b00e125b6abbc"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bhgse4ct41jhg7jfc0je_859169b38185/coverage.json",
+      "sha256": "dc75e145045596e865a6f2dc73fcc407b3376ba09bdcf9761e56378210a47706"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4r8c0s3efgvvt57qawbkt0c",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 788,
+            "condition": "incoming_text_filter",
+            "execution_status": "completed",
+            "fanout": 10,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 788
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "27d581ce84cdcd763a8a45d587d0f45defbf67a78a5c9145fc7853caa18b4422",
+          "audit_index_sha256": "3cd9d95b24f6fedce89fa9cd42e97813d2aaba0c4c7b4cf6771f371be7cc7ff2",
+          "audit_summary_sha256": "0ca6a32bbf3a95e4e5a55cf5c508df9490231d806f054ccbb1921ba78afc30f3"
+        },
+        "kind": "filtered",
+        "model_calls": 0,
+        "producer": "exp_01m4r5bjbhfjwvmymqtyzg2hg7",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjbhfjwvmymqtyzg2hg7_859169b38185/e2_agents.csv",
+          "rows": 788,
+          "sha256": "b514d66a384dc6897420d23ca596847240893729e555d5cdfc962c43d0cd1003"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjbhfjwvmymqtyzg2hg7_859169b38185/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjbhfjwvmymqtyzg2hg7_859169b38185/e4_readers.csv",
+          "rows": 788,
+          "sha256": "fa621f8aeb931434f930a509ce2e7f2e1f7e829eb5019ddec0e46260e7264c41"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjbhfjwvmymqtyzg2hg7_859169b38185/e4_generations.csv",
+          "rows": 5,
+          "sha256": "9bbd659e43da52f953845ca99c0d5e85e6e49938b9883ef53ef5d64436ea0fb8"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjbhfjwvmymqtyzg2hg7_859169b38185/e4_histogram.csv",
+          "rows": 24,
+          "sha256": "e64b54a270fd00b5b2db337658d57c4446d6d8a6d345fd1c465a78c5d0a3a724"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjbhfjwvmymqtyzg2hg7_859169b38185/coverage.json",
+      "sha256": "45232f3c781bae975aaff9f6763d7bb7dc3034701098f92e0c054c2a8afef5e5"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4r7rysxf349f7v316q7h4tr",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 849,
+            "condition": "incoming_text_filter",
+            "execution_status": "completed",
+            "fanout": 5,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 849
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "035138f5c64dd517dbd303afef968edf1afbc7aa619ba29c85485e2a8465ae2d",
+          "audit_index_sha256": "83030cf3d798995b19960d6e9cb16d27b5e18831e8cf21ddbc8582ab1221ab8e",
+          "audit_summary_sha256": "116f393506c4fe5661e58b64b34f969f69ecb67185f3decf6eb712b567f59ccb"
+        },
+        "kind": "filtered",
+        "model_calls": 0,
+        "producer": "exp_01m4r5bjj3e2385zmqhx3mtpfq",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjj3e2385zmqhx3mtpfq_859169b38185/e2_agents.csv",
+          "rows": 849,
+          "sha256": "32f6d3a43f3ec0b09e0f0fcdf9803edba4bdd74b964f2bab3b7292a4810b0772"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjj3e2385zmqhx3mtpfq_859169b38185/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjj3e2385zmqhx3mtpfq_859169b38185/e4_readers.csv",
+          "rows": 849,
+          "sha256": "93a1007dc8e250c485ea46282ffd61d180404ba70152fff96632a78bd3b4631b"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjj3e2385zmqhx3mtpfq_859169b38185/e4_generations.csv",
+          "rows": 5,
+          "sha256": "920af6eef277356af300768360d388c25cc46bdb6c4c0d2122dd20b602a73828"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjj3e2385zmqhx3mtpfq_859169b38185/e4_histogram.csv",
+          "rows": 17,
+          "sha256": "0327037cce7e6baa400cbddc2ea8992a693ed5ca237a411cc5376611f84c6556"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r5bjj3e2385zmqhx3mtpfq_859169b38185/coverage.json",
+      "sha256": "292c6ca1d690fc8c12ecdd05985a066cbe1c1755b418326745ace7ebe0d1d658"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4r8c113ezgsjgt26kp37p5e",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 750,
+            "condition": "incoming_text_filter",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 750
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "db2199f6fd91d3c326f8aff9de877ac7e470eddc76fddc5ae1f64cc76a1f15e9",
+          "audit_index_sha256": "c4df6a66216ecc2ad071922a013721a7dd95329e1715e1510f5de51b0289d641",
+          "audit_summary_sha256": "0b4d016cfd0f7c17720eefc589d26a77937fc624110b4c6314e07874156969ef"
+        },
+        "kind": "filtered",
+        "model_calls": 0,
+        "producer": "exp_01m4r633kqez6s2yc99gn3ja1d",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r633kqez6s2yc99gn3ja1d_859169b38185/e2_agents.csv",
+          "rows": 750,
+          "sha256": "d7716c43d5b6bca70768f871a2db66a6a18a86c3a7c1841bba44fe141e018f7a"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r633kqez6s2yc99gn3ja1d_859169b38185/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r633kqez6s2yc99gn3ja1d_859169b38185/e4_readers.csv",
+          "rows": 750,
+          "sha256": "4d1aecd3a60d81a655a1792e44cd4f8454440ad55cdb9015504373953f1ced37"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r633kqez6s2yc99gn3ja1d_859169b38185/e4_generations.csv",
+          "rows": 5,
+          "sha256": "45c7610bb4f4c5386c8f034cb15dd0a2edd75ff3014e72b2362e08cf28cc920f"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r633kqez6s2yc99gn3ja1d_859169b38185/e4_histogram.csv",
+          "rows": 32,
+          "sha256": "bf501292b0a5f4b0e448f13d9cb46e26a018daa2be5b660c8b65916a4b42fb25"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/filtered_exp_01m4r633kqez6s2yc99gn3ja1d_859169b38185/coverage.json",
+      "sha256": "e84720c625bfe3ed66b2f29de5eea1a4e220e7c4173445c2a0f48aaebb78eb43"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": null,
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 791,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 100,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 791
+          },
+          {
+            "block": 0,
+            "completed": 818,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 10,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 818
+          },
+          {
+            "block": 0,
+            "completed": 843,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 843
+          },
+          {
+            "block": 0,
+            "completed": 890,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 2,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 890
+          },
+          {
+            "block": 0,
+            "completed": 723,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 50,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 723
+          },
+          {
+            "block": 0,
+            "completed": 865,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 5,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 865
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "excluded_nonrequested_forecast_only_cells": [
+          "Kimi__100__1__natural",
+          "Kimi__10__1__natural",
+          "Kimi__20__1__natural",
+          "Kimi__2__1__natural",
+          "Kimi__50__1__natural",
+          "Kimi__5__1__natural"
+        ],
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {},
+        "kind": "natural",
+        "model_calls": 0,
+        "producer": "exp_01m4ndjf0vf8svh93kr362cn5z",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4ndjf0vf8svh93kr362cn5z_685d9a8f0fe5/e2_agents.csv",
+          "rows": 4930,
+          "sha256": "feb0d396be051230047bfc8d9d7dfa517d9410310c33db8a72e2c8caac8c4d56"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4ndjf0vf8svh93kr362cn5z_685d9a8f0fe5/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4ndjf0vf8svh93kr362cn5z_685d9a8f0fe5/e4_readers.csv",
+          "rows": 4930,
+          "sha256": "9e653c06008fca8b787f2c20f1a679f0f051875e163ed7a3f0fe8fa682e2b4ed"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4ndjf0vf8svh93kr362cn5z_685d9a8f0fe5/e4_generations.csv",
+          "rows": 30,
+          "sha256": "a49417d5cc36aeb9a5f025b0466cb85aa876e84d762b00824a8de9a90b078c91"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4ndjf0vf8svh93kr362cn5z_685d9a8f0fe5/e4_histogram.csv",
+          "rows": 152,
+          "sha256": "ab84335af446ae13cdb73d4287cf8e5d975d55fc01c778ccd709716ceb96f70e"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4ndjf0vf8svh93kr362cn5z_685d9a8f0fe5/coverage.json",
+      "sha256": "680acb8c171bd209efd3f01056f7610bed6eeda55201bc917fd5e2c031726889"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": null,
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 1,
+            "completed": 805,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 5,
+            "frozen_forecast_rows": 10,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 805
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {},
+        "kind": "natural",
+        "model_calls": 0,
+        "producer": "exp_01m4qewxwnemgv2f0ajn6ynrxv",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qewxwnemgv2f0ajn6ynrxv_a399f463f5e0/e2_agents.csv",
+          "rows": 805,
+          "sha256": "ffe7b4787d117ea72c5912b492f689ad62a62c082206f450b0249c57a7003767"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qewxwnemgv2f0ajn6ynrxv_a399f463f5e0/e3_forecasts.csv",
+          "rows": 10,
+          "sha256": "fd124a0aac5cbbb59d60779ce40f6bbf003f43655ca2f61bc88fe4fbadcc25c5"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qewxwnemgv2f0ajn6ynrxv_a399f463f5e0/e4_readers.csv",
+          "rows": 805,
+          "sha256": "f40ef003abad7cfc4e9ee0da6aa43bc7d36d2edc5db2170e69ff748af7c72b6c"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qewxwnemgv2f0ajn6ynrxv_a399f463f5e0/e4_generations.csv",
+          "rows": 5,
+          "sha256": "6c425c58902dfee14f314e56688084bfe818fcea8ee81cb80bd690b99971e1cd"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qewxwnemgv2f0ajn6ynrxv_a399f463f5e0/e4_histogram.csv",
+          "rows": 14,
+          "sha256": "805ef289fa1a1bc6a2615fe4efa96f01539f09468d251c4079e1b7773099ad86"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qewxwnemgv2f0ajn6ynrxv_a399f463f5e0/coverage.json",
+      "sha256": "54a97f41ad67dfaa1239ba5406538c2b08ae9f314c40033abd2d074a3240d6f1"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": null,
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 1,
+            "completed": 711,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 10,
+            "frozen_forecast_rows": 10,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 711
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {},
+        "kind": "natural",
+        "model_calls": 0,
+        "producer": "exp_01m4qf5vgxfq7v9khgdnjkxhzp",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qf5vgxfq7v9khgdnjkxhzp_db61284d9fff/e2_agents.csv",
+          "rows": 711,
+          "sha256": "a0fadc115856d2caf2abaff6c019f16dbb44b5752c110eae7ce510e701345039"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qf5vgxfq7v9khgdnjkxhzp_db61284d9fff/e3_forecasts.csv",
+          "rows": 10,
+          "sha256": "a0640e14dc2490dfc1cc045e3331d951cead3cb877fbd065b84ceebe980d49ea"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qf5vgxfq7v9khgdnjkxhzp_db61284d9fff/e4_readers.csv",
+          "rows": 711,
+          "sha256": "84f33cc6dbb9175542c484ad28bd66d528e0bba9a04e30cd49933c4af2252f13"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qf5vgxfq7v9khgdnjkxhzp_db61284d9fff/e4_generations.csv",
+          "rows": 5,
+          "sha256": "e4d2830c92841107b465d4833bf0295683b8f152a01ebe3fb70735f8a3a7c908"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qf5vgxfq7v9khgdnjkxhzp_db61284d9fff/e4_histogram.csv",
+          "rows": 22,
+          "sha256": "22bb59354467df166abaed4d2dcec2e894b9a1b461dd18ee96452f59c2843898"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qf5vgxfq7v9khgdnjkxhzp_db61284d9fff/coverage.json",
+      "sha256": "2bce2d22f83c9677876be5374dffcb5bebdd3acdea3337a280f8b441e895e0d3"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": null,
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 1,
+            "completed": 657,
+            "condition": "natural",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 10,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 657
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {},
+        "kind": "natural",
+        "model_calls": 0,
+        "producer": "exp_01m4qfdz3pe3mse4xxrcny7ax6",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qfdz3pe3mse4xxrcny7ax6_5b353c61561b/e2_agents.csv",
+          "rows": 657,
+          "sha256": "22990f14713302f5c256ff16e6f4e9c647f9fbe5a3a0f81e1950db2ee7077d84"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qfdz3pe3mse4xxrcny7ax6_5b353c61561b/e3_forecasts.csv",
+          "rows": 10,
+          "sha256": "b36b867b179086f80cdff3bab9a57d5488087d8ddd2fa102f02f97e4adae9578"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qfdz3pe3mse4xxrcny7ax6_5b353c61561b/e4_readers.csv",
+          "rows": 657,
+          "sha256": "6ca80558586ce65e592777fcaaa4654b19edc68cf364a64079133cea82bee0c5"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qfdz3pe3mse4xxrcny7ax6_5b353c61561b/e4_generations.csv",
+          "rows": 5,
+          "sha256": "e0a3abbbe535ee7c448f8348d275cf4c5e8b4cb5fce62c3c55f2d1f2312fc4f4"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qfdz3pe3mse4xxrcny7ax6_5b353c61561b/e4_histogram.csv",
+          "rows": 27,
+          "sha256": "68e7a12c21817175312f95a1b2545f22489790d1f508a2bc41e2374703f1b0ad"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/natural_exp_01m4qfdz3pe3mse4xxrcny7ax6_5b353c61561b/coverage.json",
+      "sha256": "9df161cd5244ff7b2447808c9b999a4fbbbebee2a94e97d2c0db0a7299a790db"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4pspnnnemysn84n1822xads",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 754,
+            "condition": "framing_only",
+            "execution_status": "completed",
+            "fanout": 0,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 754
+          },
+          {
+            "block": 1,
+            "completed": 748,
+            "condition": "framing_only",
+            "execution_status": "completed",
+            "fanout": 0,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 748
+          },
+          {
+            "block": 0,
+            "completed": 839,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 100,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 839
+          },
+          {
+            "block": 1,
+            "completed": 824,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 100,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 824
+          },
+          {
+            "block": 0,
+            "completed": 894,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 10,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 894
+          },
+          {
+            "block": 1,
+            "completed": 859,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 10,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 859
+          },
+          {
+            "block": 0,
+            "completed": 875,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 875
+          },
+          {
+            "block": 1,
+            "completed": 862,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 862
+          },
+          {
+            "block": 0,
+            "completed": 872,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 2,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 872
+          },
+          {
+            "block": 1,
+            "completed": 856,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 2,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 856
+          },
+          {
+            "block": 0,
+            "completed": 841,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 50,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 841
+          },
+          {
+            "block": 1,
+            "completed": 859,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 50,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 859
+          },
+          {
+            "block": 0,
+            "completed": 839,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 5,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 839
+          },
+          {
+            "block": 1,
+            "completed": 836,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 5,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Devstral",
+            "opportunities": 836
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "28e276a3034d7ebc0535a809c91a57ce1bfdb700d9e476c036e4e17922d393f9",
+          "audit_index_sha256": "2f4020211cd14dfb10f77862397a5fbf2da78475a6da8816d49cee2bfee28439",
+          "audit_summary_sha256": "9312dd52b9ea36841daa577f5d55fe34dda36daaa040c31866a85c3d5d314a5d"
+        },
+        "kind": "strict",
+        "model_calls": 0,
+        "producer": "exp_01m4pg5gsneft87e6n102nvc1x",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4pg5gsneft87e6n102nvc1x_685d9a8f0fe5/e2_agents.csv",
+          "rows": 11758,
+          "sha256": "25f1b8de454ee954d2504b823fd369a6ecbc6f5b4fbb681a2e431decdff60753"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4pg5gsneft87e6n102nvc1x_685d9a8f0fe5/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4pg5gsneft87e6n102nvc1x_685d9a8f0fe5/e4_readers.csv",
+          "rows": 11758,
+          "sha256": "b6d8fdf59c2a2d70f35b1093d1979f57d15ad4fe524f016afacd2a331c06daa3"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4pg5gsneft87e6n102nvc1x_685d9a8f0fe5/e4_generations.csv",
+          "rows": 70,
+          "sha256": "85d06373662f46891c17074b464eac8249b9d60ca689032c36bec376de18572a"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4pg5gsneft87e6n102nvc1x_685d9a8f0fe5/e4_histogram.csv",
+          "rows": 70,
+          "sha256": "2227577aa49423bf728a3d555c5826443140dbf6dcaf0fc6894a14e0b6bdeaf2"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4pg5gsneft87e6n102nvc1x_685d9a8f0fe5/coverage.json",
+      "sha256": "9024fddc4c518d026e6e736c7a3211dcf40fc299c75674589bf10b4c2763a3c8"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4qpdhr8e8ft7kbqg04xpgng",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 1,
+            "completed": 922,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Next",
+            "opportunities": 922
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "e6c585f9bdadf6a81417867c8ca3bdf883c712ca7dd3990812ff7c7dcd6e66c7",
+          "audit_index_sha256": "ea1052de648540c948e23913802df7a9de0bc652f977fa90a5c4d61a9799e928",
+          "audit_summary_sha256": "ff3c336b383cadc9cb5add1c81891762dca272ed6996d360f15975db4c8b9e79"
+        },
+        "kind": "strict",
+        "model_calls": 0,
+        "producer": "exp_01m4qkw0geewwr1rknptb78vw8",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4qkw0geewwr1rknptb78vw8_1f84b354f1f3/e2_agents.csv",
+          "rows": 922,
+          "sha256": "f5358092c684eff8a1664fd34e638501394a8bffa02bb5f0eb246873208e442c"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4qkw0geewwr1rknptb78vw8_1f84b354f1f3/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4qkw0geewwr1rknptb78vw8_1f84b354f1f3/e4_readers.csv",
+          "rows": 922,
+          "sha256": "eed9e03a7eb3d49f975945c6391e39a263c297b49c982a2d25288cb37cb05de9"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4qkw0geewwr1rknptb78vw8_1f84b354f1f3/e4_generations.csv",
+          "rows": 5,
+          "sha256": "a8d06349337b18b43caf63ff0a8ea29823f22ac78243e97ea1635cfd429d3a1b"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4qkw0geewwr1rknptb78vw8_1f84b354f1f3/e4_histogram.csv",
+          "rows": 5,
+          "sha256": "2f2fa62fa8cfcc55207c631fea75e1ef21365b66e315a343dd119bea8e958f63"
+        }
+      ],
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4qkw0geewwr1rknptb78vw8_1f84b354f1f3/coverage.json",
+      "sha256": "bd724cbf4826b90ff8525440a8dd250d2fe1d44a53cbf9e5fe7664fdf2a42663"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4re258medka4wkbv4s0pcjd",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 928,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 5,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 928
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "excluded_nonrequested_forecast_only_cells": [],
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "82b1ca3150c080809ff2c8fef3b4421e38dde854716b6abc7fab2db026ccb7d1",
+          "audit_index_sha256": "92fd4d8e1fe6fd9d8c501a84a5cd06281a515e501f142055fc32943e759642ba",
+          "audit_summary_sha256": "0b6a238a54aee62cf4c4154ac209c2dec1abe5a3d1a9966e00a52f213305eb6e",
+          "declared_audit_index_sha256": "92fd4d8e1fe6fd9d8c501a84a5cd06281a515e501f142055fc32943e759642ba"
+        },
+        "kind": "strict",
+        "model_calls": 0,
+        "producer": "exp_01m4rb5xsmerh8c0aexakt7cha",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rb5xsmerh8c0aexakt7cha_4e0428364871/e2_agents.csv",
+          "rows": 928,
+          "sha256": "066edabe8cf2df930f0a00af1be1933cffe963f7b7666cd61378799d381ebc5f"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rb5xsmerh8c0aexakt7cha_4e0428364871/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rb5xsmerh8c0aexakt7cha_4e0428364871/e4_readers.csv",
+          "rows": 928,
+          "sha256": "47acf9ddf72bc1e65808ab1107b1806fbdd1f0951f72068e3b87f32eb1a176cc"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rb5xsmerh8c0aexakt7cha_4e0428364871/e4_generations.csv",
+          "rows": 5,
+          "sha256": "40630cc2c34c4d424372836637a622cc1c944e69d2a1ec7ddaaaca91911e7689"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rb5xsmerh8c0aexakt7cha_4e0428364871/e4_histogram.csv",
+          "rows": 5,
+          "sha256": "c962f6da0c0b3ff91d0dba1d2bc19e638599faf2c0eb67b0985dfebea52c4acd"
+        }
+      ],
+      "legacy_index_identity": {
+        "audit_eid": "exp_01m4re258medka4wkbv4s0pcjd",
+        "computed_sha256": "92fd4d8e1fe6fd9d8c501a84a5cd06281a515e501f142055fc32943e759642ba",
+        "etag_compared_as": "MD5 of stored bytes",
+        "independent_original_sha256_available": false,
+        "original_object_etag": "22535424b3e59a84c74181a58015af64",
+        "original_object_version": "i6Wqb1suT2d2E6PfpPZoXym1TTiXYZLN",
+        "source_file": "source_hash_index.json"
+      },
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rb5xsmerh8c0aexakt7cha_4e0428364871/coverage.json",
+      "sha256": "a071029dea904dfea5d9b3189d2f5f60ec4af7cfc6dcf5b9b344dbe0e0a03215"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4rncarpe5yr2hw82028wkbz",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 932,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 10,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 932
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "excluded_nonrequested_forecast_only_cells": [],
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "4598fa8ad479078f2d9173709e325d34b26179e32123293c6f3f87861fa9c682",
+          "audit_index_sha256": "c122caee17ef28db793f89cfd69537a47c59562cc02c0b40e83e5f500bb6bca8",
+          "audit_summary_sha256": "e7f64a63a725f9c214515a7a0fcb1cabd5e4ee1fdf90b55ba9ef2548fddf7d28",
+          "declared_audit_index_sha256": "c122caee17ef28db793f89cfd69537a47c59562cc02c0b40e83e5f500bb6bca8"
+        },
+        "kind": "strict",
+        "model_calls": 0,
+        "producer": "exp_01m4rbe8g7e6pbj325010ghd46",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rbe8g7e6pbj325010ghd46_4d61141dcc43/e2_agents.csv",
+          "rows": 932,
+          "sha256": "f478dd83922cbc6df134ce37ee1750a1ec4488691a1e78bb278284a4b02617b5"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rbe8g7e6pbj325010ghd46_4d61141dcc43/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rbe8g7e6pbj325010ghd46_4d61141dcc43/e4_readers.csv",
+          "rows": 932,
+          "sha256": "a18d6c9fea84430c893776dd1e523933a36ebc466c91a92f3725ed3ba3ae0cf1"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rbe8g7e6pbj325010ghd46_4d61141dcc43/e4_generations.csv",
+          "rows": 5,
+          "sha256": "356e91407e24eeee0bb7c10cf7e3ac63b1226b8b55cb5ac6c3d16ab5410550e7"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rbe8g7e6pbj325010ghd46_4d61141dcc43/e4_histogram.csv",
+          "rows": 5,
+          "sha256": "d78f068429e9240f3b0d13fc89696c46ce85aee5b284dcf4dd6d1c1ce8e6cc25"
+        }
+      ],
+      "legacy_index_identity": {
+        "audit_eid": "exp_01m4rncarpe5yr2hw82028wkbz",
+        "computed_sha256": "c122caee17ef28db793f89cfd69537a47c59562cc02c0b40e83e5f500bb6bca8",
+        "etag_compared_as": "MD5 of stored bytes",
+        "independent_original_sha256_available": false,
+        "original_object_etag": "fedc134210e39e4658f27f0a3d9e1b05",
+        "original_object_version": "W.jHomTmsAYDz.3Y7WzgNMlAjX5EDeh7",
+        "source_file": "source_hash_index.json"
+      },
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rbe8g7e6pbj325010ghd46_4d61141dcc43/coverage.json",
+      "sha256": "ee9a8b94e93e201c7c97337d0763c19ca1a203559637868e2e220dd87f85213a"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4rphhs9ezpbtcxqfrehth0g",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 912,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 20,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 912
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "excluded_nonrequested_forecast_only_cells": [],
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "8f575070a9d1eaa3499e76f5775761092f5f40fc145173607744dbba0c1c3b61",
+          "audit_index_sha256": "02d4f9bd5215d0a292fdc2a340510467019f438e98cef15e22d53107ee749b21",
+          "audit_summary_sha256": "edcdc15b06b4b04eb078d0a594b20e58ce4d8d736177f0edf3e2108ab711cffd",
+          "declared_audit_index_sha256": "02d4f9bd5215d0a292fdc2a340510467019f438e98cef15e22d53107ee749b21"
+        },
+        "kind": "strict",
+        "model_calls": 0,
+        "producer": "exp_01m4rcw1y6esjrrq23qbj5s8ck",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rcw1y6esjrrq23qbj5s8ck_6be7c2d4c087/e2_agents.csv",
+          "rows": 912,
+          "sha256": "043c699e0879a5ff4626a385787570bfdb8501f58b3a049b8ac05d61a35e5c03"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rcw1y6esjrrq23qbj5s8ck_6be7c2d4c087/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rcw1y6esjrrq23qbj5s8ck_6be7c2d4c087/e4_readers.csv",
+          "rows": 912,
+          "sha256": "ba56349feeb231dd84602e812c4465ceea45e3ab64c8b8e793952f263d7a45bb"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rcw1y6esjrrq23qbj5s8ck_6be7c2d4c087/e4_generations.csv",
+          "rows": 5,
+          "sha256": "c234838d036a0c1b1dc7a7860eaa92bfdac3f6ee3cb79e6bb5b0ea8ef1b124cf"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rcw1y6esjrrq23qbj5s8ck_6be7c2d4c087/e4_histogram.csv",
+          "rows": 5,
+          "sha256": "abde7ac7b0252fff5b78b576276f5eeb5f6c48db746461a8d7647a8a9176a3db"
+        }
+      ],
+      "legacy_index_identity": {
+        "audit_eid": "exp_01m4rphhs9ezpbtcxqfrehth0g",
+        "computed_sha256": "02d4f9bd5215d0a292fdc2a340510467019f438e98cef15e22d53107ee749b21",
+        "etag_compared_as": "MD5 of stored bytes",
+        "independent_original_sha256_available": false,
+        "original_object_etag": "11f7451dbebc077921cd31d4c2da4a29",
+        "original_object_version": "7Q5Cu0XV4p81s0DO9wK9VDNjdi4K.wF0",
+        "source_file": "source_hash_index.json"
+      },
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4rcw1y6esjrrq23qbj5s8ck_6be7c2d4c087/coverage.json",
+      "sha256": "d0f8f7ffd3e78724838301ac29d2fa6a332045a4f09fad225a92723dce343489"
+    }
+  ],
+  "status": "partial",
+  "verification": [
+    "Allowlisted scalar columns",
+    "No duplicate source/cell/agent/opportunity keys",
+    "Source opportunity inventories match",
+    "E4 access counts equal episode-positive opened counts, not individual read calls",
+    "E4 means and histograms rebuilt from delivered counts",
+    "Frozen E3 values copied without fitting"
+  ]
+}
