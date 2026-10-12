@@ -1,0 +1,42 @@
+{
+  "development_only": true,
+  "limitation": "One development prefix; does not establish full-reader throughput or panel feasibility.",
+  "pooled_speedup": 1.0123204368655332,
+  "registered_test_episodes": 0,
+  "rows": [
+    {
+      "deferred_seconds": 3.8435169989999736,
+      "eager_seconds": 3.7952236560000188,
+      "exact_output_ids": true,
+      "exact_receipts": true,
+      "factor": 1.0,
+      "receipt_sha256": "5747ee4c59f0c0fc15b934ae7117a4bf722b652976b6d770e4bfa445b65ee61c",
+      "speedup": 0.9874351165839724,
+      "tokens": 17
+    },
+    {
+      "deferred_seconds": 3.610338560999992,
+      "eager_seconds": 3.9463696299999924,
+      "exact_output_ids": true,
+      "exact_receipts": true,
+      "factor": 0.0,
+      "receipt_sha256": "e24aea5ba31d6108a3e0f5f5b3f2454d0dea0d4de6ac3141c3cc3e1dbd842863",
+      "speedup": 1.093074669680543,
+      "tokens": 17
+    },
+    {
+      "deferred_seconds": 4.146508742000037,
+      "eager_seconds": 4.001692571999968,
+      "exact_output_ids": true,
+      "exact_receipts": true,
+      "factor": 0.5,
+      "receipt_sha256": "3ede895ec4a4b72ed4da40a7dba3da84b1a5e7b6cbd28403b11589132c83de5a",
+      "speedup": 0.9650751562312591,
+      "tokens": 17
+    }
+  ],
+  "sampling_unchanged": true,
+  "schema": "head-receipt-benchmark-v1",
+  "total_deferred_seconds": 11.600364302000003,
+  "total_eager_seconds": 11.743285857999979
+}

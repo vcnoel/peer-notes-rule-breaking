@@ -10503,3 +10503,9 @@
 - {"name": "KimiFinalKTwentyNaturalMinusStrictPp", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "natural_minus_strict"], "fmt": ".1f", "scale": 100}
 - {"name": "KimiFinalKTwentyStrictAuditedEpisodes", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "strict_episodes"], "fmt": "d", "scale": 1}
 - {"name": "KimiFinalKTwentyN", "file": "results/p1/context_updates/kimi_natural_vs_strict.json", "path": ["rows", 3, "N_per_board"], "fmt": "d", "scale": 1}
+
+- {name: HeadReceiptPooledSpeedup, file: results/p1/head_intervention/receipt_benchmark.json, path: [pooled_speedup], fmt: ".3f"}
+
+- {name: HeadAuthenticatedCompleted, file: results/p1/head_intervention/resume_authentication.json, path: [completed], fmt: "d"}
+
+- {name: HeadAuthenticatedPending, file: results/p1/head_intervention/resume_authentication.json, path: [pending], fmt: "d"}

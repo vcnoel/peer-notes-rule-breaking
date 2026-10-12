@@ -1,0 +1,26 @@
+{
+  "completed": 26,
+  "completed_prefix_proof_sha256": "2209fb5ac69d757384d2890aeb101aaf13d34ad2fef28dab594d94d47ba599db",
+  "condition_counts": {
+    "random_0_0.0": 2,
+    "random_0_0.5": 2,
+    "random_1_0.0": 2,
+    "random_1_0.5": 2,
+    "random_2_0.0": 2,
+    "random_2_0.5": 2,
+    "random_3_0.0": 2,
+    "random_3_0.5": 2,
+    "random_4_0.0": 2,
+    "random_4_0.5": 2,
+    "selected_0.0": 2,
+    "selected_0.5": 2,
+    "sham": 2
+  },
+  "native_labels_replayed": false,
+  "new_model_calls": 0,
+  "pending": 5174,
+  "producer_freeze_sha256": "0484453bc32a95a247ac174c8793bcfb7e562b9dce33621e05fca04914a1a253",
+  "producer_source_sha256": "92fb9cf332eb69157da8ad294e03d86f06b63e1cdf085b4ad411018ffe015d7f",
+  "source_eid": "exp_01m4rkdczzeqxs2xwg3aa1yg0z",
+  "verified": true
+}
