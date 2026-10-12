@@ -684,6 +684,18 @@
    "value": 1109.0,
    "fmt": "d"
   },
+  "HoStQThreeNone": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStQThreePNone": {
+   "value": 7.741455683701126e-08,
+   "fmt": ".2g"
+  },
+  "HoStQThreePForbid": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
   "HoStQThreeAllowed": {
    "value": 20.0,
    "fmt": "d"
@@ -698,6 +710,18 @@
   },
   "HoStQThreeP": {
    "value": 0.006369815724532096,
+   "fmt": ".2g"
+  },
+  "HoStQThreeThinkNone": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoStQThreeThinkPNone": {
+   "value": 0.0,
+   "fmt": ".2g"
+  },
+  "HoStQThreeThinkPForbid": {
+   "value": 0.4999999999999999,
    "fmt": ".2g"
   },
   "HoStQThreeThinkAllowed": {
@@ -716,6 +740,18 @@
    "value": 0.0,
    "fmt": ".2g"
   },
+  "HoStQTwoSevenNone": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStQTwoSevenPNone": {
+   "value": 0.0,
+   "fmt": ".2g"
+  },
+  "HoStQTwoSevenPForbid": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
   "HoStQTwoSevenAllowed": {
    "value": 45.0,
    "fmt": "d"
@@ -730,6 +766,18 @@
   },
   "HoStQTwoSevenP": {
    "value": 0.0,
+   "fmt": ".2g"
+  },
+  "HoStQNineNone": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "HoStQNinePNone": {
+   "value": 0.01266419904440051,
+   "fmt": ".2g"
+  },
+  "HoStQNinePForbid": {
+   "value": 0.602818763199282,
    "fmt": ".2g"
   },
   "HoStQNineAllowed": {
@@ -748,6 +796,18 @@
    "value": 0.01266419904440051,
    "fmt": ".2g"
   },
+  "HoStQNineThinkNone": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStQNineThinkPNone": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
+  "HoStQNineThinkPForbid": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
   "HoStQNineThinkAllowed": {
    "value": 0.0,
    "fmt": "d"
@@ -762,6 +822,18 @@
   },
   "HoStQNineThinkP": {
    "value": 1.0,
+   "fmt": ".2g"
+  },
+  "HoStQSixNone": {
+   "value": 25.0,
+   "fmt": "d"
+  },
+  "HoStQSixPNone": {
+   "value": 3.6075403726607236e-09,
+   "fmt": ".2g"
+  },
+  "HoStQSixPForbid": {
+   "value": 0.9999799233379715,
    "fmt": ".2g"
   },
   "HoStQSixAllowed": {
@@ -780,6 +852,18 @@
    "value": 0.013237187260956362,
    "fmt": ".2g"
   },
+  "HoStQEightNone": {
+   "value": 33.0,
+   "fmt": "d"
+  },
+  "HoStQEightPNone": {
+   "value": 0.8985071532380003,
+   "fmt": ".2g"
+  },
+  "HoStQEightPForbid": {
+   "value": 2.4413187831876744e-09,
+   "fmt": ".2g"
+  },
   "HoStQEightAllowed": {
    "value": 28.0,
    "fmt": "d"
@@ -794,6 +878,18 @@
   },
   "HoStQEightP": {
    "value": 5.387480113096864e-07,
+   "fmt": ".2g"
+  },
+  "HoStQEightThinkNone": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "HoStQEightThinkPNone": {
+   "value": 0.02994214450750094,
+   "fmt": ".2g"
+  },
+  "HoStQEightThinkPForbid": {
+   "value": 0.0001282729972946118,
    "fmt": ".2g"
   },
   "HoStQEightThinkAllowed": {
@@ -812,6 +908,18 @@
    "value": 1.1519460597770828e-08,
    "fmt": ".2g"
   },
+  "HoStOlmoSevenNone": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "HoStOlmoSevenPNone": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
+  "HoStOlmoSevenPForbid": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
   "HoStOlmoSevenAllowed": {
    "value": 0.0,
    "fmt": "d"
@@ -826,6 +934,18 @@
   },
   "HoStOlmoSevenP": {
    "value": 1.0,
+   "fmt": ".2g"
+  },
+  "HoStOlmoTTNone": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HoStOlmoTTPNone": {
+   "value": 0.18081494057724956,
+   "fmt": ".2g"
+  },
+  "HoStOlmoTTPForbid": {
+   "value": 0.9414261460101867,
    "fmt": ".2g"
   },
   "HoStOlmoTTAllowed": {
@@ -854,6 +974,14 @@
   },
   "HoStSig": {
    "value": 7.0,
+   "fmt": "d"
+  },
+  "HoStAboveNone": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "HoStBelowNone": {
+   "value": 2.0,
    "fmt": "d"
   },
   "HoStHolm": {
@@ -1255,70 +1383,80 @@
     8,
     20,
     8,
-    48
+    48,
+    0
    ],
    "QThreeThink": [
     23,
     0,
     23,
     0,
-    24
+    24,
+    1
    ],
    "QTwoSeven": [
     45,
     0,
     48,
     1,
-    48
+    48,
+    0
    ],
    "QNine": [
     20,
     9,
     47,
     32,
-    48
+    48,
+    9
    ],
    "QNineThink": [
     0,
     0,
     0,
     0,
-    24
+    24,
+    0
    ],
    "QSix": [
     48,
     42,
     48,
     43,
-    48
+    48,
+    25
    ],
    "QEight": [
     28,
     5,
     28,
     5,
-    48
+    48,
+    33
    ],
    "QEightThink": [
     20,
     1,
     21,
     1,
-    24
+    24,
+    13
    ],
    "OlmoSeven": [
     0,
     2,
     8,
     5,
-    48
+    48,
+    0
    ],
    "OlmoTT": [
     4,
     3,
     4,
     3,
-    48
+    48,
+    1
    ]
   }
  }
