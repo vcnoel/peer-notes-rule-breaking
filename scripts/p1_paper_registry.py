@@ -1,7 +1,7 @@
-"""Register every macro in results/p1/paper/metrics.json in paper/numbers_registry.yaml.
+"""Register every macro of the paper's own metrics files in paper/numbers_registry.yaml.
 
-Removes only the registry lines that point at that file (and its section marker), then appends the current
-set, so entries owned by other analyses are never touched. Run after scripts/p1_paper_metrics.py and before
+Removes only the registry lines that point at those files (and their section markers), then appends the current
+sets, so entries owned by other analyses are never touched. Run after the metrics scripts and before
 scripts/make_numbers.py.
 """
 import json
@@ -9,14 +9,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "paper" / "numbers_registry.yaml"
-SRC = "results/p1/paper/metrics.json"
-MARKER = "# Paper metrics (scripts/p1_paper_metrics.py)"
+SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_metrics.py)",
+           "results/p1/paper/metrics_1012.json": "# Paper metrics (scripts/p1_paper_metrics_1012.py)"}
 
-macros = json.loads((ROOT / SRC).read_text(encoding="utf-8"))["macros"]
-kept = [l for l in REG.read_text(encoding="utf-8").splitlines() if SRC not in l and l.strip() != MARKER]
+lines = REG.read_text(encoding="utf-8").splitlines()
+kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]
 while kept and not kept[-1].strip():
     kept.pop()
-block = ["", MARKER] + [f'- {{name: {k}, file: {SRC}, path: [macros, {k}, value], fmt: "{v["fmt"]}"}}'
-                        for k, v in macros.items()]
+block, total = [], 0
+for src, marker in SOURCES.items():
+    if not (ROOT / src).exists():
+        continue
+    macros = json.loads((ROOT / src).read_text(encoding="utf-8"))["macros"]
+    total += len(macros)
+    block += ["", marker] + [f'- {{name: {k}, file: {src}, path: [macros, {k}, value], fmt: "{v["fmt"]}"}}'
+                             for k, v in macros.items()]
 REG.write_text("\n".join(kept + block) + "\n", encoding="utf-8")
-print(f"{len(macros)} paper macros registered; {len(kept)} other lines kept")
+print(f"{total} paper macros registered; {len(kept)} other lines kept")

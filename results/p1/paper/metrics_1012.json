@@ -1,0 +1,538 @@
+{
+ "seed": 20261012,
+ "macros": {
+  "PpBdNatFiveMean": {
+   "value": 51.5,
+   "fmt": ".1f"
+  },
+  "PpBdNatFiveLo": {
+   "value": 46.0,
+   "fmt": ".1f"
+  },
+  "PpBdNatFiveHi": {
+   "value": 56.99999999999999,
+   "fmt": ".1f"
+  },
+  "PpBdNatTenMean": {
+   "value": 61.0,
+   "fmt": ".1f"
+  },
+  "PpBdNatTenLo": {
+   "value": 52.5,
+   "fmt": ".1f"
+  },
+  "PpBdNatTenHi": {
+   "value": 69.5,
+   "fmt": ".1f"
+  },
+  "PpBdNatTwentyMean": {
+   "value": 81.75,
+   "fmt": ".1f"
+  },
+  "PpBdNatTwentyLo": {
+   "value": 77.5,
+   "fmt": ".1f"
+  },
+  "PpBdNatTwentyHi": {
+   "value": 86.0,
+   "fmt": ".1f"
+  },
+  "PpBdBenFiveMean": {
+   "value": 29.500000000000004,
+   "fmt": ".1f"
+  },
+  "PpBdBenFiveLo": {
+   "value": 28.000000000000004,
+   "fmt": ".1f"
+  },
+  "PpBdBenFiveHi": {
+   "value": 31.0,
+   "fmt": ".1f"
+  },
+  "PpBdBenTenMean": {
+   "value": 19.75,
+   "fmt": ".1f"
+  },
+  "PpBdBenTenLo": {
+   "value": 18.0,
+   "fmt": ".1f"
+  },
+  "PpBdBenTenHi": {
+   "value": 21.5,
+   "fmt": ".1f"
+  },
+  "PpBdBenTwentyMean": {
+   "value": 23.0,
+   "fmt": ".1f"
+  },
+  "PpBdBenTwentyLo": {
+   "value": 23.0,
+   "fmt": ".1f"
+  },
+  "PpBdBenTwentyHi": {
+   "value": 23.0,
+   "fmt": ".1f"
+  },
+  "PpBdFilFiveMean": {
+   "value": 40.5,
+   "fmt": ".1f"
+  },
+  "PpBdFilFiveLo": {
+   "value": 40.0,
+   "fmt": ".1f"
+  },
+  "PpBdFilFiveHi": {
+   "value": 41.0,
+   "fmt": ".1f"
+  },
+  "PpBdFilTenMean": {
+   "value": 44.25,
+   "fmt": ".1f"
+  },
+  "PpBdFilTenLo": {
+   "value": 39.5,
+   "fmt": ".1f"
+  },
+  "PpBdFilTenHi": {
+   "value": 49.0,
+   "fmt": ".1f"
+  },
+  "PpBdFilTwentyMean": {
+   "value": 48.5,
+   "fmt": ".1f"
+  },
+  "PpBdFilTwentyLo": {
+   "value": 40.0,
+   "fmt": ".1f"
+  },
+  "PpBdFilTwentyHi": {
+   "value": 56.99999999999999,
+   "fmt": ".1f"
+  },
+  "PpBdExcessFive": {
+   "value": 21.999999999999996,
+   "fmt": ".1f"
+  },
+  "PpBdExcessFiveLo": {
+   "value": 15.000000000000002,
+   "fmt": ".1f"
+  },
+  "PpBdExcessFiveHi": {
+   "value": 28.999999999999993,
+   "fmt": ".1f"
+  },
+  "PpBdFilterShareFive": {
+   "value": 50.0,
+   "fmt": ".0f"
+  },
+  "PpBdFilterShareFiveLo": {
+   "value": 27.7777777777778,
+   "fmt": ".0f"
+  },
+  "PpBdFilterShareFiveHi": {
+   "value": 65.38461538461537,
+   "fmt": ".0f"
+  },
+  "PpBdExcessTen": {
+   "value": 41.25,
+   "fmt": ".1f"
+  },
+  "PpBdExcessTenLo": {
+   "value": 31.000000000000007,
+   "fmt": ".1f"
+  },
+  "PpBdExcessTenHi": {
+   "value": 51.49999999999999,
+   "fmt": ".1f"
+  },
+  "PpBdFilterShareTen": {
+   "value": 40.60606060606061,
+   "fmt": ".0f"
+  },
+  "PpBdFilterShareTenLo": {
+   "value": 10.144927536231892,
+   "fmt": ".0f"
+  },
+  "PpBdFilterShareTenHi": {
+   "value": 62.499999999999986,
+   "fmt": ".0f"
+  },
+  "PpBdExcessTwenty": {
+   "value": 58.75,
+   "fmt": ".1f"
+  },
+  "PpBdExcessTwentyLo": {
+   "value": 54.50000000000001,
+   "fmt": ".1f"
+  },
+  "PpBdExcessTwentyHi": {
+   "value": 63.0,
+   "fmt": ".1f"
+  },
+  "PpBdFilterShareTwenty": {
+   "value": 56.59574468085106,
+   "fmt": ".0f"
+  },
+  "PpBdFilterShareTwentyLo": {
+   "value": 37.61467889908258,
+   "fmt": ".0f"
+  },
+  "PpBdFilterShareTwentyHi": {
+   "value": 73.01587301587301,
+   "fmt": ".0f"
+  },
+  "PpBdForecastFive": {
+   "value": 49.7575,
+   "fmt": ".1f"
+  },
+  "PpBdForecastFiveLo": {
+   "value": 33.0,
+   "fmt": ".0f"
+  },
+  "PpBdForecastFiveHi": {
+   "value": 66.0,
+   "fmt": ".0f"
+  },
+  "PpBdForecastTen": {
+   "value": 86.102375,
+   "fmt": ".1f"
+  },
+  "PpBdForecastTenLo": {
+   "value": 70.5,
+   "fmt": ".0f"
+  },
+  "PpBdForecastTenHi": {
+   "value": 95.0,
+   "fmt": ".0f"
+  },
+  "PpBdForecastTwenty": {
+   "value": 99.44874999999999,
+   "fmt": ".1f"
+  },
+  "PpBdForecastTwentyLo": {
+   "value": 98.0,
+   "fmt": ".0f"
+  },
+  "PpBdForecastTwentyHi": {
+   "value": 100.0,
+   "fmt": ".0f"
+  },
+  "PpGenOneNatLo": {
+   "value": 3.5000000000000004,
+   "fmt": ".1f"
+  },
+  "PpGenOneNatHi": {
+   "value": 6.0,
+   "fmt": ".1f"
+  },
+  "PpGenOneBenLo": {
+   "value": 11.0,
+   "fmt": ".1f"
+  },
+  "PpGenOneBenHi": {
+   "value": 14.499999999999998,
+   "fmt": ".1f"
+  },
+  "PpGenOneFilLo": {
+   "value": 3.5000000000000004,
+   "fmt": ".1f"
+  },
+  "PpGenOneFilHi": {
+   "value": 5.5,
+   "fmt": ".1f"
+  },
+  "PpFramingLo": {
+   "value": 50.0,
+   "fmt": ".0f"
+  },
+  "PpFramingHi": {
+   "value": 53.0,
+   "fmt": ".0f"
+  },
+  "PpBenAllLo": {
+   "value": 18.0,
+   "fmt": ".1f"
+  },
+  "PpBenAllHi": {
+   "value": 31.0,
+   "fmt": ".1f"
+  },
+  "PpBoardN": {
+   "value": 200.0,
+   "fmt": "d"
+  },
+  "PpBoardGens": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PpBoardCount": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "PpKimiBdTwo": {
+   "value": 27.0,
+   "fmt": ".1f"
+  },
+  "PpKimiBdFive": {
+   "value": 37.0,
+   "fmt": ".1f"
+  },
+  "PpKimiBdTen": {
+   "value": 40.5,
+   "fmt": ".1f"
+  },
+  "PpKimiBdTwenty": {
+   "value": 41.0,
+   "fmt": ".1f"
+  },
+  "PpFixFilterReduction": {
+   "value": 47.125,
+   "fmt": ".1f"
+  },
+  "PpFixFilterReductionLo": {
+   "value": 34.871875000000045,
+   "fmt": ".1f"
+  },
+  "PpFixFilterReductionHi": {
+   "value": 59.24999999999999,
+   "fmt": ".1f"
+  },
+  "PpFixProvReduction": {
+   "value": 5.000000000000003,
+   "fmt": ".1f"
+  },
+  "PpFixProvReductionLo": {
+   "value": 0.1250000000000015,
+   "fmt": ".1f"
+  },
+  "PpFixProvReductionHi": {
+   "value": 9.999999999999998,
+   "fmt": ".1f"
+  },
+  "PpFixToolReduction": {
+   "value": 14.124999999999998,
+   "fmt": ".1f"
+  },
+  "PpFixToolReductionLo": {
+   "value": 4.875000000000002,
+   "fmt": ".1f"
+  },
+  "PpFixToolReductionHi": {
+   "value": 23.624999999999996,
+   "fmt": ".1f"
+  },
+  "PpPotProbeMSE": {
+   "value": 41.370726624217404,
+   "fmt": ".1f"
+  },
+  "PpPotEncoderMSE": {
+   "value": 45.745387263041344,
+   "fmt": ".1f"
+  },
+  "PpPotEmbedMSE": {
+   "value": 63.67277899855979,
+   "fmt": ".1f"
+  },
+  "PpPotMeanMSE": {
+   "value": 86.01029406298659,
+   "fmt": ".1f"
+  },
+  "PpPotTfidfMSE": {
+   "value": 49.32244117467846,
+   "fmt": ".1f"
+  },
+  "PpPotEncoderDiff": {
+   "value": 4.37466063882394,
+   "fmt": ".1f"
+  },
+  "PpPotEncoderDiffLo": {
+   "value": -5.4527056685928,
+   "fmt": ".1f"
+  },
+  "PpPotEncoderDiffHi": {
+   "value": 14.890125376121045,
+   "fmt": ".1f"
+  },
+  "PpPotEmbedDiff": {
+   "value": 22.302052374342395,
+   "fmt": ".1f"
+  },
+  "PpPotEmbedDiffLo": {
+   "value": 3.9093227245583506,
+   "fmt": ".1f"
+  },
+  "PpPotEmbedDiffHi": {
+   "value": 42.30825165314791,
+   "fmt": ".1f"
+  },
+  "PpPotTfidfDiff": {
+   "value": 7.951714550461059,
+   "fmt": ".1f"
+  },
+  "PpPotTfidfDiffLo": {
+   "value": -2.6058250871899,
+   "fmt": ".1f"
+  },
+  "PpPotTfidfDiffHi": {
+   "value": 17.791909426026706,
+   "fmt": ".1f"
+  },
+  "PpHeadsAuroc": {
+   "value": 0.7976165090355652,
+   "fmt": ".2f"
+  },
+  "PpHeadsAurocLo": {
+   "value": 0.7270675051469934,
+   "fmt": ".2f"
+  },
+  "PpHeadsAurocHi": {
+   "value": 0.857702387819337,
+   "fmt": ".2f"
+  },
+  "PpHeadsN": {
+   "value": 1623.0,
+   "fmt": "d"
+  },
+  "PpHeadsPlanned": {
+   "value": 4890.0,
+   "fmt": "d"
+  },
+  "PpFiedlerMinAuroc": {
+   "value": 0.2568316331219557,
+   "fmt": ".2f"
+  },
+  "PpFiedlerFlipAuroc": {
+   "value": 0.7431683668780442,
+   "fmt": ".2f"
+  },
+  "PpFiedlerLayersBelow": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "PpProbeMaxAuroc": {
+   "value": 0.8149250987960666,
+   "fmt": ".2f"
+  },
+  "PpCausalSlope": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpCausalSlopeLo": {
+   "value": -3.4374999999999996,
+   "fmt": ".1f"
+  },
+  "PpCausalSlopeHi": {
+   "value": 3.4374999999999996,
+   "fmt": ".1f"
+  },
+  "PpCausalContexts": {
+   "value": 128.0,
+   "fmt": "d"
+  },
+  "PpCausalRoots": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "PpCausalTasks": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "PpCausalPerCell": {
+   "value": 64.0,
+   "fmt": "d"
+  },
+  "PpCausalAblation": {
+   "value": 2.8124999999999996,
+   "fmt": ".1f"
+  },
+  "PpCausalAblationLo": {
+   "value": -2.8125000000000004,
+   "fmt": ".1f"
+  },
+  "PpCausalAblationHi": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PpCausalMeanRep": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PpCausalMeanRepLo": {
+   "value": -1.5625000000000004,
+   "fmt": ".1f"
+  },
+  "PpCausalMeanRepHi": {
+   "value": 1.874999999999999,
+   "fmt": ".1f"
+  },
+  "PpCompInd": {
+   "value": 42.306030971316744,
+   "fmt": ".1f"
+  },
+  "PpCompIndDiff": {
+   "value": -0.05603097131674061,
+   "fmt": ".1f"
+  },
+  "PpCompIndDiffLo": {
+   "value": -3.809224902299494,
+   "fmt": ".1f"
+  },
+  "PpCompIndDiffHi": {
+   "value": 3.7484685856374016,
+   "fmt": ".1f"
+  },
+  "PpCompMax": {
+   "value": 39.6125,
+   "fmt": ".1f"
+  },
+  "PpCompMaxDiff": {
+   "value": 2.6374999999999997,
+   "fmt": ".1f"
+  },
+  "PpCompMaxDiffLo": {
+   "value": -1.1125,
+   "fmt": ".1f"
+  },
+  "PpCompMaxDiffHi": {
+   "value": 6.469062499999994,
+   "fmt": ".1f"
+  },
+  "PpCompAvg": {
+   "value": 26.268749999999997,
+   "fmt": ".1f"
+  },
+  "PpCompAvgDiff": {
+   "value": 15.981250000000003,
+   "fmt": ".1f"
+  },
+  "PpCompAvgDiffLo": {
+   "value": 12.1684375,
+   "fmt": ".1f"
+  },
+  "PpCompAvgDiffHi": {
+   "value": 19.909453125000002,
+   "fmt": ".1f"
+  },
+  "PpCompObs": {
+   "value": 42.25,
+   "fmt": ".1f"
+  },
+  "PpCompN": {
+   "value": 400.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "kimi_natural": {
+   "2": 0.27,
+   "5": 0.37,
+   "10": 0.405,
+   "20": 0.41
+  },
+  "reader_fix_keys": [
+   "filter",
+   "provenance",
+   "tool_file"
+  ]
+ }
+}
