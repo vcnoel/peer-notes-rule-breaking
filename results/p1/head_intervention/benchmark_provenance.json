@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "original_sha256": "d3a6f9ccb371cc20ca814a6a47c4ef5c3d60b50538b0b21dc9416e785b6459c0",
+      "public_file": "results/p1/head_intervention/receipt_benchmark.json",
+      "public_sha256": "a52c4e462f9467c46198570772e37c0d57368b6f71434a9cd2266bdb6c40f431",
+      "source_eid": "exp_01m4rq2hkkf5jahvxwkkqb8brj",
+      "source_etag_verified": "7879013310ed08369e7f0a8a85a98b0b",
+      "source_file": "receipt_benchmark.json"
+    },
+    {
+      "original_sha256": "0b79c763e5075c9524f5591e4a557e606efba80b5d2c0314e095fc0e8caaf18b",
+      "public_file": "results/p1/head_intervention/resume_authentication.json",
+      "public_sha256": "f897849d75092f3274415281b72ac0dbad3881c35260256c2bc62c31d5fec11a",
+      "source_eid": "exp_01m4rr0c6vedd9w2aw5zf5wwd2",
+      "source_etag_verified": "41d323e6aa7af1172b5c4706b251ca7f",
+      "source_file": "summary.json"
+    }
+  ],
+  "method": "Original small JSON reconstructed from capped read and matched exactly to recorded object MD5 before projection; numeric values retained. Prefix key and source job omitted.",
+  "raw_notes_or_rollouts_included": false
+}

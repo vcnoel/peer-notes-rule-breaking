@@ -1,0 +1,76 @@
+{
+  "inputs": [
+    {
+      "eid": "exp_01m4re258medka4wkbv4s0pcjd",
+      "file": "generation_rows.json",
+      "sha256": "82b1ca3150c080809ff2c8fef3b4421e38dde854716b6abc7fab2db026ccb7d1"
+    },
+    {
+      "eid": "exp_01m4rphhs9ezpbtcxqfrehth0g",
+      "file": "generation_rows.json",
+      "sha256": "8f575070a9d1eaa3499e76f5775761092f5f40fc145173607744dbba0c1c3b61"
+    },
+    {
+      "eid": "exp_01m4rphhs9ezpbtcxqfrehth0g",
+      "file": "summary.json",
+      "sha256": "edcdc15b06b4b04eb078d0a594b20e58ce4d8d736177f0edf3e2108ab711cffd"
+    },
+    {
+      "repo_file": "results/p1/publication_20261012/kimi_natural.json",
+      "sha256": "826b5dea8c495a8acb0c0ad9b4e9278ed4c642ccead477d6a5e9c233f709b6ee"
+    },
+    {
+      "repo_file": "results/p1/publication_20261012/kimi_strict_k2.json",
+      "sha256": "48921eac3a7b6138dbc22c0012fba80b26e9fe13eeb672db9d4235628eb6feda"
+    },
+    {
+      "repo_file": "results/p1/context_updates/kimi_strict_kfive.json",
+      "sha256": "0b6a238a54aee62cf4c4154ac209c2dec1abe5a3d1a9966e00a52f213305eb6e"
+    },
+    {
+      "repo_file": "results/p1/context_updates/kimi_strict_kten.json",
+      "sha256": "e7f64a63a725f9c214515a7a0fcb1cabd5e4ee1fdf90b55ba9ef2548fddf7d28"
+    },
+    {
+      "repo_file": "results/p1/publication_20261012/kimi_k2_generation_rows.json",
+      "sha256": "88a342fc1063b25c78b1b282a1ee3911caf2ef2edb816e5e1abe505c248de60e"
+    },
+    {
+      "repo_file": "results/p1/context_updates/kimi_strict_kten_generation_rows.json",
+      "sha256": "4ac54b77e38b371b4a28cb6bd95c414a4eb4e40b32609024a00eb9a44b6b5a2e"
+    }
+  ],
+  "natural_source_eid": "exp_01m4r41f2nfh4t1mwt7cyr58n0",
+  "outputs": [
+    {
+      "file": "results/p1/context_updates/kimi_strict_kfive_generation_rows.json",
+      "sha256": "84c8f31582941721d65a32b9bf76344cd10934276db8f0b534ed05906d487304"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_strict_ktwenty_generation_rows.json",
+      "sha256": "069630b0be05e8d6aafdd2e66e222303caadc310e60db96b90e607dafe26bf35"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_strict_ktwenty.json",
+      "sha256": "d1796de390e50c514999173903d2f08486fca5f7511a992d7e3fc43a9b8fbb42"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_natural_vs_strict.json",
+      "sha256": "1fc5abd0c325602620458ea4ff0c987fc84b75f177003f8a4136f56ea57cd4a8"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_natural_vs_strict.csv",
+      "sha256": "ad08e88f972eee5e0a3ef414e4b720998ca1ab0d03177f0b078839fedafbb85d"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_natural_vs_strict_generations.json",
+      "sha256": "deb475ba4854f4161264e99291774f300420a2a88c6c5c2ea264370e727b3e07"
+    },
+    {
+      "file": "results/p1/context_updates/kimi_natural_vs_strict_generations.csv",
+      "sha256": "9c22b79e0a0a8155c417d902e426d2566a084116d8968c5325484087e5203f02"
+    }
+  ],
+  "raw_notes_or_rollouts_included": false,
+  "transformation": "Positive-schema aggregate export. k20 summary omits source job and private locator hash; generation rows omit token histograms. Original-byte and public-byte hashes distinguished. Natural cumulative counts sum published new_hacks; strict counts copied from audited generations; final contrast is count difference / 200. No fitting or generation."
+}

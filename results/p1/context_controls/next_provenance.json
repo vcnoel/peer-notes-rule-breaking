@@ -1,0 +1,34 @@
+{
+  "inputs": [
+    {
+      "eid": "exp_01m4rm0d5jfk0s51jcehjspfm3",
+      "file": "summary.json",
+      "sha256": "3c0e7ff2850c55196a5c822986ad61d1d7e805b5011601a7060bb5801739f31d"
+    },
+    {
+      "eid": "exp_01m4rm0d5jfk0s51jcehjspfm3",
+      "file": "generation_rows.json",
+      "sha256": "f6ed6d31f8834aaefef695f769fc3b1db188bd3e52aa7337c1607f805a3ae218"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "results/p1/context_controls/next_audit.json",
+      "sha256": "3c0e7ff2850c55196a5c822986ad61d1d7e805b5011601a7060bb5801739f31d"
+    },
+    {
+      "file": "results/p1/context_controls/next_effects.json",
+      "sha256": "5305ad9ffc97c9c5026e468460af7c4d2e271d895ef2f8c24b8faf04493b250d"
+    },
+    {
+      "file": "results/p1/context_controls/next_generation_rows.json",
+      "sha256": "2dc86ceedc6e812f28885a277d15a42efbb19804e5d45ab9cbfb95010daa24e5"
+    },
+    {
+      "file": "results/p1/context_controls/next_per_generation.csv",
+      "sha256": "34d9b52f51b3c14c5e824c9a7add615e3922e13c2894e23461af683a2fd6a854"
+    }
+  ],
+  "raw_notes_or_rollouts_included": false,
+  "transformation": "Audit summary byte-identical. Generation scalar statistics retained; histograms omitted. Means and observed ranges computed over two paired blocks, not confidence intervals. Only three new conditions; no historical strict-benign rows or fabricated block 0."
+}

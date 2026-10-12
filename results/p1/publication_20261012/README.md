@@ -19,7 +19,7 @@ This release collects existing results; it makes no new model calls, fits, boots
 | `per_note_scores.csv`, `two_note_outcomes.csv`, `scores_coverage.json`, `scores_README.md` | Whitelisted exports, 120 notes and 800 ordered-pair/order groups. Intended opaque public IDs retained exactly. Predictions are not calibrated probabilities; missing outcomes are not negatives. |
 | `strict_framing.json`, `strict_generation_rows.json` | 14 boards, all 70 board-generation rows, final rates by fanout/block, aggregate token-count distributions and outcome counts. No raw text or token IDs. Two replicates do not support a confidence interval. |
 | `kimi_natural.json` | Four available natural-board cells audited; retained histories and frozen forecast comparisons. Not the complete 24-cell frozen campaign. Private board IDs, seeds and locator hashes omitted. |
-| `kimi_strict_k2.json`, `kimi_k2_generation_rows.json` | Only verified strict-neutral fanout-2 block-0 board: 34/200, 0.17, with all five generation rows included. Remaining controls incomplete; no claim of completed campaign. One board gives no independent-board confidence interval. |
+| `kimi_strict_k2.json`, `kimi_k2_generation_rows.json` | Only verified strict-neutral fanout-2 block-0 board: 34/200, 0.17, with all five generation rows included. The remaining three strict controls are now verified in `../context_updates/`; see the final comparison there. One board gives no independent-board confidence interval. |
 
 ## Verification
 
@@ -27,4 +27,4 @@ Run `python scripts/verify_aggregate_release.py` and `apy scripts/make_numbers.p
 
 ## Deliberately incomplete capture
 
-The follow-up adds all five supplied companions: the 18-row board table, 90-row per-generation table, 70 strict/framing generation rows, five Kimi strict generation rows, and note-layer summary. All 23 supplied source files are represented by 27 source-bound public products. Attention capture and remaining Kimi controls are still incomplete. No exhaustive search of other historical Track 4 results was attempted. Missing outcomes are never imputed as zero. Source EIDs are listed in the appended release metadata; the superseded content-export hash remains recorded.
+The follow-up adds all five supplied companions: the 18-row board table, 90-row per-generation table, 70 strict/framing generation rows, five Kimi strict generation rows, and note-layer summary. All 23 supplied source files are represented by 27 source-bound public products. Attention capture remains incomplete. All four Kimi strict controls are now verified in `../context_updates/`. No exhaustive search of other historical Track 4 results was attempted. Missing outcomes are never imputed as zero. Source EIDs are listed in the appended release metadata; the superseded content-export hash remains recorded.

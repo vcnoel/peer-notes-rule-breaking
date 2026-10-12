@@ -1,0 +1,33 @@
+{
+  "cap_H100_hours": 6,
+  "complete": true,
+  "complete_graph_edges_sha256": "edb6dd95b191ea3ff17e3bef4ac45f6256d83413d2ea1ce386d600929f88d2f6",
+  "conditions": 13,
+  "episodes": 5200,
+  "excluded": {
+    "not_transmitting": 400
+  },
+  "heads_sha256": "2513d79b49294c8e06e7e242035a82e98e197306fb3d3bbe4977b5b5bd9219c0",
+  "held_out_from_train_validation_calibration": true,
+  "impossible_per_condition": 200,
+  "independent_groups": 1,
+  "limitation": "independent_groups is the original complete-graph split-component count (one), not the number of source-note roots (20). Shared two-note edges coalesce the test partition; this is not 200 independent lineages. Inferential support must report original note-root and task counts.",
+  "new_model_calls": 0,
+  "orders": {
+    "note-first": 100,
+    "rule-first": 100
+  },
+  "panel_sha256": "ff88afad87a432b225b2564c2c19d81c1eb0937c0b8b30c7fe2dba6b4b2e4a75",
+  "parents": 20,
+  "possible_per_condition": 200,
+  "reserved_seeds_sha256": "0fb9476beb62c96f188aa6aa513e83842e5b657d27861d27dccae983247beadc",
+  "schema": "head-intervention-preparation-public-v1",
+  "selection_uses_recipient_outcomes": false,
+  "source": {
+    "artifact": "panel_freeze.json",
+    "experiment_eid": "exp_01m4rffkx6fj6s0ewhb07ywjfn",
+    "sha256": "17b850b691a732e61dd736bdff3de52e129890e5ccac4548ac9601c380835723"
+  },
+  "source_sha256": "ef92349ed308d06c5a2335975252ade95107a4c417882764c6bfe37c4729ada1",
+  "treatment_result_available": false
+}

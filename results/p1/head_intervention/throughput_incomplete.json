@@ -1,0 +1,31 @@
+{
+  "available_seconds": 20183.466113567352,
+  "cap_H100_hours": 6,
+  "causal_outcomes_reported": false,
+  "complete": false,
+  "completed": 26,
+  "completed_balanced_contexts": 1,
+  "conditions": 13,
+  "decision": "pause_for_budget_or_batching",
+  "episodes_per_condition": 2,
+  "generation_seconds": 462.7693758010864,
+  "limitation": "Throughput and collection status only; no causal treatment outcomes or confidence intervals. Acceleration required within the existing six-H100-hour cap.",
+  "not_a_power_result": true,
+  "outcomes_retained": true,
+  "pending": 5174,
+  "planned": 5200,
+  "possible_episodes_per_condition": 1,
+  "projected_remaining_seconds": 92090.77015638351,
+  "reason": "minimum_panel_projected_beyond_remaining_authorized_cap",
+  "schema": "head-throughput-incomplete-public-v1",
+  "seconds_per_episode": 17.798757278002224,
+  "sham_parity": {
+    "all_actual_deltas_zero": true,
+    "development_only": true,
+    "exact_output_parity": true,
+    "new_behavioral_episodes": 0
+  },
+  "status": "INCOMPLETE",
+  "timing_note": "Decision and collection timings are separate snapshots; seconds_per_episode times 26 differs from collection generation_seconds by approximately 0.001687 seconds. Original values retained.",
+  "wall_seconds": 659.6856970787048
+}
