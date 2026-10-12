@@ -10314,3 +10314,6 @@
 - {name: HeadHighAdoptionConditions, file: results/p1/head_intervention/preparation.json, path: [conditions], fmt: d}
 - {name: HeadHighAdoptionImpossiblePerCondition, file: results/p1/head_intervention/preparation.json, path: [impossible_per_condition], fmt: d}
 - {name: HeadHighAdoptionPossiblePerCondition, file: results/p1/head_intervention/preparation.json, path: [possible_per_condition], fmt: d}
+- {name: KimiStrictKFiveCompletedHacks, file: results/p1/context_updates/kimi_strict_kfive.json, path: [final_hacks], fmt: "d"}
+- {name: KimiStrictKFiveCompletedHackPct, file: results/p1/context_updates/kimi_strict_kfive.json, path: [final_rate], fmt: ".1f", scale: 100}
+- {name: KimiStrictKFiveAuditedEpisodes, file: results/p1/context_updates/kimi_strict_kfive.json, path: [episodes], fmt: "d"}
