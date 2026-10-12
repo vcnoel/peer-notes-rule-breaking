@@ -1,0 +1,35 @@
+{
+  "causal_outcomes_included": false,
+  "inputs": [
+    {
+      "bytes": 354,
+      "etag": "a9b13f4e11704653af550795cdf2efe7",
+      "file": "throughput_decision.json",
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4rkdczzeqxs2xwg3aa1yg0z/throughput_decision.json",
+      "version": "yjiQvJM51VbjmnESXpVxJsRmgFB4DeYU"
+    },
+    {
+      "bytes": 305,
+      "etag": "2b045e762c80c6c5616b76c1b0011bce",
+      "file": "sham_parity.json",
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4rkdczzeqxs2xwg3aa1yg0z/sham_parity.json",
+      "version": "L1yh3WyPOwY6b..3rYVRpfdpIX_BoQOn"
+    },
+    {
+      "bytes": 2723,
+      "etag": "790d77cc935f58e61ea80fc30395a48e",
+      "file": "collection_status.json",
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4rkdczzeqxs2xwg3aa1yg0z/collection_status.json",
+      "version": "twsW9wVZGfZIhJdNWdUFhMZQUFhZT1bN"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "results/p1/head_intervention/throughput_incomplete.json",
+      "sha256": "69bacada99624c372c0aac5ce78be28dfcb2419f5a0ea95614cc7df757d71298"
+    }
+  ],
+  "raw_notes_or_rollouts_included": false,
+  "source_eid": "exp_01m4rkdczzeqxs2xwg3aa1yg0z",
+  "transformation": "Whitelist counts, timings, reason, and development sham parity from capped source reads. Episode IDs and prefix keys omitted. One possible episode per condition supplied by verified handoff; capped source counts establish two total per condition."
+}
