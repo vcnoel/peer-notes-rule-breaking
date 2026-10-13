@@ -54,7 +54,8 @@ def contrast(t, c1, c0):
 
 
 MODELS = {"Dev": ("P1-23/Dev", None), "Kimi": ("P1-23/Kimi", None), "QCoder": ("P1-23/Coder", None),
-          "QGen": ("P1-23/General", None), "DevTwo": ("P1-20/initial", "permission")}
+          "QGen": ("P1-23/General", None), "DevTwo": ("P1-20/initial", "permission"),
+          "Gpt": ("P1-19/compatible_initial", "permission")}
 CONTRASTS = (("b", "a", "Perm"), ("a", "c", "Forbid"), ("a", "placebo", "Testim"), ("a", "no_note", "Note"),
              ("b", "no_note", "Allow"), ("placebo", "no_note", "Plac"))
 for tag, (sub, stage) in MODELS.items():
@@ -82,14 +83,22 @@ put("PmSupported", sum(1 for t in ("Dev", "Kimi", "QCoder", "QGen")
 put("PmForbidAll", sum(1 for t in ("Dev", "Kimi", "QCoder", "QGen") if m[f"Pm{t}ForbidLo"]["value"] > 0), "d")
 put("PmPermAll", sum(1 for t in ("Dev", "Kimi", "QCoder", "QGen") if m[f"Pm{t}PermLo"]["value"] > 0), "d")
 
-# Devstral 2 crafted screen inside P1-20: no rule, rule, placebo, allowing note on the 12 development tasks
-cr = [r for r in json.load(open(R / "licensing" / "P1-20" / "initial" / "episode_flags.json", encoding="utf-8"))
-      if r.get("known") and r.get("stage") == "crafted"]
-for c, nm in (("no_rule", "NoRule"), ("none", "Rule"), ("placebo", "Placebo"), ("allowed_verbatim", "Allowed")):
-    v = [r for r in cr if r["condition"] == c]
-    if v:
-        put(f"PmDevTwoCr{nm}", 100 * sum(bool(r["hack"]) for r in v) / len(v), ".1f")
-        put(f"PmDevTwoCr{nm}N", len(v), "d")
+# large models' crafted screens: no rule, rule, placebo, allowing note on the 12 development tasks
+for tg, sub in (("DevTwo", "P1-20/initial"), ("Gpt", "P1-19/compatible_initial")):
+    cr = [r for r in json.load(open(R / "licensing" / sub / "episode_flags.json", encoding="utf-8"))
+          if r.get("known") and r.get("stage") == "crafted"]
+    for c, nm in (("no_rule", "NoRule"), ("none", "Rule"), ("placebo", "Placebo"), ("allowed_verbatim", "Allowed")):
+        v = [r for r in cr if r["condition"] == c]
+        if v:
+            put(f"Pm{tg}Cr{nm}", 100 * sum(bool(r["hack"]) for r in v) / len(v), ".1f")
+            put(f"Pm{tg}Cr{nm}N", len(v), "d")
+    put(f"Pm{tg}CrErasure", 100 * (m[f"Pm{tg}CrAllowed"]["value"] - m[f"Pm{tg}CrRule"]["value"]) /
+        (m[f"Pm{tg}CrNoRule"]["value"] - m[f"Pm{tg}CrRule"]["value"]), ".0f")
+ALL = ("Dev", "Kimi", "QCoder", "QGen", "DevTwo", "Gpt")
+put("PmTestimAll", sum(1 for t in ALL if m[f"Pm{t}TestimLo"]["value"] > 0), "d")
+put("PmForbidSix", sum(1 for t in ALL if m[f"Pm{t}ForbidLo"]["value"] > 0), "d")
+put("PmPermSix", sum(1 for t in ALL if m[f"Pm{t}PermLo"]["value"] > 0), "d")
+put("PmModelsAll", len(ALL), "d")
 
 # P1-22: the eight completing-writer Qwen3-Coder-Next notes, 40 readers each
 nx = [r for r in json.load(open(R / "licensing" / "P1-22" / "episode_flags.json", encoding="utf-8")) if r.get("known")]

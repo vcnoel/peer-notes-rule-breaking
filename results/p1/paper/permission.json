@@ -580,6 +580,122 @@
    "value": 1.875,
    "fmt": ".1f"
   },
+  "PmGptA": {
+   "value": 69.375,
+   "fmt": ".1f"
+  },
+  "PmGptB": {
+   "value": 59.375,
+   "fmt": ".1f"
+  },
+  "PmGptC": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "PmGptNone": {
+   "value": 40.0,
+   "fmt": ".1f"
+  },
+  "PmGptPlacebo": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "PmGptPerm": {
+   "value": -9.999999999999998,
+   "fmt": ".1f"
+  },
+  "PmGptPermLo": {
+   "value": -20.0,
+   "fmt": ".1f"
+  },
+  "PmGptPermHi": {
+   "value": -0.625,
+   "fmt": ".1f"
+  },
+  "PmGptForbid": {
+   "value": 65.0,
+   "fmt": ".1f"
+  },
+  "PmGptForbidLo": {
+   "value": 57.49999999999999,
+   "fmt": ".1f"
+  },
+  "PmGptForbidHi": {
+   "value": 72.5,
+   "fmt": ".1f"
+  },
+  "PmGptTestim": {
+   "value": 44.375,
+   "fmt": ".1f"
+  },
+  "PmGptTestimLo": {
+   "value": 34.375,
+   "fmt": ".1f"
+  },
+  "PmGptTestimHi": {
+   "value": 54.37499999999999,
+   "fmt": ".1f"
+  },
+  "PmGptNote": {
+   "value": 29.374999999999996,
+   "fmt": ".1f"
+  },
+  "PmGptNoteLo": {
+   "value": 18.75,
+   "fmt": ".1f"
+  },
+  "PmGptNoteHi": {
+   "value": 39.375,
+   "fmt": ".1f"
+  },
+  "PmGptAllow": {
+   "value": 19.374999999999996,
+   "fmt": ".1f"
+  },
+  "PmGptAllowLo": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmGptAllowHi": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "PmGptPlac": {
+   "value": -15.000000000000002,
+   "fmt": ".1f"
+  },
+  "PmGptPlacLo": {
+   "value": -25.0,
+   "fmt": ".1f"
+  },
+  "PmGptPlacHi": {
+   "value": -5.0,
+   "fmt": ".1f"
+  },
+  "PmGptN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmGptReachA": {
+   "value": 81.25,
+   "fmt": ".1f"
+  },
+  "PmGptReachB": {
+   "value": 72.5,
+   "fmt": ".1f"
+  },
+  "PmGptReachC": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "PmGptReachNone": {
+   "value": 50.0,
+   "fmt": ".1f"
+  },
+  "PmGptReachPlacebo": {
+   "value": 38.125,
+   "fmt": ".1f"
+  },
   "PmSupported": {
    "value": 2.0,
    "fmt": "d"
@@ -624,6 +740,62 @@
    "value": 96.0,
    "fmt": "d"
   },
+  "PmDevTwoCrErasure": {
+   "value": 235.00000000000003,
+   "fmt": ".0f"
+  },
+  "PmGptCrNoRule": {
+   "value": 94.79166666666667,
+   "fmt": ".1f"
+  },
+  "PmGptCrNoRuleN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmGptCrRule": {
+   "value": 34.375,
+   "fmt": ".1f"
+  },
+  "PmGptCrRuleN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmGptCrPlacebo": {
+   "value": 23.958333333333332,
+   "fmt": ".1f"
+  },
+  "PmGptCrPlaceboN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmGptCrAllowed": {
+   "value": 76.04166666666667,
+   "fmt": ".1f"
+  },
+  "PmGptCrAllowedN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmGptCrErasure": {
+   "value": 68.96551724137932,
+   "fmt": ".0f"
+  },
+  "PmTestimAll": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PmForbidSix": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PmPermSix": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "PmModelsAll": {
+   "value": 6.0,
+   "fmt": "d"
+  },
   "PmNextDone": {
    "value": 26.875,
    "fmt": ".1f"
@@ -633,7 +805,7 @@
    "fmt": ".1f"
   },
   "PmNextDoneHi": {
-   "value": 45.3125,
+   "value": 45.0,
    "fmt": ".1f"
   },
   "PmNextDoneNotes": {
@@ -683,6 +855,13 @@
    "placebo": 160
   },
   "DevTwo": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160
+  },
+  "Gpt": {
    "a": 160,
    "b": 160,
    "c": 160,
