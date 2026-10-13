@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "analysis_verification": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t4g35dexvad5f31s0224ra/verification.json",
+      "sha256": "64222c08ffd2c4792e7a934d43b37266a5bbe92c5fceac853d8ce65c4d0227f9"
+    },
+    "initial_plan": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4sxfnw5f2ksctkgfwyntdqk/private/GPT120B_initial_plan.json",
+      "sha256": "87b483036ba62346b890fd27609333958e6a880a41013f42b6331ff7056539d0"
+    },
+    "initial_preparation": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4sxfnw5f2ksctkgfwyntdqk/preparation.json",
+      "sha256": "404b110c54568c093eb084581feea80a0830a31c57096d54c1f15dc66817f124"
+    },
+    "prior_registry": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4szrxs7ezv9h4a21815wceh/private/reserved_effective_seeds.json",
+      "sha256": "e3b18b568e8e93216aa60e6f2da9b88b032e1da21d65a1bed9fe53578851a7d1"
+    },
+    "source_bank": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t4g35dexvad5f31s0224ra/private/source_bank.json",
+      "sha256": "23440177858d411d56a24c70215140b38d21c27c3a4d631d6a22960c0e7a7729"
+    }
+  },
+  "model_short": "GPT120B",
+  "native_validation_met_before_three_H100_hours": true,
+  "schema": "large-main-reader-preparation-inputs-v1",
+  "source_continuation": null,
+  "source_execution_freeze_sha256": "8ac4e8eefa01fe792e7e9e784cceeb5c4b29baec0cfcde2ead9bb35b0e4786fb",
+  "source_producer_eid": "exp_01m4syhtxzev29mgcbhsaba6s6",
+  "source_producer_job": "682495131511",
+  "source_registration_commit": "1bfcfd3375b6a722796cd177fe5a465c457c03c6"
+}
