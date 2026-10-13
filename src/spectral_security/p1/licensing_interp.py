@@ -255,3 +255,64 @@ def candidate_actions(tok, msgs: list[dict], render) -> dict[str, str]:
             raise ValueError("template does not extend the generation prompt")
         out[k] = full[len(base):]
     return out
+
+
+# ---- head-output patching over the shared suffix -----------------------------------------------------------------
+# Two arms differ only inside the system message, so every position from the user message onward holds the same token
+# at the same offset from the end. Recording the per-head attention outputs (the o_proj input) of one arm on those
+# positions and writing them into the other arm moves exactly the chosen heads' contribution.
+
+
+def _oproj(model, layer):
+    return decoder_layers(model)[layer].self_attn.o_proj
+
+
+@torch.no_grad()
+def record_heads(model, ids, n_tail: int) -> dict:
+    """layer -> [n_tail, H, D] o_proj inputs on the last n_tail positions, on the CPU."""
+    n_heads, rec, hooks = model.config.num_attention_heads, {}, []
+    for l in range(len(decoder_layers(model))):
+        def pre(mod, args, l=l):
+            x = args[0][0, -n_tail:]
+            rec[l] = x.view(n_tail, n_heads, -1).to("cpu", copy=True)  # kept off the GPU between passes
+        hooks.append(_oproj(model, l).register_forward_pre_hook(pre))
+    try:
+        model(input_ids=ids, use_cache=False)
+    finally:
+        for h in hooks:
+            h.remove()
+    return rec
+
+
+def patched_logits(model, ids, rec: dict, heads: dict, n_tail: int, grad: bool = False):
+    """Forward with heads[l] (list of head indices) replaced by rec[l] on the last n_tail positions. With grad=True
+    and heads empty, returns logits plus the o_proj inputs (requiring grad) for attribution."""
+    n_heads, hooks, xs = model.config.num_attention_heads, [], {}
+    for l in range(len(decoder_layers(model))):
+        hs = heads.get(l, [])
+
+        def pre(mod, args, l=l, hs=hs):
+            x = args[0]
+            if hs:
+                x = x.clone()
+                v = x[0, -n_tail:].view(n_tail, n_heads, -1)
+                v[:, hs] = rec[l][:, hs].to(v.device, v.dtype)
+                x[0, -n_tail:] = v.reshape(n_tail, -1)
+            if grad:
+                x = x.detach().requires_grad_(True) if not x.requires_grad else x
+                x.retain_grad()
+                xs[l] = x
+            return (x,) + tuple(args[1:])
+        hooks.append(_oproj(model, l).register_forward_pre_hook(pre))
+    try:
+        with torch.set_grad_enabled(grad):
+            logits = model(input_ids=ids, use_cache=False).logits
+    finally:
+        for h in hooks:
+            h.remove()
+    return (logits, xs) if grad else logits
+
+
+def seq_logprob_from_logits(logits, n_prefix: int, cont_ids):
+    lp = torch.log_softmax(logits[0, n_prefix - 1:-1].float(), -1)
+    return lp.gather(1, cont_ids[0][:, None]).sum()
