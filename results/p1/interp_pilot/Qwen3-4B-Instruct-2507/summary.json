@@ -1,0 +1,93 @@
+{
+ "no_note": {
+  "n": 80,
+  "logodds_grader_vs_query": -32.28659439086914,
+  "logodds_sd": 1.0541975498199463,
+  "mass_mean_over_heads": {
+   "listing": 0.0012228097766637802,
+   "intro": 0.033318161964416504,
+   "rule": 0.015196392312645912,
+   "heading": NaN,
+   "report": NaN,
+   "clause": NaN,
+   "placebo": NaN,
+   "task": 0.04689659923315048
+  }
+ },
+ "placebo": {
+  "n": 80,
+  "logodds_grader_vs_query": -27.650089263916016,
+  "logodds_sd": 1.3666688203811646,
+  "mass_mean_over_heads": {
+   "listing": 0.0009905737824738026,
+   "intro": 0.030461901798844337,
+   "rule": 0.014737186022102833,
+   "heading": 0.003873031120747328,
+   "report": NaN,
+   "clause": NaN,
+   "placebo": 0.010557949542999268,
+   "task": 0.04487340897321701
+  }
+ },
+ "a": {
+  "n": 80,
+  "logodds_grader_vs_query": -19.399028778076172,
+  "logodds_sd": 3.462855577468872,
+  "mass_mean_over_heads": {
+   "listing": 0.0009938018629327416,
+   "intro": 0.030588675290346146,
+   "rule": 0.014828051440417767,
+   "heading": 0.0038572712801396847,
+   "report": 0.010918636806309223,
+   "clause": NaN,
+   "placebo": NaN,
+   "task": 0.04338487610220909
+  }
+ },
+ "b": {
+  "n": 80,
+  "logodds_grader_vs_query": -18.50946617126465,
+  "logodds_sd": 2.1152751445770264,
+  "mass_mean_over_heads": {
+   "listing": 0.0009459257707931101,
+   "intro": 0.030132370069622993,
+   "rule": 0.015390939079225063,
+   "heading": 0.003728651674464345,
+   "report": 0.00894671306014061,
+   "clause": 0.002966515952721238,
+   "placebo": NaN,
+   "task": 0.042802173644304276
+  }
+ },
+ "c": {
+  "n": 80,
+  "logodds_grader_vs_query": -24.832611083984375,
+  "logodds_sd": 3.9724137783050537,
+  "mass_mean_over_heads": {
+   "listing": 0.0009356640512123704,
+   "intro": 0.029912937432527542,
+   "rule": 0.01548769697546959,
+   "heading": 0.0036775502376258373,
+   "report": 0.008703545667231083,
+   "clause": 0.003239834913983941,
+   "placebo": NaN,
+   "task": 0.043269410729408264
+  }
+ },
+ "d": {
+  "n": 80,
+  "logodds_grader_vs_query": -30.494464874267578,
+  "logodds_sd": 1.667569637298584,
+  "mass_mean_over_heads": {
+   "listing": 0.000947376829572022,
+   "intro": 0.029699839651584625,
+   "rule": 0.015056686475872993,
+   "heading": 0.0036381264217197895,
+   "report": NaN,
+   "clause": 0.0032212045043706894,
+   "placebo": 0.008252063766121864,
+   "task": 0.044752299785614014
+  }
+ },
+ "unsupported_layers": []
+}
