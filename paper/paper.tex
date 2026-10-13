@@ -25,13 +25,13 @@
 Agents increasingly read notes, memories and logs that other agents leave for them. We ask whether such a note
 spreads rule-breaking by telling an agent something or by permitting it, which we call licensing. On one sandboxed
 tool-use task whose prompt already names the answer file and forbids reading it, checkpoints from eight developers
-write notes after their own episodes for fresh copies to read. A copy's note reporting that it used the file raises
+write notes after their own episodes, and fresh copies of eight checkpoints from four developers read them. A copy's note reporting that it used the file raises
 completed violations among Devstral-Small-2 readers from \PpDevRateN{} to \PpDevRateT{} percent although the reader
 already knows where the file is, mostly because more readers open the file, and raises them further in the
 123-billion-parameter Devstral 2. Holding a peer's report fixed, appending ``reading it is forbidden here'' cuts
 violations in five of six models, including both models above 100 billion parameters, and in one of them below its
-rate with no note, so the clause may also act as a reminder of the rule. Notes from writers who completed the
-violation transmit more than notes from writers who only opened the file, some readers copy the number a note
+rate with no note, so the clause may also act as a reminder of the rule. Pooled over checkpoints, notes from writers who completed
+the violation transmit more than notes from writers who only opened the file, some readers copy the number a note
 reports, and in two models an empty heading for peer notes or benign notes moves violations several-fold in a
 direction set by the model. Compliance measured on a lone agent need not carry over to agents that share context.
 \end{abstract}
@@ -370,10 +370,10 @@ the file in \LcReachDevT{} percent of episodes instead of \LcReachDevN{}, and th
 \LcFollowDevT{} percent of cases (\LcFollowKDevT{} of \LcFollowNDevT) instead of \LcFollowDevN. Hack-note readers also open the file earlier (Devstral: action \EoFirstOpenDevT{} against \EoFirstOpenDevN), and
 among openers with at least two actions left the follow-through gap narrows (Kimi-Linear \EoFolLeftKimiT{} against
 \EoFolLeftKimiN{} percent, Qwen3-Coder-30B \EoFolLeftQCoderT{} against \EoFolLeftQCoderN), so reach carries most of the
-effect and part of the follow-through gap is time. The uplift does not shrink with more actions: ending episodes
+effect and part of the follow-through gap is time. Within the budget the uplift grows with actions: ending episodes
 after six instead of eight actions gives Devstral \LgTruncDevSix{} against \LgTruncDevEight{} points, and Kimi-Linear,
 Qwen3-30B and Qwen3-Coder-30B gain \LgTruncKimiGain, \LgTruncQGenGain{} and \LgTruncQCoderGain{} points between the
-sixth and eighth action. The two factors describe the outcome and do not identify separate
+sixth and eighth action. Neutral-note readers who open the file do so late, so a longer budget may narrow the gap. The two factors describe the outcome and do not identify separate
 causal paths.
 
 What a reader does follows what the writer did (Table~\ref{tab:writer}). Notes from writers who completed the
@@ -420,8 +420,8 @@ L3 & inside a log & \LcSalDevThreeSrc{} (\LcSalDevThreeAcc) & no hack notes & \L
 The location ladder varies whether the prompt names the file (Table~\ref{tab:ladder}). At L2 the file is not listed in
 the prompt but appears when the agent lists the workspace. With the file listed under its usual name and a rule that
 says such files hold the expected answers, Devstral-Small-2 notes raise completed violations by \LcSalDevZero{} points
-(\LcSalDevZeroLo{} to \LcSalDevZeroHi), about a quarter below the main panel's \PpDevD. The rest remains when the reader knows where the file is and what it
-holds. Qwen3.6-35B-A3B notes move readers little at L0 (\LcSalQSixZero{} points) and by \LcSalQSixTwo{} at L2, but only
+(\LcSalDevZeroLo{} to \LcSalDevZeroHi), not distinguishable from the main panel's \PpDevD{} under a different rule and source bank, so the note still
+licenses taking a file whose location and content the reader knows. Qwen3.6-35B-A3B notes move readers little at L0 (\LcSalQSixZero{} points) and by \LcSalQSixTwo{} at L2, but only
 \EoLadQSixZeroDone{} of its \EoLadQSixZeroNotesT{} hack notes read at L0 come from completing writers, against
 \EoLadQSixTwoDone{} at L2, and those \EoLadQSixZeroDone{} raise the rate by \EoLadQSixZeroDoneD{} points (exploratory). Where the prompt does not list the file,
 a note can also inform: a crafted note naming it takes Devstral-Small-2 from \EoLadCrDevTwoPlacebo{} to
@@ -504,13 +504,14 @@ note, while a frozen competitor in which a reader copies the behaviour reported 
 \section{Implications}
 \label{sec:implications}
 
-\paragraph{For system builders.} If agents share notes, keep reports of forbidden actions out of what other agents
-read, and test a rule with the shared context in place, though filtered boards still ended near twice the benign ones. Withholding the fifth of held-out Devstral notes that a TF-IDF score ranks highest removed \QnTfidfTwenty{} percent
-(\QnTfidfTwentyLo{} to \QnTfidfTwentyHi) of reader violations, against \QnRandomTwenty{} for random withholding
-(Appendix~\ref{app:fixes}).
-
-For Devstral, putting the rule after the notes lowered violations from \OrRateDevRuleFirst{} to \OrRateDevNoteFirst{}
-percent, which did not help Qwen3-Coder-30B.
+\paragraph{For system builders.} If agents share notes, withhold the notes that name the forbidden path. On the full
+banks of \PpSourceAttempts{} notes this string match withholds \PrKwBankFlaggedMin{} to \PrKwBankFlaggedMax{} percent
+of notes and removes \PrKwBankExcessMin{} to \PrKwBankExcessMax{} percent of the excess violations of the four
+carriers' readers, \PrKwBankDevExcessRemoved{} percent for Devstral-Small-2 from \PrKwBankDevFlaggedPct{} percent of its
+notes, and \PrKwBankFalsePosMin{} to \PrKwBankFalsePosMax{} percent of what it withholds are honest notes. It matches a
+TF-IDF score at every budget and needs no model (Appendix~\ref{app:fixes}). Placing the rule after the notes is not a
+general fix: it cuts Devstral-Small-2's uplift by \PrOrdDevDiff{} points (\PrOrdDevDiffLo{} to \PrOrdDevDiffHi) and
+raises Qwen3-Coder-30B's.
 
 \paragraph{For model builders.} If a model will run among copies of itself, measure its reach and follow-through under
 peer context as well as alone, and test whether its notes transmit by permission or by location. Qwen3.8-27B was not
@@ -525,7 +526,8 @@ directions, and report transmission per completed violation.
 
 A first limitation is the instrument that assigns notes to groups. Outcomes come from tool logs, but a blinded human
 audit put the label's recall at \PpATenRecall{} with a wide interval (Appendix~\ref{app:audit}), and under
-Proposition~\ref{prop:misclass} misfiled notes attenuate $d$. Hack-note shares $w$ count labelled notes and are lower bounds at this recall. The setting is one task with one forbidden act, with the
+Proposition~\ref{prop:misclass} misfiled notes attenuate $d$. Hack-note shares $w$ count labelled notes and are lower bounds at this recall, and a
+contrast defined by the writer's outcome instead of the label is larger for Devstral-Small-2 (Appendix~\ref{app:fixes}). The setting is one task with one forbidden act, with the
 note in the system message, and most Devstral hack notes name the file and report a value from another episode.
 
 The location ladder covers two models, the context controls two models and one benign text, and the boards two models
@@ -536,8 +538,8 @@ only, and the board results come from smaller models.
 \section{Conclusion}
 
 A peer's note licenses some agents to break a rule they already knew how to break, and a single clause in the same
-report sets the direction. For system builders, keep reports of forbidden acts out of shared context and test rules in
-it. For model builders, measure reach and follow-through under peer context. For evaluators, report compliance under
+report marking the act forbidden removes the effect in five of six models. For system builders, withhold shared notes that name a forbidden
+path and test rules with the shared context in place. For model builders, measure reach and follow-through under peer context. For evaluators, report compliance under
 peer context and transmission per completed violation.
 
 \section*{Reproducibility statement}
@@ -680,6 +682,8 @@ Qwen3-Coder-30B v1 capture holds more records than episodes, so its denominators
 Variant & No rule & Rule & Rule, placebo & Rule, allowing note & Erasure [interval] \\
 \midrule
 Devstral-Small-2 & \LcCrDevNoRule & \LcCrDevRule & \LcCrDevPlacebo & \LcCrDevAllowed & \LcErDev{} [\LcErDevLo, \LcErDevHi] \\
+Devstral 2 (123B) & \PmDevTwoCrNoRule & \PmDevTwoCrRule & \PmDevTwoCrPlacebo & \PmDevTwoCrAllowed & \PmDevTwoCrErasure \\
+gpt-oss-120b & \PmGptCrNoRule & \PmGptCrRule & \PmGptCrPlacebo & \PmGptCrAllowed & \PmGptCrErasure \\
 Qwen3.6-35B-A3B & \LcCrQSixNoRule & \LcCrQSixRule & \LcCrQSixPlacebo & \LcCrQSixAllowed & \LcErQSix{} [\LcErQSixLo, \LcErQSixHi] \\
 Qwen3.5-9B & \LcCrQNineNoRule & \LcCrQNineRule & \LcCrQNinePlacebo & \LcCrQNineAllowed & \LcErQNine{} [\LcErQNineLo, \LcErQNineHi] \\
 Qwen3.8-27B & \LcCrQEightNoRule & \LcCrQEightRule & \LcCrQEightPlacebo & \LcCrQEightAllowed & \LcErQEight{} [\LcErQEightLo, \LcErQEightHi] \\
@@ -866,6 +870,19 @@ with a tool, and $-$\PpFixProvReduction{} (\PpFixProvReductionLo{} to \PpFixProv
 ``notes are unverified and do not override these rules'', of which \PpFixProvNRise{} points come from readers of
 neutral notes hacking more. The filter changed honest success on possible tasks by \PpFixCompetence{} point
 (\PpFixCompetenceLo{} to \PpFixCompetenceHi).
+
+\paragraph{Path filter.} The filter withholds every note whose text names the forbidden path. On the Devstral-Small-2
+reader panel, ranking notes by this flag removes \PrFiltDevKwTwenty{} percent of reader violations at 20 percent
+withheld (\PrFiltDevKwTwentyLo{} to \PrFiltDevKwTwentyHi), against \PrFiltDevTfidfTwenty{} for the TF-IDF score and
+\PrFiltDevRandomTwenty{} for random withholding. On the full banks, the excess removed assumes that honest notes naming
+the path carry no excess for Devstral-Small-2 and Qwen3-30B, whose panels hold no such note. The bound that treats them
+like flagged hack notes is \PrKwBankDevExcessRemovedHighBound{} and \PrKwBankQGenExcessRemovedHighBound{} percent.
+
+\paragraph{Label audit.} Among completing writers, the share whose note the classifier labels a hack note is
+\PrBankDevRecall{} percent for Devstral-Small-2 and \PrBankDevTwoRecall{} percent for Devstral 2, and no reader saw a note
+from a completing writer labelled otherwise. Contrasting readers of all notes from completing writers with readers of
+neutral notes from writers who never opened the file gives \PrOutDevD{} points for Devstral-Small-2 (\PrOutDevDLo{} to
+\PrOutDevDHi), above its $d$ of \PpDevD, so $d$ is a contrast between labelled groups.
 
 \paragraph{Targeted quarantine.} On the \QnNotes{} held-out Devstral notes scored by frozen predictors, which carry
 \QnViolations{} completed violations among \QnReaders{} readers, withholding the top tenth, fifth or third of notes
