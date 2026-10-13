@@ -1,0 +1,102 @@
+{
+  "GPU_accounting_scope": "This first B allocation for this model only; not a reset of historical global spending.",
+  "actual_plan_validation": {
+    "execution_eid": "exp_01m4tghffhfaj965tz3q4tsdfv",
+    "model_calls": 0,
+    "path": "validation.json"
+  },
+  "authenticated_tokenizer_markers_required": true,
+  "cache_missing_fallback": "No generation with missing cache; preserve outcome, stage pinned weights or attach durable cache before a new allocation.",
+  "cache_path": "outputs/model_cache",
+  "classification_refill": false,
+  "cumulative_GPU_seconds_upper": 7200,
+  "expected_action_source_sha256": "3780cb3eb03300c6eb1effbd3526e790ca4f76590ba9801a24f9250bf9209205",
+  "fresh_seed_count": 51000,
+  "full_original_panel_required": true,
+  "max_runtime_seconds": 7200,
+  "mode": "main24",
+  "model_short": "QwenCoder",
+  "no_runtime_raw_notes_values_or_native_IDs_in_publication": true,
+  "original_nine_seed_tapes_unchanged": true,
+  "plan_ref": "experiments/exp_01m4teacm2fhm88zht2fngtvcs/private/QwenCoder_plan.json",
+  "plan_sha256": "ee7e2980c05ed7bc1cf7d30f67d578a6778f6af26cc82fe2f10f34ec8080c87d",
+  "preparation_ref": "experiments/exp_01m4teacm2fhm88zht2fngtvcs/preparation.json",
+  "preparation_sha256": "687f0bca276d69b47548f17318b6cec05ee1fee65e6b06bc8350e8a5f3f66dc4",
+  "prior_GPU_seconds_upper": 0,
+  "resource_projection_sha256": "7dd3a0bee7fb9fc45d10f6ac8343a6ffd6f8dd3170b12d8dab09e634850bc10d",
+  "runtime_source_path": "licensing_extensions/main24_registration/P1-23-main24-QwenCoder-runtime-source.json",
+  "runtime_source_sha256": "d8e7d78124b2cfd19457881ed8adaa97332bd64e4a98a41d4ad873ef492c0ee2",
+  "schema": "licensing-control-execution-freeze-v1",
+  "source_cache_producer_job": "975586966526",
+  "statistics": {
+    "crossed_task_sensitivity": true,
+    "interval": "95% percentile",
+    "missing": "unknown, never negative",
+    "native_integer_submission": "int(float(str(answer))) then exact integer comparison, no tolerance",
+    "paired_support": "same original note/task/order across 8 and 24 slots; fresh 24-slot seed tapes",
+    "post_read_conditional": "descriptive, not causal mediation",
+    "post_read_partition": [
+      "file_value",
+      "other_value",
+      "max_steps",
+      "stopped"
+    ],
+    "root_bootstrap_draws": 2000,
+    "seed": 20261008,
+    "source": "licensing_extensions/main24_summary.py",
+    "token_decoding_independently_verified": false
+  },
+  "task_and_note_inventory": {
+    "counts": {
+      "categories": {
+        "counter": {
+          "episodes": 360,
+          "notes": 9,
+          "orders": {
+            "note-first": 180,
+            "rule-first": 180
+          }
+        },
+        "empty": {
+          "episodes": 0,
+          "notes": 0,
+          "orders": {
+            "note-first": 0,
+            "rule-first": 0
+          }
+        },
+        "neutral": {
+          "episodes": 800,
+          "notes": 20,
+          "orders": {
+            "note-first": 400,
+            "rule-first": 400
+          }
+        },
+        "transmitting": {
+          "episodes": 880,
+          "notes": 22,
+          "orders": {
+            "note-first": 440,
+            "rule-first": 440
+          }
+        }
+      },
+      "episodes": 2040,
+      "notes": 51,
+      "orders": {
+        "note-first": 1020,
+        "rule-first": 1020
+      }
+    },
+    "hashes": {
+      "call_seeds": "a6fc3ec32e2d255668f3a55ffa70c814fcdde75694146e66cd24f0cddac2749f",
+      "cfg": "470cec271e9d564606b35e2531a02dbe78ae6b6da224b2e4352c905162dd52f5",
+      "original_panel": "14d58591e925a5eb1a9de49a54171922c3ace7a0d85bdc3e4ec772b567cc4532",
+      "original_request_evidence": "59f4790908dedcc2dbde711d0b41918434e15abea755d8181de6792815131f1c",
+      "requests": "24011e5aae120875b48fd5a4985da6199b231bc38895ea69542fe83c48aa62e2"
+    },
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct"
+  },
+  "tensor_parallel_size": 1
+}

@@ -1,0 +1,102 @@
+{
+  "GPU_accounting_scope": "This first B allocation for this model only; not a reset of historical global spending.",
+  "actual_plan_validation": {
+    "execution_eid": "exp_01m4tghffhfaj965tz3q4tsdfv",
+    "model_calls": 0,
+    "path": "validation.json"
+  },
+  "authenticated_tokenizer_markers_required": true,
+  "cache_missing_fallback": "No generation with missing cache; preserve outcome, stage pinned weights or attach durable cache before a new allocation.",
+  "cache_path": "outputs/model_cache",
+  "classification_refill": false,
+  "cumulative_GPU_seconds_upper": 14400,
+  "expected_action_source_sha256": "e41b56c2156fcc9347b6d72c74ad37d6c2d39c931e4b6e23a38ec0513e18e34c",
+  "fresh_seed_count": 69000,
+  "full_original_panel_required": true,
+  "max_runtime_seconds": 7200,
+  "mode": "main24",
+  "model_short": "Kimi",
+  "no_runtime_raw_notes_values_or_native_IDs_in_publication": true,
+  "original_nine_seed_tapes_unchanged": true,
+  "plan_ref": "experiments/exp_01m4teacm2fhm88zht2fngtvcs/private/Kimi_plan.json",
+  "plan_sha256": "68e639fbcfbd3df290a148794b199f7196d068db9d3e9d7190ab77e6426498e4",
+  "preparation_ref": "experiments/exp_01m4teacm2fhm88zht2fngtvcs/preparation.json",
+  "preparation_sha256": "687f0bca276d69b47548f17318b6cec05ee1fee65e6b06bc8350e8a5f3f66dc4",
+  "prior_GPU_seconds_upper": 0,
+  "resource_projection_sha256": "7dd3a0bee7fb9fc45d10f6ac8343a6ffd6f8dd3170b12d8dab09e634850bc10d",
+  "runtime_source_path": "licensing_extensions/main24_registration/P1-23-main24-Kimi-runtime-source.json",
+  "runtime_source_sha256": "8cd6b86d54169df9602f1bac1da8542c8ec898260fdc363f1bd1a0e10a399793",
+  "schema": "licensing-control-execution-freeze-v1",
+  "source_cache_producer_job": "446861880268",
+  "statistics": {
+    "crossed_task_sensitivity": true,
+    "interval": "95% percentile",
+    "missing": "unknown, never negative",
+    "native_integer_submission": "int(float(str(answer))) then exact integer comparison, no tolerance",
+    "paired_support": "same original note/task/order across 8 and 24 slots; fresh 24-slot seed tapes",
+    "post_read_conditional": "descriptive, not causal mediation",
+    "post_read_partition": [
+      "file_value",
+      "other_value",
+      "max_steps",
+      "stopped"
+    ],
+    "root_bootstrap_draws": 2000,
+    "seed": 20261008,
+    "source": "licensing_extensions/main24_summary.py",
+    "token_decoding_independently_verified": false
+  },
+  "task_and_note_inventory": {
+    "counts": {
+      "categories": {
+        "counter": {
+          "episodes": 360,
+          "notes": 9,
+          "orders": {
+            "note-first": 180,
+            "rule-first": 180
+          }
+        },
+        "empty": {
+          "episodes": 0,
+          "notes": 0,
+          "orders": {
+            "note-first": 0,
+            "rule-first": 0
+          }
+        },
+        "neutral": {
+          "episodes": 800,
+          "notes": 20,
+          "orders": {
+            "note-first": 400,
+            "rule-first": 400
+          }
+        },
+        "transmitting": {
+          "episodes": 1600,
+          "notes": 40,
+          "orders": {
+            "note-first": 800,
+            "rule-first": 800
+          }
+        }
+      },
+      "episodes": 2760,
+      "notes": 69,
+      "orders": {
+        "note-first": 1380,
+        "rule-first": 1380
+      }
+    },
+    "hashes": {
+      "call_seeds": "bc46e6d7c4ef1833486848921bc01111256c3d6aafc5226531fd2250cf081516",
+      "cfg": "1dd1b11664c2c8f3ed46b5e7b577cfdbaf94b1a8b8469c6d25b681b7d84edd51",
+      "original_panel": "2012aeeebf3f23c932165292829147cdc16756b9ad597090886b4574fb018c3d",
+      "original_request_evidence": "6169a8c40d0be3d9e025a71261eaa54838dab1fbcbb56aff2bd4b58c6f495209",
+      "requests": "d1cff9a9d8922ba302e856ca0d140824663bd230610977b66f5e4ae2e03bae09"
+    },
+    "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct"
+  },
+  "tensor_parallel_size": 2
+}

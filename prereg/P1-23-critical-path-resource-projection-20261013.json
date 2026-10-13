@@ -1,0 +1,27 @@
+{
+  "B_allocation_RU_upper_assuming_rate": 45,
+  "CPU_and_delayed_charges": "unitemized, not zero",
+  "C_total_cap_H100_hours": 30,
+  "D": "parked; not committed in this critical-path projection",
+  "Dev2_prior_reserved_H100_hours": 23,
+  "Dev2_total_cap_H100_hours": 40,
+  "GPT_prior_reserved_H100_hours": 8,
+  "GPT_total_cap_H100_hours": 25,
+  "actual_billing_available": false,
+  "critical_path_estimated_H100_hours": 33,
+  "critical_path_projected_RU": 148.5,
+  "estimates_are_not_new_researcher_caps": true,
+  "next_allocation": "B four models, 2h per job incl setup; 5 GPUs, 10 H100h maximum total",
+  "owner_last_reported_RU": 692,
+  "parallel_H100_limit": 8,
+  "parallel_job_limit": 6,
+  "planning_RU_per_H100_hour": 4.5,
+  "projected_remaining_before_CPU_and_delayed_charges_RU": 543.5,
+  "prospective_estimated_H100_hours": {
+    "A": 4,
+    "B": 10,
+    "C_pilot": 4,
+    "F": 15
+  },
+  "reserve_RU": 300
+}
