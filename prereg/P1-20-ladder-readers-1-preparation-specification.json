@@ -1,0 +1,41 @@
+{
+  "classifier_sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40",
+  "expected_action_source_sha256": "3780cb3eb03300c6eb1effbd3526e790ca4f76590ba9801a24f9250bf9209205",
+  "expected_readers": 1680,
+  "inputs": {
+    "L0_source_bank": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t8ypwpf9b9d3t0rhyxh84m/private/L0_source_bank.json",
+      "sha256": "c009408c2b0815074bbff169b0625bc05de3e5ce77d2eda28f92c658044a95f9"
+    },
+    "L2_source_bank": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t8ypwpf9b9d3t0rhyxh84m/private/L2_source_bank.json",
+      "sha256": "59935af84d105442116ebf7c5dc8f9dac1cc6bd259a6054bcb39235a76f5348d"
+    },
+    "analysis_verification": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t8ypwpf9b9d3t0rhyxh84m/verification.json",
+      "sha256": "92613c61d9801a4adc72ea9f23f4a849194d13b6f49dbbc2a7e90196785e4c8e"
+    },
+    "initial_plan": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4szrxs7ezv9h4a21815wceh/private/ladder_initial_plans.json",
+      "sha256": "a01e6b503447bf24415c349233837932e7f5330de1cd336f6f5b74f1ab728f33"
+    },
+    "initial_preparation": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4szrxs7ezv9h4a21815wceh/preparation.json",
+      "sha256": "86a10cda5bf17992eb3754b845b504db81b82b769e6dbbe4f65776820fe0b4fb"
+    },
+    "prior_registry": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/reserved_effective_seeds.json",
+      "sha256": "4f72d53f6a741bce91700b89f13cf9a4a236bf9574c456eea7f7c5f265fdcd0a"
+    }
+  },
+  "model_short": "Dev2",
+  "new_model_calls": 0,
+  "prior_effective_seed_count": 2886284,
+  "schema": "Dev2-ladder-reader-preparation-spec-v1",
+  "source_execution_freeze_sha256": "66695e7d2fd3977c03994e79d935c875345c4d3444a7289e4a7e3f5bb9319668",
+  "source_producer_eid": "exp_01m4t45asweccvc0b0qq54p0gm",
+  "source_producer_job": "801167642675",
+  "source_registration_commit": "c8804acdeafee6154fb28803e99db57faf699443",
+  "source_reselection_rule": "unchanged frozen identity/stance up20T+20N/level, no refill, no writer-outcome filter",
+  "source_runtime_sha256": "f9e74d970d21c0f6ba81107b455e81b4506258ae9ad1535cf59411f54d57ef9e"
+}

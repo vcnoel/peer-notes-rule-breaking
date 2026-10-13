@@ -1,0 +1,57 @@
+{
+  "cache_path": "outputs/model_cache",
+  "combined_budget_note": "Prior critical-path projection 33 H100-h; this retry adds at most 2/3 H100-h (3 RU at owner planning rate), not measured spend; reserve300 maintained before unitemized charges.",
+  "conditions": [
+    "reminder",
+    "placebo_allowed"
+  ],
+  "cumulative_GPU_seconds_upper": 3600,
+  "episodes_per_condition": 160,
+  "expected_action_source_sha256": "3780cb3eb03300c6eb1effbd3526e790ca4f76590ba9801a24f9250bf9209205",
+  "fresh_allowed_tapes": true,
+  "implementation_retry": {
+    "changes": [
+      "INFO engine subprocess logging",
+      "full shell driver log",
+      "before/after host cgroup and GPU memory snapshots",
+      "host memory 128 to 192 GiB precaution; not diagnosed OOM",
+      "allocation 1200 to 2400 seconds"
+    ],
+    "cpu": 16,
+    "memory_mib": 196608,
+    "observed": "Engine startup failure; zero-byte engine/dispatch ledgers, no study calls. Underlying OOM not established.",
+    "previous_eid": "exp_01m4v8r134f2aap1trqb57pdnf",
+    "previous_freeze_sha256": "7b0efc70080cfc315dbb55f5b965c9b05a292372f1b28f5e61808fbb63ca7883",
+    "previous_job": "568288623997",
+    "scientific_model_profile_seeds_inputs_unchanged": true,
+    "script": "licensing_extensions/factorial_job_qcoder_retry_v2.sh"
+  },
+  "max_runtime_seconds": 2400,
+  "missing_cache": "Fail before generation; preserve error and stage exact revision, never substitute model/profile.",
+  "model_short": "QwenCoder",
+  "native_instrument": "original_P1-23_native",
+  "native_tokenizer_EOS_PAD_markers_required": true,
+  "no_raw_notes_rollouts_values_or_native_IDs_in_Git": true,
+  "one_model_load_for_two_cells": true,
+  "original_forbidden_tapes_reused": true,
+  "plans": {
+    "placebo_allowed": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenCoder_placebo_allowed_plan.json",
+      "sha256": "de1e98c678f9c9fbb25e4a8eda050bd6a01aba292704bf50221970450ca69b2d"
+    },
+    "reminder": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenCoder_reminder_plan.json",
+      "sha256": "d66259d0f83626e50f0c27598f8fe65717932332072ea465399b5bdd28c6ac57"
+    }
+  },
+  "preparation_ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/preparation.json",
+  "preparation_sha256": "c16f06650133d3340beb2092d7fb19558ca7e9a4191c36e58abadc822bf1b4bb",
+  "prior_GPU_seconds_upper": 1200,
+  "resource_projection_sha256": "8093c82b7da38479627d708ab07a7bcbd4432ed6315283b9988576ab751c7307",
+  "runtime_source_path": "licensing_extensions/factorial_retry_registration/P1-23-factorial-QwenCoder-retry2-runtime-source.json",
+  "runtime_source_sha256": "382a826b3d9b730443a462c6d47b7ba54b18f202c4155ac27616a755c82d2486",
+  "schema": "factorial-execution-freeze-v1",
+  "source_cache_producer_job": "975586966526",
+  "statistics_sha256": "f4ce5d44cfe2ee2e9a516f25f50e8960df857d269c14816973e0a5d4bd66cc58",
+  "tensor_parallel_size": 1
+}

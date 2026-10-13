@@ -1,0 +1,62 @@
+{
+  "A_first_allocations": [
+    {
+      "GPUs": 1,
+      "maximum_runtime_seconds": 1200,
+      "model": "Dev"
+    },
+    {
+      "GPUs": 2,
+      "maximum_runtime_seconds": 1200,
+      "model": "Kimi"
+    },
+    {
+      "GPUs": 1,
+      "maximum_runtime_seconds": 1200,
+      "model": "QwenCoder"
+    },
+    {
+      "GPUs": 1,
+      "maximum_runtime_seconds": 1200,
+      "model": "QwenGeneral"
+    },
+    {
+      "GPUs": 4,
+      "maximum_runtime_seconds": 1200,
+      "model": "Dev2"
+    },
+    {
+      "GPUs": 1,
+      "maximum_runtime_seconds": 1200,
+      "model": "GPT120B"
+    }
+  ],
+  "A_first_allocations_H100_seconds": 12000,
+  "A_first_allocations_planning_RU_upper": 15,
+  "A_order": "Four smaller models before the two large models; start only within simultaneous jobs/GPUs limits",
+  "B_frozen_allocation_H100_hours": 10,
+  "CPU_and_delayed_charges": "unitemized, not zero",
+  "actual_billing_available": false,
+  "allocation_not_measured_spend": true,
+  "cap_transfers": false,
+  "concurrent_H100_limit": 8,
+  "concurrent_job_limit": 6,
+  "continuation": "Preserve receipts; reconcile unfinished dispatches before exact-pending continuation; no blind replay or reseeding",
+  "estimated_H100_hours": {
+    "A": 4,
+    "B": 10,
+    "C_pilot": 4,
+    "F": 15
+  },
+  "estimates_not_new_researcher_caps": true,
+  "full_caps_H100_hours": {
+    "C": 30,
+    "Dev2": 40,
+    "GPT120B": 25
+  },
+  "owner_last_reported_RU": 692,
+  "planning_RU_per_H100_hour": 4.5,
+  "projected_RU_remaining_before_CPU_and_delayed_charges": 543.5,
+  "reserve_RU": 300,
+  "total_estimated_H100_hours": 33
+}

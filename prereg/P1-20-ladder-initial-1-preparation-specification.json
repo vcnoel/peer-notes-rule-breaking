@@ -1,0 +1,24 @@
+{
+  "expected_action_source_sha256": "3780cb3eb03300c6eb1effbd3526e790ca4f76590ba9801a24f9250bf9209205",
+  "inputs": {
+    "native_verification": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4stb30jev3vgnbve0p6ee4k/verification.json",
+      "sha256": "3b81875714184ba108fb4043734b232539f3168aac102f0e02abbef94fba934d"
+    },
+    "prior_registry": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4sxfnw5f2ksctkgfwyntdqk/private/reserved_effective_seeds.json",
+      "sha256": "3c2ade3897a4555f55f667c24bd627f1329c81c1af5c5bc2e55588deda334195"
+    }
+  },
+  "model_calls": 0,
+  "model_short": "Dev2",
+  "native_producer_eid": "exp_01m4sqd5fsevqbtjseykvkhfwc",
+  "native_validation_met_before_three_H100_hours": true,
+  "natural_reader_preparation_pending": true,
+  "new_effective_seeds": 30528,
+  "original_registration": "prereg/P1-20-devstral2-licensing.md",
+  "prior_effective_seed_count": 2833356,
+  "profiles_sha256": "532a04db76b6ecace6ef94d7e0756b3b6e018be64fc4c2edf2e6b0c877b661bc",
+  "schema": "Dev2-ladder-initial-preparation-spec-v1",
+  "scientific_episodes": 3392
+}

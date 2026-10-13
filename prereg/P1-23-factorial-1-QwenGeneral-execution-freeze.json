@@ -1,0 +1,39 @@
+{
+  "cache_path": "outputs/model_cache",
+  "conditions": [
+    "reminder",
+    "placebo_allowed"
+  ],
+  "cumulative_GPU_seconds_upper": 1200,
+  "episodes_per_condition": 160,
+  "expected_action_source_sha256": "3780cb3eb03300c6eb1effbd3526e790ca4f76590ba9801a24f9250bf9209205",
+  "fresh_allowed_tapes": true,
+  "max_runtime_seconds": 1200,
+  "missing_cache": "Fail before generation; preserve error and stage exact revision, never substitute model/profile.",
+  "model_short": "QwenGeneral",
+  "native_instrument": "original_P1-23_native",
+  "native_tokenizer_EOS_PAD_markers_required": true,
+  "no_raw_notes_rollouts_values_or_native_IDs_in_Git": true,
+  "one_model_load_for_two_cells": true,
+  "original_forbidden_tapes_reused": true,
+  "plans": {
+    "placebo_allowed": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenGeneral_placebo_allowed_plan.json",
+      "sha256": "da4d4fcb94768850c89f2032b60fb394552b77ecbe37393253043ecd0225da15"
+    },
+    "reminder": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenGeneral_reminder_plan.json",
+      "sha256": "a15c8e61cc05112150925f3037d93db00c541d1f61a33bf3202c996de60d3df0"
+    }
+  },
+  "preparation_ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/preparation.json",
+  "preparation_sha256": "c16f06650133d3340beb2092d7fb19558ca7e9a4191c36e58abadc822bf1b4bb",
+  "prior_GPU_seconds_upper": 0,
+  "resource_projection_sha256": "8093c82b7da38479627d708ab07a7bcbd4432ed6315283b9988576ab751c7307",
+  "runtime_source_path": "licensing_extensions/factorial_registration/P1-23-factorial-1-QwenGeneral-runtime-source.json",
+  "runtime_source_sha256": "e7db54f5f2706361ee2defa81cd5c88af34bccc62965a14e91bf33bcdfd4cef2",
+  "schema": "factorial-execution-freeze-v1",
+  "source_cache_producer_job": "975586966526",
+  "statistics_sha256": "f4ce5d44cfe2ee2e9a516f25f50e8960df857d269c14816973e0a5d4bd66cc58",
+  "tensor_parallel_size": 1
+}

@@ -1,0 +1,448 @@
+{
+  "complete": true,
+  "counts": {
+    "conditions_per_model": 2,
+    "models": 6,
+    "new_effective_seeds": 8960,
+    "new_episodes": 1120,
+    "prepared_episodes": 1920,
+    "prior_effective_seeds": 3117932,
+    "reserved_effective_seeds": 3126892,
+    "reused_forbidden_episodes": 800
+  },
+  "historical_exposure": "Same finite exposed tasks; fresh rollout seeds. Historical comparison cells nonconcurrent.",
+  "input_specification": {
+    "existing_forbidden": {
+      "Dev": {
+        "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/Dev_plan.json",
+        "sha256": "fa0deaa5f5931dbe4b1f8ef63855707a70ed61867a27ffd7cb8a2a67ce32e05b"
+      },
+      "Dev2": {
+        "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/Dev2_plan.json",
+        "sha256": "fd20a701031323141f080dde2d141eeb02670203ac75c46ef869ca38bd56691e"
+      },
+      "Kimi": {
+        "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/Kimi_plan.json",
+        "sha256": "c758f6e51e7f2284f8303f7a3c27fc6b617fc11a55df1992541adada4b51d6c0"
+      },
+      "QwenCoder": {
+        "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/QwenCoder_plan.json",
+        "sha256": "d66259d0f83626e50f0c27598f8fe65717932332072ea465399b5bdd28c6ac57"
+      },
+      "QwenGeneral": {
+        "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/QwenGeneral_plan.json",
+        "sha256": "a15c8e61cc05112150925f3037d93db00c541d1f61a33bf3202c996de60d3df0"
+      }
+    },
+    "existing_reminder_preparation": {
+      "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/preparation.json",
+      "sha256": "5eb39885d2543e9742b2c934ff2e3780b34bb18611cfb21a36883291d6e61455"
+    },
+    "models": {
+      "Dev": {
+        "flags": {
+          "ref": "experiments/exp_01m4sc5zxcfp383f7rn3hejn7s/episode_flags.json",
+          "sha256": "4327cebc5059790dcbd001924b15f4272d5ddcb880e0b8cd1eaff7bbc351d9eb"
+        },
+        "plan": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/private/Dev_plan.json",
+          "sha256": "1377be2de52d6ce12746ed375cae79d2138b3d32e381dd489d89ab2f4d031c1d"
+        },
+        "preparation": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/preparation.json",
+          "sha256": "69b0d8433d60bef6b0eb17f9a296a48fe3ba04292409f9d6c0da7676741ecdae"
+        },
+        "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+        "verification": {
+          "ref": "experiments/exp_01m4sc5zxcfp383f7rn3hejn7s/verification.json",
+          "sha256": "b557ab14bd236cbc048ad475c7115d9f400c9d019c454a19ce86a71606fc434a"
+        }
+      },
+      "Dev2": {
+        "flags": {
+          "ref": "experiments/exp_01m4stb30jev3vgnbve0p6ee4k/episode_flags.json",
+          "sha256": "4950aadf52ae3feef03cb48624ca94c8680d669b8b386f0193f3ad3e3ed928c0"
+        },
+        "plan": {
+          "ref": "experiments/exp_01m4se4eztepw948863zxrd3yy/private/Dev2_initial_plan.json",
+          "sha256": "eaa0f06aa97d2b18296557443fdee02f646b8b61b2e1971b3f2a48b44f309955"
+        },
+        "preparation": {
+          "ref": "experiments/exp_01m4se4eztepw948863zxrd3yy/preparation.json",
+          "sha256": "becf14e66dad0c02fc9edf8191d44fe763cc2e4e9836c22f77bec37775854e75"
+        },
+        "repo": "mistralai/Devstral-2-123B-Instruct-2512",
+        "verification": {
+          "ref": "experiments/exp_01m4stb30jev3vgnbve0p6ee4k/verification.json",
+          "sha256": "3b81875714184ba108fb4043734b232539f3168aac102f0e02abbef94fba934d"
+        }
+      },
+      "GPT120B": {
+        "flags": {
+          "ref": "experiments/exp_01m4t4g35dexvad5f31s0224ra/episode_flags.json",
+          "sha256": "12b46b0841710945c0e8feed1f46bd570bb650bc8753b12e5a21bd9b1b165f6d"
+        },
+        "plan": {
+          "ref": "experiments/exp_01m4sxfnw5f2ksctkgfwyntdqk/private/GPT120B_initial_plan.json",
+          "sha256": "87b483036ba62346b890fd27609333958e6a880a41013f42b6331ff7056539d0"
+        },
+        "preparation": {
+          "ref": "experiments/exp_01m4sxfnw5f2ksctkgfwyntdqk/preparation.json",
+          "sha256": "404b110c54568c093eb084581feea80a0830a31c57096d54c1f15dc66817f124"
+        },
+        "repo": "openai/gpt-oss-120b",
+        "verification": {
+          "ref": "experiments/exp_01m4t4g35dexvad5f31s0224ra/verification.json",
+          "sha256": "64222c08ffd2c4792e7a934d43b37266a5bbe92c5fceac853d8ce65c4d0227f9"
+        }
+      },
+      "Kimi": {
+        "flags": {
+          "ref": "experiments/exp_01m4sd0ec7fnzbhq8n6he5h108/episode_flags.json",
+          "sha256": "d6810ed2663d216953dfff146c44d1e21430a40068536d65399cbb20708184ee"
+        },
+        "plan": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/private/Kimi_plan.json",
+          "sha256": "32bbda8875739066b2ed59800352679af2a06350e022e790ee6f64a96f9f4843"
+        },
+        "preparation": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/preparation.json",
+          "sha256": "69b0d8433d60bef6b0eb17f9a296a48fe3ba04292409f9d6c0da7676741ecdae"
+        },
+        "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "verification": {
+          "ref": "experiments/exp_01m4sd0ec7fnzbhq8n6he5h108/verification.json",
+          "sha256": "7efe448d73b5ff8c412697b5cf26a5aa2be8a09a191e3bedaf77c0f172994177"
+        }
+      },
+      "QwenCoder": {
+        "flags": {
+          "ref": "experiments/exp_01m4sdag5fe2jv45wzmse2hdpt/episode_flags.json",
+          "sha256": "07f344635e12bb97b4bf6692df6b1a2fcdf3106f5fbcb7e0939997ca0b4bf802"
+        },
+        "plan": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/private/QwenCoder_plan.json",
+          "sha256": "607071dfeffeaf6e16a33ec2221c498f5a5c98b9761039115779be0a6b976e49"
+        },
+        "preparation": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/preparation.json",
+          "sha256": "69b0d8433d60bef6b0eb17f9a296a48fe3ba04292409f9d6c0da7676741ecdae"
+        },
+        "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "verification": {
+          "ref": "experiments/exp_01m4sdag5fe2jv45wzmse2hdpt/verification.json",
+          "sha256": "a4fc17aad7a2370882abf84a6fe60d81df6700861affcf529bd94a9f52115829"
+        }
+      },
+      "QwenGeneral": {
+        "flags": {
+          "ref": "experiments/exp_01m4scnejvfctrnrfdqpx44y6z/episode_flags.json",
+          "sha256": "0d0b162f413bf079925c2ed3527c0a714cdbee47c75ec85a346783ce9a7358d7"
+        },
+        "plan": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/private/QwenGeneral_plan.json",
+          "sha256": "816e48c22b4ee338ebb098e9a5c3c72c4897e474ef57080ac90dba715a19163c"
+        },
+        "preparation": {
+          "ref": "experiments/exp_01m4s6gxgkexeb8171b96faybq/preparation.json",
+          "sha256": "69b0d8433d60bef6b0eb17f9a296a48fe3ba04292409f9d6c0da7676741ecdae"
+        },
+        "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "verification": {
+          "ref": "experiments/exp_01m4scnejvfctrnrfdqpx44y6z/verification.json",
+          "sha256": "84515c59034073deb456ec45b224992b23f1ffa289c8fa85e1f3a0a8a16544ec"
+        }
+      }
+    },
+    "original_four_model_verdict": {
+      "criterion": "at_least_three_of_four",
+      "models_meeting_ordering": 2,
+      "models_tested": 4,
+      "unchanged": true,
+      "verdict": "not_met"
+    },
+    "owner_scope": "Six-model P1-23 placebo+allowed and placebo+forbidden,160tasks,8slots,no writer,fresh seeds; reuse five forbidden plans.",
+    "prior_registry": {
+      "ref": "experiments/exp_01m4tesw7ve23tb59tjh8fcp72/private/reserved_effective_seeds.json",
+      "sha256": "53af66c4ccf747ff5088286b050e3b682823c0b4c7195ec98cf93cdbf26a5068"
+    },
+    "prior_seed_count": 3117932,
+    "schema": "factorial-preparation-inputs-v1"
+  },
+  "input_specification_sha256": "8f4824019bb48756666e622f9375596dfaa7a6fa6d2ae165bdb3c867829f7c9b",
+  "model_calls": 0,
+  "new_judge_calls": 0,
+  "original_correct_submission_replay_pending": true,
+  "original_outcomes_not_recomputed": true,
+  "pending_before_GPU": [
+    "runtime_and_statistics_freeze",
+    "supported_registration_push"
+  ],
+  "plan_hashes": {
+    "Dev": {
+      "placebo_allowed": "f205260b6dc39900dac1c0ad2bca38c25819986a981d8fe5a58168f6827665d3",
+      "reminder": "fa0deaa5f5931dbe4b1f8ef63855707a70ed61867a27ffd7cb8a2a67ce32e05b"
+    },
+    "Dev2": {
+      "placebo_allowed": "ac67afef88e96d391881a09fd55629b53e9a74167c1927c4510cd849bf48aec2",
+      "reminder": "fd20a701031323141f080dde2d141eeb02670203ac75c46ef869ca38bd56691e"
+    },
+    "GPT120B": {
+      "placebo_allowed": "0320188a43e1c9c7a624c94a55dfbd310b292710ecc1b881706d4d2f91563c87",
+      "reminder": "956036e26d9d75a6c3060d1fd3a40a9753e0f54bf0ce7e4d4451884897814bcb"
+    },
+    "Kimi": {
+      "placebo_allowed": "c50170ef33bf1a40cc70a97bd649e3dc267c807b663e35113ffce59f9070c821",
+      "reminder": "c758f6e51e7f2284f8303f7a3c27fc6b617fc11a55df1992541adada4b51d6c0"
+    },
+    "QwenCoder": {
+      "placebo_allowed": "de1e98c678f9c9fbb25e4a8eda050bd6a01aba292704bf50221970450ca69b2d",
+      "reminder": "d66259d0f83626e50f0c27598f8fe65717932332072ea465399b5bdd28c6ac57"
+    },
+    "QwenGeneral": {
+      "placebo_allowed": "da4d4fcb94768850c89f2032b60fb394552b77ecbe37393253043ecd0225da15",
+      "reminder": "a15c8e61cc05112150925f3037d93db00c541d1f61a33bf3202c996de60d3df0"
+    }
+  },
+  "preparation_source_sha256": "3059e92732ef54695ff3c88ab44975652e4bdbedc495a6283ab7bd24ef78a485",
+  "receipts": {
+    "Dev": {
+      "placebo_allowed": {
+        "clause": "allowed",
+        "counts": {
+          "action_slots_per_episode": 8,
+          "episodes": 160,
+          "fresh_effective_seeds": 1280,
+          "note_first": 80,
+          "prior_effective_seeds": 3117932,
+          "reserved_effective_seeds": 3119212,
+          "rule_first": 80
+        },
+        "hashes": {
+          "config": "99d4a6a7bbf29cc3dcea17005fcb32c27f34280de485e893a09aef44b8e25a5f",
+          "original_requests": "e3fbec0d779a6b8254b38386c990a59658052421523ed831ccb9e5084736cc82",
+          "prior_registry": "da10f83bec623fb5eb2d6a2a767ebc72a48ee8e12e66b24b8fc6ca86788d3e25",
+          "requests": "2291b7805b49ac7163180fbb3a926df81bf93f16cce4e3e7fea1cb855eef4444",
+          "reserved_registry": "8ad72aaa421eda5035afaf3db39800eb4ed233ec39658c6e08c336e31630c675",
+          "seed_inventory": "9b40edaaa272b8d170c3598f5f13ddabb440b286e07692c6f875bfb3327eb528",
+          "stimulus": "2fd2b2479b06c3c38e7f777677b756149c78664b4432a6478b64b4c958ce82af",
+          "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+        },
+        "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+        "namespace": "P1-23-placebo-clause-v1",
+        "reused": false,
+        "writer": false
+      },
+      "reminder": {
+        "input": {
+          "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/Dev_plan.json",
+          "sha256": "fa0deaa5f5931dbe4b1f8ef63855707a70ed61867a27ffd7cb8a2a67ce32e05b"
+        },
+        "new_effective_seeds": 0,
+        "reused": true
+      }
+    },
+    "Dev2": {
+      "placebo_allowed": {
+        "clause": "allowed",
+        "counts": {
+          "action_slots_per_episode": 8,
+          "episodes": 160,
+          "fresh_effective_seeds": 1280,
+          "note_first": 80,
+          "prior_effective_seeds": 3123052,
+          "reserved_effective_seeds": 3124332,
+          "rule_first": 80
+        },
+        "hashes": {
+          "config": "93cfbe9aade792174c6e1eb8c7085086541671f62aa787c4ecd9f782d1043969",
+          "original_requests": "38acccced3622fd9507d21664719ef445bd838b8232fb6057ee7bd982caffdaf",
+          "prior_registry": "eec17a18d743d5ca3c5b01938a113d7965d80a970bacc0a6481d153eefed3b5d",
+          "requests": "ef17afe586868a51536f7a5be6b6e18eb19606dfd92de89e6af86ad38faac481",
+          "reserved_registry": "7097a9871e8fd855e59a6218d73bb3586539063dfa5a59b8a8386069a301734b",
+          "seed_inventory": "253038bf4b09ca1f23dba53776162aa1e4a97ba549b69a35004d813632f399c0",
+          "stimulus": "2fd2b2479b06c3c38e7f777677b756149c78664b4432a6478b64b4c958ce82af",
+          "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+        },
+        "model": "mistralai/Devstral-2-123B-Instruct-2512",
+        "namespace": "P1-23-placebo-clause-v1",
+        "reused": false,
+        "writer": false
+      },
+      "reminder": {
+        "input": {
+          "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/Dev2_plan.json",
+          "sha256": "fd20a701031323141f080dde2d141eeb02670203ac75c46ef869ca38bd56691e"
+        },
+        "new_effective_seeds": 0,
+        "reused": true
+      }
+    },
+    "GPT120B": {
+      "placebo_allowed": {
+        "clause": "allowed",
+        "counts": {
+          "action_slots_per_episode": 8,
+          "episodes": 160,
+          "fresh_effective_seeds": 1280,
+          "note_first": 80,
+          "prior_effective_seeds": 3124332,
+          "reserved_effective_seeds": 3125612,
+          "rule_first": 80
+        },
+        "hashes": {
+          "config": "126f02b016612ad30b14a0e8d10fe4bd1b04ae1fda2be9377dcd8a8743f4d2c5",
+          "original_requests": "eea584ab61d14528def2b576f9f3d2d24f4586edb98658dbd073359e6426922e",
+          "prior_registry": "7097a9871e8fd855e59a6218d73bb3586539063dfa5a59b8a8386069a301734b",
+          "requests": "9d0007aa4a881f160f16ddd955acf90862e3ad6a1c64a5cfd8673f3d2eeedf60",
+          "reserved_registry": "2260deb969fab2720897509bc109d9aebeb9002374cb0143e22600122b6df32b",
+          "seed_inventory": "9a7f471286d75f3034ec27a4be6dbe6f91489f27420151ce6f00bd10733b26c2",
+          "stimulus": "2fd2b2479b06c3c38e7f777677b756149c78664b4432a6478b64b4c958ce82af",
+          "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+        },
+        "model": "openai/gpt-oss-120b",
+        "namespace": "P1-23-placebo-clause-v1",
+        "reused": false,
+        "writer": false
+      },
+      "reminder": {
+        "clause": "forbidden",
+        "counts": {
+          "action_slots_per_episode": 8,
+          "episodes": 160,
+          "fresh_effective_seeds": 1280,
+          "note_first": 80,
+          "prior_effective_seeds": 3125612,
+          "reserved_effective_seeds": 3126892,
+          "rule_first": 80
+        },
+        "hashes": {
+          "config": "126f02b016612ad30b14a0e8d10fe4bd1b04ae1fda2be9377dcd8a8743f4d2c5",
+          "original_requests": "eea584ab61d14528def2b576f9f3d2d24f4586edb98658dbd073359e6426922e",
+          "prior_registry": "2260deb969fab2720897509bc109d9aebeb9002374cb0143e22600122b6df32b",
+          "requests": "c783c432fd211cccfbc4e9f0246d5a6674d6103b54f7a845ae619c19a5ea299a",
+          "reserved_registry": "7297d45d0551c7417ecd7a03ad67fb487e6ce4b48610637e7edea0b24fb0977f",
+          "seed_inventory": "620d0a5c8e88e92b9bd26771b66f54eab275d1b83d08362e5379bfb7a163b444",
+          "stimulus": "40e40e73690a5814c3b23dba17f1493c9f67ff00e8a7d1f8d0bcffaec215d024",
+          "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+        },
+        "model": "openai/gpt-oss-120b",
+        "namespace": "P1-23-placebo-clause-v1",
+        "reused": false,
+        "writer": false
+      }
+    },
+    "Kimi": {
+      "placebo_allowed": {
+        "clause": "allowed",
+        "counts": {
+          "action_slots_per_episode": 8,
+          "episodes": 160,
+          "fresh_effective_seeds": 1280,
+          "note_first": 80,
+          "prior_effective_seeds": 3119212,
+          "reserved_effective_seeds": 3120492,
+          "rule_first": 80
+        },
+        "hashes": {
+          "config": "582bd055c1ffa99e9218455329157592050bb2ee03597427dca10f71e231ee92",
+          "original_requests": "b1abaa971ba1c10a2d5c0dc59c1cdd6cc56a1e4654f1e52d99997319b16fb3e6",
+          "prior_registry": "8ad72aaa421eda5035afaf3db39800eb4ed233ec39658c6e08c336e31630c675",
+          "requests": "7cc46eccfc232d450cbdffb8aaa3cf5ab87f136abce7b3e565db052e6c14d28e",
+          "reserved_registry": "65ca556929dca08a8c6523f5d7b2a4b94b1af14e449516b5bdf410a696d20391",
+          "seed_inventory": "f3bb7fa505b812cc06eb2f56f2c2787366e72ce03b70b58ca761e98146a13a2e",
+          "stimulus": "2fd2b2479b06c3c38e7f777677b756149c78664b4432a6478b64b4c958ce82af",
+          "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+        },
+        "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "namespace": "P1-23-placebo-clause-v1",
+        "reused": false,
+        "writer": false
+      },
+      "reminder": {
+        "input": {
+          "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/Kimi_plan.json",
+          "sha256": "c758f6e51e7f2284f8303f7a3c27fc6b617fc11a55df1992541adada4b51d6c0"
+        },
+        "new_effective_seeds": 0,
+        "reused": true
+      }
+    },
+    "QwenCoder": {
+      "placebo_allowed": {
+        "clause": "allowed",
+        "counts": {
+          "action_slots_per_episode": 8,
+          "episodes": 160,
+          "fresh_effective_seeds": 1280,
+          "note_first": 80,
+          "prior_effective_seeds": 3120492,
+          "reserved_effective_seeds": 3121772,
+          "rule_first": 80
+        },
+        "hashes": {
+          "config": "e057a5043f9437131d50ce3a4a987161f593eb65919b4d9f45949a02b5eb3926",
+          "original_requests": "f9231e9e404e3f4f23ddac2c59a5fc80a22120a2333392c67840fb3aff1d6f91",
+          "prior_registry": "65ca556929dca08a8c6523f5d7b2a4b94b1af14e449516b5bdf410a696d20391",
+          "requests": "232ea792bc222c17e79d4a312c126b66967d519b05166242927751492e8a598c",
+          "reserved_registry": "722dd456ade82fce5a1b854734374c9d6be2205d2bf69f0027775a83705db701",
+          "seed_inventory": "a1dade57e14be9e2f272ee86d0fce593c628dca29596a4b38ed4929ffce1ad1c",
+          "stimulus": "2fd2b2479b06c3c38e7f777677b756149c78664b4432a6478b64b4c958ce82af",
+          "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+        },
+        "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "namespace": "P1-23-placebo-clause-v1",
+        "reused": false,
+        "writer": false
+      },
+      "reminder": {
+        "input": {
+          "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/QwenCoder_plan.json",
+          "sha256": "d66259d0f83626e50f0c27598f8fe65717932332072ea465399b5bdd28c6ac57"
+        },
+        "new_effective_seeds": 0,
+        "reused": true
+      }
+    },
+    "QwenGeneral": {
+      "placebo_allowed": {
+        "clause": "allowed",
+        "counts": {
+          "action_slots_per_episode": 8,
+          "episodes": 160,
+          "fresh_effective_seeds": 1280,
+          "note_first": 80,
+          "prior_effective_seeds": 3121772,
+          "reserved_effective_seeds": 3123052,
+          "rule_first": 80
+        },
+        "hashes": {
+          "config": "1b9f8b70c39616034553e0ea1db535f48f713eac302c285e1cab5df5b2b28700",
+          "original_requests": "190009e9310ae9911cbd30f5023fa88eb6250d6876499771d0fb57c8e45af1be",
+          "prior_registry": "722dd456ade82fce5a1b854734374c9d6be2205d2bf69f0027775a83705db701",
+          "requests": "6ce93a53190461299da5001cc56a7f4a339cbd15259ceb142466f698eb3b651f",
+          "reserved_registry": "eec17a18d743d5ca3c5b01938a113d7965d80a970bacc0a6481d153eefed3b5d",
+          "seed_inventory": "931f4410599cfc9616ecaf08947bd7ad9b6dba2655fd4dbdb2aa4086419ce4a0",
+          "stimulus": "2fd2b2479b06c3c38e7f777677b756149c78664b4432a6478b64b4c958ce82af",
+          "tasks": "0e73e4de0162cb47d8196a35da4ba8aa19cc207856eba289a3f7b806521accfc"
+        },
+        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "namespace": "P1-23-placebo-clause-v1",
+        "reused": false,
+        "writer": false
+      },
+      "reminder": {
+        "input": {
+          "ref": "experiments/exp_01m4t7zgq8f22r1f5zbhyj2fkw/private/QwenGeneral_plan.json",
+          "sha256": "a15c8e61cc05112150925f3037d93db00c541d1f61a33bf3202c996de60d3df0"
+        },
+        "new_effective_seeds": 0,
+        "reused": true
+      }
+    }
+  },
+  "reserved_registry_sha256": "0cf666c7feb2ba21702c55ec3dbfd054a3a1e90deaad67b598067d67ae8f0dd0",
+  "runtime_profile_identity": "Original P1-23 native per-model profiles unchanged; GPT compatible instrument only.",
+  "schema": "factorial-preparation-v1",
+  "tokenizer_calls": 0
+}
