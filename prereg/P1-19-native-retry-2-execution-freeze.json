@@ -1,0 +1,131 @@
+{
+  "authorization": {
+    "large_protocols_remain_full_scope": true,
+    "no_direction_predicted": true,
+    "no_interpretability": true,
+    "no_large_model_boards": true,
+    "owner_GPU_before_remaining_CPU_exports": true,
+    "sequence": "P1-23 completed; P1-22 already submitted; the two large protocols run in parallel"
+  },
+  "authorized_retry_models": [
+    "GPT120B"
+  ],
+  "budget": {
+    "Dev2_cap_H100_hours": 40,
+    "GPT120B_cap_H100_hours": 25,
+    "P1_22_reserved_upper_H100_hours": 1,
+    "P1_23_reserved_upper_H100_hours": 3,
+    "combined_max_H100": 8,
+    "combined_max_jobs": 6,
+    "live_RU_balance_available": false,
+    "native_validation_cap_H100_hours_per_model": 3,
+    "new_large_GPU_seconds_before_launch": null,
+    "owner_last_reported_RU": 879,
+    "planning_RU_per_H100_hour": 4.5,
+    "potential_concurrent_GPU_with_Next": 7,
+    "projected_RU_after_GPU_upper_envelope_before_CPU_and_unitemized_usage": 568.5,
+    "reserve_RU": 300,
+    "retry_prior_GPU_seconds_upper": 1620,
+    "whole_current_program_upper_H100_hours": 69
+  },
+  "continuation": "Later stages require separate authenticated input freezes, not new scientific approval; incomplete first allocation is retained and resumed without duplicated episodes, within original caps.",
+  "initial_inventory": {
+    "batch_size": 32,
+    "crafted_conditions": 4,
+    "crafted_development_tasks": 12,
+    "crafted_per_condition": 96,
+    "max_executed_tools_per_slot": 3,
+    "max_nudges": 2,
+    "max_response_slots": 8,
+    "models": 2,
+    "native_output_tokens": 256,
+    "permission_conditions": 5,
+    "permission_test_tasks_per_condition": 160,
+    "scientific_episodes_per_model": 2784,
+    "source_test_episodes": 1600,
+    "technical_native_canaries_per_model": 1,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "writer": "terminal writer for crafted and source; none for permission"
+  },
+  "native_execution": {
+    "Dev2": "FP8 with original BF16 exclusions, TP4, Mistral tokenizer and native tool history",
+    "GPT120B": "MXFP4, TP1, legacy Harmony native token IDs/recipient-bound calls, frozen date 2026-10-13 and medium reasoning effort; no prose/JSON fallback",
+    "actual_GPU_validation": "Native released-precision loading and generation observed; executed tool roundtrip remains unproved. CPU reparse authenticates the adapter repair.",
+    "environment_lock_sha256": "db8e4f5c016751820581039793a47736ab6f1ccf5b2b71630f0e5f6431345fd1",
+    "first_allocation_max_seconds": {
+      "GPT120B": 9180
+    },
+    "released_precision_only": true,
+    "technical_success": "genuine native executed tool call and subsequent result-conditioned generation; arithmetic correctness is not a gate"
+  },
+  "paper_sha256": "122fb7a0da743c4bfa853d17fa1954f618c49e3690b67ab4b7e45c93caf1e888",
+  "plan_sha256": {
+    "Dev2": "eaa0f06aa97d2b18296557443fdee02f646b8b61b2e1971b3f2a48b44f309955",
+    "GPT120B": "72eb37064079e1a3e4262679ff1350ad091f93b12e74ec3fd1a26149ddbc66b3"
+  },
+  "preparation_eid": "exp_01m4smsaw7ee086621kv53c64y",
+  "preparation_sha256": "9f55bd75d7b1fba82042aee692c004e81cbc3552a55ab92740f3c896ec0d46c3",
+  "prior_GPU_seconds": {
+    "GPT120B": 1620
+  },
+  "private_input_attachment": "New preparation.json and private/GPT120B_initial_plan.json from the named CPU repair EID through input_artifacts; original retained GPT weights mounted read-only.",
+  "profiles_sha256": "532a04db76b6ecace6ef94d7e0756b3b6e018be64fc4c2edf2e6b0c877b661bc",
+  "protocol_remaining_stages": [
+    "main_reader_panels_and_writer_outcome_split",
+    "location_ladder_L0_L2",
+    "heading_controls",
+    "conditional_note_surgery_if_registered_carrier_criterion_met"
+  ],
+  "public_data": "Only aggregate results, counts and flags, model identities and provenance. Raw notes, rollouts and answer values never enter git.",
+  "queue_sha256": "f2678c9189ec7407ad31b72d95c8f39608647e2cdf36f9096c49fd73788bc202",
+  "recovery": {
+    "CPU_proof_ref": "artifact://devoteam-069866/experiments/exp_01m4smsaw7ee086621kv53c64y/parser_repair_proof.json",
+    "CPU_proof_sha256": "746f1a6b0f12f06224e39d57189c964f2f0e333fd41233790a5e3063a6ef2ca5",
+    "Dev2": "The separately registered Dev2 retry is active; this freeze authorizes no new Dev2 allocation.",
+    "GPU_count": 1,
+    "allocation_seconds": 9180,
+    "change": "Recognize native constrain-json header metadata; strict recipient/commentary/handoff validation unchanged. Fresh technical canary namespace and ten collision-checked reservations; all scientific stages, seeds, prompts, profiles and intervals unchanged.",
+    "command_wall_seconds": 668,
+    "conservative_prior_GPU_seconds": 1620,
+    "cumulative_GPU_seconds_upper": 10800,
+    "failed_eid": "exp_01m4sjg35ffkh97j71yemvw1d2",
+    "failed_job": "623692803826",
+    "failed_provider_state": "FAILED",
+    "failed_stage": "canary parser rejected publisher-documented JSON content-type metadata",
+    "full_protocol_H100_hour_cap_unchanged": 25,
+    "new_technical_seed_count": 10,
+    "original_scientific_stages_sha256": "43c577a70ba2af73ad6d6e97b8cd5c8a914c9a91aa23399f4ccb62d92eff335e",
+    "prior_accounting": "480-second prior initial allocation bound plus an upward 19-minute bound for the last 18-minute provider notice, including setup; not exact billing.",
+    "provider_elapsed_notice_minutes": 18,
+    "recovery_scientific_stages_sha256": "43c577a70ba2af73ad6d6e97b8cd5c8a914c9a91aa23399f4ccb62d92eff335e",
+    "reserved_seed_registry_sha256": "37e4522536cac4317a89d672c62a5e55c952fc14056df46d49ac5af79fed68ca",
+    "reuse_weight_job": "401584474609",
+    "scientific_episodes_before_failure": 0,
+    "technical_canary_namespace": "large-native-validation-v1-gpt-retry-2",
+    "technical_generated_calls_before_failure": 3
+  },
+  "registrations": [
+    "prereg/P1-19-gpt-oss120b-licensing.md",
+    "prereg/P1-20-devstral2-licensing.md",
+    "prereg/P1-23-permission-only.md"
+  ],
+  "runtime_source_sha256": "13491286f3ebab25e2650c201ac6c0f3e6dbea0a2b95e2ad08ae0bca294dfdbb",
+  "schema": "P1-19-zero-scientific-episode-native-header-recovery-v2",
+  "statistics": {
+    "conditional_followthrough": "post-treatment descriptive only",
+    "crafted": "paired task intervals on 12 development tasks",
+    "main_readers_and_ladder": {
+      "cluster": "note-root with crossed task sensitivity",
+      "draws": 2000,
+      "seed": 20261008
+    },
+    "permission": {
+      "cluster": "task",
+      "draws": 5000,
+      "interval": "95 percent paired task bootstrap",
+      "point_prediction": "No direction predicted for either large model; four-small-model >=3/4 prediction excludes these new models",
+      "seed": 20261023
+    }
+  }
+}
