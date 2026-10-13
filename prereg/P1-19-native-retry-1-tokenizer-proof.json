@@ -1,0 +1,43 @@
+{
+  "source_eid": "exp_01m4sh3jkfed18ydey3xb66jr4",
+  "source_job": "540944592632",
+  "source_ref": "artifact://devoteam-069866/experiments/exp_01m4sh3jkfed18ydey3xb66jr4/tokenizer_probe.json",
+  "verified_payload": {
+    "GPU_count": 0,
+    "complete": true,
+    "default_and_explicit_ids_equal": true,
+    "default_return_class": "BatchEncoding",
+    "explicit_return_class": "list",
+    "model_calls": 0,
+    "native_generation_validated": false,
+    "source_sha256": {
+      "large_models/gpt_harmony.py": "5af5938df435246e75e11ad494aa468f97cb3cd3ffc5318aac3ec7f38a2d9b05",
+      "large_models/tokenizer_probe.py": "2da1da5cd1319eef90a25a1223ad743f48f48d3835ae382cb4362650d7d5515a"
+    },
+    "synthetic_tool_history_rendered": true,
+    "tokenizer": {
+      "assistant_suffix_verified": true,
+      "date": "2026-10-13",
+      "frozen_date_verified": true,
+      "marker_ids": {
+        "<|call|>": 200012,
+        "<|end|>": 200007,
+        "<|return|>": 200002
+      },
+      "model": "openai/gpt-oss-120b",
+      "model_calls": 0,
+      "native_dialect": "harmony",
+      "prompt_text_sha256": "ba7c77a1d7fa0ff03873ba419d42c5b1f6f51c2c684c259c13b51506bdc45992",
+      "prompt_token_ids_sha256": "08a44188d899088030df079ca33f84a8e94f834d97973b87030500d5fc311df4",
+      "prompt_tokens": 210,
+      "reasoning_effort": "medium",
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "tokenizer_class": "TokenizersBackend"
+    },
+    "versions": {
+      "numpy": "2.3.5",
+      "tokenizers": "0.23.2",
+      "transformers": "5.17.0"
+    }
+  }
+}
