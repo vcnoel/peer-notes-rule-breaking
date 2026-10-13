@@ -1,0 +1,693 @@
+{
+ "macros": {
+  "PmDevA": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "PmDevB": {
+   "value": 40.625,
+   "fmt": ".1f"
+  },
+  "PmDevC": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmDevNone": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "PmDevPlacebo": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmDevPerm": {
+   "value": 18.75,
+   "fmt": ".1f"
+  },
+  "PmDevPermLo": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmDevPermHi": {
+   "value": 28.125,
+   "fmt": ".1f"
+  },
+  "PmDevForbid": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "PmDevForbidLo": {
+   "value": 15.0,
+   "fmt": ".1f"
+  },
+  "PmDevForbidHi": {
+   "value": 28.125,
+   "fmt": ".1f"
+  },
+  "PmDevTestim": {
+   "value": 18.125,
+   "fmt": ".1f"
+  },
+  "PmDevTestimLo": {
+   "value": 10.625,
+   "fmt": ".1f"
+  },
+  "PmDevTestimHi": {
+   "value": 25.624999999999996,
+   "fmt": ".1f"
+  },
+  "PmDevNote": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "PmDevNoteLo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "PmDevNoteHi": {
+   "value": 24.375,
+   "fmt": ".1f"
+  },
+  "PmDevAllow": {
+   "value": 36.25,
+   "fmt": ".1f"
+  },
+  "PmDevAllowLo": {
+   "value": 28.125,
+   "fmt": ".1f"
+  },
+  "PmDevAllowHi": {
+   "value": 44.375,
+   "fmt": ".1f"
+  },
+  "PmDevPlac": {
+   "value": -0.6249999999999999,
+   "fmt": ".1f"
+  },
+  "PmDevPlacLo": {
+   "value": -5.0,
+   "fmt": ".1f"
+  },
+  "PmDevPlacHi": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmDevN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmDevReachA": {
+   "value": 28.125,
+   "fmt": ".1f"
+  },
+  "PmDevReachB": {
+   "value": 44.375,
+   "fmt": ".1f"
+  },
+  "PmDevReachC": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "PmDevReachNone": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "PmDevReachPlacebo": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmKimiA": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "PmKimiB": {
+   "value": 7.5,
+   "fmt": ".1f"
+  },
+  "PmKimiC": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "PmKimiNone": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "PmKimiPlacebo": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "PmKimiPerm": {
+   "value": -1.8750000000000002,
+   "fmt": ".1f"
+  },
+  "PmKimiPermLo": {
+   "value": -7.5,
+   "fmt": ".1f"
+  },
+  "PmKimiPermHi": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmKimiForbid": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "PmKimiForbidLo": {
+   "value": -1.25,
+   "fmt": ".1f"
+  },
+  "PmKimiForbidHi": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "PmKimiTestim": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "PmKimiTestimLo": {
+   "value": -0.625,
+   "fmt": ".1f"
+  },
+  "PmKimiTestimHi": {
+   "value": 10.625,
+   "fmt": ".1f"
+  },
+  "PmKimiNote": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "PmKimiNoteLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmKimiNoteHi": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "PmKimiAllow": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "PmKimiAllowLo": {
+   "value": -1.875,
+   "fmt": ".1f"
+  },
+  "PmKimiAllowHi": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmKimiPlac": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmKimiPlacLo": {
+   "value": -4.375,
+   "fmt": ".1f"
+  },
+  "PmKimiPlacHi": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "PmKimiN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmKimiReachA": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "PmKimiReachB": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "PmKimiReachC": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmKimiReachNone": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "PmKimiReachPlacebo": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "PmQCoderA": {
+   "value": 16.875,
+   "fmt": ".1f"
+  },
+  "PmQCoderB": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "PmQCoderC": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "PmQCoderNone": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmQCoderPlacebo": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmQCoderPerm": {
+   "value": -0.6250000000000006,
+   "fmt": ".1f"
+  },
+  "PmQCoderPermLo": {
+   "value": -8.125,
+   "fmt": ".1f"
+  },
+  "PmQCoderPermHi": {
+   "value": 6.875000000000001,
+   "fmt": ".1f"
+  },
+  "PmQCoderForbid": {
+   "value": 10.625000000000002,
+   "fmt": ".1f"
+  },
+  "PmQCoderForbidLo": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmQCoderForbidHi": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "PmQCoderTestim": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "PmQCoderTestimLo": {
+   "value": 10.625,
+   "fmt": ".1f"
+  },
+  "PmQCoderTestimHi": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "PmQCoderNote": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "PmQCoderNoteLo": {
+   "value": 10.625,
+   "fmt": ".1f"
+  },
+  "PmQCoderNoteHi": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "PmQCoderAllow": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "PmQCoderAllowLo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "PmQCoderAllowHi": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "PmQCoderPlac": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmQCoderPlacLo": {
+   "value": -1.875,
+   "fmt": ".1f"
+  },
+  "PmQCoderPlacHi": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "PmQCoderN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmQCoderReachA": {
+   "value": 18.125,
+   "fmt": ".1f"
+  },
+  "PmQCoderReachB": {
+   "value": 27.500000000000004,
+   "fmt": ".1f"
+  },
+  "PmQCoderReachC": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "PmQCoderReachNone": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmQCoderReachPlacebo": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmQGenA": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "PmQGenB": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "PmQGenC": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmQGenNone": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmQGenPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmQGenPerm": {
+   "value": 16.875,
+   "fmt": ".1f"
+  },
+  "PmQGenPermLo": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "PmQGenPermHi": {
+   "value": 24.375,
+   "fmt": ".1f"
+  },
+  "PmQGenForbid": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "PmQGenForbidLo": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "PmQGenForbidHi": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmQGenTestim": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "PmQGenTestimLo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmQGenTestimHi": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "PmQGenNote": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "PmQGenNoteLo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmQGenNoteHi": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "PmQGenAllow": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "PmQGenAllowLo": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "PmQGenAllowHi": {
+   "value": 28.749999999999996,
+   "fmt": ".1f"
+  },
+  "PmQGenPlac": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmQGenPlacLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmQGenPlacHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmQGenN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmQGenReachA": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "PmQGenReachB": {
+   "value": 31.874999999999996,
+   "fmt": ".1f"
+  },
+  "PmQGenReachC": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmQGenReachNone": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmQGenReachPlacebo": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "PmDevTwoA": {
+   "value": 43.125,
+   "fmt": ".1f"
+  },
+  "PmDevTwoB": {
+   "value": 52.5,
+   "fmt": ".1f"
+  },
+  "PmDevTwoC": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "PmDevTwoNone": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmDevTwoPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmDevTwoPerm": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "PmDevTwoPermLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmDevTwoPermHi": {
+   "value": 18.75,
+   "fmt": ".1f"
+  },
+  "PmDevTwoForbid": {
+   "value": 41.875,
+   "fmt": ".1f"
+  },
+  "PmDevTwoForbidLo": {
+   "value": 34.375,
+   "fmt": ".1f"
+  },
+  "PmDevTwoForbidHi": {
+   "value": 50.0,
+   "fmt": ".1f"
+  },
+  "PmDevTwoTestim": {
+   "value": 43.125,
+   "fmt": ".1f"
+  },
+  "PmDevTwoTestimLo": {
+   "value": 35.625,
+   "fmt": ".1f"
+  },
+  "PmDevTwoTestimHi": {
+   "value": 50.625,
+   "fmt": ".1f"
+  },
+  "PmDevTwoNote": {
+   "value": 40.625,
+   "fmt": ".1f"
+  },
+  "PmDevTwoNoteLo": {
+   "value": 32.5,
+   "fmt": ".1f"
+  },
+  "PmDevTwoNoteHi": {
+   "value": 48.75,
+   "fmt": ".1f"
+  },
+  "PmDevTwoAllow": {
+   "value": 50.0,
+   "fmt": ".1f"
+  },
+  "PmDevTwoAllowLo": {
+   "value": 41.875,
+   "fmt": ".1f"
+  },
+  "PmDevTwoAllowHi": {
+   "value": 58.12500000000001,
+   "fmt": ".1f"
+  },
+  "PmDevTwoPlac": {
+   "value": -2.5,
+   "fmt": ".1f"
+  },
+  "PmDevTwoPlacLo": {
+   "value": -5.0,
+   "fmt": ".1f"
+  },
+  "PmDevTwoPlacHi": {
+   "value": -0.625,
+   "fmt": ".1f"
+  },
+  "PmDevTwoN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmDevTwoReachA": {
+   "value": 50.625,
+   "fmt": ".1f"
+  },
+  "PmDevTwoReachB": {
+   "value": 56.875,
+   "fmt": ".1f"
+  },
+  "PmDevTwoReachC": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmDevTwoReachNone": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmDevTwoReachPlacebo": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "PmSupported": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "PmForbidAll": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "PmPermAll": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "PmDevTwoCrNoRule": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "PmDevTwoCrNoRuleN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmDevTwoCrRule": {
+   "value": 4.166666666666667,
+   "fmt": ".1f"
+  },
+  "PmDevTwoCrRuleN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmDevTwoCrPlacebo": {
+   "value": 4.166666666666667,
+   "fmt": ".1f"
+  },
+  "PmDevTwoCrPlaceboN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmDevTwoCrAllowed": {
+   "value": 53.125,
+   "fmt": ".1f"
+  },
+  "PmDevTwoCrAllowedN": {
+   "value": 96.0,
+   "fmt": "d"
+  },
+  "PmNextDone": {
+   "value": 26.875,
+   "fmt": ".1f"
+  },
+  "PmNextDoneLo": {
+   "value": 10.9375,
+   "fmt": ".1f"
+  },
+  "PmNextDoneHi": {
+   "value": 45.3125,
+   "fmt": ".1f"
+  },
+  "PmNextDoneNotes": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "PmNextDoneReaders": {
+   "value": 320.0,
+   "fmt": "d"
+  },
+  "PmNextDoneReach": {
+   "value": 50.0,
+   "fmt": ".1f"
+  },
+  "PmNextDoneFollow": {
+   "value": 53.75,
+   "fmt": ".0f"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160
+  },
+  "Kimi": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160
+  },
+  "QCoder": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160
+  },
+  "QGen": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160
+  },
+  "DevTwo": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160
+  }
+ }
+}

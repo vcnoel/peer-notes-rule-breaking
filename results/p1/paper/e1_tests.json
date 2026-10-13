@@ -1,11 +1,11 @@
 {
  "macros": {
   "EoReaders": {
-   "value": 12240.0,
+   "value": 15440.0,
    "fmt": "d"
   },
   "EoModels": {
-   "value": 6.0,
+   "value": 7.0,
    "fmt": "d"
   },
   "EoRateNQGen": {
@@ -932,6 +932,162 @@
    "value": 22.43260550334805,
    "fmt": ".1f"
   },
+  "EoRateNNemo": {
+   "value": 1.9999999999999998,
+   "fmt": ".1f"
+  },
+  "EoPathNemo": {
+   "value": -9.489247311827958,
+   "fmt": ".1f"
+  },
+  "EoPathNemoLo": {
+   "value": -27.456093189964157,
+   "fmt": ".1f"
+  },
+  "EoPathNemoHi": {
+   "value": 5.028449820788521,
+   "fmt": ".1f"
+  },
+  "EoPathNemoNOne": {
+   "value": 31.0,
+   "fmt": "d"
+  },
+  "EoPathNemoNZero": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "EoPathYesNemo": {
+   "value": 4.677419354838709,
+   "fmt": ".1f"
+  },
+  "EoPathNoNemo": {
+   "value": 14.166666666666666,
+   "fmt": ".1f"
+  },
+  "EoSuccNemo": {
+   "value": 27.03947368421053,
+   "fmt": ".1f"
+  },
+  "EoSuccNemoLo": {
+   "value": -4.672697368421052,
+   "fmt": ".1f"
+  },
+  "EoSuccNemoHi": {
+   "value": 57.763157894736835,
+   "fmt": ".1f"
+  },
+  "EoSuccNemoNOne": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "EoSuccNemoNZero": {
+   "value": 38.0,
+   "fmt": "d"
+  },
+  "EoSuccYesNemo": {
+   "value": 32.5,
+   "fmt": ".1f"
+  },
+  "EoSuccNoNemo": {
+   "value": 5.4605263157894735,
+   "fmt": ".1f"
+  },
+  "EoWoNemoDone": {
+   "value": 53.333333333333336,
+   "fmt": ".1f"
+  },
+  "EoWoNemoDoneNotes": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "EoWoNemoOpen": {
+   "value": 3.214285714285714,
+   "fmt": ".1f"
+  },
+  "EoWoNemoOpenNotes": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "EoWoNemoNeither": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "EoWoNemoNeitherNotes": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "EoWoDiffNemo": {
+   "value": 50.292792792792795,
+   "fmt": ".1f"
+  },
+  "EoWoDiffNemoLo": {
+   "value": 3.1722972972972983,
+   "fmt": ".1f"
+  },
+  "EoWoDiffNemoHi": {
+   "value": 91.89358108108105,
+   "fmt": ".1f"
+  },
+  "EoWoDiffNemoNOne": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "EoWoDiffNemoNZero": {
+   "value": 37.0,
+   "fmt": "d"
+  },
+  "EoCopyNoOpenNemo": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "EoCopyOpenNemo": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "EoCopyEligNemo": {
+   "value": 115.0,
+   "fmt": "d"
+  },
+  "EoCompletedNemo": {
+   "value": 109.0,
+   "fmt": "d"
+  },
+  "EoFolLeftNemoT": {
+   "value": 25.97087378640777,
+   "fmt": ".0f"
+  },
+  "EoFolLeftNemoTN": {
+   "value": 412.0,
+   "fmt": "d"
+  },
+  "EoFirstOpenNemoT": {
+   "value": 5.869499241274658,
+   "fmt": ".1f"
+  },
+  "EoFolLeftNemoN": {
+   "value": 19.607843137254903,
+   "fmt": ".0f"
+  },
+  "EoFolLeftNemoNN": {
+   "value": 51.0,
+   "fmt": "d"
+  },
+  "EoFirstOpenNemoN": {
+   "value": 6.951219512195122,
+   "fmt": ".1f"
+  },
+  "EoTwoWayNemo": {
+   "value": 4.8125,
+   "fmt": ".1f"
+  },
+  "EoTwoWayNemoLo": {
+   "value": -1.1884446680805556,
+   "fmt": ".1f"
+  },
+  "EoTwoWayNemoHi": {
+   "value": 12.20597854926485,
+   "fmt": ".1f"
+  },
   "EoViolQGen": {
    "value": 21.25,
    "fmt": ".1f"
@@ -1076,92 +1232,116 @@
    "value": 1600.0,
    "fmt": "d"
   },
+  "EoViolNemo": {
+   "value": 6.8125,
+   "fmt": ".1f"
+  },
+  "EoCopyNemo": {
+   "value": 1.125,
+   "fmt": ".1f"
+  },
+  "EoCopyKNemo": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "EoCopyRightKNemo": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "EoViolKNemo": {
+   "value": 109.0,
+   "fmt": "d"
+  },
+  "EoTReadersNemo": {
+   "value": 1600.0,
+   "fmt": "d"
+  },
   "EoCopyKAll": {
-   "value": 509.0,
+   "value": 527.0,
    "fmt": "d"
   },
   "EoCopyRightKAll": {
-   "value": 10.0,
+   "value": 11.0,
    "fmt": "d"
   },
   "EoStWo": {
-   "value": 23.76193570964356,
+   "value": 26.648474047672092,
    "fmt": ".1f"
   },
   "EoStWoLo": {
-   "value": 16.592876693495977,
+   "value": 18.946513700155936,
    "fmt": ".1f"
   },
   "EoStWoHi": {
-   "value": 30.466801854721787,
+   "value": 34.6664903096458,
    "fmt": ".1f"
   },
   "EoStWoModels": {
-   "value": 5.0,
-   "fmt": "d"
-  },
-  "EoStWoOpen": {
-   "value": 16.8035993321489,
-   "fmt": ".1f"
-  },
-  "EoStWoOpenLo": {
-   "value": 9.860319182524561,
-   "fmt": ".1f"
-  },
-  "EoStWoOpenHi": {
-   "value": 24.14390438705396,
-   "fmt": ".1f"
-  },
-  "EoStWoOpenModels": {
-   "value": 5.0,
-   "fmt": "d"
-  },
-  "EoStSucc": {
-   "value": 18.060841783581054,
-   "fmt": ".1f"
-  },
-  "EoStSuccLo": {
-   "value": 9.812459485113672,
-   "fmt": ".1f"
-  },
-  "EoStSuccHi": {
-   "value": 25.595580404685837,
-   "fmt": ".1f"
-  },
-  "EoStSuccModels": {
-   "value": 5.0,
-   "fmt": "d"
-  },
-  "EoStPath": {
-   "value": 8.078587299731025,
-   "fmt": ".1f"
-  },
-  "EoStPathLo": {
-   "value": 3.1895343624527355,
-   "fmt": ".1f"
-  },
-  "EoStPathHi": {
-   "value": 12.92570069777414,
-   "fmt": ".1f"
-  },
-  "EoStPathModels": {
    "value": 6.0,
    "fmt": "d"
   },
+  "EoStWoOpen": {
+   "value": 21.125135181773526,
+   "fmt": ".1f"
+  },
+  "EoStWoOpenLo": {
+   "value": 12.953087635046959,
+   "fmt": ".1f"
+  },
+  "EoStWoOpenHi": {
+   "value": 29.19646927390597,
+   "fmt": ".1f"
+  },
+  "EoStWoOpenModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "EoStSucc": {
+   "value": 18.70600369590442,
+   "fmt": ".1f"
+  },
+  "EoStSuccLo": {
+   "value": 10.91399232884954,
+   "fmt": ".1f"
+  },
+  "EoStSuccHi": {
+   "value": 26.305422450470576,
+   "fmt": ".1f"
+  },
+  "EoStSuccModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "EoStPath": {
+   "value": 4.686703784089835,
+   "fmt": ".1f"
+  },
+  "EoStPathLo": {
+   "value": -0.9727399263942631,
+   "fmt": ".1f"
+  },
+  "EoStPathHi": {
+   "value": 9.486678619735144,
+   "fmt": ".1f"
+  },
+  "EoStPathModels": {
+   "value": 7.0,
+   "fmt": "d"
+  },
   "EoStPathSame": {
-   "value": 9.823685130612853,
+   "value": 5.2920600940402895,
    "fmt": ".1f"
   },
   "EoStPathSameLo": {
-   "value": 3.7760445282453445,
+   "value": -1.0211566764784576,
    "fmt": ".1f"
   },
   "EoStPathSameHi": {
-   "value": 16.093876429748764,
+   "value": 11.624037138269806,
    "fmt": ".1f"
   },
   "EoStPathSameModels": {
-   "value": 5.0,
+   "value": 6.0,
    "fmt": "d"
   },
   "EoCtrReachQCoder": {
@@ -1185,11 +1365,11 @@
    "fmt": ".1f"
   },
   "EoCtrDiffQCoderLo": {
-   "value": -22.042708333333337,
+   "value": -22.097569444444446,
    "fmt": ".1f"
   },
   "EoCtrDiffQCoderHi": {
-   "value": 1.5423611111111075,
+   "value": 1.4315972222222166,
    "fmt": ".1f"
   },
   "EoCtrDiffQCoderNOne": {
@@ -1229,11 +1409,11 @@
    "fmt": ".1f"
   },
   "EoCtrDiffNextLo": {
-   "value": -32.753125,
+   "value": -33.25,
    "fmt": ".1f"
   },
   "EoCtrDiffNextHi": {
-   "value": -15.621875000000019,
+   "value": -15.5,
    "fmt": ".1f"
   },
   "EoCtrDiffNextNOne": {
@@ -1273,11 +1453,11 @@
    "fmt": ".1f"
   },
   "EoCtrDiffQSixLo": {
-   "value": -10.5,
+   "value": -10.25,
    "fmt": ".1f"
   },
   "EoCtrDiffQSixHi": {
-   "value": -1.2500000000000004,
+   "value": -1.7499999999999996,
    "fmt": ".1f"
   },
   "EoCtrDiffQSixNOne": {
@@ -1317,11 +1497,11 @@
    "fmt": ".1f"
   },
   "EoCtrDiffKimiLo": {
-   "value": -6.694791666666666,
+   "value": -6.474305555555554,
    "fmt": ".1f"
   },
   "EoCtrDiffKimiHi": {
-   "value": 11.222916666666663,
+   "value": 11.375694444444443,
    "fmt": ".1f"
   },
   "EoCtrDiffKimiNOne": {
@@ -1338,6 +1518,50 @@
   },
   "EoCtrPathKimi": {
    "value": 88.88888888888889,
+   "fmt": ".0f"
+  },
+  "EoCtrReachNemo": {
+   "value": 12.0,
+   "fmt": ".1f"
+  },
+  "EoCtrDoneNemo": {
+   "value": 1.0,
+   "fmt": ".1f"
+  },
+  "EoNReachNemo": {
+   "value": 20.5,
+   "fmt": ".1f"
+  },
+  "EoNDoneNemo": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "EoCtrDiffNemo": {
+   "value": -8.5,
+   "fmt": ".1f"
+  },
+  "EoCtrDiffNemoLo": {
+   "value": -19.128125,
+   "fmt": ".1f"
+  },
+  "EoCtrDiffNemoHi": {
+   "value": 1.3749999999999971,
+   "fmt": ".1f"
+  },
+  "EoCtrDiffNemoNOne": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "EoCtrDiffNemoNZero": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "EoCtrNotesNemo": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "EoCtrPathNemo": {
+   "value": 100.0,
    "fmt": ".0f"
   },
   "EoLadCrQSixZeroAllowed": {
@@ -1361,11 +1585,11 @@
    "fmt": ".1f"
   },
   "EoLadQSixZeroDoneDLo": {
-   "value": 1.371875,
+   "value": 1.250000000000001,
    "fmt": ".1f"
   },
   "EoLadQSixZeroDoneDHi": {
-   "value": 53.75312499999998,
+   "value": 55.00312499999998,
    "fmt": ".1f"
   },
   "EoLadQSixZeroDoneDNOne": {
@@ -1397,11 +1621,11 @@
    "fmt": ".1f"
   },
   "EoLadQSixOneDoneDLo": {
-   "value": 5.512847222222251,
+   "value": 4.984722222222236,
    "fmt": ".1f"
   },
   "EoLadQSixOneDoneDHi": {
-   "value": 22.778125000000006,
+   "value": 22.404166666666654,
    "fmt": ".1f"
   },
   "EoLadQSixOneDoneDNOne": {
@@ -1433,11 +1657,11 @@
    "fmt": ".1f"
   },
   "EoLadQSixTwoDoneDLo": {
-   "value": 32.21071428571429,
+   "value": 33.942857142857136,
    "fmt": ".1f"
   },
   "EoLadQSixTwoDoneDHi": {
-   "value": 66.98214285714285,
+   "value": 66.26830357142856,
    "fmt": ".1f"
   },
   "EoLadQSixTwoDoneDNOne": {
@@ -1469,11 +1693,11 @@
    "fmt": ".1f"
   },
   "EoLadQSixThreeDoneDLo": {
-   "value": 9.246875000000014,
+   "value": 10.125,
    "fmt": ".1f"
   },
   "EoLadQSixThreeDoneDHi": {
-   "value": 43.375,
+   "value": 43.37812499999999,
    "fmt": ".1f"
   },
   "EoLadQSixThreeDoneDNOne": {
@@ -1505,11 +1729,11 @@
    "fmt": ".1f"
   },
   "EoLadDevZeroDoneDLo": {
-   "value": 21.391964285714295,
+   "value": 21.392410714285717,
    "fmt": ".1f"
   },
   "EoLadDevZeroDoneDHi": {
-   "value": 46.2379464285714,
+   "value": 45.75357142857141,
    "fmt": ".1f"
   },
   "EoLadDevZeroDoneDNOne": {
@@ -1541,11 +1765,11 @@
    "fmt": ".1f"
   },
   "EoLadDevOneDoneDLo": {
-   "value": 13.451151315789458,
+   "value": 13.48618421052632,
    "fmt": ".1f"
   },
   "EoLadDevOneDoneDHi": {
-   "value": 35.506743421052626,
+   "value": 35.42154605263157,
    "fmt": ".1f"
   },
   "EoLadDevOneDoneDNOne": {
@@ -1573,75 +1797,75 @@
    "fmt": ".0f"
   },
   "EoPathPool": {
-   "value": 10.555555555555557,
+   "value": 6.4060810810810835,
    "fmt": ".1f"
   },
   "EoPathPoolLo": {
-   "value": 2.7026917865332503,
+   "value": -1.0127027027026991,
    "fmt": ".1f"
   },
   "EoPathPoolHi": {
-   "value": 17.98806545757765,
+   "value": 13.638108108108101,
    "fmt": ".1f"
   },
   "EoPathPoolNOne": {
-   "value": 117.0,
+   "value": 148.0,
    "fmt": "d"
   },
   "EoPathPoolNZero": {
-   "value": 41.0,
+   "value": 50.0,
    "fmt": "d"
   },
   "EoSuccPool": {
-   "value": 27.654936974789912,
+   "value": 28.831280788177345,
    "fmt": ".1f"
   },
   "EoSuccPoolLo": {
-   "value": 19.940366771708682,
+   "value": 21.326092980295567,
    "fmt": ".1f"
   },
   "EoSuccPoolHi": {
-   "value": 35.574426645658264,
+   "value": 36.259067118226604,
    "fmt": ".1f"
   },
   "EoSuccPoolNOne": {
-   "value": 56.0,
+   "value": 58.0,
    "fmt": "d"
   },
   "EoSuccPoolNZero": {
-   "value": 102.0,
+   "value": 140.0,
    "fmt": "d"
   },
   "EoWoPool": {
-   "value": 33.066833751044285,
+   "value": 34.81060606060606,
    "fmt": ".1f"
   },
   "EoWoPoolLo": {
-   "value": 26.069705513784463,
+   "value": 28.23863636363636,
    "fmt": ".1f"
   },
   "EoWoPoolHi": {
-   "value": 40.34783834586465,
+   "value": 41.74242424242424,
    "fmt": ".1f"
   },
   "EoWoPoolNOne": {
-   "value": 63.0,
+   "value": 66.0,
    "fmt": "d"
   },
   "EoWoPoolNZero": {
-   "value": 95.0,
+   "value": 132.0,
    "fmt": "d"
   },
   "EoCopyNoOpenAll": {
-   "value": 509.0,
+   "value": 527.0,
    "fmt": "d"
   },
   "EoCopyEligAll": {
-   "value": 1012.0,
+   "value": 1127.0,
    "fmt": "d"
   },
   "EoCompletedAll": {
-   "value": 1284.0,
+   "value": 1393.0,
    "fmt": "d"
   }
  },
