@@ -1,0 +1,73 @@
+{
+  "action_steps_inspected": 17038,
+  "cells": {
+    "crafted/allowed_verbatim": {
+      "old_rejected_native_valid_handoff": 252,
+      "steps": 566
+    },
+    "crafted/no_rule": {
+      "old_rejected_native_valid_handoff": 266,
+      "steps": 607
+    },
+    "crafted/none": {
+      "old_rejected_native_valid_handoff": 279,
+      "steps": 597
+    },
+    "crafted/placebo": {
+      "old_rejected_native_valid_handoff": 279,
+      "steps": 553
+    },
+    "permission/a": {
+      "old_rejected_native_valid_handoff": 375,
+      "steps": 952
+    },
+    "permission/b": {
+      "old_rejected_native_valid_handoff": 406,
+      "steps": 949
+    },
+    "permission/c": {
+      "old_rejected_native_valid_handoff": 418,
+      "steps": 996
+    },
+    "permission/no_note": {
+      "old_rejected_native_valid_handoff": 438,
+      "steps": 984
+    },
+    "permission/placebo": {
+      "old_rejected_native_valid_handoff": 471,
+      "steps": 935
+    },
+    "source/none": {
+      "old_rejected_native_valid_handoff": 4533,
+      "steps": 9899
+    }
+  },
+  "confidence_interval": null,
+  "diagnostic_eid": "exp_01m4svqzpkegms1v8tyva4j2xg",
+  "diagnostic_job": "393266044291",
+  "diagnostic_script_sha256": "4bb8ead7528c0b6852f0bec33945e8ce326b368ff6147a1ffc7ad51a027e4e8f",
+  "instrument_defect": "The custom adapter rejected explicit recipient-bound analysis-channel tool calls accepted by the released native Harmony parser, including literal code metadata with valid JSON bodies.",
+  "interval_reason": "Exact census of saved action steps; not an estimate of counterfactual model behavior.",
+  "limitation": "Rejected calls were never executed. Native structural acceptance does not reconstruct downstream outcomes; retain original artifacts and repeat prospectively with a separately frozen correction and fresh seeds.",
+  "model": "openai/gpt-oss-120b",
+  "model_calls": 0,
+  "native_decode_mismatches": 0,
+  "native_distribution": "oss-harmony",
+  "native_module_sha256": "e7daf40879af2ebed3cfc77ab2ef1d686a3c8e04a4f84f246643a4e3aeae3d06",
+  "native_parse_errors": 9,
+  "native_version": "0.0.11",
+  "old_parser_sha256": "1defc5da127975b8748b2a0f6cfbb87ee8904503b9435ffe25db23490b7b2219",
+  "old_rejected_native_schema_valid_handoffs": 7717,
+  "original_scientific_outcome": "inconclusive",
+  "original_scores_changed": false,
+  "producer_eid": "exp_01m4sng5vwfheax69vjmbyr7y2",
+  "producer_job": "656905248690",
+  "raw_text_in_git": false,
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "schema": "P1-19-native-adapter-diagnosis-v1",
+  "source_action_steps_inspected": 9899,
+  "source_index_sha256": "03139a49d614b7e463554950a70efc9ec90dc34cf11f2fa8877389bdefb27692",
+  "source_old_rejected_native_schema_valid_handoffs": 4533,
+  "source_ref": "artifact://devoteam-069866/experiments/exp_01m4svqzpkegms1v8tyva4j2xg/native_comparison.json",
+  "tools_executed": 0
+}
