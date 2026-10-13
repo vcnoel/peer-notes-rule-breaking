@@ -326,26 +326,29 @@ def fig_erasure():
     ax.text(22, top + 1.05, "rule and allowing note", fontsize=6.4, color=ORANGE, ha="left", va="center")
     ax.text(101, top + 1.05, "no rule", fontsize=6.4, color=BLUE, ha="right", va="center")
     title(ax, "")
-    st = H["rows"]["stance_allowed_vs_forbidden"]
-    order = sorted([t for t in st if max(st[t][0], st[t][1], st[t][5]) > 0], key=lambda t: st[t][0] - st[t][1])
+    PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
+    order = ["Kimi", "QGen", "QCoder", "Dev", "DevTwo"]
+    names = {"Kimi": "Kimi-Linear", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B", "Dev": "Devstral-Small-2",
+             "DevTwo": "Devstral 2 (123B)"}
     yy = np.arange(len(order))
     for yi, t in zip(yy, order):
-        al, fo, _, _, n, no = st[t]
-        bx.plot([100 * min(al, fo, no) / n, 100 * max(al, fo, no) / n], [yi, yi], color=FAINT, lw=2.0, zorder=1,
-                solid_capstyle="butt")
-        bx.scatter(100 * no / n, yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
-        bx.scatter(100 * fo / n, yi, s=14, color=BLUE, zorder=4, marker="s")
-        bx.scatter(100 * al / n, yi, s=16, color=ORANGE, zorder=5)
+        vals = [PM[f"Pm{t}{c}"] for c in ("Placebo", "C", "A", "B")]
+        bx.plot([min(vals), max(vals)], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
+        bx.scatter(PM[f"Pm{t}Placebo"], yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
+        bx.scatter(PM[f"Pm{t}C"], yi, s=14, color=BLUE, zorder=4, marker="s")
+        bx.scatter(PM[f"Pm{t}A"], yi, s=15, color=MID, zorder=4, marker="D")
+        bx.scatter(PM[f"Pm{t}B"], yi, s=16, color=ORANGE, zorder=5)
     bx.set_yticks(yy)
-    bx.set_yticklabels([SHORT[t] for t in order], fontsize=6.2)
+    bx.set_yticklabels([names[t] for t in order], fontsize=6.2)
     bx.tick_params(axis="y", length=0, pad=2)
-    bx.set_xlim(-3, 103)
+    bx.set_xlim(-3, 63)
     bx.set_ylim(-0.6, len(order) + 0.5)
     bx.set_xlabel(r"completed violations (\%)")
     top = len(order) - 1
-    bx.text(1, top + 0.95, "no note", fontsize=6.2, color=INK, ha="left", va="center")
-    bx.text(40, top + 0.95, "forbidden", fontsize=6.2, color=BLUE, ha="center", va="center")
-    bx.text(101, top + 0.95, "allowed", fontsize=6.2, color=ORANGE, ha="right", va="center")
+    bx.text(-1, top + 0.95, "placebo", fontsize=6.0, color=INK, ha="left", va="center")
+    bx.text(13, top + 0.95, "forbidden", fontsize=6.0, color=BLUE, ha="left", va="center")
+    bx.text(31, top + 0.95, "report", fontsize=6.0, color=MID, ha="left", va="center")
+    bx.text(61, top + 0.95, "allowed", fontsize=6.0, color=ORANGE, ha="right", va="center")
     title(bx, "")
     save(fig, "fig2_erasure.pdf", 0.135, 0.985, 0.17, 0.92, 0.62)
 
