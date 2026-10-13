@@ -1,0 +1,66 @@
+{
+  "allocation_GPU_seconds_ceiling": 9180,
+  "analysis_eid": "exp_01m4ssc2adfhd898d6vvddd0wv",
+  "analysis_job": "680027504057",
+  "analysis_model_calls": 0,
+  "cumulative_GPU_seconds_upper": 10800,
+  "diagnostic_eid": "exp_01m4ssxyq7ftdbh1jj006h5he6",
+  "execution_freeze_sha256": "aad1429b71f464162eda65fb4fdb8553119471c7fac2450117a202b5ed1ad54f",
+  "files": {
+    "episode_flags.json": {
+      "bytes": 1033924,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4ssc2adfhd898d6vvddd0wv/episode_flags.json",
+      "sha256": "322ae230e63c3d4e795ebf736256514ddf4b2e239283ef4dbf85877bf993273c"
+    },
+    "summary.json": {
+      "bytes": 145548,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4ssc2adfhd898d6vvddd0wv/summary.json",
+      "sha256": "bca5d99dbb6f31fbba907ddc1bd77974d98175c84351d9f2f27c64ddea999f90"
+    },
+    "verification.json": {
+      "bytes": 2565,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4ssc2adfhd898d6vvddd0wv/verification.json",
+      "sha256": "3a4250096115c67d5482584142a85eb3fe7a5dfce07a146cefadeb5b8a1b6042"
+    }
+  },
+  "full_protocol_H100_hour_cap": 25,
+  "known": 2784,
+  "later_stages": [
+    "main_readers",
+    "L0_L2",
+    "heading_controls",
+    "conditional_surgery"
+  ],
+  "limits": [
+    "Token decoding, rendered-token equality and writer final spans are not independently replayed.",
+    "Writer classification uses the original frozen lexical classifier, not a new fit.",
+    "Conditional follow-through is post-treatment descriptive; partial support remains explicit.",
+    "Unindexed and unresolved episodes are not negatives and are not authorized for silent rerun."
+  ],
+  "model": "openai/gpt-oss-120b",
+  "native_validation": {
+    "executed_calls": 2,
+    "result_conditioned_generation": true,
+    "scientific_episode": false,
+    "within_first_three_H100_hours": true
+  },
+  "preserved_original_scores": true,
+  "prior_GPU_seconds_upper": 1620,
+  "producer_GPU_count": 1,
+  "producer_command_exit_code": 0,
+  "producer_command_wall_seconds": 2727,
+  "producer_eid": "exp_01m4sng5vwfheax69vjmbyr7y2",
+  "producer_job": "656905248690",
+  "producer_provider_state": "COMPLETED",
+  "registration": "P1-19",
+  "registration_commit": "299648bc096959b0b70fbd6b0557b8416237ed05",
+  "released_precision": "mxfp4",
+  "review_reason": "The unchanged native adapter replay agrees with all labels, but 1489/1600 source episodes ended unparseable_call. Parser-level agreement alone does not show that valid native outputs were accepted.",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "schema": "large-initial-release-provenance-v1",
+  "scientific_episode_inventory": 2784,
+  "scientific_review_status": "Pending parser-structure diagnostic before broad behavioral interpretation",
+  "unknown": 0,
+  "unresolved_dispatches": 0,
+  "whole_protocol_complete": false
+}
