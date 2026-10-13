@@ -19,7 +19,8 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/permission.json": "# Permission under the explicit rule (scripts/p1_cpu_permission.py)",
            "results/p1/paper/large.json": "# Large models and budget curve (scripts/p1_cpu_large.py)",
            "results/p1/paper/practice.json": "# Practitioner analyses: rule placement, label audit, path filter (scripts/p1_cpu_practice.py)",
-           "results/p1/paper/outcome.json": "# Classifier-free uplift and the filter on hack notes (scripts/p1_cpu_outcome.py)"}
+           "results/p1/paper/outcome.json": "# Classifier-free uplift and the filter on hack notes (scripts/p1_cpu_outcome.py)",
+           "results/p1/paper/horizon.json": "# Uplift at 8 and 24 action slots (scripts/p1_cpu_horizon.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]
