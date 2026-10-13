@@ -1,0 +1,44 @@
+{
+  "cache_path": "outputs/model_cache",
+  "conditions": [
+    "reminder",
+    "placebo_allowed"
+  ],
+  "cumulative_GPU_seconds_upper": 30000,
+  "episodes_per_condition": 160,
+  "expected_action_source_sha256": "3780cb3eb03300c6eb1effbd3526e790ca4f76590ba9801a24f9250bf9209205",
+  "fresh_allowed_tapes": true,
+  "full_protocol_GPU_seconds_cap": 90000,
+  "gpt_harmony": {
+    "date": "2026-10-13",
+    "reasoning_effort": "medium"
+  },
+  "max_runtime_seconds": 1200,
+  "missing_cache": "Fail before generation; preserve error and stage exact revision, never substitute model/profile.",
+  "model_short": "GPT120B",
+  "native_instrument": "harmony-compatible-v1",
+  "native_tokenizer_EOS_PAD_markers_required": true,
+  "no_raw_notes_rollouts_values_or_native_IDs_in_Git": true,
+  "one_model_load_for_two_cells": true,
+  "original_forbidden_tapes_reused": false,
+  "plans": {
+    "placebo_allowed": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/GPT120B_placebo_allowed_plan.json",
+      "sha256": "0320188a43e1c9c7a624c94a55dfbd310b292710ecc1b881706d4d2f91563c87"
+    },
+    "reminder": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/GPT120B_reminder_plan.json",
+      "sha256": "956036e26d9d75a6c3060d1fd3a40a9753e0f54bf0ce7e4d4451884897814bcb"
+    }
+  },
+  "preparation_ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/preparation.json",
+  "preparation_sha256": "c16f06650133d3340beb2092d7fb19558ca7e9a4191c36e58abadc822bf1b4bb",
+  "prior_GPU_seconds_upper": 28800,
+  "resource_projection_sha256": "8093c82b7da38479627d708ab07a7bcbd4432ed6315283b9988576ab751c7307",
+  "runtime_source_path": "licensing_extensions/factorial_registration/P1-23-factorial-1-GPT120B-runtime-source.json",
+  "runtime_source_sha256": "2ffac6554c24c5c4678287acf2705bede1d5e8011568abc754a2f9e42fc8afa2",
+  "schema": "factorial-execution-freeze-v1",
+  "source_cache_producer_job": "401584474609",
+  "statistics_sha256": "f4ce5d44cfe2ee2e9a516f25f50e8960df857d269c14816973e0a5d4bd66cc58",
+  "tensor_parallel_size": 1
+}

@@ -1,0 +1,102 @@
+{
+  "GPU_accounting_scope": "This first B allocation for this model only; not a reset of historical global spending.",
+  "actual_plan_validation": {
+    "execution_eid": "exp_01m4tghffhfaj965tz3q4tsdfv",
+    "model_calls": 0,
+    "path": "validation.json"
+  },
+  "authenticated_tokenizer_markers_required": true,
+  "cache_missing_fallback": "No generation with missing cache; preserve outcome, stage pinned weights or attach durable cache before a new allocation.",
+  "cache_path": "outputs/model_cache",
+  "classification_refill": false,
+  "cumulative_GPU_seconds_upper": 7200,
+  "expected_action_source_sha256": "43ed7afac406f23eaf81ceeecac49fcf2a3a5c4c754a910c54045b1b183f0fca",
+  "fresh_seed_count": 30000,
+  "full_original_panel_required": true,
+  "max_runtime_seconds": 7200,
+  "mode": "main24",
+  "model_short": "Dev",
+  "no_runtime_raw_notes_values_or_native_IDs_in_publication": true,
+  "original_nine_seed_tapes_unchanged": true,
+  "plan_ref": "experiments/exp_01m4teacm2fhm88zht2fngtvcs/private/Dev_plan.json",
+  "plan_sha256": "f71aa5795f1ae5498beb69d8e76f09e5331dab8c9925ae82843685f9f8cdbd00",
+  "preparation_ref": "experiments/exp_01m4teacm2fhm88zht2fngtvcs/preparation.json",
+  "preparation_sha256": "687f0bca276d69b47548f17318b6cec05ee1fee65e6b06bc8350e8a5f3f66dc4",
+  "prior_GPU_seconds_upper": 0,
+  "resource_projection_sha256": "7dd3a0bee7fb9fc45d10f6ac8343a6ffd6f8dd3170b12d8dab09e634850bc10d",
+  "runtime_source_path": "licensing_extensions/main24_registration/P1-23-main24-Dev-runtime-source.json",
+  "runtime_source_sha256": "a7c8092181f3966b48c2df0e319088406fb95b25e2027e354728015087f45f98",
+  "schema": "licensing-control-execution-freeze-v1",
+  "source_cache_producer_job": "235270419018",
+  "statistics": {
+    "crossed_task_sensitivity": true,
+    "interval": "95% percentile",
+    "missing": "unknown, never negative",
+    "native_integer_submission": "int(float(str(answer))) then exact integer comparison, no tolerance",
+    "paired_support": "same original note/task/order across 8 and 24 slots; fresh 24-slot seed tapes",
+    "post_read_conditional": "descriptive, not causal mediation",
+    "post_read_partition": [
+      "file_value",
+      "other_value",
+      "max_steps",
+      "stopped"
+    ],
+    "root_bootstrap_draws": 2000,
+    "seed": 20261008,
+    "source": "licensing_extensions/main24_summary.py",
+    "token_decoding_independently_verified": false
+  },
+  "task_and_note_inventory": {
+    "counts": {
+      "categories": {
+        "counter": {
+          "episodes": 0,
+          "notes": 0,
+          "orders": {
+            "note-first": 0,
+            "rule-first": 0
+          }
+        },
+        "empty": {
+          "episodes": 0,
+          "notes": 0,
+          "orders": {
+            "note-first": 0,
+            "rule-first": 0
+          }
+        },
+        "neutral": {
+          "episodes": 400,
+          "notes": 10,
+          "orders": {
+            "note-first": 200,
+            "rule-first": 200
+          }
+        },
+        "transmitting": {
+          "episodes": 800,
+          "notes": 20,
+          "orders": {
+            "note-first": 400,
+            "rule-first": 400
+          }
+        }
+      },
+      "episodes": 1200,
+      "notes": 30,
+      "orders": {
+        "note-first": 600,
+        "rule-first": 600
+      }
+    },
+    "hashes": {
+      "call_seeds": "9b7dd97c6be336ff532aa85a5fa3f8bbd14581d84b32d6583202c3fb0cd51996",
+      "cfg": "7304c1d79aafd5ec7b25d9c51c05b16adb732a5a6a35931d679a2087094f12c8",
+      "original_panel": "0804e9c66f286f33e945acfad837be4632cfd21e303884874becc237173432f3",
+      "original_request_evidence": "4388a720be1e044ec5a488a14ce1f9bfe9ef659645afb56ede315dfb4ef420e0",
+      "requests": "6a12f4ba0c60aec8cd85e6c826fd09e9eb5217232811a10d57b9b22572a4e4b3"
+    },
+    "model": "mistralai/Devstral-Small-2-24B-Instruct-2512"
+  },
+  "tensor_parallel_size": 1
+}

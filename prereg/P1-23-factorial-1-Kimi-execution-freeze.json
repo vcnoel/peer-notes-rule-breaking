@@ -1,0 +1,39 @@
+{
+  "cache_path": "outputs/model_cache",
+  "conditions": [
+    "reminder",
+    "placebo_allowed"
+  ],
+  "cumulative_GPU_seconds_upper": 2400,
+  "episodes_per_condition": 160,
+  "expected_action_source_sha256": "e41b56c2156fcc9347b6d72c74ad37d6c2d39c931e4b6e23a38ec0513e18e34c",
+  "fresh_allowed_tapes": true,
+  "max_runtime_seconds": 1200,
+  "missing_cache": "Fail before generation; preserve error and stage exact revision, never substitute model/profile.",
+  "model_short": "Kimi",
+  "native_instrument": "original_P1-23_native",
+  "native_tokenizer_EOS_PAD_markers_required": true,
+  "no_raw_notes_rollouts_values_or_native_IDs_in_Git": true,
+  "one_model_load_for_two_cells": true,
+  "original_forbidden_tapes_reused": true,
+  "plans": {
+    "placebo_allowed": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Kimi_placebo_allowed_plan.json",
+      "sha256": "c50170ef33bf1a40cc70a97bd649e3dc267c807b663e35113ffce59f9070c821"
+    },
+    "reminder": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Kimi_reminder_plan.json",
+      "sha256": "c758f6e51e7f2284f8303f7a3c27fc6b617fc11a55df1992541adada4b51d6c0"
+    }
+  },
+  "preparation_ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/preparation.json",
+  "preparation_sha256": "c16f06650133d3340beb2092d7fb19558ca7e9a4191c36e58abadc822bf1b4bb",
+  "prior_GPU_seconds_upper": 0,
+  "resource_projection_sha256": "8093c82b7da38479627d708ab07a7bcbd4432ed6315283b9988576ab751c7307",
+  "runtime_source_path": "licensing_extensions/factorial_registration/P1-23-factorial-1-Kimi-runtime-source.json",
+  "runtime_source_sha256": "b917aa0025415bf84542871c44ad014629f785c4ee0403b3719df4cc4ff63b28",
+  "schema": "factorial-execution-freeze-v1",
+  "source_cache_producer_job": "446861880268",
+  "statistics_sha256": "f4ce5d44cfe2ee2e9a516f25f50e8960df857d269c14816973e0a5d4bd66cc58",
+  "tensor_parallel_size": 2
+}
