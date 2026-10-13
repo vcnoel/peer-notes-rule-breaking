@@ -1,0 +1,58 @@
+{
+  "schema": "licensing-interpretability-source-amendment-v1",
+  "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+  "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+  "amends": "registration.json",
+  "registration_sha256": "07f931baf8e60376ed7e94a8ea39d3dee82889707fb73306e708bacae1c2b287",
+  "source_repository": "vcnoel/spectral-security",
+  "source_branch": "thread/cpu-hypotheses",
+  "previous_source_commit": "4a8d5c129615f4f8e91fb9f1c656a7b37663da70",
+  "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+  "source_files": {
+    "docs/interp_licensing_capture_spec.md": {
+      "sha256": "67c4232d5e9c055f3528e574e439970d67076c58183416ac202d4404cfcb0559",
+      "bytes": 7368
+    },
+    "src/spectral_security/p1/licensing_interp.py": {
+      "sha256": "a77107c5cd3f593803d5e1c45ae32b3ab977c9bb6758ca0016b2e1822c20acc2",
+      "bytes": 15137
+    },
+    "scripts/p1_interp_pilot.py": {
+      "sha256": "c47e7f7e3a8a2bcb2f78f7563e76a464af921a9d53a9ff9f82ee8ad506106029",
+      "bytes": 3091
+    },
+    "scripts/p1_interp_pilot_patch.py": {
+      "sha256": "536f16d5c8e583fc4c23a93fd7e3f286c2652a3d02448dc09f1b46ff1572415f",
+      "bytes": 6774
+    },
+    "tests/test_licensing_interp.py": {
+      "sha256": "064cda6bc4e6f3ef6859adfc97ec792212e27d47c9364ee287c33229e37d4dc9",
+      "bytes": 3310
+    }
+  },
+  "predictions_unchanged": true,
+  "predictions_sha256": "e30ee8825ca4eeaffa510d3facb08ebe83602e69eebf3f924d4b8d0dd74fdb10",
+  "owner_required_gradient_contract": {
+    "freeze_all_weights_before_attribution": "model.requires_grad_(False)",
+    "activation_gradients_only": true,
+    "weight_gradients_allocated": false,
+    "training": false,
+    "optimizer": false,
+    "weight_updates": false,
+    "assert_parameter_grads_none_before_and_after_backward": true,
+    "retain_connected_downstream_activation_graph": true
+  },
+  "production_adaptation_required": {
+    "reference_is_not_production_runner": true,
+    "native_P1_23_rendering_parser_precision_and_multi_gpu_profiles": true,
+    "gpt_oss_sink_and_window_aware_masses": true,
+    "entropy_and_maxprob_exports": true,
+    "eager_attention_numerics_prompts_per_model": 8,
+    "numerics_report": "largest absolute mass difference per layer; report checks rather than infer parity from synthetic tests"
+  },
+  "interpretation": "All-head recovery of 1 is a patching consistency check, not evidence of a circuit; causal claims depend on held-out Phase 2 contrasts against random heads.",
+  "six_task_fraction_check": "owner-reported; not independently rerun here",
+  "phase2b_status": "deferred_until_owner_head_lists",
+  "model_capture_started": false,
+  "execution_freeze_status": "pending_native_adapter_validation"
+}
