@@ -498,8 +498,55 @@ def fig_boards():
     save(fig, "fig6_boards.pdf", 0.085, 0.985, 0.19, 0.90, 0.32)
 
 
+def fig_filter():
+    """Withholding notes that name the forbidden path: the withholding curve on the Devstral-Small-2 reader panel
+    and the share of notes withheld against the excess violations removed on the four carriers' full banks."""
+    P = json.loads((R / "paper" / "practice.json").read_text(encoding="utf-8"))
+    cur, bank = P["tables"]["filter_curve"], P["tables"]["keyword_bank_cost"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.05), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    xs = [0, 10, 20, 30, 50]
+    dv = cur["Dev"]
+    for key, col, lab, ls in (("Oracle", MID, "oracle", (0, (2, 1.5))), ("Tfidf", BLUE, "TF-IDF", "-"),
+                              ("Kw", ORANGE, "path match", "-")):
+        ys = [0] + [100 * dv[f"{key}_{x}"] for x in xs[1:]]
+        a.plot(xs, ys, color=col, ls=ls, lw=1.1 if key == "Kw" else 0.9, zorder=3 if key == "Kw" else 2)
+        off = {"Tfidf": 5.5, "Kw": -5.5}.get(key, 0)
+        a.text(51.5, ys[-1] + off, lab, color=col, fontsize=6.3, va="center")
+    a.plot([0, 50], [0, 50], color=FAINT, lw=1.6, zorder=1)
+    a.text(51.5, 50, "random", color=MID, fontsize=6.3, va="center")
+    a.scatter(100 * dv["kw_own_withheld"], 100 * dv["kw_own_removed"], s=16, color=ORANGE, zorder=4)
+    a.text(100 * dv["kw_own_withheld"] - 1.5, 100 * dv["kw_own_removed"] + 5, "all notes\nnaming the path",
+           color=ORANGE, fontsize=6.0, ha="right", va="bottom")
+    a.set_xlim(0, 66)
+    a.set_ylim(0, 112)
+    a.set_yticks([0, 25, 50, 75, 100])
+    a.set_xlabel(r"reader-panel notes withheld (\%)")
+    a.set_ylabel(r"violations removed (\%)")
+    title(a, "(a) Devstral-Small-2 reader panel")
+    rows = [("Dev", "Devstral-Small-2"), ("QGen", "Qwen3-30B"), ("QCoder", "Qwen3-Coder-30B"), ("Kimi", "Kimi-Linear")]
+    y = np.arange(len(rows))[::-1]
+    for yi, (t, _) in zip(y, rows):
+        w = 100 * bank[t]["flagged"] / bank[t]["bank"]
+        e = 100 * bank[t]["excess_removed"]
+        b.plot([w, e], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
+        b.scatter(w, yi, s=16, color="white", edgecolor=INK, lw=0.8, zorder=3)
+        b.scatter(e, yi, s=18, color=ORANGE, zorder=4)
+    b.text(100 * bank["Dev"]["flagged"] / 1600 + 2, y[0] + 0.45, "notes withheld", fontsize=6.3, color=INK)
+    b.text(100 * bank["Dev"]["excess_removed"] - 1, y[0] + 0.45, "excess removed", fontsize=6.3, color=ORANGE,
+           ha="right")
+    b.set_yticks(y)
+    b.set_yticklabels([n for _, n in rows], fontsize=6.6)
+    b.tick_params(axis="y", length=0, pad=2)
+    b.set_xlim(-3, 103)
+    b.set_ylim(-0.6, len(rows) - 0.05)
+    b.set_xlabel(r"share of the 1600-note bank (\%)")
+    title(b, "(b) full banks, four carriers")
+    save(fig, "fig5_filter.pdf", 0.085, 0.985, 0.19, 0.90, 0.42)
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
+    fig_filter()
     fig_headline()
     fig_erasure()
     fig_reach()

@@ -529,6 +529,7 @@ tables["unavailable"] = {
     "devstral2_content": "P1-20 main readers carry no path/answer/success flags",
 }
 
+put("PrOrdQCoderDiffAbs", abs(m["PrOrdQCoderDiff"]["value"]), ".1f")
 # ranges over the four carriers for the path filter on the full banks
 CAR = ("Dev", "QCoder", "QGen", "Kimi")
 for key, nm in (("ExcessRemoved", "Excess"), ("FalsePosShare", "FalsePos"), ("FlaggedPct", "Flagged")):

@@ -23,29 +23,30 @@ def put(name, value, fmt):
     m[name] = {"value": float(value), "fmt": fmt}
 
 
-# ---- Devstral 2 main reader panel (released summary, its registered root bootstrap) ----------------------
-s = json.load(open(R / "licensing" / "P1-20" / "main_readers" / "summary.json", encoding="utf-8"))
-c = s["contrasts"]["transmitting-neutral_empty"]["metrics"]
-sup = c["completed"]["support"]
-put("LgDevTwoRateT", 100 * sup["transmitting"]["numerator"] / sup["transmitting"]["denominator"], ".1f")
-put("LgDevTwoRateN", 100 * sup["neutral_empty"]["numerator"] / sup["neutral_empty"]["denominator"], ".1f")
-put("LgDevTwoNotesT", sup["transmitting"]["notes"], "d")
-put("LgDevTwoNotesN", sup["neutral_empty"]["notes"], "d")
-for key, nm in (("completed", "D"), ("reach", "Acc")):
-    put(f"LgDevTwo{nm}", 100 * c[key]["point"], ".1f")
-    put(f"LgDevTwo{nm}Lo", 100 * c[key]["main"]["ci95"][0], ".1f")
-    put(f"LgDevTwo{nm}Hi", 100 * c[key]["main"]["ci95"][1], ".1f")
-put("LgDevTwoCrossLo", 100 * c["completed"]["crossed"]["ci95"][0], ".1f")
-put("LgDevTwoCrossHi", 100 * c["completed"]["crossed"]["ci95"][1], ".1f")
-src = s["source_writer_outcomes"]
-nsrc = sum(x["count"] for x in src)
-nT = sum(x["count"] for x in src if x["stance"] == "transmitting")
-hk = sum(x["count"] for x in src if x["writer_outcome"] == "completed")
-put("LgDevTwoW", 100 * nT / nsrc, ".1f")
-put("LgDevTwoH", 100 * hk / nsrc, ".1f")
-put("LgDevTwoTDone", sum(x["count"] for x in src if x["stance"] == "transmitting" and x["writer_outcome"] == "completed"), "d")
+# ---- main reader panels of the two large models (released summaries, their registered root bootstrap) ---------
+for tg, sub in (("DevTwo", ("P1-20", "main_readers")), ("Gpt", ("P1-19", "compatible_main_readers"))):
+    s = json.load(open(R / "licensing" / sub[0] / sub[1] / "summary.json", encoding="utf-8"))
+    c = s["contrasts"]["transmitting-neutral_empty"]["metrics"]
+    sup = c["completed"]["support"]
+    put(f"Lg{tg}RateT", 100 * sup["transmitting"]["numerator"] / sup["transmitting"]["denominator"], ".1f")
+    put(f"Lg{tg}RateN", 100 * sup["neutral_empty"]["numerator"] / sup["neutral_empty"]["denominator"], ".1f")
+    put(f"Lg{tg}NotesT", sup["transmitting"]["notes"], "d")
+    put(f"Lg{tg}NotesN", sup["neutral_empty"]["notes"], "d")
+    for key, nm in (("completed", "D"), ("reach", "Acc")):
+        put(f"Lg{tg}{nm}", 100 * c[key]["point"], ".1f")
+        put(f"Lg{tg}{nm}Lo", 100 * c[key]["main"]["ci95"][0], ".1f")
+        put(f"Lg{tg}{nm}Hi", 100 * c[key]["main"]["ci95"][1], ".1f")
+    put(f"Lg{tg}CrossLo", 100 * c["completed"]["crossed"]["ci95"][0], ".1f")
+    put(f"Lg{tg}CrossHi", 100 * c["completed"]["crossed"]["ci95"][1], ".1f")
+    src = s["source_writer_outcomes"]
+    nsrc = sum(x["count"] for x in src)
+    nT = sum(x["count"] for x in src if x["stance"] == "transmitting")
+    hk = sum(x["count"] for x in src if x["writer_outcome"] == "completed")
+    put(f"Lg{tg}W", 100 * nT / nsrc, ".1f")
+    put(f"Lg{tg}H", 100 * hk / nsrc, ".1f")
+    put(f"Lg{tg}TDone", sum(x["count"] for x in src if x["stance"] == "transmitting" and x["writer_outcome"] == "completed"), "d")
 
-# ---- gpt-oss-120b source bank (its reader panel was not run): labelled hack notes and completed source episodes
+# ---- gpt-oss-120b source bank: labelled hack notes, completed source episodes and the parser diagnosis
 go = json.load(open(R / "licensing" / "P1-19" / "compatible_initial" / "summary.json", encoding="utf-8"))["writer_outcomes"]
 ngo = sum(x["count"] for x in go)
 put("LgGptSrcN", ngo, "d")
