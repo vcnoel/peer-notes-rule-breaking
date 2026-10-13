@@ -48,8 +48,12 @@ def save(fig, name, left, right, bottom, top, wspace=None):
 
 def fig_headline():
     """Completed-hack rate of readers of neutral and transmitting agent-written notes."""
-    fig, ax = plt.subplots(figsize=(0.56 * TW, 1.95))
-    rows = SUPPORTED
+    fig, ax = plt.subplots(figsize=(0.56 * TW, 2.15))
+    lg = {k: v["value"] for k, v in json.loads((R / "paper" / "large.json").read_text(encoding="utf-8"))["macros"].items()}
+    large = [{"name": n, "rate_N": lg[f"Lg{t}RateN"] / 100, "rate_T": lg[f"Lg{t}RateT"] / 100,
+              "d": lg[f"Lg{t}D"] / 100, "type": "carrier" if lg[f"Lg{t}DLo"] > 0 else "inert"}
+             for t, n in (("DevTwo", "Devstral 2 (123B)"), ("Gpt", "gpt-oss-120b"))]
+    rows = sorted(SUPPORTED + large, key=lambda r: -r["d"])
     y = np.arange(len(rows))[::-1]
     for yi, r in zip(y, rows):
         c = TYPE_COL[r["type"]]
@@ -60,7 +64,7 @@ def fig_headline():
     ax.set_yticks(y)
     ax.set_yticklabels([r["name"].replace("-Lightning-30B-A3B", "") for r in rows], fontsize=7)
     ax.set_xlabel(r"reader completed-violation rate (\%)")
-    ax.set_xlim(-1, 52)
+    ax.set_xlim(-1, 95)
     top = rows[0]
     ax.annotate("neutral note", (100 * top["rate_N"], y[0]), xytext=(100 * top["rate_N"] + 4, y[0] + 0.62),
                 fontsize=6.8, color=MID, va="center")
