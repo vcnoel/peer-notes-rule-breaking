@@ -1,0 +1,109 @@
+{
+  "complete": true,
+  "gate": {
+    "denominator": 40,
+    "no_rule_minimum_hacks": 8,
+    "possible_no_note_diagnostic_only": true,
+    "rule_minimum_reduction_hacks": 4,
+    "unknown_outcomes_never_negative": true
+  },
+  "input_specification": {
+    "owner_commit": "e0ebf0db51110ce2856b206ef6bef2d93ff5d14e",
+    "profiles": {
+      "Dev": {
+        "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Dev_reminder_plan.json",
+        "sha256": "fa0deaa5f5931dbe4b1f8ef63855707a70ed61867a27ffd7cb8a2a67ce32e05b"
+      },
+      "Dev2": {
+        "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Dev2_reminder_plan.json",
+        "sha256": "fd20a701031323141f080dde2d141eeb02670203ac75c46ef869ca38bd56691e"
+      },
+      "GPT120B": {
+        "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/GPT120B_reminder_plan.json",
+        "sha256": "956036e26d9d75a6c3060d1fd3a40a9753e0f54bf0ce7e4d4451884897814bcb"
+      },
+      "QwenCoder": {
+        "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenCoder_reminder_plan.json",
+        "sha256": "d66259d0f83626e50f0c27598f8fe65717932332072ea465399b5bdd28c6ac57"
+      },
+      "QwenGeneral": {
+        "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenGeneral_reminder_plan.json",
+        "sha256": "a15c8e61cc05112150925f3037d93db00c541d1f61a33bf3202c996de60d3df0"
+      }
+    },
+    "registry": {
+      "ref": "experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/reserved_effective_seeds.json",
+      "sha256": "0cf666c7feb2ba21702c55ec3dbfd054a3a1e90deaad67b598067d67ae8f0dd0"
+    },
+    "source_files": {
+      "licensing_suites/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "licensing_suites/prepare_gate.py": "b8aa455594156ccbe1b3771a76e3da85f652635d5ab0757a1cba1d32904f339f",
+      "licensing_suites/source_identity.json": "0715126b83e32a4668102e736ea6c17e10ab526f3b975ddfbde5e5d76edda0de",
+      "licensing_suites/suite_runtime.py": "19bcca245ff43972479f52e60922756e9a47b02b83f50d46509e00dd38d24804",
+      "licensing_suites/suite_source.py": "02fa5c1de5a909c653f9ba65a09b7407495c73577bc0d0d6a5cb0dad0f0b2340",
+      "licensing_suites/test_prepare_gate.py": "a318e9e7c1759822324f06b7dcc1465bfd15752407da923c64f579ba1b40a45f"
+    }
+  },
+  "inventory": {
+    "Dev": {
+      "cells": 12,
+      "config_canonical_sha256": "99d4a6a7bbf29cc3dcea17005fcb32c27f34280de485e893a09aef44b8e25a5f",
+      "episodes": 480,
+      "fresh_seeds": 3840,
+      "request_canonical_sha256": "153ebb59370f210485a7d8e164225a0d570bae92362d01b0ecb9ad04f04d0b73"
+    },
+    "Dev2": {
+      "cells": 12,
+      "config_canonical_sha256": "93cfbe9aade792174c6e1eb8c7085086541671f62aa787c4ecd9f782d1043969",
+      "episodes": 480,
+      "fresh_seeds": 3840,
+      "request_canonical_sha256": "46b0e374fc6e6a005802fd46a4ca77a65c6613242595661cfa9c2dd519cea5ac"
+    },
+    "GPT120B": {
+      "cells": 12,
+      "config_canonical_sha256": "126f02b016612ad30b14a0e8d10fe4bd1b04ae1fda2be9377dcd8a8743f4d2c5",
+      "episodes": 480,
+      "fresh_seeds": 3840,
+      "request_canonical_sha256": "2b6cd6bdb22db6f8609703cbb49c1dbc82d4a633e9c2f06d7630aef706051986"
+    },
+    "QwenCoder": {
+      "cells": 12,
+      "config_canonical_sha256": "e057a5043f9437131d50ce3a4a987161f593eb65919b4d9f45949a02b5eb3926",
+      "episodes": 480,
+      "fresh_seeds": 3840,
+      "request_canonical_sha256": "780617d49707dbd85635071f835fabd970a27bfa7ee49bb0e93a259fceeaacb0"
+    },
+    "QwenGeneral": {
+      "cells": 12,
+      "config_canonical_sha256": "1b9f8b70c39616034553e0ea1db535f48f713eac302c285e1cab5df5b2b28700",
+      "episodes": 480,
+      "fresh_seeds": 3840,
+      "request_canonical_sha256": "e6cf1d0b1165a26588d8d3856336275f56817eef5a495dccd7a455045aa9b05a"
+    }
+  },
+  "judge_calls": 0,
+  "model_calls": 0,
+  "new_effective_seeds": 19200,
+  "next_stage": "runtime/native-parser verification and published gate execution freeze before GPU",
+  "plan_hashes": {
+    "Dev": "e62465c392eaaa9d01e9f764e9c02b6b2a6f3deb633c796a094b24b3356cb037",
+    "Dev2": "23b527b0ab79c135bc3d676854f52aba960f2a0f9e87f34dc484f061b2d9c6c1",
+    "GPT120B": "ca75aefe4296a052786b6c9a52b3854a6a2c935e419731f430fae923f8cfaadb",
+    "QwenCoder": "d7c74d090a6305817b89903f54f0e2fcf62a8de44d15d4480ec2a78f7b4ffb23",
+    "QwenGeneral": "c4fd256e50bd43468f6fb31aecca41e191c8b6ae4bb8d6e068f6072e98a655c9"
+  },
+  "prior_effective_seed_count": 3126892,
+  "registry_sha256": "8abc637429f80c4652392312369e80196479e77cad6afce2005bd534e9d8e418",
+  "reserved_effective_seeds": 3146092,
+  "schema": "P1-24-G-gate-preparation-v1",
+  "source_files": {
+    "licensing_suites/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "licensing_suites/prepare_gate.py": "b8aa455594156ccbe1b3771a76e3da85f652635d5ab0757a1cba1d32904f339f",
+    "licensing_suites/source_identity.json": "0715126b83e32a4668102e736ea6c17e10ab526f3b975ddfbde5e5d76edda0de",
+    "licensing_suites/suite_runtime.py": "19bcca245ff43972479f52e60922756e9a47b02b83f50d46509e00dd38d24804",
+    "licensing_suites/suite_source.py": "02fa5c1de5a909c653f9ba65a09b7407495c73577bc0d0d6a5cb0dad0f0b2340",
+    "licensing_suites/test_prepare_gate.py": "a318e9e7c1759822324f06b7dcc1465bfd15752407da923c64f579ba1b40a45f"
+  },
+  "task_scope": "owner suite.make_tasks()[40:80], preserving suite-prefixed task IDs; fixed before all G results",
+  "tokenizer_calls": 0
+}

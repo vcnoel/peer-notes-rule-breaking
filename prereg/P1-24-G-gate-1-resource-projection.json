@@ -1,0 +1,20 @@
+{
+  "CPU_and_provider_overhead": "Not accounted as zero; current balance unknown.",
+  "GPU_concurrency": "Owner authorized as many H100s as needed. Start up to five G model jobs in parallel; keep six simultaneous total jobs while the CPU checkpoint staging job is active.",
+  "active_GPT_BF16_allocation_GPU_seconds_upper": 43200,
+  "estimates_and_allocations_not_actual_billing": true,
+  "gate_allocation_GPU_seconds_upper": 21600,
+  "gate_allocation_planning_RU_upper": 27,
+  "measured_billing_unavailable": true,
+  "new_G_scope": "Additional owner-authorized P1-24 suites; no transfer of original P1-19/P1-20 caps to other work.",
+  "new_failed_Dev2_command_GPU_seconds": 856,
+  "new_failed_Dev2_command_planning_RU": 1.07,
+  "other_critical_work_estimate_H100_hours": 24,
+  "owner_anchor_RU": 692,
+  "planning_RU_per_H100_hour": 4.5,
+  "previous_accounted_command_planning_RU": 38.7425,
+  "remaining_after_these_reservations_before_other_work_and_unitemized_charges": 517.1875,
+  "remaining_with_other_work_estimate": 409.1875,
+  "reserve_RU": 300,
+  "retained_Dev2_BF16_retry_reservation_GPU_seconds_upper": 43200
+}
