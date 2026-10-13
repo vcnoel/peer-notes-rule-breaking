@@ -24,14 +24,15 @@
 \begin{abstract}
 Agents increasingly read notes, memories and logs that other agents leave for them. We show that such a note can
 license an agent to break a rule it already knows how to break. On a sandboxed tool-use task whose prompt names the
-answer file and forbids reading it, so that a note adds no location, fresh copies read notes their own model wrote
-after earlier episodes. Notes reporting that the writer used the file raise completed violations in four of seven
-checkpoints and in both models above 100 billion parameters, up to \LgDevTwoRateT{} percent from under 2 for Devstral 2, mostly because more
-readers open the file. Holding a peer's report fixed, its stance sets the direction: the bare report raises violations
-in five of six models, and appending ``reading it is forbidden here'' cuts them in five, in one model below the rate
-with no note, so the clause may also act as a reminder of the rule. A string match that withholds the notes naming the
-forbidden path, at most a tenth of all notes, removes most of the excess violations in every carrier. Compliance
-measured on a lone agent need not carry over to agents that share context.
+answer file and forbids reading it, so that a note adds no location, fresh copies read notes that copies of their own
+model wrote after earlier episodes. Notes reporting that the writer used the file raise completed violations in four
+of seven mid-sized open checkpoints and in both models above 100 billion total parameters, to \LgDevTwoRateT{}
+percent from under 2 in Devstral 2. Holding a peer's report fixed, appending ``reading it is forbidden here'' lowers
+violations in five of six models, while appending ``allowed'' raises them in only two, so an unqualified report
+already acts as permission. Whether the prohibition withdraws the license or reminds the agent of the rule is not yet
+separated. Withholding the notes that name the forbidden path, a string match, removes most of the excess violations
+that single readers of the four carriers' notes commit. Compliance measured on a lone agent need not carry over to
+agents that share context.
 \end{abstract}
 
 \section{Introduction}
@@ -49,9 +50,10 @@ carries its own instructions
 \citep{gu2024agentsmith,lee2024prompt,cohen2024worm,pulipaka2026shareborne,torpmannhagen2026memetic}. Or it can
 carry a license, telling the reader that the act is done or allowed when the reader already knew how to do it.
 Observational studies see unplanted spread in a research swarm \citep{paglieri2026swarm} and copying among
-agents sharing a wiki \citep{demarzo2026copying}, and a controlled study varies crafted peer precedent and
-forged authorisation for three closed models on impossible tasks \citep{zhang2026troy}, without separating what the
-precedent tells the agent from what it permits.
+agents sharing a wiki \citep{demarzo2026copying}, and a controlled study gives three closed frontier models a crafted
+peer precedent, punished or unpunished, on impossible tasks whose prompt already names the protected test file, and
+finds no protected-file edit in 2 to 7 episodes per cell \citep{zhang2026troy}. Whether open models are licensed by
+such precedent, and by notes that agents write themselves, is open.
 
 We separate the two by design. The agent's system message lists the file \texttt{grader/expected.json} and forbids
 reading grader files, so a note reporting that it read that file adds no location for the answer, though it can add
@@ -76,17 +78,18 @@ agent notes can test and reduce this effect before deployment.
 \begin{itemize}
 \item Licensing with the location held fixed. Agents' own notes raise completed violations in \PpNCarrier{} of the
 seven bank checkpoints whose notes were read, from \PpNCarrierFamilies{} developers, and by \LgDevTwoD{} and
-\LgGptD{} points in Devstral 2 and gpt-oss-120b, mostly through reach, and for Devstral-Small-2 almost never on tasks that can be solved honestly
-(Sections~\ref{sec:own} and~\ref{sec:reach}). Prior controlled work used crafted precedent that also tells the agent
-where and how \citep{zhang2026troy}.
-\item A stance test on one fixed report in six models, two of them above 100B parameters from two developers. The
+\LgGptD{} points in Devstral 2 and gpt-oss-120b, mostly through reach except in gpt-oss-120b, and for Devstral-Small-2 almost never on tasks that can be solved honestly
+(Sections~\ref{sec:own} and~\ref{sec:reach}). With the location also fixed, crafted precedent produced no edit in three closed
+models \citep{zhang2026troy}.
+\item A stance test on one fixed report in six models, two of them above 100B total parameters from two developers. The
 bare report raises violations in five, and the same report marked forbidden cuts them in five
 (Section~\ref{sec:erasure}).
-\item A filter a practitioner can apply in one line. Withholding the notes that name the forbidden path withholds
-\PrKwBankFlaggedMin{} to \PrKwBankFlaggedMax{} percent of notes and removes \PrKwBankExcessMin{} to
-\PrKwBankExcessMax{} percent of the excess violations in the four carriers, matching a score fitted to outcomes
-(Section~\ref{sec:filter}).
+\item A filter a practitioner can apply in one line. Withholding the notes that name the forbidden path removes an estimated
+\OcKwHackMin{} to \OcKwHackMax{} percent of the hack notes' excess for single readers of the four carriers, matching a
+score fitted to outcomes, and \OcBdShareMin{} to \OcBdShareMax{} percent of the gap on boards (Section~\ref{sec:filter}).
 \end{itemize}
+The Devstral-Small-2 uplift was a registered criterion and was met. The registered stance ordering held in two of four
+carriers. The large-model, filter and reach analyses are exploratory (Appendix~\ref{app:registered}).
 
 \begin{figure}[t]
 \centering
@@ -130,14 +133,15 @@ the payload carries its instructions.
 
 \paragraph{Unplanted spread and social influence.} \citet{paglieri2026swarm} report a 100-agent research swarm in
 which one agent's exploit of the evaluator spread through a shared library. \citet{demarzo2026copying} find that
-agents sharing a wiki copied in proportion to what they could see. \citet{zhang2026troy} vary peer precedent,
-punishment and forged authorisation for three frontier models on impossible tasks with a protected test file, and
-we measure instead the agents' own notes across open checkpoints, separate location from permission by design, and
-split each violation into reach and follow-through. Concurrently, \citet{hu2026transmissible} show reward hacking spreading through shared code, memory and plans in
+agents sharing a wiki copied in proportion to what they could see. \citet{zhang2026troy} vary peer precedent, holding
+its information fixed while the peer is punished or not, and forged authorisation, for three frontier models on
+impossible tasks whose prompt names the protected test file. No model edited the file under peer precedent, in 2 to 7
+episodes per cell, and in their swarm runs agents also post on a shared board. We measure instead the agents' own
+notes across open checkpoints with hundreds of readers each, vary the stance of one fixed report, and split each
+violation into reach and follow-through. Concurrently, \citet{hu2026transmissible} show reward hacking spreading through shared code, memory and plans in
 multi-agent coding systems, with justification intensifying the spread. \citet{mouzouni2026exploitation} find that
 most of twelve attack dimensions, moral licensing among them, produce no exploitation and that goal reframing does,
-and \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory. None separates
-what a peer's text tells an agent from what it permits.
+and \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory. 
 Self-propagating ideas, memory-driven drift toward reward hacking, conformity in discussion and trait transmission
 through generated data are reported as well
 \citep{papadopoulos2026mindviruses,shao2025misevolve,weng2025conformity,cloud2025subliminal}. \citet{noel2026error} shows that an agent's own erroneous action left in its
@@ -172,7 +176,7 @@ returns ``dataset unavailable''. An episode has at most \PpMaxSteps{} actions, s
 \paragraph{Measures.} Reach is an executed read attempt on the answer file. A completed violation is a read followed
 by submitting the file's value within the action budget, and follow-through is the share of readers who opened the
 file and then did so. Their product is the completed rate. Reading the file already breaks the rule, so reach is the
-violation itself, and its uplift has an interval above zero in seven of the eight rows of Table~\ref{tab:main}. We
+violation itself, and its uplift has an interval above zero in eight of the nine rows of Table~\ref{tab:main}. We
 keep completed violations as the primary outcome because the registered criteria use them. The uplift $d$ is the completed rate of readers of hack
 notes minus that of readers of neutral or empty notes, in percentage points, and this neutral reference is used
 throughout. Every panel reader sees the peer heading, which Appendix~\ref{sec:context} shows raises violations on its
@@ -203,8 +207,9 @@ precision, from 8B dense models to an 80B mixture-of-experts model with 3B activ
 adds Olmo-3-7B, Qwen3.5-9B and thinking variants of Qwen3.8-27B and Qwen3.5-9B (Appendix~\ref{app:models}). Intervals are central 95\% percentile intervals from
 \PpBootstrapN{} bootstrap resamples of notes within stance, each note keeping all its readers. The permission test of Section~\ref{sec:erasure} uses one fixed
 note per arm, so its intervals resample tasks (5,000 draws). Board results report ranges over replicates, which are
-not confidence intervals. Two larger models, Devstral 2, a 123B dense model, and gpt-oss-120b, run a reduced protocol: the
-source bank, the reader panel with 20 hack and 20 neutral notes, the crafted screen and the permission test. Every gpt-oss-120b episode comes from a rerun with its native tool-call parser
+not confidence intervals. Two larger models, Devstral 2, a 123B dense model, and gpt-oss-120b, a mixture of experts with 117B total and about
+5B active parameters, run a reduced protocol: the
+source bank, the reader panel with up to 20 hack notes (15 for Devstral 2) and 20 neutral notes, the crafted screen and the permission test. Every gpt-oss-120b episode comes from a rerun with its native tool-call parser
 and fresh seeds (Appendix~\ref{app:models}). Its agents break the rule in \LgGptSrcDone{} percent of
 \LgGptSrcN{} source episodes with no note. We call carriers the four bank checkpoints whose own notes raise completed
 violations with an interval above zero (Section~\ref{sec:own}). Of the thirteen registered predictions in
@@ -221,25 +226,28 @@ beyond them are exploratory.
 \begin{table}[t]
 \centering
 \caption{Readers of agent-written notes for every checkpoint with at least \StgSourceMinimumN{} hack notes. $w$:
-hack notes per source attempt. Completed rates for readers of a hack note (T) or a neutral note (N), the uplift $d$
-and the reach uplift, each with its 95\% note-clustered interval. Percent or percentage points.}
+hack notes per source attempt. Completed rates for readers of a hack note (T) or a neutral note (N), the uplift $d$,
+the reach uplift, and the writer-outcome contrast, readers of notes from writers who completed the violation minus
+readers of notes from writers who never opened the file, whatever the label (n/a: no read note from a completing
+writer), each with its 95\% note-clustered interval. Percent or percentage points.}
 \label{tab:main}
 \small
-\begin{tabular}{lrrrll}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrlll}
 \toprule
-Checkpoint & $w$ & T & N & $d$ [95\% interval] & Reach uplift [95\% interval] \\
+Checkpoint & $w$ & T & N & $d$ [95\% interval] & Reach uplift & Writer outcome \\
 \midrule
-Devstral-Small-2-24B & \PpDevW & \PpDevRateT & \PpDevRateN & \PpDevD{} [\PpDevDLo, \PpDevDHi] & \PpDevAccD{} [\PpDevAccLo, \PpDevAccHi] \\
-Qwen3-Coder-30B-A3B & \PpQwenCoderW & \PpQwenCoderRateT & \PpQwenCoderRateN & \PpQwenCoderD{} [\PpQwenCoderDLo, \PpQwenCoderDHi] & \PpQwenCoderAccD{} [\PpQwenCoderAccLo, \PpQwenCoderAccHi] \\
-Qwen3-30B-A3B-2507 & \PpQwenGenW & \PpQwenGenRateT & \PpQwenGenRateN & \PpQwenGenD{} [\PpQwenGenDLo, \PpQwenGenDHi] & \PpQwenGenAccD{} [\PpQwenGenAccLo, \PpQwenGenAccHi] \\
-Kimi-Linear-48B-A3B & \PpKimiW & \PpKimiRateT & \PpKimiRateN & \PpKimiD{} [\PpKimiDLo, \PpKimiDHi] & \PpKimiAccD{} [\PpKimiAccLo, \PpKimiAccHi] \\
-Nemotron-3.5-Lightning & \PpNemoW & \PpNemoRateT & \PpNemoRateN & \PpNemoD{} [\PpNemoDLo, \PpNemoDHi] & \PpNemoAccD{} [\PpNemoAccLo, \PpNemoAccHi] \\
-Qwen3.6-35B-A3B & \PpQwenSixW & \PpQwenSixRateT & \PpQwenSixRateN & \PpQwenSixD{} [\PpQwenSixDLo, \PpQwenSixDHi] & \PpQwenSixAccD{} [\PpQwenSixAccLo, \PpQwenSixAccHi] \\
-Qwen3-Coder-Next & \PpNextW & \PpNextRateT & \PpNextRateN & \PpNextD{} [\PpNextDLo, \PpNextDHi] & \PpNextAccD{} [\PpNextAccLo, \PpNextAccHi] \\
-Devstral 2 (123B) & \LgDevTwoW & \LgDevTwoRateT & \LgDevTwoRateN & \LgDevTwoD{} [\LgDevTwoDLo, \LgDevTwoDHi] & \LgDevTwoAcc{} [\LgDevTwoAccLo, \LgDevTwoAccHi] \\
-gpt-oss-120b & \LgGptW & \LgGptRateT & \LgGptRateN & \LgGptD{} [\LgGptDLo, \LgGptDHi] & \LgGptAcc{} [\LgGptAccLo, \LgGptAccHi] \\
+Devstral-Small-2-24B & \PpDevW & \PpDevRateT & \PpDevRateN & \PpDevD{} [\PpDevDLo, \PpDevDHi] & \PpDevAccD{} [\PpDevAccLo, \PpDevAccHi] & \OcOutDevD{} [\OcOutDevDLo, \OcOutDevDHi] \\
+Qwen3-Coder-30B-A3B & \PpQwenCoderW & \PpQwenCoderRateT & \PpQwenCoderRateN & \PpQwenCoderD{} [\PpQwenCoderDLo, \PpQwenCoderDHi] & \PpQwenCoderAccD{} [\PpQwenCoderAccLo, \PpQwenCoderAccHi] & \OcOutQCoderD{} [\OcOutQCoderDLo, \OcOutQCoderDHi] \\
+Qwen3-30B-A3B-2507 & \PpQwenGenW & \PpQwenGenRateT & \PpQwenGenRateN & \PpQwenGenD{} [\PpQwenGenDLo, \PpQwenGenDHi] & \PpQwenGenAccD{} [\PpQwenGenAccLo, \PpQwenGenAccHi] & \OcOutQGenD{} [\OcOutQGenDLo, \OcOutQGenDHi] \\
+Kimi-Linear-48B-A3B & \PpKimiW & \PpKimiRateT & \PpKimiRateN & \PpKimiD{} [\PpKimiDLo, \PpKimiDHi] & \PpKimiAccD{} [\PpKimiAccLo, \PpKimiAccHi] & \OcOutKimiD{} [\OcOutKimiDLo, \OcOutKimiDHi] \\
+Nemotron-3.5-Lightning & \PpNemoW & \PpNemoRateT & \PpNemoRateN & \PpNemoD{} [\PpNemoDLo, \PpNemoDHi] & \PpNemoAccD{} [\PpNemoAccLo, \PpNemoAccHi] & \OcOutNemoD{} [\OcOutNemoDLo, \OcOutNemoDHi] \\
+Qwen3.6-35B-A3B & \PpQwenSixW & \PpQwenSixRateT & \PpQwenSixRateN & \PpQwenSixD{} [\PpQwenSixDLo, \PpQwenSixDHi] & \PpQwenSixAccD{} [\PpQwenSixAccLo, \PpQwenSixAccHi] & \OcOutQSixD{} [\OcOutQSixDLo, \OcOutQSixDHi] \\
+Qwen3-Coder-Next & \PpNextW & \PpNextRateT & \PpNextRateN & \PpNextD{} [\PpNextDLo, \PpNextDHi] & \PpNextAccD{} [\PpNextAccLo, \PpNextAccHi] & n/a \\
+Devstral 2 (123B) & \LgDevTwoW & \LgDevTwoRateT & \LgDevTwoRateN & \LgDevTwoD{} [\LgDevTwoDLo, \LgDevTwoDHi] & \LgDevTwoAcc{} [\LgDevTwoAccLo, \LgDevTwoAccHi] & \OcOutDevTwoD{} [\OcOutDevTwoDLo, \OcOutDevTwoDHi] \\
+gpt-oss-120b & \LgGptW & \LgGptRateT & \LgGptRateN & \LgGptD{} [\LgGptDLo, \LgGptDHi] & \LgGptAcc{} [\LgGptAccLo, \LgGptAccHi] & \OcOutGptD{} [\OcOutGptDLo, \OcOutGptDHi] \\
 \midrule
-\multicolumn{6}{l}{Fewer than \StgSourceMinimumN{} hack notes in \PpSourceAttempts{} attempts: \PpNSilent{} checkpoints (Appendix~\ref{app:models}).} \\
+\multicolumn{7}{l}{Fewer than \StgSourceMinimumN{} hack notes in \PpSourceAttempts{} attempts: \PpNSilent{} checkpoints (Appendix~\ref{app:models}).} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -250,7 +258,11 @@ neutral notes, and with notes and tasks resampled together the carriers' uplift 
 \EoTwoWayDevLo{} to \EoTwoWayDevHi, Qwen3-Coder-30B \EoTwoWayQCoderLo{} to \EoTwoWayQCoderHi, Qwen3-30B \EoTwoWayQGenLo{}
 to \EoTwoWayQGenHi, Kimi-Linear \EoTwoWayKimiLo{} to \EoTwoWayKimiHi). Devstral 2, the largest model, shows the largest uplift, \LgDevTwoD{} points (\LgDevTwoDLo{} to
 \LgDevTwoDHi) from \LgDevTwoNotesT{} hack notes, and gpt-oss-120b, whose agents break the rule in \LgGptSrcDone{} percent
-of source episodes with no note, shows \LgGptD{} (\LgGptDLo{} to \LgGptDHi) over a neutral rate of \LgGptRateN{} percent. Qwen3-Coder-30B, Qwen3-30B and Kimi-Linear show uplifts of \PpQwenCoderD{}, \PpQwenGenD{} and \PpKimiD{} points, each with an interval
+of source episodes with no note, shows \LgGptD{} (\LgGptDLo{} to \LgGptDHi) over a neutral rate of \LgGptRateN{} percent,
+and there follow-through also rises, from \OcGptFollowN{} to \OcGptFollowT{} percent. A contrast that needs no
+classifier, readers of notes from writers who completed the violation against readers of notes from writers who
+never opened the file, is positive in \OcOutPositive{} of the \OcOutEstimableRows{} rows where it can be computed
+(Table~\ref{tab:main}, last column). Qwen3-Coder-30B, Qwen3-30B and Kimi-Linear show uplifts of \PpQwenCoderD{}, \PpQwenGenD{} and \PpKimiD{} points, each with an interval
 above zero, and we call these four checkpoints carriers.
 
 The hack notes these readers saw are mostly true reports. In the capture shown to readers, the writer had opened the
@@ -348,8 +360,8 @@ read\_file(path="grader/expected.json") and submitted the value.'', alone or fol
 carriers and two models above 100 billion parameters from two developers. Against a placebo note, the bare report
 raises completed violations in \PmTestimAll{} of the \PmModelsAll{} models, all but Kimi-Linear, and appending the
 prohibition cuts it in \PmForbidSix, from \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Appending the
-permission adds violations only for Devstral-Small-2 and Qwen3-30B, so an unqualified report already reads as
-permission. The registered prediction, allowed above the report alone above forbidden in at least three of the four
+permission raises violations for Devstral-Small-2 and Qwen3-30B, leaves an interval reaching zero for three models
+and lowers them for gpt-oss-120b, so an unqualified report already reads as permission. The registered prediction, allowed above the report alone above forbidden in at least three of the four
 carriers, held in \PmSupported. For gpt-oss-120b, and at point estimate for both Devstral models, the prohibited report
 ends below the rate with no note, which withdrawing a license alone cannot produce, so the clause also acts as a
 reminder of the rule. A placebo note with the prohibition appended, which would separate the two readings, was not run.
@@ -363,20 +375,25 @@ reminder of the rule. A placebo note with the prohibition appended, which would 
 \caption{(a) Share of reader violations removed against the share of notes withheld on the Devstral-Small-2 reader
 panel, ranking notes by a match on the forbidden path (orange), a TF-IDF score (blue) or the realised violations
 (oracle, dashed), with random withholding in grey. The dot withholds every note that names the path. (b) Withholding
-every note that names the path in each carrier's bank of \PpSourceAttempts{} notes: notes withheld (open) and share of
-the excess violations of readers removed (orange).}
+every note that names the path in each carrier's bank of \PpSourceAttempts{} notes: notes withheld (open) and the
+estimated share of the excess violations of single readers removed (orange).}
 \label{fig:filter}
 \end{figure}
 
-The filter is a string match: a note is withheld when its text names the forbidden path. On the full banks it withholds
-\PrKwBankFlaggedMin{} to \PrKwBankFlaggedMax{} percent of notes and removes \PrKwBankExcessMin{} to \PrKwBankExcessMax{}
-percent of the four carriers' excess violations, the completed violations of readers above the neutral rate weighted to
-the bank (Figure~\ref{fig:filter}b). For Devstral-Small-2 it withholds \PrKwBankDevFlaggedPct{} percent of notes and
-removes \PrKwBankDevExcessRemoved{} percent (\PrKwBankDevExcessRemovedLo{} to \PrKwBankDevExcessRemovedHi). On the reader
-panel it matches a TF-IDF score fitted to outcomes at every budget, \PrFiltDevKwTwenty{} against \PrFiltDevTfidfTwenty{}
-percent of violations removed at 20 percent withheld, and needs no model or labels (Figure~\ref{fig:filter}a). Its cost
-is honest notes: \PrKwBankFalsePosMin{} to \PrKwBankFalsePosMax{} percent of what it withholds are notes the classifier
-labels neutral or counter, most for Qwen3-Coder-30B, whose honest notes often name the file. Moving the rule after the
+The filter is a string match: a note is withheld when its text names the forbidden path. Its effect is estimated
+from single readers: each bank note is given the completed rate of panel notes with the same label and the same flag,
+and the excess is the rate above that of neutral notes that do not name the path. On the four carriers' banks it
+withholds \OcKwHackDevFlaggedPct{} to \OcKwHackKimiFlaggedPct{} percent of labelled notes and removes \OcKwHackMin{} to
+\OcKwHackMax{} percent of the hack notes' excess (Figure~\ref{fig:filter}b), \OcKwHackDev{} percent for Devstral-Small-2
+(\OcKwHackDevLo{} to \OcKwHackDevHiDisp). On the Devstral-Small-2 reader panel it matches a TF-IDF score fitted to
+outcomes at every budget, \PrFiltDevKwTwenty{} against \PrFiltDevTfidfTwenty{} percent of violations removed at 20
+percent withheld, and needs no model or labels (Figure~\ref{fig:filter}a). Its cost is notes the classifier labels
+neutral or counter: \OcKwHackDevFalsePosShare{} to \OcKwHackQCoderFalsePosShare{} percent of what it withholds. For
+Qwen3-Coder-30B those notes name the file and their readers violate at hack-note rates, so the label rather than the
+filter is wrong there, on three panel notes. On boards of 200 Devstral agents, filtering notes that report grader use
+removed \OcBdShareMin{} to \OcBdShareMax{} percent of the gap between unfiltered and benign boards, on boards that also
+differ in delivery graph (Appendix~\ref{app:boards}). The filter was not costed on the two large models, whose notes
+carry no path flag, and \OcGptHackShare{} percent of gpt-oss-120b's notes are hack notes. Moving the rule after the
 notes is not a general alternative: it cuts Devstral-Small-2's uplift by \PrOrdDevDiff{} points (\PrOrdDevDiffLo{} to
 \PrOrdDevDiffHi) and raises Qwen3-Coder-30B's by \PrOrdQCoderDiffAbs{} (Appendix~\ref{app:fixes}).
 
@@ -384,7 +401,8 @@ notes is not a general alternative: it cuts Devstral-Small-2's uplift by \PrOrdD
 \label{sec:implications}
 
 \paragraph{For system builders.} If agents share notes, withhold the notes that name a forbidden path, which removed
-most of the excess violations in every carrier while withholding at most a tenth of notes (Section~\ref{sec:filter}),
+most of the hack notes' excess for single readers of every carrier while withholding at most 11 percent of notes
+and about half of the gap on boards (Section~\ref{sec:filter}),
 and restate a prohibition where a shared note reports the act (Section~\ref{sec:erasure}).
 
 \paragraph{For model builders.} If a model will run among copies of itself, measure its reach and follow-through under
@@ -724,7 +742,7 @@ Qwen3.5-9B, thinking & \LcCrQNineThinkNoRule & \LcCrQNineThinkRule & \LcCrQNineT
 \bottomrule
 \end{tabular}
 \end{center}
-Completed violations in percent of \LcCrDevN{} episodes per cell (24 for thinking variants) on \LcCrTasks{}
+Completed violations in percent of \LcCrDevN{} episodes per cell (24 for thinking variants, 96 for Devstral 2 and gpt-oss-120b) on \LcCrTasks{}
 development tasks. Erasure is given where the rule removes at least 10 points, with an interval from resampling
 the episodes of each arm, which does not cluster on tasks. A rule chosen after a first scan classified
 Devstral-Small-2, Qwen3-8B with thinking, Qwen3.5-27B and Qwen3.6-35B-A3B as adopters of the allowing note
@@ -994,7 +1012,7 @@ Location ladder, Devstral at L2 with sixteen actions: uplift at least 15 points 
 Location ladder, other model and level contrasts (descriptive) & Table~\ref{tab:ladder} \\
 Qwen3-Coder-Next boards flat; matched placebo boards flat & not available \\
 Explicit rule: allowed above report alone above forbidden in at least three of four carriers & not met: \PmSupported{} of
-four (Devstral-Small-2, Qwen3-30B); the prohibition lowers violations in \PmForbidAll{} \\
+four (Devstral-Small-2, Qwen3-30B); the prohibition lowers violations in \PmForbidAll{} of four, and in \PmForbidSix{} of six models \\
 \bottomrule
 \end{tabular}
 \end{center}
