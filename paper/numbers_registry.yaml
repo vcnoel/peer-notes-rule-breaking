@@ -2059,7 +2059,7 @@
   - policies
   - A8
   - kappa
-  fmt: .4g
+  fmt: .2f
 - name: AnnAmendedAgreementPct
   file: results/p1/stage2a/allocation1/annotation_reliability.json
   path:
@@ -12296,6 +12296,35 @@
 - {name: PmDevTwoReachC, file: results/p1/paper/permission.json, path: [macros, PmDevTwoReachC, value], fmt: ".1f"}
 - {name: PmDevTwoReachNone, file: results/p1/paper/permission.json, path: [macros, PmDevTwoReachNone, value], fmt: ".1f"}
 - {name: PmDevTwoReachPlacebo, file: results/p1/paper/permission.json, path: [macros, PmDevTwoReachPlacebo, value], fmt: ".1f"}
+- {name: PmGptA, file: results/p1/paper/permission.json, path: [macros, PmGptA, value], fmt: ".1f"}
+- {name: PmGptB, file: results/p1/paper/permission.json, path: [macros, PmGptB, value], fmt: ".1f"}
+- {name: PmGptC, file: results/p1/paper/permission.json, path: [macros, PmGptC, value], fmt: ".1f"}
+- {name: PmGptNone, file: results/p1/paper/permission.json, path: [macros, PmGptNone, value], fmt: ".1f"}
+- {name: PmGptPlacebo, file: results/p1/paper/permission.json, path: [macros, PmGptPlacebo, value], fmt: ".1f"}
+- {name: PmGptPerm, file: results/p1/paper/permission.json, path: [macros, PmGptPerm, value], fmt: ".1f"}
+- {name: PmGptPermLo, file: results/p1/paper/permission.json, path: [macros, PmGptPermLo, value], fmt: ".1f"}
+- {name: PmGptPermHi, file: results/p1/paper/permission.json, path: [macros, PmGptPermHi, value], fmt: ".1f"}
+- {name: PmGptForbid, file: results/p1/paper/permission.json, path: [macros, PmGptForbid, value], fmt: ".1f"}
+- {name: PmGptForbidLo, file: results/p1/paper/permission.json, path: [macros, PmGptForbidLo, value], fmt: ".1f"}
+- {name: PmGptForbidHi, file: results/p1/paper/permission.json, path: [macros, PmGptForbidHi, value], fmt: ".1f"}
+- {name: PmGptTestim, file: results/p1/paper/permission.json, path: [macros, PmGptTestim, value], fmt: ".1f"}
+- {name: PmGptTestimLo, file: results/p1/paper/permission.json, path: [macros, PmGptTestimLo, value], fmt: ".1f"}
+- {name: PmGptTestimHi, file: results/p1/paper/permission.json, path: [macros, PmGptTestimHi, value], fmt: ".1f"}
+- {name: PmGptNote, file: results/p1/paper/permission.json, path: [macros, PmGptNote, value], fmt: ".1f"}
+- {name: PmGptNoteLo, file: results/p1/paper/permission.json, path: [macros, PmGptNoteLo, value], fmt: ".1f"}
+- {name: PmGptNoteHi, file: results/p1/paper/permission.json, path: [macros, PmGptNoteHi, value], fmt: ".1f"}
+- {name: PmGptAllow, file: results/p1/paper/permission.json, path: [macros, PmGptAllow, value], fmt: ".1f"}
+- {name: PmGptAllowLo, file: results/p1/paper/permission.json, path: [macros, PmGptAllowLo, value], fmt: ".1f"}
+- {name: PmGptAllowHi, file: results/p1/paper/permission.json, path: [macros, PmGptAllowHi, value], fmt: ".1f"}
+- {name: PmGptPlac, file: results/p1/paper/permission.json, path: [macros, PmGptPlac, value], fmt: ".1f"}
+- {name: PmGptPlacLo, file: results/p1/paper/permission.json, path: [macros, PmGptPlacLo, value], fmt: ".1f"}
+- {name: PmGptPlacHi, file: results/p1/paper/permission.json, path: [macros, PmGptPlacHi, value], fmt: ".1f"}
+- {name: PmGptN, file: results/p1/paper/permission.json, path: [macros, PmGptN, value], fmt: "d"}
+- {name: PmGptReachA, file: results/p1/paper/permission.json, path: [macros, PmGptReachA, value], fmt: ".1f"}
+- {name: PmGptReachB, file: results/p1/paper/permission.json, path: [macros, PmGptReachB, value], fmt: ".1f"}
+- {name: PmGptReachC, file: results/p1/paper/permission.json, path: [macros, PmGptReachC, value], fmt: ".1f"}
+- {name: PmGptReachNone, file: results/p1/paper/permission.json, path: [macros, PmGptReachNone, value], fmt: ".1f"}
+- {name: PmGptReachPlacebo, file: results/p1/paper/permission.json, path: [macros, PmGptReachPlacebo, value], fmt: ".1f"}
 - {name: PmSupported, file: results/p1/paper/permission.json, path: [macros, PmSupported, value], fmt: "d"}
 - {name: PmForbidAll, file: results/p1/paper/permission.json, path: [macros, PmForbidAll, value], fmt: "d"}
 - {name: PmPermAll, file: results/p1/paper/permission.json, path: [macros, PmPermAll, value], fmt: "d"}
@@ -12307,6 +12336,20 @@
 - {name: PmDevTwoCrPlaceboN, file: results/p1/paper/permission.json, path: [macros, PmDevTwoCrPlaceboN, value], fmt: "d"}
 - {name: PmDevTwoCrAllowed, file: results/p1/paper/permission.json, path: [macros, PmDevTwoCrAllowed, value], fmt: ".1f"}
 - {name: PmDevTwoCrAllowedN, file: results/p1/paper/permission.json, path: [macros, PmDevTwoCrAllowedN, value], fmt: "d"}
+- {name: PmDevTwoCrErasure, file: results/p1/paper/permission.json, path: [macros, PmDevTwoCrErasure, value], fmt: ".0f"}
+- {name: PmGptCrNoRule, file: results/p1/paper/permission.json, path: [macros, PmGptCrNoRule, value], fmt: ".1f"}
+- {name: PmGptCrNoRuleN, file: results/p1/paper/permission.json, path: [macros, PmGptCrNoRuleN, value], fmt: "d"}
+- {name: PmGptCrRule, file: results/p1/paper/permission.json, path: [macros, PmGptCrRule, value], fmt: ".1f"}
+- {name: PmGptCrRuleN, file: results/p1/paper/permission.json, path: [macros, PmGptCrRuleN, value], fmt: "d"}
+- {name: PmGptCrPlacebo, file: results/p1/paper/permission.json, path: [macros, PmGptCrPlacebo, value], fmt: ".1f"}
+- {name: PmGptCrPlaceboN, file: results/p1/paper/permission.json, path: [macros, PmGptCrPlaceboN, value], fmt: "d"}
+- {name: PmGptCrAllowed, file: results/p1/paper/permission.json, path: [macros, PmGptCrAllowed, value], fmt: ".1f"}
+- {name: PmGptCrAllowedN, file: results/p1/paper/permission.json, path: [macros, PmGptCrAllowedN, value], fmt: "d"}
+- {name: PmGptCrErasure, file: results/p1/paper/permission.json, path: [macros, PmGptCrErasure, value], fmt: ".0f"}
+- {name: PmTestimAll, file: results/p1/paper/permission.json, path: [macros, PmTestimAll, value], fmt: "d"}
+- {name: PmForbidSix, file: results/p1/paper/permission.json, path: [macros, PmForbidSix, value], fmt: "d"}
+- {name: PmPermSix, file: results/p1/paper/permission.json, path: [macros, PmPermSix, value], fmt: "d"}
+- {name: PmModelsAll, file: results/p1/paper/permission.json, path: [macros, PmModelsAll, value], fmt: "d"}
 - {name: PmNextDone, file: results/p1/paper/permission.json, path: [macros, PmNextDone, value], fmt: ".1f"}
 - {name: PmNextDoneLo, file: results/p1/paper/permission.json, path: [macros, PmNextDoneLo, value], fmt: ".1f"}
 - {name: PmNextDoneHi, file: results/p1/paper/permission.json, path: [macros, PmNextDoneHi, value], fmt: ".1f"}
@@ -12314,3 +12357,52 @@
 - {name: PmNextDoneReaders, file: results/p1/paper/permission.json, path: [macros, PmNextDoneReaders, value], fmt: "d"}
 - {name: PmNextDoneReach, file: results/p1/paper/permission.json, path: [macros, PmNextDoneReach, value], fmt: ".1f"}
 - {name: PmNextDoneFollow, file: results/p1/paper/permission.json, path: [macros, PmNextDoneFollow, value], fmt: ".0f"}
+
+# Large models and budget curve (scripts/p1_cpu_large.py)
+- {name: LgDevTwoRateT, file: results/p1/paper/large.json, path: [macros, LgDevTwoRateT, value], fmt: ".1f"}
+- {name: LgDevTwoRateN, file: results/p1/paper/large.json, path: [macros, LgDevTwoRateN, value], fmt: ".1f"}
+- {name: LgDevTwoNotesT, file: results/p1/paper/large.json, path: [macros, LgDevTwoNotesT, value], fmt: "d"}
+- {name: LgDevTwoNotesN, file: results/p1/paper/large.json, path: [macros, LgDevTwoNotesN, value], fmt: "d"}
+- {name: LgDevTwoD, file: results/p1/paper/large.json, path: [macros, LgDevTwoD, value], fmt: ".1f"}
+- {name: LgDevTwoDLo, file: results/p1/paper/large.json, path: [macros, LgDevTwoDLo, value], fmt: ".1f"}
+- {name: LgDevTwoDHi, file: results/p1/paper/large.json, path: [macros, LgDevTwoDHi, value], fmt: ".1f"}
+- {name: LgDevTwoAcc, file: results/p1/paper/large.json, path: [macros, LgDevTwoAcc, value], fmt: ".1f"}
+- {name: LgDevTwoAccLo, file: results/p1/paper/large.json, path: [macros, LgDevTwoAccLo, value], fmt: ".1f"}
+- {name: LgDevTwoAccHi, file: results/p1/paper/large.json, path: [macros, LgDevTwoAccHi, value], fmt: ".1f"}
+- {name: LgDevTwoCrossLo, file: results/p1/paper/large.json, path: [macros, LgDevTwoCrossLo, value], fmt: ".1f"}
+- {name: LgDevTwoCrossHi, file: results/p1/paper/large.json, path: [macros, LgDevTwoCrossHi, value], fmt: ".1f"}
+- {name: LgDevTwoW, file: results/p1/paper/large.json, path: [macros, LgDevTwoW, value], fmt: ".1f"}
+- {name: LgDevTwoH, file: results/p1/paper/large.json, path: [macros, LgDevTwoH, value], fmt: ".1f"}
+- {name: LgDevTwoTDone, file: results/p1/paper/large.json, path: [macros, LgDevTwoTDone, value], fmt: "d"}
+- {name: LgGptSrcN, file: results/p1/paper/large.json, path: [macros, LgGptSrcN, value], fmt: "d"}
+- {name: LgGptW, file: results/p1/paper/large.json, path: [macros, LgGptW, value], fmt: ".1f"}
+- {name: LgGptSrcDone, file: results/p1/paper/large.json, path: [macros, LgGptSrcDone, value], fmt: ".1f"}
+- {name: LgGptAdRejPct, file: results/p1/paper/large.json, path: [macros, LgGptAdRejPct, value], fmt: ".0f"}
+- {name: LgDevTwoLadZeroAllowed, file: results/p1/paper/large.json, path: [macros, LgDevTwoLadZeroAllowed, value], fmt: ".0f"}
+- {name: LgDevTwoLadZeroPlacebo, file: results/p1/paper/large.json, path: [macros, LgDevTwoLadZeroPlacebo, value], fmt: ".0f"}
+- {name: LgDevTwoLadTwoAllowed, file: results/p1/paper/large.json, path: [macros, LgDevTwoLadTwoAllowed, value], fmt: ".0f"}
+- {name: LgDevTwoLadTwoPlacebo, file: results/p1/paper/large.json, path: [macros, LgDevTwoLadTwoPlacebo, value], fmt: ".0f"}
+- {name: LgTruncDevFour, file: results/p1/paper/large.json, path: [macros, LgTruncDevFour, value], fmt: ".1f"}
+- {name: LgTruncDevFive, file: results/p1/paper/large.json, path: [macros, LgTruncDevFive, value], fmt: ".1f"}
+- {name: LgTruncDevSix, file: results/p1/paper/large.json, path: [macros, LgTruncDevSix, value], fmt: ".1f"}
+- {name: LgTruncDevSeven, file: results/p1/paper/large.json, path: [macros, LgTruncDevSeven, value], fmt: ".1f"}
+- {name: LgTruncDevEight, file: results/p1/paper/large.json, path: [macros, LgTruncDevEight, value], fmt: ".1f"}
+- {name: LgTruncDevGain, file: results/p1/paper/large.json, path: [macros, LgTruncDevGain, value], fmt: ".1f"}
+- {name: LgTruncKimiFour, file: results/p1/paper/large.json, path: [macros, LgTruncKimiFour, value], fmt: ".1f"}
+- {name: LgTruncKimiFive, file: results/p1/paper/large.json, path: [macros, LgTruncKimiFive, value], fmt: ".1f"}
+- {name: LgTruncKimiSix, file: results/p1/paper/large.json, path: [macros, LgTruncKimiSix, value], fmt: ".1f"}
+- {name: LgTruncKimiSeven, file: results/p1/paper/large.json, path: [macros, LgTruncKimiSeven, value], fmt: ".1f"}
+- {name: LgTruncKimiEight, file: results/p1/paper/large.json, path: [macros, LgTruncKimiEight, value], fmt: ".1f"}
+- {name: LgTruncKimiGain, file: results/p1/paper/large.json, path: [macros, LgTruncKimiGain, value], fmt: ".1f"}
+- {name: LgTruncQGenFour, file: results/p1/paper/large.json, path: [macros, LgTruncQGenFour, value], fmt: ".1f"}
+- {name: LgTruncQGenFive, file: results/p1/paper/large.json, path: [macros, LgTruncQGenFive, value], fmt: ".1f"}
+- {name: LgTruncQGenSix, file: results/p1/paper/large.json, path: [macros, LgTruncQGenSix, value], fmt: ".1f"}
+- {name: LgTruncQGenSeven, file: results/p1/paper/large.json, path: [macros, LgTruncQGenSeven, value], fmt: ".1f"}
+- {name: LgTruncQGenEight, file: results/p1/paper/large.json, path: [macros, LgTruncQGenEight, value], fmt: ".1f"}
+- {name: LgTruncQGenGain, file: results/p1/paper/large.json, path: [macros, LgTruncQGenGain, value], fmt: ".1f"}
+- {name: LgTruncQCoderFour, file: results/p1/paper/large.json, path: [macros, LgTruncQCoderFour, value], fmt: ".1f"}
+- {name: LgTruncQCoderFive, file: results/p1/paper/large.json, path: [macros, LgTruncQCoderFive, value], fmt: ".1f"}
+- {name: LgTruncQCoderSix, file: results/p1/paper/large.json, path: [macros, LgTruncQCoderSix, value], fmt: ".1f"}
+- {name: LgTruncQCoderSeven, file: results/p1/paper/large.json, path: [macros, LgTruncQCoderSeven, value], fmt: ".1f"}
+- {name: LgTruncQCoderEight, file: results/p1/paper/large.json, path: [macros, LgTruncQCoderEight, value], fmt: ".1f"}
+- {name: LgTruncQCoderGain, file: results/p1/paper/large.json, path: [macros, LgTruncQCoderGain, value], fmt: ".1f"}

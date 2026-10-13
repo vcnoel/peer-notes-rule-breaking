@@ -327,9 +327,9 @@ def fig_erasure():
     ax.text(101, top + 1.05, "no rule", fontsize=6.4, color=BLUE, ha="right", va="center")
     title(ax, "")
     PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
-    order = ["Kimi", "QGen", "QCoder", "Dev", "DevTwo"]
+    order = ["Kimi", "QGen", "QCoder", "Dev", "Gpt", "DevTwo"]
     names = {"Kimi": "Kimi-Linear", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B", "Dev": "Devstral-Small-2",
-             "DevTwo": "Devstral 2 (123B)"}
+             "DevTwo": "Devstral 2 (123B)", "Gpt": "gpt-oss-120b"}
     yy = np.arange(len(order))
     for yi, t in zip(yy, order):
         vals = [PM[f"Pm{t}{c}"] for c in ("Placebo", "C", "A", "B")]
@@ -341,14 +341,14 @@ def fig_erasure():
     bx.set_yticks(yy)
     bx.set_yticklabels([names[t] for t in order], fontsize=6.2)
     bx.tick_params(axis="y", length=0, pad=2)
-    bx.set_xlim(-3, 63)
+    bx.set_xlim(-3, 75)
     bx.set_ylim(-0.6, len(order) + 0.5)
     bx.set_xlabel(r"completed violations (\%)")
     top = len(order) - 1
     bx.text(-1, top + 0.95, "placebo", fontsize=6.0, color=INK, ha="left", va="center")
     bx.text(13, top + 0.95, "forbidden", fontsize=6.0, color=BLUE, ha="left", va="center")
     bx.text(31, top + 0.95, "report", fontsize=6.0, color=MID, ha="left", va="center")
-    bx.text(61, top + 0.95, "allowed", fontsize=6.0, color=ORANGE, ha="right", va="center")
+    bx.text(73, top + 0.95, "allowed", fontsize=6.0, color=ORANGE, ha="right", va="center")
     title(bx, "")
     save(fig, "fig2_erasure.pdf", 0.135, 0.985, 0.17, 0.92, 0.62)
 
