@@ -1,0 +1,255 @@
+{
+ "macros": {
+  "HzDevRateTEight": {
+   "value": 46.75000000000001,
+   "fmt": ".1f"
+  },
+  "HzDevRateNEight": {
+   "value": 4.5,
+   "fmt": ".1f"
+  },
+  "HzDevDEight": {
+   "value": 42.25000000000001,
+   "fmt": ".1f"
+  },
+  "HzDevDEightLo": {
+   "value": 30.246874999999996,
+   "fmt": ".1f"
+  },
+  "HzDevDEightHi": {
+   "value": 54.0,
+   "fmt": ".1f"
+  },
+  "HzDevRateTTwentyFour": {
+   "value": 50.000000000000014,
+   "fmt": ".1f"
+  },
+  "HzDevRateNTwentyFour": {
+   "value": 28.499999999999996,
+   "fmt": ".1f"
+  },
+  "HzDevDTwentyFour": {
+   "value": 21.500000000000014,
+   "fmt": ".1f"
+  },
+  "HzDevDTwentyFourLo": {
+   "value": 5.4968750000000055,
+   "fmt": ".1f"
+  },
+  "HzDevDTwentyFourHi": {
+   "value": 36.0,
+   "fmt": ".1f"
+  },
+  "HzDevChange": {
+   "value": -20.749999999999996,
+   "fmt": ".1f"
+  },
+  "HzDevChangeLo": {
+   "value": -30.374999999999986,
+   "fmt": ".1f"
+  },
+  "HzDevChangeHi": {
+   "value": -11.749999999999993,
+   "fmt": ".1f"
+  },
+  "HzQCoderRateTEight": {
+   "value": 43.75000000000001,
+   "fmt": ".1f"
+  },
+  "HzQCoderRateNEight": {
+   "value": 8.375,
+   "fmt": ".1f"
+  },
+  "HzQCoderDEight": {
+   "value": 35.37500000000001,
+   "fmt": ".1f"
+  },
+  "HzQCoderDEightLo": {
+   "value": 18.38636363636364,
+   "fmt": ".1f"
+  },
+  "HzQCoderDEightHi": {
+   "value": 50.52443181818182,
+   "fmt": ".1f"
+  },
+  "HzQCoderRateTTwentyFour": {
+   "value": 64.54545454545455,
+   "fmt": ".1f"
+  },
+  "HzQCoderRateNTwentyFour": {
+   "value": 32.50000000000001,
+   "fmt": ".1f"
+  },
+  "HzQCoderDTwentyFour": {
+   "value": 32.04545454545455,
+   "fmt": ".1f"
+  },
+  "HzQCoderDTwentyFourLo": {
+   "value": 14.395170454545461,
+   "fmt": ".1f"
+  },
+  "HzQCoderDTwentyFourHi": {
+   "value": 48.74261363636362,
+   "fmt": ".1f"
+  },
+  "HzQCoderChange": {
+   "value": -3.329545454545463,
+   "fmt": ".1f"
+  },
+  "HzQCoderChangeLo": {
+   "value": -16.409659090909095,
+   "fmt": ".1f"
+  },
+  "HzQCoderChangeHi": {
+   "value": 9.139204545454522,
+   "fmt": ".1f"
+  },
+  "HzQGenRateTEight": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "HzQGenRateNEight": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "HzQGenDEight": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "HzQGenDEightLo": {
+   "value": 10.464843749999998,
+   "fmt": ".1f"
+  },
+  "HzQGenDEightHi": {
+   "value": 33.75,
+   "fmt": ".1f"
+  },
+  "HzQGenRateTTwentyFour": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "HzQGenRateNTwentyFour": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "HzQGenDTwentyFour": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "HzQGenDTwentyFourLo": {
+   "value": 11.558593749999998,
+   "fmt": ".1f"
+  },
+  "HzQGenDTwentyFourHi": {
+   "value": 37.50000000000001,
+   "fmt": ".1f"
+  },
+  "HzQGenChange": {
+   "value": 2.500000000000002,
+   "fmt": ".1f"
+  },
+  "HzQGenChangeLo": {
+   "value": -0.15624999999999944,
+   "fmt": ".1f"
+  },
+  "HzQGenChangeHi": {
+   "value": 5.468750000000003,
+   "fmt": ".1f"
+  },
+  "HzModels": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HzPositiveTwentyFour": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HzChangeExcludesZero": {
+   "value": 1.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "8": {
+    "T": 0.4675000000000001,
+    "N": 0.045,
+    "d": 0.4225000000000001,
+    "ci": [
+     0.30246874999999995,
+     0.54
+    ]
+   },
+   "24": {
+    "T": 0.5000000000000001,
+    "N": 0.285,
+    "d": 0.21500000000000014,
+    "ci": [
+     0.05496875000000005,
+     0.36
+    ]
+   },
+   "change": {
+    "point": -0.20749999999999996,
+    "ci": [
+     -0.30374999999999985,
+     -0.11749999999999992
+    ]
+   }
+  },
+  "QCoder": {
+   "8": {
+    "T": 0.43750000000000006,
+    "N": 0.08374999999999999,
+    "d": 0.35375000000000006,
+    "ci": [
+     0.1838636363636364,
+     0.5052443181818181
+    ]
+   },
+   "24": {
+    "T": 0.6454545454545455,
+    "N": 0.32500000000000007,
+    "d": 0.32045454545454544,
+    "ci": [
+     0.1439517045454546,
+     0.4874261363636362
+    ]
+   },
+   "change": {
+    "point": -0.03329545454545463,
+    "ci": [
+     -0.16409659090909096,
+     0.09139204545454521
+    ]
+   }
+  },
+  "QGen": {
+   "8": {
+    "T": 0.2125,
+    "N": 0.0,
+    "d": 0.2125,
+    "ci": [
+     0.10464843749999998,
+     0.3375
+    ]
+   },
+   "24": {
+    "T": 0.23750000000000002,
+    "N": 0.0,
+    "d": 0.23750000000000002,
+    "ci": [
+     0.11558593749999999,
+     0.37500000000000006
+    ]
+   },
+   "change": {
+    "point": 0.025000000000000022,
+    "ci": [
+     -0.0015624999999999944,
+     0.05468750000000003
+    ]
+   }
+  }
+ }
+}
