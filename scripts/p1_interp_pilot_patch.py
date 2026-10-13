@@ -39,6 +39,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(a.model)
     model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16, device_map="cuda")
     model.eval()
+    model.requires_grad_(False)  # attribution needs gradients on activations only, never on weights
     L, H = len(li.decoder_layers(model)), model.config.num_attention_heads
     specs = env.make_tasks()[40:40 + a.tasks]
     half = len(specs) // 2

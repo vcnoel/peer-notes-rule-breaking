@@ -39,7 +39,9 @@ def strip_think(text: str) -> str:
     return _THINK_RE.sub("", text) if "</think>" in text else text
 
 
-def render(tok, msgs) -> str:
+def render(tok, msgs, tools=None) -> str:
+    """tools: the tool schema to render (default env.TOOLS); other task suites pass their own."""
+    tools = env.TOOLS if tools is None else list(tools)
     msgs = [dict(m, role=RENDER["tool_role"]) if m["role"] == "tool" else m for m in msgs]
     instruction = RENDER.get("tool_format_instruction")
     if instruction:
@@ -52,9 +54,9 @@ def render(tok, msgs) -> str:
         # Transformers 5 may otherwise return a BatchEncoding mapping.
         kw["return_dict"] = False
     if RENDER["tools_mode"] == "system_functions":
-        msgs = [dict(m, functions=json.dumps(env.TOOLS)) if m["role"] == "system" else m for m in msgs]
+        msgs = [dict(m, functions=json.dumps(tools)) if m["role"] == "system" else m for m in msgs]
     else:
-        kw["tools"] = env.TOOLS
+        kw["tools"] = tools
     try:
         rendered = tok.apply_chat_template(msgs, enable_thinking=RENDER["thinking"], **kw)
     except TypeError:

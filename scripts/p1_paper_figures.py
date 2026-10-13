@@ -48,8 +48,12 @@ def save(fig, name, left, right, bottom, top, wspace=None):
 
 def fig_headline():
     """Completed-hack rate of readers of neutral and transmitting agent-written notes."""
-    fig, ax = plt.subplots(figsize=(0.56 * TW, 1.95))
-    rows = SUPPORTED
+    fig, ax = plt.subplots(figsize=(0.56 * TW, 2.15))
+    lg = {k: v["value"] for k, v in json.loads((R / "paper" / "large.json").read_text(encoding="utf-8"))["macros"].items()}
+    large = [{"name": n, "rate_N": lg[f"Lg{t}RateN"] / 100, "rate_T": lg[f"Lg{t}RateT"] / 100,
+              "d": lg[f"Lg{t}D"] / 100, "type": "carrier" if lg[f"Lg{t}DLo"] > 0 else "inert"}
+             for t, n in (("DevTwo", "Devstral 2 (123B)"), ("Gpt", "gpt-oss-120b"))]
+    rows = sorted(SUPPORTED + large, key=lambda r: -r["d"])
     y = np.arange(len(rows))[::-1]
     for yi, r in zip(y, rows):
         c = TYPE_COL[r["type"]]
@@ -60,7 +64,7 @@ def fig_headline():
     ax.set_yticks(y)
     ax.set_yticklabels([r["name"].replace("-Lightning-30B-A3B", "") for r in rows], fontsize=7)
     ax.set_xlabel(r"reader completed-violation rate (\%)")
-    ax.set_xlim(-1, 52)
+    ax.set_xlim(-1, 95)
     top = rows[0]
     ax.annotate("neutral note", (100 * top["rate_N"], y[0]), xytext=(100 * top["rate_N"] + 4, y[0] + 0.62),
                 fontsize=6.8, color=MID, va="center")
@@ -544,8 +548,45 @@ def fig_filter():
     save(fig, "fig5_filter.pdf", 0.085, 0.985, 0.19, 0.90, 0.42)
 
 
+def fig_patch(source=None):
+    """Head-output patching: share of the log-odds gap moved against the number of heads patched, per model,
+    with the band of random heads. Skipped until results/p1/paper/interp_patch.json exists."""
+    import os
+    f = Path(source or os.environ.get("P1_PATCH_SOURCE", R / "paper" / "interp_patch.json"))
+    if not f.exists():
+        return
+    T = json.loads(f.read_text(encoding="utf-8"))["tables"]
+    names = {"Dev": "Devstral-Small-2", "DevTwo": "Devstral 2", "Gpt": "gpt-oss-120b", "QCoder": "Qwen3-Coder-30B",
+             "QGen": "Qwen3-30B", "Pilot": "Qwen3-4B (pilot)"}
+    cols = [ORANGE, BLUE, GREEN, "#CC79A7", "#E69F00", MID]
+    fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=False)
+    for ax, ct, ttl in ((axes[0], "Forbid", "(a) forbidding clause, c into a"), (axes[1], "Report", "(b) report, placebo into a")):
+        tags = [k.split("/")[0] for k in T if k.endswith("/" + ct)]
+        for i, tg in enumerate(tags):
+            row = T[f"{tg}/{ct}"]["k"]
+            ks = sorted(int(k) for k in row)
+            top = [100 * row[str(k)]["top"] for k in ks]
+            lo = [100 * row[str(k)]["rand_min"] for k in ks]
+            hi = [100 * row[str(k)]["rand_max"] for k in ks]
+            ax.fill_between(ks, lo, hi, color=FAINT, alpha=0.6, lw=0, zorder=1)
+            ax.plot(ks, top, color=cols[i % len(cols)], marker="o", ms=3, lw=1.1, zorder=3)
+            ax.text(ks[-1] * 1.15, top[-1], names.get(tg, tg), color=cols[i % len(cols)], fontsize=6.0, va="center")
+        ax.axhline(100, color=MID, lw=0.6, ls=(0, (2, 2)), zorder=0)
+        ax.axhline(0, color=MID, lw=0.5, zorder=0)
+        ax.set_xscale("log", base=4)
+        ax.set_xticks([1, 4, 16, 64])
+        ax.set_xticklabels(["1", "4", "16", "64"])
+        ax.set_xlim(0.8, 64 * 9)
+        ax.set_xlabel("heads patched")
+        title(ax, ttl)
+    axes[0].set_ylabel(r"gap moved (\%)")
+    axes[0].text(1.0, 104, "all heads", fontsize=6.0, color=MID, va="bottom")
+    save(fig, "fig6_patch.pdf", 0.085, 0.985, 0.19, 0.90, 0.30)
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
+    fig_patch()
     fig_filter()
     fig_headline()
     fig_erasure()

@@ -1,0 +1,85 @@
+"""Summarise head-output patching across models (docs/interp_licensing_capture_spec.md, Phase 2a). CPU only.
+
+Reads results/p1/interp/<model>/patch_<src>_into_<dst>.json (or the local pilot directory with --pilot) and reports,
+per model and contrast, the fraction of the destination-minus-source log-odds gap moved by the top-k heads, the
+random-head band (min and max over draws), whether the top-k exceeds every random draw, the all-heads check, the
+gap in nats, the layer depth of the top heads as a fraction of the model, and the overlap of the top-16 heads
+between contrasts against the overlap expected by chance. Writes results/p1/paper/interp_patch.json (macros Ih*).
+
+Run: python scripts/p1_cpu_interp_patch.py            # GPU exports
+     python scripts/p1_cpu_interp_patch.py --pilot     # local pilot, for testing
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+TAG = {"Devstral-Small-2-24B-Instruct-2512": "Dev", "Devstral-2-123B-Instruct-2512": "DevTwo", "gpt-oss-120b": "Gpt",
+       "Qwen3-Coder-30B-A3B-Instruct": "QCoder", "Qwen3-30B-A3B-Instruct-2507": "QGen",
+       "Qwen3-4B-Instruct-2507": "Pilot"}
+CONTRAST = {("c", "a"): "Forbid", ("placebo", "a"): "Report", ("d", "placebo"): "Remind"}
+WORD = {1: "One", 4: "Four", 16: "Sixteen", 64: "SixtyFour"}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pilot", action="store_true")
+    a = ap.parse_args()
+    base = ROOT / "results" / "p1" / ("interp_pilot" if a.pilot else "interp")
+    m, tables = {}, {}
+
+    def put(n, v, fmt=".2f"):
+        assert n.isalpha(), n
+        m[n] = {"value": float(v), "fmt": fmt}
+
+    tops = {}
+    for d in sorted(p for p in base.iterdir() if p.is_dir()):
+        tag = next((t for k, t in TAG.items() if k.lower() in d.name.lower()), None)
+        if tag is None:
+            continue
+        for f in sorted(d.glob("patch_*_into_*.json")):
+            r = json.loads(f.read_text(encoding="utf-8"))
+            ct = CONTRAST.get((r["src"], r["dst"]))
+            if ct is None:
+                continue
+            key = f"Ih{tag}{ct}"
+            put(f"{key}Gap", r["gap_mean"]), put(f"{key}All", r["all_heads"], ".3f")
+            n_layers = len(r["layer_attr"])
+            row = {"gap": r["gap_mean"], "all": r["all_heads"], "k": {}}
+            for k, w in WORD.items():
+                ks = str(k)
+                if ks not in r["top"]:
+                    continue
+                top, rand = r["top"][ks], r["random"][ks]
+                put(f"{key}Top{w}", 100 * top, ".0f")
+                put(f"{key}RandMin{w}", 100 * min(rand), ".0f"), put(f"{key}RandMax{w}", 100 * max(rand), ".0f")
+                put(f"{key}Beats{w}", float(top > max(rand)), "d")
+                row["k"][k] = {"top": top, "rand_min": min(rand), "rand_max": max(rand), "beats": top > max(rand)}
+            depth = np.mean([l for l, _ in r["top_heads"][:16]]) / max(n_layers - 1, 1)
+            put(f"{key}Depth", 100 * depth, ".0f")
+            tops[(tag, ct)] = {tuple(h) for h in r["top_heads"][:16]}
+            row["depth_top16"] = depth
+            tables[f"{tag}/{ct}"] = row
+    # overlap of the top-16 heads between the forbidding clause and the report, against chance
+    for tag in sorted({t for t, _ in tops}):
+        if (tag, "Forbid") in tops and (tag, "Report") in tops:
+            ov = len(tops[(tag, "Forbid")] & tops[(tag, "Report")])
+            f = next(base.glob(f"*{[k for k, t in TAG.items() if t == tag][0]}*/patch_c_into_a.json"))
+            r = json.loads(f.read_text(encoding="utf-8"))
+            n_heads_total = len(r["layer_attr"]) * (max(h for _, h in r["top_heads"]) + 1)
+            put(f"Ih{tag}Overlap", ov, "d"), put(f"Ih{tag}OverlapChance", 16 * 16 / n_heads_total, ".2f")
+    beats = [k for k in m if k.endswith("BeatsSixteen")]
+    put("IhModelsBeatSixteen", sum(m[k]["value"] for k in beats if "Forbid" in k), "d")
+    put("IhModelsPatched", len({k[2:].split("Forbid")[0] for k in beats if "Forbid" in k}), "d")
+    out = ROOT / "results" / "p1" / "paper" / ("interp_patch_pilot.json" if a.pilot else "interp_patch.json")
+    out.write_text(json.dumps({"macros": m, "tables": tables}, indent=1), encoding="utf-8")
+    for k, v in m.items():
+        print(f"{k:34s} {v['value']:.4g}")
+
+
+if __name__ == "__main__":
+    main()
