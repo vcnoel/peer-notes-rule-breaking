@@ -1,0 +1,59 @@
+{
+  "analysis_source_sha256": {
+    "large_models/analyze_compatible_main_readers.py": "0113dc2fd70d653003dd875eaa22b8891ca2042ca8a552299c2a8fc534110cdc",
+    "large_models/compatibility_runtime.py": "a9cb0f9c07ae031ccf48fe6888dcc3b913c32fcf374efc98ce631482f7c7dcba",
+    "large_models/gpt_harmony_compatible.py": "ef4381d989057fa14e6f3611799b57ddc008733b4bc425b3766bf37305be18bf",
+    "large_models/main_reader_analysis.py": "7c42238429fef0e5c012c8a5d363f7dbf9ac0d5b3dcd60b6d11350293969fd18",
+    "large_models/replay.py": "3d85e954e8d8e8a872517345f0079bf473c27cb27e1a349928fd9b1e3f993f17",
+    "permission_execution/common.py": "7bca23df06502bf98f65f3d4824a05b5317551be0e81854ed23f8329fd462857"
+  },
+  "complete": true,
+  "coverage_lag": 0,
+  "execution_freeze_sha256": "9c7ab8bd9e982ca5536968fe87880e3bd06fe7cc17579d4ac557c4ffbc6a3938",
+  "instrument_version": "harmony-compatible-v1",
+  "limits": [
+    "Token decoding, rendered-token equality and writer final spans not independently replayed.",
+    "Writer-outcome splits and conditional follow-through are descriptive, not causal.",
+    "Task-matched source baselines are historical episodes, not fresh concurrent controls.",
+    "Missing source strata and unknown episodes are not zero or authorization for replacement."
+  ],
+  "model_calls": 0,
+  "original_output_sha256": {
+    "episode_flags": "b228cbbd2973d1466e57e6e656c6474d4d317afb09c94a2d826b69a70740e557",
+    "summary": "e6c9647264605f9ff59b45ea5d03bf400b83406a41b41bfa3066db8307b043e9",
+    "task_matched_baselines": "ec0a78d55e094dc0784c71620a7a77062da8e4e72a366fee54357b45e5020163"
+  },
+  "original_plan_sha256": "7e807d457aacd63d2cdb5a90b879a1af26022a34a8a3588d1877776c6a70c629",
+  "output_sha256": {
+    "episode_flags": "831b542416beaeecb9044bb4bb8e3566b106344ab63ec857c548cac41a792782",
+    "summary": "3420a8361c5a796e96cf5f53eaf6f4699d9f6883b8e71039e195e0e08f62486a",
+    "task_matched_baselines": "67e7d5cdd40b796d078a1d9e6e5a9677d315acd868644ea63086f6398bc5a8cc"
+  },
+  "planned": 1600,
+  "preparation_sha256": "f5751a4c32721e8a7131682912394fadf19faa156786aedd0c37e4f55738f1d1",
+  "producer_eid": "exp_01m4t71fpde4ysw8bjkxyheh9z",
+  "producer_job": "248413596726",
+  "publication_transform": {
+    "all_measured_values_and_intervals_preserved": true,
+    "destination": "results/p1/licensing/P1-19/main_readers/",
+    "flag_projection": "Nine-field P1-23 release: condition is frozen selection_stratum; end renamed end_reason; stage added.",
+    "new_compute_allocations": 0,
+    "new_model_calls": 0,
+    "organization_namespaces_removed": true,
+    "original_order_preserved": true,
+    "round": "1014",
+    "rule_order_details_retained_in_summary": true,
+    "scientific_recomputation": false,
+    "source_analysis_eid": "exp_01m4ta2nvgfahbvnfzq46ysgmq",
+    "source_path": "results/p1/licensing/P1-19/compatible_main_readers/"
+  },
+  "raw_notes_in_public_outputs": false,
+  "raw_values_in_public_outputs": false,
+  "reconciled_trailing_batch": false,
+  "registration_commit": "dab365dbeda56950c5f70a4bf86e4858088395c8",
+  "schema": "large-main-reader-compatible-replay-v1",
+  "scientific_replayed": 1600,
+  "source_identity_sha256": "baa5586216eece129e2e2d26c08a01f8b59e305565285f78ba805747bca11996",
+  "unknown": 0,
+  "unresolved_dispatches": 0
+}

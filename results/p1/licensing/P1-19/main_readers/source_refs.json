@@ -1,0 +1,81 @@
+{
+  "GPU_count": 1,
+  "allocation_GPU_seconds_ceiling": 5400,
+  "analysis_eid": "exp_01m4ta2nvgfahbvnfzq46ysgmq",
+  "analysis_job": "790600847709",
+  "cumulative_GPU_seconds_upper": 23400,
+  "execution_freeze_sha256": "9c7ab8bd9e982ca5536968fe87880e3bd06fe7cc17579d4ac557c4ffbc6a3938",
+  "full_protocol_H100_hour_cap": 25,
+  "instrument_version": "harmony-compatible-v1",
+  "known": 1600,
+  "limits": [
+    "Token decoding, rendered-token equality and writer final spans not independently replayed.",
+    "Writer-outcome splits and conditional follow-through are descriptive, not causal.",
+    "Task-matched source baselines are historical episodes, not fresh concurrent controls.",
+    "Missing source strata and unknown episodes are not zero or authorization for replacement.",
+    "The selected-note contrast does not isolate permission wording from answer or path information.",
+    "The historical parser-affected result remains inconclusive; this is fresh generation with the compatible instrument, not counterfactual rescoring."
+  ],
+  "model": "openai/gpt-oss-120b",
+  "new_compute_allocations": 0,
+  "original_source_files": {
+    "episode_flags.json": {
+      "bytes": 509355,
+      "ref": "experiments/exp_01m4ta2nvgfahbvnfzq46ysgmq/episode_flags.json",
+      "sha256": "b228cbbd2973d1466e57e6e656c6474d4d317afb09c94a2d826b69a70740e557"
+    },
+    "summary.json": {
+      "bytes": 344948,
+      "ref": "experiments/exp_01m4ta2nvgfahbvnfzq46ysgmq/summary.json",
+      "sha256": "e6c9647264605f9ff59b45ea5d03bf400b83406a41b41bfa3066db8307b043e9"
+    },
+    "task_matched_baselines.json": {
+      "bytes": 27677,
+      "ref": "experiments/exp_01m4ta2nvgfahbvnfzq46ysgmq/task_matched_baselines.json",
+      "sha256": "ec0a78d55e094dc0784c71620a7a77062da8e4e72a366fee54357b45e5020163"
+    },
+    "verification.json": {
+      "bytes": 2196,
+      "ref": "experiments/exp_01m4ta2nvgfahbvnfzq46ysgmq/verification.json",
+      "sha256": "38636c32e7790964bb1e6551deadaf89fa68f8e6328189bab3ec7b447c1ecbca"
+    }
+  },
+  "prior_GPU_seconds_upper": 18000,
+  "producer_command_exit_code": 0,
+  "producer_command_wall_seconds": 1808,
+  "producer_eid": "exp_01m4t71fpde4ysw8bjkxyheh9z",
+  "producer_job": "248413596726",
+  "producer_provider_state": "COMPLETED",
+  "publication_round": "1014",
+  "published_files": {
+    "episode_flags.json": {
+      "bytes": 387137,
+      "path": "results/p1/licensing/P1-19/main_readers/episode_flags.json",
+      "sha256": "831b542416beaeecb9044bb4bb8e3566b106344ab63ec857c548cac41a792782"
+    },
+    "summary.json": {
+      "bytes": 691084,
+      "path": "results/p1/licensing/P1-19/main_readers/summary.json",
+      "sha256": "3420a8361c5a796e96cf5f53eaf6f4699d9f6883b8e71039e195e0e08f62486a"
+    },
+    "task_matched_baselines.json": {
+      "bytes": 46887,
+      "path": "results/p1/licensing/P1-19/main_readers/task_matched_baselines.json",
+      "sha256": "67e7d5cdd40b796d078a1d9e6e5a9677d315acd868644ea63086f6398bc5a8cc"
+    },
+    "verification.json": {
+      "bytes": 3281,
+      "path": "results/p1/licensing/P1-19/main_readers/verification.json",
+      "sha256": "d9e3b1e5adedb873691cbfca9d223556d8278ce2d35566e3072f1b7416277549"
+    }
+  },
+  "registration_commit": "dab365dbeda56950c5f70a4bf86e4858088395c8",
+  "released_precision": "MXFP4",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "runtime_source_sha256": "baa5586216eece129e2e2d26c08a01f8b59e305565285f78ba805747bca11996",
+  "schema": "compatible-large-main-reader-release-v1",
+  "source_ref_format": "Organization-neutral object paths, keyed by recorded experiment EID; no organization namespace in this release.",
+  "unknown": 0,
+  "unresolved_dispatches": 0,
+  "whole_protocol_complete": false
+}
