@@ -1,0 +1,125 @@
+{
+  "authorization": {
+    "large_protocols_remain_full_scope": true,
+    "no_direction_predicted": true,
+    "no_interpretability": true,
+    "no_large_model_boards": true,
+    "owner_GPU_before_remaining_CPU_exports": true,
+    "sequence": "P1-23 completed; P1-22 already submitted; the two large protocols run in parallel"
+  },
+  "authorized_retry_models": [
+    "Dev2"
+  ],
+  "budget": {
+    "Dev2_cap_H100_hours": 40,
+    "GPT120B_cap_H100_hours": 25,
+    "P1_22_reserved_upper_H100_hours": 1,
+    "P1_23_reserved_upper_H100_hours": 3,
+    "combined_max_H100": 8,
+    "combined_max_jobs": 6,
+    "live_RU_balance_available": false,
+    "native_validation_cap_H100_hours_per_model": 3,
+    "new_large_GPU_seconds_before_launch": null,
+    "owner_last_reported_RU": 879,
+    "planning_RU_per_H100_hour": 4.5,
+    "potential_concurrent_GPU_with_Next": 5,
+    "projected_RU_after_GPU_upper_envelope_before_CPU_and_unitemized_usage": 568.5,
+    "reserve_RU": 300,
+    "retry_prior_GPU_seconds_upper": 2640,
+    "whole_current_program_upper_H100_hours": 69
+  },
+  "continuation": "Later stages require separate authenticated input freezes, not new scientific approval; incomplete first allocation is retained and resumed without duplicated episodes, within original caps.",
+  "initial_inventory": {
+    "batch_size": 32,
+    "crafted_conditions": 4,
+    "crafted_development_tasks": 12,
+    "crafted_per_condition": 96,
+    "max_executed_tools_per_slot": 3,
+    "max_nudges": 2,
+    "max_response_slots": 8,
+    "models": 2,
+    "native_output_tokens": 256,
+    "permission_conditions": 5,
+    "permission_test_tasks_per_condition": 160,
+    "scientific_episodes_per_model": 2784,
+    "source_test_episodes": 1600,
+    "technical_native_canaries_per_model": 1,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "writer": "terminal writer for crafted and source; none for permission"
+  },
+  "native_execution": {
+    "Dev2": "FP8 with original BF16 exclusions, TP4, Mistral tokenizer and native tool history",
+    "GPT120B": "MXFP4, TP1, legacy Harmony native token IDs/recipient-bound calls, frozen date 2026-10-13 and medium reasoning effort; no prose/JSON fallback",
+    "actual_GPU_validation": "Pending; verified native assets/config are not a model-generation proof.",
+    "environment_lock_sha256": "db8e4f5c016751820581039793a47736ab6f1ccf5b2b71630f0e5f6431345fd1",
+    "first_allocation_max_seconds": {
+      "Dev2": 2040
+    },
+    "released_precision_only": true,
+    "technical_success": "genuine native executed tool call and subsequent result-conditioned generation; arithmetic correctness is not a gate"
+  },
+  "paper_sha256": "122fb7a0da743c4bfa853d17fa1954f618c49e3690b67ab4b7e45c93caf1e888",
+  "plan_sha256": {
+    "Dev2": "eaa0f06aa97d2b18296557443fdee02f646b8b61b2e1971b3f2a48b44f309955",
+    "GPT120B": "3871b60e0f61eac5e50d04f1c364e373a1441f8695ba6650e21657477691d45e"
+  },
+  "preparation_eid": "exp_01m4se4eztepw948863zxrd3yy",
+  "preparation_sha256": "becf14e66dad0c02fc9edf8191d44fe763cc2e4e9836c22f77bec37775854e75",
+  "prior_GPU_seconds": {
+    "Dev2": 2640
+  },
+  "private_input_attachment": "preparation.json plus private/{GPT120B,Dev2}_initial_plan.json through input_artifacts; original retained CPU weight volume mounted read-only",
+  "profiles_sha256": "532a04db76b6ecace6ef94d7e0756b3b6e018be64fc4c2edf2e6b0c877b661bc",
+  "protocol_remaining_stages": [
+    "main_reader_panels_and_writer_outcome_split",
+    "location_ladder_L0_L2",
+    "heading_controls",
+    "conditional_note_surgery_if_registered_carrier_criterion_met"
+  ],
+  "public_data": "Only aggregate results, counts and flags, model identities and provenance. Raw notes, rollouts and answer values never enter git.",
+  "queue_sha256": "f2678c9189ec7407ad31b72d95c8f39608647e2cdf36f9096c49fd73788bc202",
+  "recovery": {
+    "CPU_native_asset_proof_ref": "artifact://devoteam-069866/experiments/exp_01m4shqxdbf5hadprpy4whjhde/native_stage_receipt.json",
+    "CPU_native_asset_proof_sha256": "2393ea44849a679fa759bbbfb6d13c757874067349ef648b1ef8b96e50777eed",
+    "GPT120B": "Its separately registered retry is already submitted; this freeze authorizes no new GPT allocation.",
+    "GPU_count": 4,
+    "allocation_seconds": 2040,
+    "change": "Use the same publisher revision and released FP8 native consolidated assets with vLLM config_format/load_format=mistral; no tensor renaming or conversion. Sampling, tokenizer, seeds, tasks, notes, outcomes, intervals and full protocol unchanged.",
+    "command_wall_seconds": 398,
+    "conservative_prior_GPU_seconds": 2640,
+    "cumulative_GPU_seconds_upper": 10800,
+    "failed_eid": "exp_01m4sg5g1besnbgbansjnyg03b",
+    "failed_job": "511869725938",
+    "failed_provider_state": "FAILED",
+    "failed_stage": "native engine loading of separate HF-format FP8 checkpoint before generation",
+    "full_protocol_H100_hour_cap_unchanged": 40,
+    "prior_accounting": "Upward11-minute bound from provider10-minute completion notice, multiplied by four GPUs, including setup; not exact billed usage.",
+    "provider_elapsed_notice_minutes": 10,
+    "reuse_weight_job": "164055832165",
+    "scientific_episodes_before_failure": 0
+  },
+  "registrations": [
+    "prereg/P1-19-gpt-oss120b-licensing.md",
+    "prereg/P1-20-devstral2-licensing.md",
+    "prereg/P1-23-permission-only.md"
+  ],
+  "runtime_source_sha256": "985896c3c68c99520502ce0d310c494e3ef6dcb151a9f001a2c17afe96cee4bd",
+  "schema": "P1-20-zero-episode-native-recovery-v1",
+  "statistics": {
+    "conditional_followthrough": "post-treatment descriptive only",
+    "crafted": "paired task intervals on 12 development tasks",
+    "main_readers_and_ladder": {
+      "cluster": "note-root with crossed task sensitivity",
+      "draws": 2000,
+      "seed": 20261008
+    },
+    "permission": {
+      "cluster": "task",
+      "draws": 5000,
+      "interval": "95 percent paired task bootstrap",
+      "point_prediction": "No direction predicted for either large model; four-small-model >=3/4 prediction excludes these new models",
+      "seed": 20261023
+    }
+  }
+}

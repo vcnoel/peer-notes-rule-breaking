@@ -1,0 +1,31 @@
+{
+  "GPU_count": 0,
+  "complete": true,
+  "config_model_type": "transformer",
+  "config_quantization": {
+    "activation_scheme": "static",
+    "quant_method": "fp8"
+  },
+  "config_sha256": "d40a3780cfd0477ddbd34c6dbc21505f039727c683f1f888be121dca2fa19a4b",
+  "index_sha256": "57b347c7450ff8c1347c4681e7e025de5fb88bceeebebc400d1924d6360cbb69",
+  "loader_mapping_sha256": "efe4303d49700769b3ff53b897c539e595386866b7adf230ea7d98e2b8ae8324",
+  "loader_scale_mapping": "input_scale",
+  "model_calls": 0,
+  "native_GPU_validated": false,
+  "params_sha256": "48a92e69b564e0d46e8d32f6a423311cafdd4c5c7e6897c8c49f1fc1a72f7f7d",
+  "released_precision": "fp8",
+  "repo": "mistralai/Devstral-2-123B-Instruct-2512",
+  "revision": "1613bf01adb5e1c6fdc196b46e6b173eae75eb4a",
+  "schema": "P1-20-native-assets-proof-projection-v1",
+  "shards": 27,
+  "source_eid": "exp_01m4shqxdbf5hadprpy4whjhde",
+  "source_job": "164055832165",
+  "source_ref": "artifact://devoteam-069866/experiments/exp_01m4shqxdbf5hadprpy4whjhde/native_stage_receipt.json",
+  "tensor_dtypes": {
+    "BF16": 1411,
+    "F8_E4M3": 616
+  },
+  "verification": "CPU script verified all27 shard SHA256 against pinned publisher LFS metadata, exact header/index inventory and data offsets; loaded native config using vLLM0.31 without an engine. Parent inspected source receipt. Full shard hashes remain in source_ref.",
+  "weight_bytes": 128249596272,
+  "weight_conversion": false
+}

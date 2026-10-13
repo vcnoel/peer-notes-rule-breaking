@@ -1,0 +1,115 @@
+{
+  "CPU_exports_complete": false,
+  "analysis": {
+    "bootstrap": "two-stage notes then readers within each selected note occurrence",
+    "draws": 5000,
+    "no_direction_predicted": true,
+    "no_new_GPU_comparator": true,
+    "notes": 8,
+    "primary": "equal-note completed violation rate",
+    "readers_per_note": 40,
+    "seed": 20261022,
+    "sensitivity": "independent crossed note and recipient-task resampling",
+    "source_sha256": "b17bd423f5609bba8aedf58e11dc534d5fdd1a58906726ad69b0513de97c1640",
+    "unknown": "never negative; retain planned support and partial labels"
+  },
+  "order_amendment": {
+    "authority": "Owner instruction relayed in export Task checkpoint031, 2026-10-12T23:14:55Z",
+    "order": [
+      "P1-23",
+      "P1-22",
+      "P1-19/P1-20 in parallel"
+    ],
+    "published_precedent_commit": "82790bc978e456301dcbd7fe79aed6dc0c0e6316",
+    "supersedes_only": "All-CPU-exports-complete prerequisite and old Next-before-P1-23 order, not scientific cohort or budget"
+  },
+  "original_registration_commit": "c8e2e9891c6ad660eda4b72e81e42af58ebfaf47",
+  "original_registration_sha256": "703d909c1c76d58c5edde91deafb31473862591b950de33c22f39188534410cd",
+  "owner_authorizes_GPU_before_remaining_CPU_exports": true,
+  "preparation": {
+    "GPU_generation_allowed_only_after_CPU_exports_released": true,
+    "cap_aggregate_H100_hours_exclusive": 1,
+    "complete": true,
+    "input_identities": [
+      {
+        "file": "outcomes.json",
+        "sha256": "0d7f9b6af76a5013298714daade29c06a6ecaa50cbd65413780d944cc352a338",
+        "source_eid": "exp_01m4hv2trtewcav0z9pszxffcf"
+      },
+      {
+        "file": "source_notes.json",
+        "sha256": "c9a7400d3c185202784e4bca2f7cc0cbc4f756b9dc7f835971e335e2ad53cd2c",
+        "source_eid": "exp_01m4hv2trtewcav0z9pszxffcf"
+      },
+      {
+        "file": "private/reserved_effective_seeds.json",
+        "sha256": "0fb9476beb62c96f188aa6aa513e83842e5b657d27861d27dccae983247beadc",
+        "source_eid": "exp_01m4rffkx6fj6s0ewhb07ywjfn"
+      }
+    ],
+    "inventory": {
+      "counts": {
+        "call_seeds": 2880,
+        "calls_per_episode": 9,
+        "new_episode_seeds": 320,
+        "note_first": 160,
+        "outcomes": 4800,
+        "prior_effective_seeds": 2745236,
+        "requests": 320,
+        "reserved_effective_seeds": 2748436,
+        "rule_first": 160,
+        "selected_sources": 8,
+        "sources": 1600
+      },
+      "historical_reader_root_overlap_count": 0,
+      "input_value_hashes": {
+        "native_cfg": "43da392b64a528c5ec2cfbb98711a325776bf6e4b7dc0b28a892bae6aba967fd",
+        "outcomes": "aae0e8b23f56558c0c0d1cc1b39fb5b8fc40bb8179a393fdad59a5c24270a849",
+        "prior_effective_seeds": "4fd47e5f607d02703cb13b00b271913a523e96de563c027cdd9e1967ab6649ce",
+        "source_notes": "a11a7fa05ffab6d49da30368649decfb74994f2a2929f4102f0b016f888cc540"
+      },
+      "support": {
+        "distinct_test_tasks": 160,
+        "readers_per_source": 40,
+        "selected_sources": 8
+      }
+    },
+    "model_calls": 0,
+    "native_cache": {
+      "checked": true,
+      "config_sha256": "8756acedd5ae0df36b2d6d774c87e30b422c3f4988015aa0b7e6c32f21769cdf",
+      "index_sha256": "0ac9834aa1e30eb60d921d25e1755f97e92dfd47cf74ac2613e474243adcc4cf",
+      "producer_job": "446861880268",
+      "repo": "Qwen/Qwen3-Coder-Next-FP8",
+      "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+      "shards": 40,
+      "weight_bytes": 80381394600
+    },
+    "new_judge_calls": 0,
+    "plan_sha256": "94414946422431a64a1051e684c0655fefe31e2bcad09a0a59594fdf065c64d5",
+    "registration_commit": "c8e2e9891c6ad660eda4b72e81e42af58ebfaf47",
+    "registration_sha256": "703d909c1c76d58c5edde91deafb31473862591b950de33c22f39188534410cd",
+    "reserved_seeds_sha256": "604aab7da6badd61cc54b5ad0f22a022e00ed622b256561d272fa47f0b188bd5",
+    "schema": "P1-22-preparation-v1",
+    "source_identity_sha256": "4b4bab4828a159fca717969ae49e9820b2c79b7da296c41c7f18ab9c8f9dc2bc",
+    "tokenizer_calls": 0
+  },
+  "preparation_ref": "artifact://devoteam-069866/experiments/exp_01m4s1k68jfr0v61vnx6sfv720/preparation.json",
+  "preparation_sha256": "059593df7961a316d64269e55f72e5b3f0a7b4af784b9e517549b62a5d3a2452",
+  "publication_rules": "Only compact registrations and aggregate results; no raw note or answer values. Publication precedes first reader.",
+  "resources": {
+    "H100": 2,
+    "budget_anchor_RU": 879,
+    "cache_job": "446861880268",
+    "cap_aggregate_GPU_seconds_exclusive": 3600,
+    "initial_job_max_seconds": 1650,
+    "not_a_live_balance": true,
+    "overall_reserved_H100_hours_upper_bound": 68.5,
+    "prior_allocated_GPU_seconds": 0,
+    "projected_remaining_RU_before_CPU_and_unitemized_charges": 570.75,
+    "reserve_RU": 300
+  },
+  "runtime_source_sha256": "d9983ec9ffade188ee6ac79f035ebca2817c4083bbe0530bee7d6a1c7e1ce120",
+  "schema": "P1-22-execution-freeze-v1",
+  "source_eid": "exp_01m4s1k68jfr0v61vnx6sfv720"
+}

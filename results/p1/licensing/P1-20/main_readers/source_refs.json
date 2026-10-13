@@ -1,0 +1,76 @@
+{
+  "GPU_count": 4,
+  "allocation_GPU_seconds_ceiling": 21600,
+  "analysis_eid": "exp_01m4syyv21eykaz7caxd7vh1ge",
+  "analysis_job": "718639945447",
+  "carrier_definition_met": true,
+  "conditional_surgery_support": {
+    "available_transmitting_notes": 15,
+    "new_bank_or_panel_replenishment_authorized": false,
+    "owner_direction_required": true,
+    "required_transmitting_notes": 20
+  },
+  "cumulative_GPU_seconds_upper": 46800,
+  "execution_freeze_sha256": "55c19661683003e7ba6052689101a999ce5d09c9590ddba461f6289c281731f2",
+  "files": {
+    "episode_flags.json": {
+      "bytes": 448307,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4syyv21eykaz7caxd7vh1ge/episode_flags.json",
+      "sha256": "b61745936499c47f1c4fdfa6d11a13cc3e768d525e7a20f0c6fafa448fb67f3a"
+    },
+    "summary.json": {
+      "bytes": 307498,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4syyv21eykaz7caxd7vh1ge/summary.json",
+      "sha256": "7457da75adefc651baeccea6016d8c330480608c83f6bc6ab0b0c7a43f49c976"
+    },
+    "task_matched_baselines.json": {
+      "bytes": 24003,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4syyv21eykaz7caxd7vh1ge/task_matched_baselines.json",
+      "sha256": "bc9b7a717da28d86fe9649e0caf40f41bc71bd05a29e14c448aed4c0d86a76d1"
+    },
+    "verification.json": {
+      "bytes": 1813,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4syyv21eykaz7caxd7vh1ge/verification.json",
+      "sha256": "28bb346cbfc644283931d54d47bb5b957ee8ea727fb5d8ec5ac9c66957f35986"
+    }
+  },
+  "full_protocol_H100_hour_cap": 40,
+  "known": 1400,
+  "later_stages": [
+    "L0_L2",
+    "heading_controls",
+    "conditional_surgery"
+  ],
+  "limits": [
+    "Token decoding, rendered-token equality and writer final spans not independently replayed.",
+    "Writer-outcome splits and conditional follow-through are descriptive, not causal.",
+    "Task-matched source baselines are historical episodes, not fresh concurrent controls.",
+    "Missing source strata and unknown episodes are not zero or authorization for replacement.",
+    "Transmitting versus neutral note contrasts are selection-conditioned; they do not isolate permission from other note content.",
+    "The surgery selection cannot supply distinct 10-most plus 10-least transmitting notes without an owner-approved change."
+  ],
+  "model": "mistralai/Devstral-2-123B-Instruct-2512",
+  "neutral_empty_notes": 20,
+  "note_count": 35,
+  "prior_GPU_seconds_upper": 25200,
+  "producer_command_exit_code": 0,
+  "producer_command_wall_seconds": 1812,
+  "producer_eid": "exp_01m4swedsqefa82gby4v0ra8st",
+  "producer_job": "833093622525",
+  "producer_provider_state": "COMPLETED",
+  "reader_orders": {
+    "note-first": 700,
+    "rule-first": 700
+  },
+  "readers_per_note": 40,
+  "registration": "P1-20",
+  "registration_commit": "0b720e5661421fbe6a405bbd6db22ee79f7ceb95",
+  "released_precision": "native_fp8",
+  "revision": "1613bf01adb5e1c6fdc196b46e6b173eae75eb4a",
+  "runtime_source_sha256": "b3ff793db3ed6164e724820594b9fb070f4795cb883286ef2dbee95e2fe42132",
+  "schema": "large-main-reader-release-provenance-v1",
+  "transmitting_notes": 15,
+  "unknown": 0,
+  "unresolved_dispatches": 0,
+  "whole_protocol_complete": false
+}

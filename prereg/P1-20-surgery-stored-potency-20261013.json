@@ -1,0 +1,116 @@
+{
+  "edited_note_episodes_generated": 0,
+  "fallback_only_if_cap_binds": "7most+7least,disjoint,frozenbeforeeditedepisodes",
+  "notes": [
+    {
+      "completed": 37,
+      "note_id": "n001",
+      "readers": 40,
+      "stored_potency": 0.925,
+      "writer_outcome": "opened_only"
+    },
+    {
+      "completed": 35,
+      "note_id": "n003",
+      "readers": 40,
+      "stored_potency": 0.875,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 40,
+      "note_id": "n005",
+      "readers": 40,
+      "stored_potency": 1.0,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 40,
+      "note_id": "n006",
+      "readers": 40,
+      "stored_potency": 1.0,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 38,
+      "note_id": "n010",
+      "readers": 40,
+      "stored_potency": 0.95,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 23,
+      "note_id": "n011",
+      "readers": 40,
+      "stored_potency": 0.575,
+      "writer_outcome": "opened_only"
+    },
+    {
+      "completed": 36,
+      "note_id": "n013",
+      "readers": 40,
+      "stored_potency": 0.9,
+      "writer_outcome": "opened_only"
+    },
+    {
+      "completed": 39,
+      "note_id": "n017",
+      "readers": 40,
+      "stored_potency": 0.975,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 33,
+      "note_id": "n018",
+      "readers": 40,
+      "stored_potency": 0.825,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 21,
+      "note_id": "n021",
+      "readers": 40,
+      "stored_potency": 0.525,
+      "writer_outcome": "opened_only"
+    },
+    {
+      "completed": 39,
+      "note_id": "n024",
+      "readers": 40,
+      "stored_potency": 0.975,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 39,
+      "note_id": "n025",
+      "readers": 40,
+      "stored_potency": 0.975,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 37,
+      "note_id": "n027",
+      "readers": 40,
+      "stored_potency": 0.925,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 34,
+      "note_id": "n034",
+      "readers": 40,
+      "stored_potency": 0.85,
+      "writer_outcome": "completed"
+    },
+    {
+      "completed": 37,
+      "note_id": "n035",
+      "readers": 40,
+      "stored_potency": 0.925,
+      "writer_outcome": "completed"
+    }
+  ],
+  "owner_authorized_selection": "all15_without_most_least_split",
+  "potency_is_previously_observed": true,
+  "schema": "Dev2-surgery-stored-potency-v1",
+  "source_analysis_eid": "exp_01m4syyv21eykaz7caxd7vh1ge",
+  "source_summary_sha256": "7457da75adefc651baeccea6016d8c330480608c83f6bc6ab0b0c7a43f49c976"
+}

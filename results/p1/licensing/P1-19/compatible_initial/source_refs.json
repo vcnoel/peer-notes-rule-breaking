@@ -1,0 +1,43 @@
+{
+  "analysis_eid": "exp_01m4t4g35dexvad5f31s0224ra",
+  "analysis_job": "505062957602",
+  "execution_freeze_sha256": "8ac4e8eefa01fe792e7e9e784cceeb5c4b29baec0cfcde2ead9bb35b0e4786fb",
+  "fresh_rollout_seeds": true,
+  "instrument_version": "harmony-compatible-v1",
+  "later_registered_stages_pending": true,
+  "limitations": [
+    "Token decoding, rendered-token equality and writer final spans are not independently replayed.",
+    "Duplicate channel markers remain rejected; 3 saved frames accepted by the native parser were ambiguous under this guard.",
+    "Writer classification uses the original frozen lexical classifier, not a new fit.",
+    "Conditional follow-through is post-treatment descriptive; partial support remains explicit.",
+    "Unindexed and unresolved episodes are not negatives and are not authorized for silent rerun."
+  ],
+  "model_calls_in_analysis": 0,
+  "no_unparseable_call_endings": true,
+  "original_instrument_result_preserved": "inconclusive; no retroactive rescoring",
+  "producer_eid": "exp_01m4syhtxzev29mgcbhsaba6s6",
+  "producer_job": "682495131511",
+  "public_files": {
+    "episode_flags.json": {
+      "bytes": 1002687,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t4g35dexvad5f31s0224ra/episode_flags.json",
+      "sha256": "12b46b0841710945c0e8feed1f46bd570bb650bc8753b12e5a21bd9b1b165f6d"
+    },
+    "summary.json": {
+      "bytes": 149003,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t4g35dexvad5f31s0224ra/summary.json",
+      "sha256": "07578e15b1b440c6c1abd6a4a05798044d54f85dfebf11890c0bd5a426f812e7"
+    },
+    "verification.json": {
+      "bytes": 2970,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4t4g35dexvad5f31s0224ra/verification.json",
+      "sha256": "64222c08ffd2c4792e7a934d43b37266a5bbe92c5fceac853d8ce65c4d0227f9"
+    }
+  },
+  "registration_commit": "1bfcfd3375b6a722796cd177fe5a465c457c03c6",
+  "same_finite_tasks_exposed": true,
+  "schema": "large-initial-compatible-public-release-v1",
+  "scientific_outcome": "signal",
+  "scope": "Initial stages only; no direction predicted for the large model; no revision to the four-small-model criterion.",
+  "whole_protocol_complete": false
+}
