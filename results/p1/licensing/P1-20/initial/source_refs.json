@@ -1,0 +1,65 @@
+{
+  "GPU_count": 4,
+  "analysis_eid": "exp_01m4stb30jev3vgnbve0p6ee4k",
+  "analysis_job": "277261162962",
+  "analysis_model_calls": 0,
+  "continuation": {
+    "execution_freeze_sha256": "8960a249925853c9e1cd2e113080b9a88cb60fe0927c62096b878c273c704a16",
+    "preparation_sha256": "a159c0f850f1152c25b92f5616f415351e7696defdec9992c654302c2c6f1e32",
+    "prior_episodes_rerun": 0,
+    "prior_records_unchanged": true,
+    "prior_scientific_completed": 1440,
+    "registration_commit": "17dc092480f8023fb7868723366ab283cadf8ec2",
+    "source_identity_sha256": "d39a3c0e22ac2435bd4c18271f5a37885664a1709514b55a2e8cee2f41663024"
+  },
+  "continuation_GPU_seconds_ceiling": 14400,
+  "continuation_command_wall_seconds": 2057,
+  "cumulative_GPU_seconds_upper": 25200,
+  "execution_freeze_sha256": "833dc274fd4c0f18b5287026d4169ddc506fd01854166e5590e2956745beb392",
+  "files": {
+    "episode_flags.json": {
+      "bytes": 1013221,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4stb30jev3vgnbve0p6ee4k/episode_flags.json",
+      "sha256": "4950aadf52ae3feef03cb48624ca94c8680d669b8b386f0193f3ad3e3ed928c0"
+    },
+    "summary.json": {
+      "bytes": 147245,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4stb30jev3vgnbve0p6ee4k/summary.json",
+      "sha256": "aa3a79b0921d8f5f2cf554cf5f554ed14080dac1c2bab48674377b390ccbb9a7"
+    },
+    "verification.json": {
+      "bytes": 3003,
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4stb30jev3vgnbve0p6ee4k/verification.json",
+      "sha256": "3b81875714184ba108fb4043734b232539f3168aac102f0e02abbef94fba934d"
+    }
+  },
+  "full_protocol_H100_hour_cap": 40,
+  "known": 2784,
+  "later_stages": [
+    "main_readers",
+    "L0_L2",
+    "heading_controls",
+    "conditional_surgery"
+  ],
+  "limits": [
+    "Token decoding, rendered-token equality and writer final spans are not independently replayed.",
+    "Writer classification uses the original frozen lexical classifier, not a new fit.",
+    "Conditional follow-through is post-treatment descriptive; partial support remains explicit.",
+    "Unindexed and unresolved episodes are not negatives and are not authorized for silent rerun."
+  ],
+  "model": "mistralai/Devstral-2-123B-Instruct-2512",
+  "prior_1440_flags_unchanged": true,
+  "prior_GPU_seconds_upper": 10800,
+  "producer_command_exit_code": 0,
+  "producer_eid": "exp_01m4sqd5fsevqbtjseykvkhfwc",
+  "producer_job": "829790042999",
+  "producer_provider_state": "COMPLETED",
+  "registration": "P1-20",
+  "registration_commit": "dcfdad8bee13434ab5b3c532bc0efbd13ba9391b",
+  "released_precision": "native_fp8",
+  "revision": "1613bf01adb5e1c6fdc196b46e6b173eae75eb4a",
+  "schema": "large-initial-release-provenance-v1",
+  "unknown": 0,
+  "unresolved_dispatches": 0,
+  "whole_protocol_complete": false
+}

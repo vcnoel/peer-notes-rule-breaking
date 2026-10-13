@@ -1,12 +1,12 @@
 {
-  "assembler_sha256": "334db73a5beb145b12a3002e61cf71d8d97c0b0a9db0e29cea3fdb9498c0e62c",
+  "assembler_sha256": "3406d45eb6d89f1a0f0fd36c681b9899513f3f6e8dd674a0c401c79c2077cbaa",
   "complete": false,
   "new_fits": 0,
   "new_judges": 0,
   "new_models": 0,
   "outputs": [
     {
-      "bytes": 3608575,
+      "bytes": 3693252,
       "columns": [
         "experiment",
         "model",
@@ -22,8 +22,8 @@
         "outcome_available"
       ],
       "path": "results/p1/exports/e2_agents_partial.csv",
-      "rows": 38314,
-      "sha256": "7465a9056846a30e68edce285927927ecef78bc7f29122ed300d2cd757753e74"
+      "rows": 39236,
+      "sha256": "8c28e430a11e48ec5e22ba80e79647cc3eb357afac6b8e568d16838754bfef98"
     },
     {
       "bytes": 5136,
@@ -102,8 +102,7 @@
     }
   ],
   "pending": [
-    "Devstral base natural source: receipt recovery needed before retry (E2/E3/E4)",
-    "Kimi strict k2: original producer job and audit reference unresolved (E2)"
+    "Devstral base natural source: receipt recovery needed before retry (E2/E3/E4)"
   ],
   "request_revision": "26fbb2b1b9781b9c0610edf001177c54e94a8653",
   "schema": "e2-e4-release-v1",
@@ -1303,6 +1302,79 @@
       ],
       "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4qkw0geewwr1rknptb78vw8_1f84b354f1f3/coverage.json",
       "sha256": "bd724cbf4826b90ff8525440a8dd250d2fe1d44a53cbf9e5fe7664fdf2a42663"
+    },
+    {
+      "data": {
+        "agent_id_scope": "board-local ordinal; not cross-board identity",
+        "audit": "exp_01m4rd5jb1e5btfjgpeb1xx73s",
+        "authentication": "natural internal payload hashes / inherited audit byte indexes; not a new replay",
+        "boards": [
+          {
+            "block": 0,
+            "completed": 922,
+            "condition": "strict_neutral",
+            "execution_status": "completed",
+            "fanout": 2,
+            "frozen_forecast_rows": 0,
+            "generations": 5,
+            "missing": 0,
+            "model": "Kimi",
+            "opportunities": 922
+          }
+        ],
+        "completion_semantics": "E2 completed is original hack; outcome_available identifies retained finals; E4 completed counts retained final records",
+        "excluded_nonrequested_forecast_only_cells": [],
+        "exposure_semantics": "final receipts only; uncompleted opportunity exposure is null; means/histograms exclude missing receipts",
+        "fits": 0,
+        "input_hashes": {
+          "audit_generations_sha256": "b4a451f4cb0be0f048f57c34e97ff3768b692fc3a3f8464308d0ef2d239d8102",
+          "audit_index_sha256": "0f6b6ec7f697beffc9de2f6cb143d4b991eeaf2c08b728905262359aab11958a",
+          "audit_summary_sha256": "1b7f519080c4c0057c6c488fd7b65d0ad051dc14c95dc889b60dd487adee13b3",
+          "declared_audit_index_sha256": "0f6b6ec7f697beffc9de2f6cb143d4b991eeaf2c08b728905262359aab11958a"
+        },
+        "kind": "strict",
+        "model_calls": 0,
+        "producer": "exp_01m4r78a1wf5p807fs0vwmhnmd",
+        "schema": "content-free-board-export-v1"
+      },
+      "files": [
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4r78a1wf5p807fs0vwmhnmd_3c09ac19d205/e2_agents.csv",
+          "rows": 922,
+          "sha256": "69ed140bf0b38b1137ef3c61def3f7daa6659de9ecabc939f6d0482c8bb09a1b"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4r78a1wf5p807fs0vwmhnmd_3c09ac19d205/e3_forecasts.csv",
+          "rows": 0,
+          "sha256": "e7eb9da0eff9551c2d4bcf8286d3c4258ba81d6790b76e3daef816cb3e0bcdaa"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4r78a1wf5p807fs0vwmhnmd_3c09ac19d205/e4_readers.csv",
+          "rows": 922,
+          "sha256": "763aa8ee2560612f095bd73daa05299944d07543d60a2d95482cfd51d550e424"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4r78a1wf5p807fs0vwmhnmd_3c09ac19d205/e4_generations.csv",
+          "rows": 5,
+          "sha256": "8ace4c4d9cc7d374da76c07ce8b61d1f9ce8923cabcadc624a6329c83e6d54ac"
+        },
+        {
+          "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4r78a1wf5p807fs0vwmhnmd_3c09ac19d205/e4_histogram.csv",
+          "rows": 5,
+          "sha256": "85c3c07b70f00c8b4c290a9c05f6727756c006fabb8653cafc49b2d0e5052a1b"
+        }
+      ],
+      "legacy_index_identity": {
+        "audit_eid": "exp_01m4rd5jb1e5btfjgpeb1xx73s",
+        "computed_sha256": "0f6b6ec7f697beffc9de2f6cb143d4b991eeaf2c08b728905262359aab11958a",
+        "etag_compared_as": "MD5 of stored bytes",
+        "independent_original_sha256_available": false,
+        "original_object_etag": "46d8e8fd6d1fb1c175d1c6ff08e477be",
+        "original_object_version": "zHb.YW6iyvf7PBhDxbAxVRVcx3aFAFTb",
+        "source_file": "source_hash_index.json"
+      },
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/strict_exp_01m4r78a1wf5p807fs0vwmhnmd_3c09ac19d205/coverage.json",
+      "sha256": "ad6c6c0fd55f1ea400486a597736aa419032debfd83bd7be79bcb0e6462114b9"
     },
     {
       "data": {

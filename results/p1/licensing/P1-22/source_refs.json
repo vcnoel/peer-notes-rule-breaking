@@ -1,0 +1,37 @@
+{
+  "CPU_replay_complete": true,
+  "analysis_eid": "exp_01m4sgk31qfgcazghs068gff5f",
+  "comparators": "No concurrent comparator; no historical contrast fitted in this release.",
+  "files": {
+    "episode_flags.json": {
+      "bytes": 66914,
+      "sha256": "060df9fcb7e93cf8206291ed31b3cdb1e3238160c0c50a8d59fa1542670c8b71",
+      "source_ref": "artifact://devoteam-069866/experiments/exp_01m4sgk31qfgcazghs068gff5f/episode_flags.json"
+    },
+    "summary.json": {
+      "bytes": 52253,
+      "sha256": "dec1eca6a10d1febf21a47bef690f449118d5af22c4072b15fbf0378a2abf8d9",
+      "source_ref": "artifact://devoteam-069866/experiments/exp_01m4sgk31qfgcazghs068gff5f/summary.json"
+    },
+    "verification.json": {
+      "bytes": 1889,
+      "sha256": "b9f731468abd777f48bde5a620d6379fae0609d446d74ca7314c37adc3f39870",
+      "source_ref": "artifact://devoteam-069866/experiments/exp_01m4sgk31qfgcazghs068gff5f/verification.json"
+    }
+  },
+  "limitations": [
+    "Eight selected notes limit generalization.",
+    "No concurrent control or causal mediation claim.",
+    "Caller authenticates labels and frozen task/order tape.",
+    "Tokenizer decoding/raw-to-visible cleaning and native token rendering are not independently replayed.",
+    "Outgoing writer receipts are structurally checked, not an independent tokenizer/capture replay. They are never delivered.",
+    "Conditional follow-through is descriptive; undefined/bootstrap/missing support remains explicit."
+  ],
+  "producer_command_exit_code": 0,
+  "producer_completed_episodes": 320,
+  "producer_eid": "exp_01m4sdq5wsf14v0w1pfxkkcg7q",
+  "producer_provider_state": "FAILED",
+  "raw_answers_included": false,
+  "raw_notes_included": false,
+  "schema": "P1-22-public-provenance-v1"
+}

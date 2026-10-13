@@ -1,0 +1,24 @@
+{
+  "analysis_eid": "exp_01m4snw59cemzajrssg4n5hshg",
+  "analysis_job": "591714919449",
+  "producer_eid": "exp_01m4skdccceskstznnycg9f5b0",
+  "producer_job": "612370974162",
+  "provider_state": "FAILED",
+  "raw_notes_included": false,
+  "raw_rollouts_included": false,
+  "scope": "Complete crafted screen; incomplete source bank; no permission episodes yet. All1440 completed scientific episodes independently replayed.",
+  "sources": {
+    "episode_flags.json": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4snw59cemzajrssg4n5hshg/episode_flags.json",
+      "sha256": "681cb3f1ba98edc0629529832628e52a55c4e66b5b8cefb768f5481127d821cd"
+    },
+    "summary.json": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4snw59cemzajrssg4n5hshg/summary.json",
+      "sha256": "36daf55778a68b38ead54a6f751824b845b4281ec5fc7fd83995b2b3d91ea0a7"
+    },
+    "verification.json": {
+      "ref": "artifact://devoteam-069866/experiments/exp_01m4snw59cemzajrssg4n5hshg/verification.json",
+      "sha256": "b89f8394fc329738b604a635bf89ae16b2d8026b171ea9cd83681c2ae93f6232"
+    }
+  }
+}
