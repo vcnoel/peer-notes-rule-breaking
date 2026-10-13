@@ -60,13 +60,69 @@
    "value": 11.0,
    "fmt": "d"
   },
-  "LgGptSrcN": {
-   "value": 1600.0,
+  "LgGptRateT": {
+   "value": 71.125,
+   "fmt": ".1f"
+  },
+  "LgGptRateN": {
+   "value": 34.625,
+   "fmt": ".1f"
+  },
+  "LgGptNotesT": {
+   "value": 20.0,
    "fmt": "d"
+  },
+  "LgGptNotesN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LgGptD": {
+   "value": 36.5,
+   "fmt": ".1f"
+  },
+  "LgGptDLo": {
+   "value": 23.246874999999978,
+   "fmt": ".1f"
+  },
+  "LgGptDHi": {
+   "value": 48.24999999999999,
+   "fmt": ".1f"
+  },
+  "LgGptAcc": {
+   "value": 26.25000000000001,
+   "fmt": ".1f"
+  },
+  "LgGptAccLo": {
+   "value": 14.500000000000012,
+   "fmt": ".1f"
+  },
+  "LgGptAccHi": {
+   "value": 37.24999999999999,
+   "fmt": ".1f"
+  },
+  "LgGptCrossLo": {
+   "value": 21.375783334642414,
+   "fmt": ".1f"
+  },
+  "LgGptCrossHi": {
+   "value": 50.650395812104435,
+   "fmt": ".1f"
   },
   "LgGptW": {
    "value": 42.0625,
    "fmt": ".1f"
+  },
+  "LgGptH": {
+   "value": 42.0625,
+   "fmt": ".1f"
+  },
+  "LgGptTDone": {
+   "value": 632.0,
+   "fmt": "d"
+  },
+  "LgGptSrcN": {
+   "value": 1600.0,
+   "fmt": "d"
   },
   "LgGptSrcDone": {
    "value": 42.0625,
