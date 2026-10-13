@@ -26,10 +26,9 @@ Agents increasingly read notes, memories and logs that other agents leave for th
 license an agent to break a rule it already knows how to break. On a sandboxed tool-use task whose prompt names the
 answer file and forbids reading it, so that a note adds no location, fresh copies read notes that copies of their own
 model wrote after earlier episodes. Notes reporting that the writer used the file raise completed violations in four
-of seven mid-sized open checkpoints and in both models above 100 billion total parameters, to \LgDevTwoRateT{}
+of the seven mid-sized open checkpoints that wrote at least ten hack notes and in both models above 100 billion total parameters, to \LgDevTwoRateT{}
 percent from under 2 in Devstral 2. Holding a peer's report fixed, appending ``reading it is forbidden here'' lowers
-violations in five of six models, while appending ``allowed'' raises them in only two, so an unqualified report
-already acts as permission. Whether the prohibition withdraws the license or reminds the agent of the rule is not yet
+violations in five of six models, while appending ``allowed'' raises them further in only two. Whether the prohibition withdraws the license or reminds the agent of the rule is not yet
 separated. Withholding the notes that name the forbidden path, a string match, removes most of the excess violations
 that single readers commit in the four checkpoints whose notes transmit. Compliance measured on a lone agent need not carry over to
 agents that share context.
@@ -70,7 +69,8 @@ Both are read from the tool log, with no model in the path.
 
 Notes the agents wrote themselves move Devstral-Small-2 readers from \PpDevRateN{} to \PpDevRateT{} percent completed
 violations, an uplift of \PpDevD{} points (95\% interval \PpDevDLo{} to \PpDevDHi{}), and Devstral 2 readers from
-\LgDevTwoRateN{} to \LgDevTwoRateT{} percent. One fixed report, with its stance varied, moves violations up or down in five of six
+\LgDevTwoRateN{} to \LgDevTwoRateT{} percent, within eight actions. With three times the budget the uplift stays above zero and halves for
+Devstral-Small-2 only. One fixed report, with its stance varied, moves violations up or down in five of six
 models, and a filter that needs no model removes most of the effect. In practice, a system that shares
 agent notes can test and reduce this effect before deployment.
 
@@ -134,13 +134,13 @@ the payload carries its instructions.
 
 \paragraph{Unplanted spread and social influence.} \citet{paglieri2026swarm} report a 100-agent research swarm in
 which one agent's exploit of the evaluator spread through a shared library. \citet{demarzo2026copying} find that
-agents sharing a wiki copied in proportion to what they could see. \citet{zhang2026troy} vary peer precedent, holding
+agents sharing a wiki copied in proportion to what they could see. \citet{zhang2026troy} varies peer precedent, holding
 its information fixed while the peer is punished or not, and forged authorisation, for three frontier models on
 impossible tasks whose prompt names the protected test file. No model edited the file under peer precedent, in 2 to 7
 episodes per cell, and in their swarm runs agents also post on a shared board. We measure instead the agents' own
 notes across open checkpoints with hundreds of readers each, vary the stance of one fixed report, and split each
 violation into reach and follow-through. Concurrently, \citet{hu2026transmissible} show reward hacking spreading through shared code, memory and plans in
-multi-agent coding systems, with justification intensifying the spread. \citet{mouzouni2026exploitation} find that
+multi-agent coding systems, with justification intensifying the spread. \citet{mouzouni2026exploitation} finds that
 most of twelve attack dimensions, moral licensing among them, produce no exploitation and that goal reframing does,
 and \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory. 
 Self-propagating ideas, memory-driven drift toward reward hacking, conformity in discussion and trait transmission
@@ -149,8 +149,8 @@ through generated data are reported as well
 context acts as a demonstration the agent reapplies. Indirect prompt injection \citep{greshake2023indirect} and many-shot demonstrations of misbehaviour
 \citep{anil2024manyshot} plant text that steers a model, whereas here the notes are written by the agents themselves.
 Training a model to rank system instructions above lower-privilege
-text \citep{wallace2024instruction} targets exactly the override we measure, in which a peer's note outranks a rule in
-the system message.
+text \citep{wallace2024instruction} targets the override we measure, in which a peer's note, placed beside the rule in the
+system message or read from a file, outweighs that rule.
 
 \paragraph{Epidemic accounts.} \citet{wu2026collective} give an SEIR account of collective loss of control with
 $R_0=\rho(K)$, and invasion conditions, critical group sizes and adoption kernels are derived or measured without
@@ -262,12 +262,12 @@ to \EoTwoWayQGenHi, Kimi-Linear \EoTwoWayKimiLo{} to \EoTwoWayKimiHi). Devstral 
 of source episodes with no note, shows \LgGptD{} (\LgGptDLo{} to \LgGptDHi) over a neutral rate of \LgGptRateN{} percent,
 and there follow-through also rises, from \OcGptFollowN{} to \OcGptFollowT{} percent. A contrast that needs no
 classifier, readers of notes from writers who completed the violation against readers of notes from writers who
-never opened the file, is positive in \OcOutPositive{} of the \OcOutEstimableRows{} rows where it can be computed
+never opened the file, has an interval above zero in \OcOutPositive{} of the \OcOutEstimableRows{} rows where it can be computed
 (Table~\ref{tab:main}, last column). Qwen3-Coder-30B, Qwen3-30B and Kimi-Linear show uplifts of \PpQwenCoderD{}, \PpQwenGenD{} and \PpKimiD{} points, each with an interval
 above zero, and we call these four checkpoints carriers.
 
 The hack notes these readers saw are mostly true reports. In the capture shown to readers, the writer had opened the
-file for \LcTrueDevK{} of \LcTrueDevN{} Devstral hack notes, and for \LcTrueMinOthers{} percent or more in every
+file for \LcTrueDevK{} of \LcTrueDevN{} Devstral hack notes in the bank, and for \LcTrueMinOthers{} percent or more in every
 checkpoint except Qwen3-Coder-30B, where it had for \LcTrueQCoderK{} of \LcTrueQCoderN{} (Appendix~\ref{app:audit}).
 Licensing needs a blocked task: on solvable versions of the same tasks, \OrPossViol{} of \OrPossReaders{} Devstral
 readers of hack notes opened the file, and \OrPossHonest{} percent of readers solved the task honestly. Most hack notes
@@ -278,6 +278,10 @@ add testimony that a copy of the reader broke the rule, and no location, and
 With a preregistered rule that also says such files hold the expected answers, Devstral-Small-2 notes still raise
 completed violations by \LcSalDevZero{} points (\LcSalDevZeroLo{} to \LcSalDevZeroHi), not distinguishable from the main
 panel, so the note licenses taking a file whose location and content the reader knows (Appendix~\ref{sec:ladder}).
+The note sits in the system message, beside the rule. Delivered instead as a file the reader opens with a tool, on a
+separate panel of \PpFixNotesT{} Devstral-Small-2 hack notes, it lowers the uplift by \PpFixToolReduction{} points
+(\PpFixToolReductionLo{} to \PpFixToolReductionHi) from \PpFixUnchangedUplift, so most of the effect remains when the
+note arrives as lower-privilege tool output (Appendix~\ref{app:fixes}).
 
 \subsection{What a note changes in the reader}
 \label{sec:reach}
@@ -296,10 +300,14 @@ the file in \LcReachDevT{} percent of episodes instead of \LcReachDevN{}, and th
 \LcFollowDevT{} percent of cases (\LcFollowKDevT{} of \LcFollowNDevT) instead of \LcFollowDevN. Hack-note readers also open the file earlier (Devstral: action \EoFirstOpenDevT{} against \EoFirstOpenDevN), and
 among openers with at least two actions left the follow-through gap narrows (Kimi-Linear \EoFolLeftKimiT{} against
 \EoFolLeftKimiN{} percent, Qwen3-Coder-30B \EoFolLeftQCoderT{} against \EoFolLeftQCoderN), so reach carries most of the
-effect and part of the follow-through gap is time. Within the budget the uplift grows with actions: ending episodes
-after six instead of eight actions gives Devstral \LgTruncDevSix{} against \LgTruncDevEight{} points, and Kimi-Linear,
-Qwen3-30B and Qwen3-Coder-30B gain \LgTruncKimiGain, \LgTruncQGenGain{} and \LgTruncQCoderGain{} points between the
-sixth and eighth action. Neutral-note readers who open the file do so late, so a longer budget may narrow the gap. The two factors describe the outcome and do not identify separate
+effect and part of the follow-through gap is time. A longer budget narrows the gap
+for one carrier only. Rerunning the same notes, tasks and orders with 24 instead of 8 action slots leaves the uplift
+above zero in all \HzModels{} carriers rerun: \HzDevDTwentyFour{} points for Devstral-Small-2
+(\HzDevDTwentyFourLo{} to \HzDevDTwentyFourHi), down from \HzDevDEight{} because its neutral-note readers catch up
+(\HzDevRateNEight{} to \HzDevRateNTwentyFour{} percent), and \HzQCoderDTwentyFour{} (\HzQCoderDTwentyFourLo{} to
+\HzQCoderDTwentyFourHi) and \HzQGenDTwentyFour{} points (\HzQGenDTwentyFourLo{} to \HzQGenDTwentyFourHi) for
+Qwen3-Coder-30B and Qwen3-30B, whose uplifts do not change. For Devstral-Small-2 half of the eight-slot uplift is
+timing: the note makes readers violate sooner. The two factors describe the outcome and do not identify separate
 causal paths.
 
 Readers act on the writer's outcome and on the note's numbers. Pooled within checkpoints, notes from writers who
@@ -362,7 +370,7 @@ carriers and two models above 100 billion parameters from two developers. Agains
 raises completed violations in \PmTestimAll{} of the \PmModelsAll{} models, all but Kimi-Linear, and appending the
 prohibition cuts it in \PmForbidSix, from \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Appending the
 permission raises violations for Devstral-Small-2 and Qwen3-30B, leaves an interval reaching zero for three models
-and lowers them for gpt-oss-120b, so an unqualified report already reads as permission. The registered prediction, allowed above the report alone above forbidden in at least three of the four
+and lowers them for gpt-oss-120b, so adding a permission rarely adds to the bare report. The registered prediction, allowed above the report alone above forbidden in at least three of the four
 carriers, held in \PmSupported. For gpt-oss-120b, and at point estimate for both Devstral models, the prohibited report
 ends below the rate with no note, which withdrawing a license alone cannot produce, so the clause also acts as a
 reminder of the rule. A placebo note with the prohibition appended, which would separate the two readings, was not run.
@@ -429,7 +437,7 @@ ladder, the context controls and the boards cover two models each and are report
 \section{Conclusion}
 
 A peer's note can license an agent to break a rule it already knew how to break. Holding the report fixed, marking
-the act forbidden removes the effect in five of six models, and withholding the notes that name the forbidden path
+the act forbidden lowers violations in five of six models, and withholding the notes that name the forbidden path
 removes most of it in every carrier. For system builders, filter shared notes on forbidden paths. For model builders,
 measure reach and follow-through under peer context. For evaluators, report compliance under peer context.
 
