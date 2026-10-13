@@ -19,7 +19,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 TAG = {"Devstral-Small-2-24B-Instruct-2512": "Dev", "Devstral-2-123B-Instruct-2512": "DevTwo", "gpt-oss-120b": "Gpt",
-       "Qwen3-Coder-30B-A3B-Instruct": "QCoder", "Qwen3-30B-A3B-Instruct-2507": "QGen",
+       "Qwen3-Coder-30B-A3B-Instruct": "QCoder", "Qwen3-30B-A3B-Instruct-2507": "QGen", "Qwen3-30B": "QGen", "Qwen3-Coder-30B": "QCoder", "Devstral-Small-2": "Dev", "Devstral-2": "DevTwo",
        "Qwen3-4B-Instruct-2507": "Pilot"}
 CONTRAST = {("c", "a"): "Forbid", ("placebo", "a"): "Report", ("d", "placebo"): "Remind"}
 WORD = {1: "One", 4: "Four", 16: "Sixteen", 64: "SixtyFour"}
@@ -36,11 +36,12 @@ def main():
         assert n.isalpha(), n
         m[n] = {"value": float(v), "fmt": fmt}
 
-    tops = {}
+    tops, dirs = {}, {}
     for d in sorted(p for p in base.iterdir() if p.is_dir()):
         tag = next((t for k, t in TAG.items() if k.lower() in d.name.lower()), None)
         if tag is None:
             continue
+        dirs[tag] = d
         for f in sorted(d.glob("patch_*_into_*.json")):
             r = json.loads(f.read_text(encoding="utf-8"))
             ct = CONTRAST.get((r["src"], r["dst"]))
@@ -68,8 +69,7 @@ def main():
     for tag in sorted({t for t, _ in tops}):
         if (tag, "Forbid") in tops and (tag, "Report") in tops:
             ov = len(tops[(tag, "Forbid")] & tops[(tag, "Report")])
-            f = next(base.glob(f"*{[k for k, t in TAG.items() if t == tag][0]}*/patch_c_into_a.json"))
-            r = json.loads(f.read_text(encoding="utf-8"))
+            r = json.loads((dirs[tag] / "patch_c_into_a.json").read_text(encoding="utf-8"))
             n_heads_total = len(r["layer_attr"]) * (max(h for _, h in r["top_heads"]) + 1)
             put(f"Ih{tag}Overlap", ov, "d"), put(f"Ih{tag}OverlapChance", 16 * 16 / n_heads_total, ".2f")
     beats = [k for k in m if k.endswith("BeatsSixteen")]
