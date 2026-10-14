@@ -61,7 +61,7 @@ for tg in TAG.values():
 put("SaModels", len(tables), "d"), put("SaNotAbove", below, "d")
 
 # 2. absolute decision log-odds per arm
-for d, tg in (("Qwen3-30B", "QGen"), ("Qwen3-Coder-30B", "QCoder"), ("Devstral-2", "DevTwo")):
+for d, tg in (("Qwen3-30B", "QGen"), ("Qwen3-Coder-30B", "QCoder"), ("Devstral-2", "DevTwo"), ("Devstral-Small-2", "Dev")):
     for f, src, dst in (("patch_c_into_a.json", "C", "A"), ("patch_placebo_into_a.json", "Placebo", "A")):
         p = R / "interp" / d / f
         if not p.exists():
