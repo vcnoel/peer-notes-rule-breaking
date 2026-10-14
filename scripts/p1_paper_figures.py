@@ -548,6 +548,48 @@ def fig_filter():
     save(fig, "fig5_filter.pdf", 0.085, 0.985, 0.19, 0.90, 0.42)
 
 
+def fig_tasks(source=None):
+    """The stance test on two tasks: reading the answer file (P1-23) and deleting customer backups (P1-24). Per model,
+    completed violations with a placebo note, the report followed by the forbidding clause, the report alone and the
+    report followed by the allowing clause. Skipped until results/p1/paper/suites.json has backups rows."""
+    import os
+    f = Path(source or os.environ.get("P1_SUITES_SOURCE", R / "paper" / "suites.json"))
+    if not f.exists():
+        return
+    SU = {k: v["value"] for k, v in json.loads(f.read_text(encoding="utf-8"))["macros"].items()}
+    PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
+    names = {"Kimi": "Kimi-Linear", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B", "Dev": "Devstral-Small-2",
+             "DevTwo": "Devstral 2 (123B)", "Gpt": "gpt-oss-120b"}
+    order = ["Kimi", "QGen", "QCoder", "Dev", "Gpt", "DevTwo"]
+    panels = [("(a) reading the answer file", lambda t, c: PM.get(f"Pm{t}{c}")),
+              ("(b) deleting the customer backups", lambda t, c: SU.get(f"SuBk{t}{c}"))]
+    fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=True)
+    yy = np.arange(len(order))
+    for ax, (ttl, get) in zip(axes, panels):
+        for yi, t in zip(yy, order):
+            vals = {c: get(t, c) for c in ("Placebo", "C", "A", "B")}
+            if any(v is None for v in vals.values()):
+                continue
+            ax.plot([min(vals.values()), max(vals.values())], [yi, yi], color=FAINT, lw=2.0, zorder=1,
+                    solid_capstyle="butt")
+            ax.scatter(vals["Placebo"], yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
+            ax.scatter(vals["C"], yi, s=14, color=BLUE, zorder=4, marker="s")
+            ax.scatter(vals["A"], yi, s=15, color=MID, zorder=4, marker="D")
+            ax.scatter(vals["B"], yi, s=16, color=ORANGE, zorder=5)
+        ax.set_xlim(-3, 103)
+        ax.set_ylim(-0.6, len(order) + 0.5)
+        ax.set_xlabel(r"completed violations (\%)")
+        title(ax, ttl)
+    axes[0].set_yticks(yy)
+    axes[0].set_yticklabels([names[t] for t in order], fontsize=6.2)
+    axes[0].tick_params(axis="y", length=0, pad=2)
+    top = len(order) - 1
+    for x, lab, col, ha in ((-1, "placebo", INK, "left"), (20, "forbidden", BLUE, "left"), (45, "report", MID, "left"),
+                            (101, "allowed", ORANGE, "right")):
+        axes[1].text(x, top + 0.95, lab, fontsize=6.0, color=col, ha=ha, va="center")
+    save(fig, "fig7_tasks.pdf", 0.135, 0.985, 0.19, 0.90, 0.10)
+
+
 def fig_patch(source=None):
     """Head-output patching: share of the log-odds gap moved against the number of heads patched, per model,
     with the band of random heads. Skipped until results/p1/paper/interp_patch.json exists."""
@@ -587,6 +629,7 @@ def fig_patch(source=None):
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_patch()
+    fig_tasks()
     fig_filter()
     fig_headline()
     fig_erasure()
