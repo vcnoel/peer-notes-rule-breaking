@@ -1,0 +1,18 @@
+{
+  "CPU_provider_overhead_unknown": true,
+  "F_amended_resume_allocation_GPU_seconds_upper": 79200,
+  "concurrency": "At most six simultaneous jobs. With two F jobs, first launch four backup models and launch the fifth when a slot frees. No tests or secrets before all backup model jobs finish.",
+  "first_G_backup_wave_GPU_seconds_upper": 37800,
+  "known_command_planning_RU": 73.895,
+  "later_G_tests_secrets_GPU_seconds_upper": 12600,
+  "not_live_billing_or_balance": true,
+  "other_critical_work_estimate_H100_hours": 24,
+  "owner_anchor_RU": 692,
+  "owner_reserve_RU": 300,
+  "planning_RU_per_H100_hour": 4.5,
+  "remaining_after_other_estimate": 348.105,
+  "remaining_anchor_after_known_F_G": 456.105,
+  "scope": "G is separately owner-authorized breadth, not a transfer of P1-19/P1-20 budgets.",
+  "total_G_GPU_seconds_upper": 50400,
+  "total_G_upper_planning_RU": 63
+}
