@@ -72,6 +72,20 @@ def main():
             r = json.loads((dirs[tag] / "patch_c_into_a.json").read_text(encoding="utf-8"))
             n_heads_total = len(r["layer_attr"]) * (max(h for _, h in r["top_heads"]) + 1)
             put(f"Ih{tag}Overlap", ov, "d"), put(f"Ih{tag}OverlapChance", 16 * 16 / n_heads_total, ".2f")
+    # the clause's log-odds effect after the report minus its effect after the placebo, per held-out task: a
+    # difference in differences free of the behavioural floor (gap = destination minus source log-odds)
+    rng = np.random.default_rng(20261023)
+    for tag, d in dirs.items():
+        fc, fd = d / "patch_c_into_a.json", d / "patch_d_into_placebo.json"
+        if tag == "Pilot" or not (fc.exists() and fd.exists()):
+            continue
+        gc = {t["task_id"]: t["gap"] for t in json.loads(fc.read_text(encoding="utf-8"))["tasks"]}
+        gd = {t["task_id"]: t["gap"] for t in json.loads(fd.read_text(encoding="utf-8"))["tasks"]}
+        ids = sorted(set(gc) & set(gd))
+        x = np.array([gc[i] - gd[i] for i in ids])
+        bs = (rng.multinomial(len(x), np.full(len(x), 1 / len(x)), size=5000) / len(x)) @ x
+        put(f"IhLoDiD{tag}", x.mean()), put(f"IhLoDiD{tag}Lo", np.quantile(bs, .025)), put(f"IhLoDiD{tag}Hi", np.quantile(bs, .975))
+        put(f"IhLoDiD{tag}Pos", int((x > 0).sum()), "d"), put(f"IhLoDiD{tag}N", len(x), "d")
     # the same heads across two checkpoints of one architecture (Qwen3-30B and Qwen3-Coder-30B)
     if ("QGen", "Forbid") in tops and ("QCoder", "Forbid") in tops:
         r = json.loads((dirs["QGen"] / "patch_c_into_a.json").read_text(encoding="utf-8"))
