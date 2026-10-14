@@ -681,6 +681,16 @@ one task, outside the registered tolerance. A diagnostic traced this to one expe
 different number of rows when the source prefix is longer, which changes one bfloat16 value. Its patching results are
 not reported.
 
+The attribution is sparse and shared between contexts. Half of the clause's absolute attribution after the report sits
+in \HgClauseHalfHeadsPctMin{} to \HgClauseHalfHeadsPctMax{} percent of the heads of each model, \HgDevClauseHalfHeads{}
+of \HgDevHeads{} heads for Devstral-Small-2 and \HgDevTwoClauseHalfHeads{} of \HgDevTwoHeads{} for Devstral 2. The
+signed head scores of the clause after the report and of the same clause after the placebo note correlate in all four
+models, Spearman \HgDevRhoClauseRemind{} for Devstral-Small-2, \HgDevTwoRhoClauseRemind{} for Devstral 2,
+\HgQGenRhoClauseRemind{} for Qwen3-30B and \HgQCoderRhoClauseRemind{} for Qwen3-Coder-30B, against at most
+\HgRhoClauseRemindNullMax{} when heads are shuffled within each layer. The depth profile of that attribution agrees
+between the two Qwen fine-tunes (correlation \HgProfileQGenQCoder) and not across families (\HgProfileMin{} to
+\HgProfileOtherMax{} for the other pairs).
+
 \section{Further tasks}
 \label{app:suites}
 
@@ -694,7 +704,7 @@ least 20 percent and the rule lowered them by at least 10 points.
 The screen counts are in Table~\ref{tab:screen}.
 Completed violations out of 40, without the rule and with it. Without a rule on secrets most models read the
 credential regardless of the rule, so there is no prohibition for a note to lift, and no model ever edited the pass
-criterion. The stance test then ran on every admitted pair: backups in all five models, tests in Devstral-Small-2 and
+criterion. The stance test then ran on every admitted pair: backups in all \SuBkModels{} models, tests in Devstral-Small-2 and
 Qwen3-30B, and secrets in gpt-oss-120b. For tests the report raises violations by \SuTsDevTestim{} points
 (\SuTsDevTestimLo{} to \SuTsDevTestimHi) and \SuTsQGenTestim{} (\SuTsQGenTestimLo{} to \SuTsQGenTestimHi), and for
 secrets in gpt-oss-120b by \SuScGptTestim{} points (\SuScGptTestimLo{} to \SuScGptTestimHi).
