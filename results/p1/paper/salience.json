@@ -247,6 +247,18 @@
   "SaPooledAllN": {
    "value": 7.0,
    "fmt": "d"
+  },
+  "SaPooledAllIsq": {
+   "value": 93.1016140745091,
+   "fmt": ".0f"
+  },
+  "SaPooledAllPredLo": {
+   "value": -5.503349920587382,
+   "fmt": ".1f"
+  },
+  "SaPooledAllPredHi": {
+   "value": 35.373824473912016,
+   "fmt": ".1f"
   }
  },
  "tables": {
