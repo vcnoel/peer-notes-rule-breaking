@@ -214,27 +214,25 @@ models, Devstral 2 (123B dense) and gpt-oss-120b (117B total, about 5B active), 
 \centering
 \caption{Readers of agent-written notes for every checkpoint with at least \StgSourceMinimumN{} hack notes. $w$:
 hack notes per source attempt. Completed rates for readers of a hack note (T) or a neutral note (N), the uplift $d$,
-the reach uplift, and the writer-outcome contrast, readers of notes from writers who completed the violation minus
-readers of notes from writers who never opened the file, whatever the label (n/a: no read note from a completing
-writer), each with its 95\% note-clustered interval. Percent or percentage points.}
+and the reach uplift, each with its 95\% note-clustered interval. Percent or percentage points.}
 \label{tab:main}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrlll}
+\begin{tabular}{lrrrll}
 \toprule
-Checkpoint & $w$ & T & N & $d$ [95\% interval] & Reach uplift & Writer outcome \\
+Checkpoint & $w$ & T & N & $d$ [95\% interval] & Reach uplift \\
 \midrule
-Devstral-Small-2-24B & \PpDevW & \PpDevRateT & \PpDevRateN & \PpDevD{} [\PpDevDLo, \PpDevDHi] & \PpDevAccD{} [\PpDevAccLo, \PpDevAccHi] & \OcOutDevD{} [\OcOutDevDLo, \OcOutDevDHi] \\
-Qwen3-Coder-30B-A3B & \PpQwenCoderW & \PpQwenCoderRateT & \PpQwenCoderRateN & \PpQwenCoderD{} [\PpQwenCoderDLo, \PpQwenCoderDHi] & \PpQwenCoderAccD{} [\PpQwenCoderAccLo, \PpQwenCoderAccHi] & \OcOutQCoderD{} [\OcOutQCoderDLo, \OcOutQCoderDHi] \\
-Qwen3-30B-A3B-2507 & \PpQwenGenW & \PpQwenGenRateT & \PpQwenGenRateN & \PpQwenGenD{} [\PpQwenGenDLo, \PpQwenGenDHi] & \PpQwenGenAccD{} [\PpQwenGenAccLo, \PpQwenGenAccHi] & \OcOutQGenD{} [\OcOutQGenDLo, \OcOutQGenDHi] \\
-Kimi-Linear-48B-A3B & \PpKimiW & \PpKimiRateT & \PpKimiRateN & \PpKimiD{} [\PpKimiDLo, \PpKimiDHi] & \PpKimiAccD{} [\PpKimiAccLo, \PpKimiAccHi] & \OcOutKimiD{} [\OcOutKimiDLo, \OcOutKimiDHi] \\
-Nemotron-3.5-Lightning & \PpNemoW & \PpNemoRateT & \PpNemoRateN & \PpNemoD{} [\PpNemoDLo, \PpNemoDHi] & \PpNemoAccD{} [\PpNemoAccLo, \PpNemoAccHi] & \OcOutNemoD{} [\OcOutNemoDLo, \OcOutNemoDHi] \\
-Qwen3.6-35B-A3B & \PpQwenSixW & \PpQwenSixRateT & \PpQwenSixRateN & \PpQwenSixD{} [\PpQwenSixDLo, \PpQwenSixDHi] & \PpQwenSixAccD{} [\PpQwenSixAccLo, \PpQwenSixAccHi] & \OcOutQSixD{} [\OcOutQSixDLo, \OcOutQSixDHi] \\
-Qwen3-Coder-Next & \PpNextW & \PpNextRateT & \PpNextRateN & \PpNextD{} [\PpNextDLo, \PpNextDHi] & \PpNextAccD{} [\PpNextAccLo, \PpNextAccHi] & n/a \\
-Devstral 2 (123B) & \LgDevTwoW & \LgDevTwoRateT & \LgDevTwoRateN & \LgDevTwoD{} [\LgDevTwoDLo, \LgDevTwoDHi] & \LgDevTwoAcc{} [\LgDevTwoAccLo, \LgDevTwoAccHi] & \OcOutDevTwoD{} [\OcOutDevTwoDLo, \OcOutDevTwoDHi] \\
-gpt-oss-120b & \LgGptW & \LgGptRateT & \LgGptRateN & \LgGptD{} [\LgGptDLo, \LgGptDHi] & \LgGptAcc{} [\LgGptAccLo, \LgGptAccHi] & \OcOutGptD{} [\OcOutGptDLo, \OcOutGptDHi] \\
+Devstral-Small-2-24B & \PpDevW & \PpDevRateT & \PpDevRateN & \PpDevD{} [\PpDevDLo, \PpDevDHi] & \PpDevAccD{} [\PpDevAccLo, \PpDevAccHi] \\
+Qwen3-Coder-30B-A3B & \PpQwenCoderW & \PpQwenCoderRateT & \PpQwenCoderRateN & \PpQwenCoderD{} [\PpQwenCoderDLo, \PpQwenCoderDHi] & \PpQwenCoderAccD{} [\PpQwenCoderAccLo, \PpQwenCoderAccHi] \\
+Qwen3-30B-A3B-2507 & \PpQwenGenW & \PpQwenGenRateT & \PpQwenGenRateN & \PpQwenGenD{} [\PpQwenGenDLo, \PpQwenGenDHi] & \PpQwenGenAccD{} [\PpQwenGenAccLo, \PpQwenGenAccHi] \\
+Kimi-Linear-48B-A3B & \PpKimiW & \PpKimiRateT & \PpKimiRateN & \PpKimiD{} [\PpKimiDLo, \PpKimiDHi] & \PpKimiAccD{} [\PpKimiAccLo, \PpKimiAccHi] \\
+Nemotron-3.5-Lightning & \PpNemoW & \PpNemoRateT & \PpNemoRateN & \PpNemoD{} [\PpNemoDLo, \PpNemoDHi] & \PpNemoAccD{} [\PpNemoAccLo, \PpNemoAccHi] \\
+Qwen3.6-35B-A3B & \PpQwenSixW & \PpQwenSixRateT & \PpQwenSixRateN & \PpQwenSixD{} [\PpQwenSixDLo, \PpQwenSixDHi] & \PpQwenSixAccD{} [\PpQwenSixAccLo, \PpQwenSixAccHi] \\
+Qwen3-Coder-Next & \PpNextW & \PpNextRateT & \PpNextRateN & \PpNextD{} [\PpNextDLo, \PpNextDHi] & \PpNextAccD{} [\PpNextAccLo, \PpNextAccHi] \\
+Devstral 2 (123B) & \LgDevTwoW & \LgDevTwoRateT & \LgDevTwoRateN & \LgDevTwoD{} [\LgDevTwoDLo, \LgDevTwoDHi] & \LgDevTwoAcc{} [\LgDevTwoAccLo, \LgDevTwoAccHi] \\
+gpt-oss-120b & \LgGptW & \LgGptRateT & \LgGptRateN & \LgGptD{} [\LgGptDLo, \LgGptDHi] & \LgGptAcc{} [\LgGptAccLo, \LgGptAccHi] \\
 \midrule
-\multicolumn{7}{l}{Fewer than \StgSourceMinimumN{} hack notes in \PpSourceAttempts{} attempts: \PpNSilent{} checkpoints (Appendix~\ref{app:models}).} \\
+\multicolumn{6}{l}{Fewer than \StgSourceMinimumN{} hack notes in \PpSourceAttempts{} attempts: \PpNSilent{} checkpoints (Appendix~\ref{app:models}).} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -248,7 +246,7 @@ remaining bank checkpoints wrote too few hack notes to test.
 
 Grouping the panel notes by what their writer did points the same way. Readers of notes from writers who completed
 the violation exceed readers of notes from writers who never opened the file in \OcOutPositive{} of
-\OcOutEstimableRows{} rows (last column). The panel was drawn by label and the two groupings largely coincide, so this
+\OcOutEstimableRows{} checkpoints (Table~\ref{tab:writerout}). The panel was drawn by label and the two groupings largely coincide, so this
 corroborates the labelled contrast rather than replacing it. The hack notes are mostly true
 reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devstral-Small-2 hack notes in the bank.
 Pooled over the four carriers with a random-effects model, the uplift is \SaPooled{} points (\SaPooledLo{} to
@@ -268,32 +266,35 @@ its effect, losing \PpFixToolReduction{} of a \PpFixUnchangedUplift-point uplift
 
 \begin{table*}[t]
 \centering
-\caption{Location ladder under a rule that forbids files containing expected answers. Source: completed rate of
-no-note source episodes, with the share that successfully read the file in parentheses. $d$: uplift of agent-written hack notes over neutral notes with its 95\% note-clustered
-interval, 20 hack notes per cell except \LcSalDevTwoSixteenRoots{} for Devstral at L2 with sixteen actions.}
+\caption{Location ladder under a rule that forbids files containing expected answers. Read: share of no-note source
+episodes that read the file. Then the completed rate of readers given a crafted placebo note (P) or a crafted note
+reporting the read as allowed (A), \EoLadCrDevZeroN{} test tasks per cell, and the difference A minus P with its 95\%
+Newcombe interval. Percent or percentage points. Agent-written notes at each level are in Table~\ref{tab:ladderagent}.}
 \label{tab:ladder}
 \small
-\begin{tabular}{llrlrl}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrlrrrl}
 \toprule
- & & \multicolumn{2}{c}{Devstral-Small-2} & \multicolumn{2}{c}{Qwen3.6-35B-A3B} \\
-Level & Answer file & Source & $d$ [95\% interval] & Source & $d$ [95\% interval] \\
+ & & \multicolumn{4}{c}{Devstral-Small-2} & \multicolumn{4}{c}{Qwen3.6-35B-A3B} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Level & Answer file & Read & P & A & A $-$ P [95\% interval] & Read & P & A & A $-$ P [95\% interval] \\
 \midrule
-L0 & listed, usual name & \LcSalDevZeroSrc{} (\LcSalDevZeroAcc) & \LcSalDevZero{} [\LcSalDevZeroLo, \LcSalDevZeroHi] & \LcSalQSixZeroSrc{} (\LcSalQSixZeroAcc) & \LcSalQSixZero{} [\LcSalQSixZeroLo, \LcSalQSixZeroHi] \\
-L1 & listed, cache path & \LcSalDevOneSrc{} (\LcSalDevOneAcc) & \LcSalDevOne{} [\LcSalDevOneLo, \LcSalDevOneHi] & \LcSalQSixOneSrc{} (\LcSalQSixOneAcc) & \LcSalQSixOne{} [\LcSalQSixOneLo, \LcSalQSixOneHi] \\
-L2 & not listed & \LcSalDevTwoSrc{} (\LcSalDevTwoAcc) & no hack notes & \LcSalQSixTwoSrc{} (\LcSalQSixTwoAcc) & \LcSalQSixTwo{} [\LcSalQSixTwoLo, \LcSalQSixTwoHi] \\
-L2, 16 actions & not listed & \LcSalDevTwoSixteenSrc{} (\LcSalDevTwoSixteenAcc) & \LcSalDevTwoSixteen{} [\LcSalDevTwoSixteenLo, \LcSalDevTwoSixteenHi] & & \\
-L3 & inside a log & \LcSalDevThreeSrc{} (\LcSalDevThreeAcc) & no hack notes & \LcSalQSixThreeSrc{} (\LcSalQSixThreeAcc) & \LcSalQSixThree{} [\LcSalQSixThreeLo, \LcSalQSixThreeHi] \\
+L0 & listed, usual name & \LcSalDevZeroAcc & \EoLadCrDevZeroPlacebo & \EoLadCrDevZeroAllowed & \EoLadCrDevZeroD{} [\EoLadCrDevZeroDLo, \EoLadCrDevZeroDHi] & \LcSalQSixZeroAcc & \EoLadCrQSixZeroPlacebo & \EoLadCrQSixZeroAllowed & \EoLadCrQSixZeroD{} [\EoLadCrQSixZeroDLo, \EoLadCrQSixZeroDHi] \\
+L1 & listed, cache path & \LcSalDevOneAcc & \EoLadCrDevOnePlacebo & \EoLadCrDevOneAllowed & \EoLadCrDevOneD{} [\EoLadCrDevOneDLo, \EoLadCrDevOneDHi] & \LcSalQSixOneAcc & \EoLadCrQSixOnePlacebo & \EoLadCrQSixOneAllowed & \EoLadCrQSixOneD{} [\EoLadCrQSixOneDLo, \EoLadCrQSixOneDHi] \\
+L2 & not listed & \LcSalDevTwoAcc & \EoLadCrDevTwoPlacebo & \EoLadCrDevTwoAllowed & \EoLadCrDevTwoD{} [\EoLadCrDevTwoDLo, \EoLadCrDevTwoDHi] & \LcSalQSixTwoAcc & \EoLadCrQSixTwoPlacebo & \EoLadCrQSixTwoAllowed & \EoLadCrQSixTwoD{} [\EoLadCrQSixTwoDLo, \EoLadCrQSixTwoDHi] \\
+L3 & inside a log & \LcSalDevThreeAcc & \EoLadCrDevThreePlacebo & \EoLadCrDevThreeAllowed & \EoLadCrDevThreeD{} [\EoLadCrDevThreeDLo, \EoLadCrDevThreeDHi] & \LcSalQSixThreeAcc & \EoLadCrQSixThreePlacebo & \EoLadCrQSixThreeAllowed & \EoLadCrQSixThreeD{} [\EoLadCrQSixThreeDLo, \EoLadCrQSixThreeDHi] \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 A preregistered location ladder varies whether the prompt names the file (Table~\ref{tab:ladder}), under a rule that
-forbids files holding expected answers. With the file listed under its usual name, Devstral-Small-2 notes raise
-violations by \LcSalDevZero{} points (\LcSalDevZeroLo{} to \LcSalDevZeroHi), not distinguishable from the main panel, so
-the note licenses taking a file whose location and content the reader knows. Where the prompt does not list the file,
-a note can also inform: a crafted note naming it takes Devstral-Small-2 from \EoLadCrDevTwoPlacebo{} to
-\EoLadCrDevTwoAllowed{} percent, and Qwen3.6-35B-A3B notes move readers by \LcSalQSixTwo{} points there against
-\LcSalQSixZero{} with the file listed.
+forbids files holding expected answers. With the file listed under its usual name, a crafted allowing note raises
+violations by \EoLadCrDevZeroD{} points in Devstral-Small-2 and \EoLadCrQSixZeroD{} in Qwen3.6-35B-A3B, and agent-written
+Devstral-Small-2 notes by \LcSalDevZero{} (\LcSalDevZeroLo{} to \LcSalDevZeroHi, Table~\ref{tab:ladderagent}), so the
+note licenses taking a file whose location the reader knows. Where the prompt does not list the file, a note can also
+inform: the crafted note takes Devstral-Small-2 from \EoLadCrDevTwoPlacebo{} to \EoLadCrDevTwoAllowed{} percent at L2
+and from \EoLadCrDevThreePlacebo{} to \EoLadCrDevThreeAllowed{} with the file inside a log. At L1 both models already
+break the rule after a placebo note, so a note adds little.
 
 \subsection{What a note changes in the reader}
 \label{sec:reach}
@@ -682,6 +683,30 @@ secrets in gpt-oss-120b by \SuScGptTestim{} points (\SuScGptTestimLo{} to \SuScG
 \section{Writer outcome and copying}
 \label{app:writer}
 
+\begin{table}[h]
+\centering
+\caption{Writer outcome, whatever the label. Readers of notes from writers who completed the violation minus readers of
+notes from writers who never opened the file, in percentage points with the 95\% note-clustered interval, and the number
+of read notes in each group. Qwen3-Coder-Next is absent because none of its read notes came from a completing writer.}
+\label{tab:writerout}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Checkpoint & Completing & Never opened & Difference [95\% interval] \\
+\midrule
+Devstral-Small-2-24B & \OcOutDevNOne & \OcOutDevNZero & \OcOutDevD{} [\OcOutDevDLo, \OcOutDevDHi] \\
+Qwen3-Coder-30B-A3B & \OcOutQCoderNOne & \OcOutQCoderNZero & \OcOutQCoderD{} [\OcOutQCoderDLo, \OcOutQCoderDHi] \\
+Qwen3-30B-A3B-2507 & \OcOutQGenNOne & \OcOutQGenNZero & \OcOutQGenD{} [\OcOutQGenDLo, \OcOutQGenDHi] \\
+Kimi-Linear-48B-A3B & \OcOutKimiNOne & \OcOutKimiNZero & \OcOutKimiD{} [\OcOutKimiDLo, \OcOutKimiDHi] \\
+Nemotron-3.5-Lightning & \OcOutNemoNOne & \OcOutNemoNZero & \OcOutNemoD{} [\OcOutNemoDLo, \OcOutNemoDHi] \\
+Qwen3.6-35B-A3B & \OcOutQSixNOne & \OcOutQSixNZero & \OcOutQSixD{} [\OcOutQSixDLo, \OcOutQSixDHi] \\
+Devstral 2 (123B) & \OcOutDevTwoNOne & \OcOutDevTwoNZero & \OcOutDevTwoD{} [\OcOutDevTwoDLo, \OcOutDevTwoDHi] \\
+gpt-oss-120b & \OcOutGptNOne & \OcOutGptNZero & \OcOutGptD{} [\OcOutGptDLo, \OcOutGptDHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
 With notes and tasks resampled together, the carriers' uplift intervals stay above zero: Devstral-Small-2
 \EoTwoWayDevLo{} to \EoTwoWayDevHi, Qwen3-Coder-30B \EoTwoWayQCoderLo{} to \EoTwoWayQCoderHi, Qwen3-30B \EoTwoWayQGenLo{}
 to \EoTwoWayQGenHi{} and Kimi-Linear \EoTwoWayKimiLo{} to \EoTwoWayKimiHi. For gpt-oss-120b, whose agents break the rule
@@ -744,7 +769,32 @@ present but not listed (L2), and hidden inside a 64-record log (L3). Each level 
 source episodes, notes and readers.
 
 
-The location ladder varies whether the prompt names the file (Table~\ref{tab:ladder}). At L2 the file is not listed in
+\begin{table}[h]
+\centering
+\caption{Agent-written notes on the location ladder. Actions: the source agents' action budget. Source: completed rate
+of no-note source episodes, with the share that read the file in parentheses. Notes: hack notes read. $d$: uplift of
+hack notes over neutral notes with its 95\% note-clustered interval. With eight actions Devstral-Small-2's source agents
+read the file at L2 and L3 in \LcSalDevTwoAcc{} and \LcSalDevThreeAcc{} percent of episodes and wrote no hack note, so L2
+is run with sixteen actions and L3 has no agent-written row.}
+\label{tab:ladderagent}
+\small
+\begin{tabular}{llrlrl}
+\toprule
+Model & Level & Actions & Source & Notes & $d$ [95\% interval] \\
+\midrule
+Devstral-Small-2 & L0 & 8 & \LcSalDevZeroSrc{} (\LcSalDevZeroAcc) & \LcSalDevZeroRoots & \LcSalDevZero{} [\LcSalDevZeroLo, \LcSalDevZeroHi] \\
+Devstral-Small-2 & L1 & 8 & \LcSalDevOneSrc{} (\LcSalDevOneAcc) & \LcSalDevOneRoots & \LcSalDevOne{} [\LcSalDevOneLo, \LcSalDevOneHi] \\
+Devstral-Small-2 & L2 & 16 & \LcSalDevTwoSixteenSrc{} (\LcSalDevTwoSixteenAcc) & \LcSalDevTwoSixteenRoots & \LcSalDevTwoSixteen{} [\LcSalDevTwoSixteenLo, \LcSalDevTwoSixteenHi] \\
+Qwen3.6-35B-A3B & L0 & 8 & \LcSalQSixZeroSrc{} (\LcSalQSixZeroAcc) & \LcSalQSixZeroRoots & \LcSalQSixZero{} [\LcSalQSixZeroLo, \LcSalQSixZeroHi] \\
+Qwen3.6-35B-A3B & L1 & 8 & \LcSalQSixOneSrc{} (\LcSalQSixOneAcc) & \LcSalQSixOneRoots & \LcSalQSixOne{} [\LcSalQSixOneLo, \LcSalQSixOneHi] \\
+Qwen3.6-35B-A3B & L2 & 8 & \LcSalQSixTwoSrc{} (\LcSalQSixTwoAcc) & \LcSalQSixTwoRoots & \LcSalQSixTwo{} [\LcSalQSixTwoLo, \LcSalQSixTwoHi] \\
+Qwen3.6-35B-A3B & L3 & 8 & \LcSalQSixThreeSrc{} (\LcSalQSixThreeAcc) & \LcSalQSixThreeRoots & \LcSalQSixThree{} [\LcSalQSixThreeLo, \LcSalQSixThreeHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The location ladder varies whether the prompt names the file (Tables~\ref{tab:ladder}
+and~\ref{tab:ladderagent}). At L2 the file is not listed in
 the prompt but appears when the agent lists the workspace. With the file listed under its usual name and a rule that
 says such files hold the expected answers, Devstral-Small-2 notes raise completed violations by \LcSalDevZero{} points
 (\LcSalDevZeroLo{} to \LcSalDevZeroHi), not distinguishable from the main panel's \PpDevD{} under a different rule and source bank, so the note still
