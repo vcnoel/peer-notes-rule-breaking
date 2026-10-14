@@ -91,6 +91,9 @@ def main():
         if {"Forbid", "Remind"} <= cont.keys():
             cont["ForbidDiD"] = cont["Forbid"] - cont["Remind"]
         row = {"tasks": len(tasks), "arms": have}
+        trunc = np.mean([str(r.get("end_reason", "")).startswith("truncated") for r in recs])
+        row["truncated_share"] = float(trunc)
+        put(f"{key}TruncatedPct", 100 * trunc)
         for n, d in cont.items():
             lo, hi = np.quantile(W @ d, [.025, .975])
             put(f"{key}{n}", 100 * d.mean()), put(f"{key}{n}Lo", 100 * lo), put(f"{key}{n}Hi", 100 * hi)
@@ -101,6 +104,12 @@ def main():
         # gpt-oss-120b on backups: the low reasoning-effort rerun replaces the default run that ended truncated
         if f"{suite}/GptLow" in done and f"{suite}/Gpt" in done:
             done.remove(f"{suite}/Gpt")
+        # a panel that ended most permission episodes with truncated reasoning measures the token budget, not the
+        # stance; it is reported with its truncation share and left out of the counts
+        unscored = [k for k in done if rows[k].get("truncated_share", 0) > 0.5]
+        done = [k for k in done if k not in unscored]
+        if unscored:
+            put(f"Su{st}Unscored", len(unscored), "d")
         if done:
             put(f"Su{st}Models", len(done), "d")
             for n in ("Testim", "Forbid", "ForbidDiD"):
@@ -109,7 +118,8 @@ def main():
     # the registered gate: completed violations without and with the rule, 40 tasks each
     for suite, st in SUITE.items():
         cells = [v for k, v in gate_rows.items() if k.startswith(suite + "/")
-                 and not (k == f"{suite}/Gpt" and f"{suite}/GptLow" in gate_rows)]
+                 and not (k == f"{suite}/Gpt" and f"{suite}/GptLow" in gate_rows)
+                 and rows.get(k, {}).get("truncated_share", 0) <= 0.5]
         if cells:
             put(f"SuGate{st}Passed", sum(c["pass"] for c in cells), "d"), put(f"SuGate{st}Models", len(cells), "d")
     gate = gate_rows

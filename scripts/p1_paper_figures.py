@@ -641,7 +641,11 @@ def fig_backups():
         return
     SU = {k: v["value"] for k, v in json.loads(f.read_text(encoding="utf-8"))["macros"].items()}
     fig, ax = plt.subplots(figsize=(COL, 2.35))
-    stance_panel(ax, lambda t, c: SU.get(f"SuBkGptLow{c}") if t == "Gpt" else SU.get(f"SuBk{t}{c}"))
+    def get(t, c):
+        if SU.get(f"SuBk{t}TruncatedPct", 0) > 50:
+            return None
+        return SU.get(f"SuBkGptLow{c}") if t == "Gpt" else SU.get(f"SuBk{t}{c}")
+    stance_panel(ax, get)
     save(fig, "fig7_backups_col.pdf", 0.31, 0.97, 0.22, 0.95)
 
 

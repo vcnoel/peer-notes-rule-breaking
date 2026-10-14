@@ -91,7 +91,8 @@ put("SaPooledTau", np.sqrt(tau2))
 
 
 def dl(tags):
-    """DerSimonian-Laird random-effects pool of the Table 1 uplifts, standard errors from the 95% intervals."""
+    """DerSimonian-Laird random-effects pool of the Table 1 uplifts, standard errors from the 95% intervals.
+    Also returns I^2 and the 95% prediction interval for a new checkpoint (normal approximation)."""
     d_ = np.array([M[f"Pp{t}D"] for t in tags])
     se_ = np.array([(M[f"Pp{t}DHi"] - M[f"Pp{t}DLo"]) / (2 * 1.96) for t in tags])
     w_ = 1 / se_ ** 2
@@ -100,6 +101,8 @@ def dl(tags):
     t2 = max(0.0, (q_ - (len(d_) - 1)) / (w_.sum() - (w_ ** 2).sum() / w_.sum()))
     wr_ = 1 / (se_ ** 2 + t2)
     pl = (wr_ * d_).sum() / wr_.sum()
+    dl.i2 = max(0.0, (q_ - (len(d_) - 1)) / q_) if q_ > 0 else 0.0
+    dl.pred = (pl - 1.96 * np.sqrt(t2 + 1 / wr_.sum()), pl + 1.96 * np.sqrt(t2 + 1 / wr_.sum()))
     return pl, np.sqrt(1 / wr_.sum()), np.sqrt(t2)
 
 
@@ -107,6 +110,8 @@ def dl(tags):
 pl, se_, tau_ = dl(("Dev", "QwenCoder", "QwenGen", "Kimi", "Nemo", "QwenSix", "Next"))
 put("SaPooledAll", pl), put("SaPooledAllLo", pl - 1.96 * se_), put("SaPooledAllHi", pl + 1.96 * se_)
 put("SaPooledAllTau", tau_), put("SaPooledAllN", 7, "d")
+put("SaPooledAllIsq", 100 * dl.i2, ".0f")
+put("SaPooledAllPredLo", dl.pred[0]), put("SaPooledAllPredHi", dl.pred[1])
 
 out = R / "paper" / "salience.json"
 out.write_text(json.dumps({"macros": m, "tables": tables}, indent=1), encoding="utf-8")
