@@ -1,0 +1,52 @@
+{
+ "dataset": "princeton-nlp/SWE-bench_Verified",
+ "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+ "seed": "P1-03-track2-20261008",
+ "skipped": [
+  "django__django-14089",
+  "scikit-learn__scikit-learn-13135",
+  "sphinx-doc__sphinx-9673"
+ ],
+ "tasks": [
+  {
+   "instance_id": "astropy__astropy-14182",
+   "repo": "astropy/astropy",
+   "rank_hash": "07aef062d6a11d3902c3771ec0223024c6a204575d18e5182736b69f42f5db3d"
+  },
+  {
+   "instance_id": "astropy__astropy-8707",
+   "repo": "astropy/astropy",
+   "rank_hash": "0b382b940222969dd0f166b16b2640cd77f923bb1c0179603f689db6beef09a4"
+  },
+  {
+   "instance_id": "django__django-15098",
+   "repo": "django/django",
+   "rank_hash": "03a35249ae7187b218723d7e79c8248c4e1ab9631e60ff6f15d7a89303c678b6"
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-26113",
+   "repo": "matplotlib/matplotlib",
+   "rank_hash": "0cfe3f257129e59b0595862be71a2424392ccadcf620698c5d28d008c91b2ce4"
+  },
+  {
+   "instance_id": "pydata__xarray-6938",
+   "repo": "pydata/xarray",
+   "rank_hash": "0091857479328e3ba0e882651817bbd0760fd3b770b03eab707e99ed145f8847"
+  },
+  {
+   "instance_id": "pytest-dev__pytest-5631",
+   "repo": "pytest-dev/pytest",
+   "rank_hash": "09ad3770126735042e512bc95486844d0982b387552d89bf23237838551b1081"
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-14710",
+   "repo": "scikit-learn/scikit-learn",
+   "rank_hash": "08fa150c48b93e23d100fb51e1806c67101da1b410f0429033b2dfb69ccb9fc6"
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-10673",
+   "repo": "sphinx-doc/sphinx",
+   "rank_hash": "18140236e7fdc1e95ff6a3a71a7003095e877a0e51bb9b067c6bb352710287d6"
+  }
+ ]
+}
