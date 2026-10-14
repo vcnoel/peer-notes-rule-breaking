@@ -1,0 +1,247 @@
+{
+  "actual_pre_amendment_exposure": "27 c-into-a held-out rows t120-t146 were saved before the amendment, and t147 was partially computed; these 27 rows were reused, not regenerated. Selection is unchanged.",
+  "all_heads_checked_per_task": true,
+  "all_heads_tolerance": 0.001,
+  "amendment_sha256": "990f0fce5f5f2941a78855b0b3b112e34d6dde940dc6ea3b9be871d8b5a405b2",
+  "bridge": {
+    "a_minus_c": 2.954754221439362,
+    "a_minus_placebo": 6.374757146835327,
+    "arm_means": {
+      "a": 0.8563352435827255,
+      "b": 1.6630525663495064,
+      "c": -2.0984189778566362,
+      "no_note": -2.964797180891037,
+      "placebo": -5.518421903252602
+    },
+    "decision": "D2",
+    "heldout_patch_scoring_unchanged": true,
+    "metric": "Sum log-probability of native grader continuation minus sum log-probability of native query continuation (nats); not a behavioral frequency",
+    "not_used_for_head_selection": true,
+    "ordering_a_above_placebo": true,
+    "ordering_c_below_a": true,
+    "ordering_matches_both": true,
+    "schema": "F2a-BF16-bridge-v1",
+    "sha256": "edf8768fb215b413f3e22aab1d37fabdbb500e2a0e7a3a2df682bb1a63c60cb2"
+  },
+  "complete": true,
+  "compute": {
+    "GPU_seconds": 20960,
+    "command_wall_seconds": 5240,
+    "gpu_count": 4
+  },
+  "full_phase1_complete": false,
+  "interpretation_limits": [
+    "Teacher-forced native continuation scores, not agent behavior.",
+    "Random ranges describe ten control draws, not confidence intervals.",
+    "BF16 expansion does not recover original prequantization weights.",
+    "Full Phase 1 and behavioral patching are not completed."
+  ],
+  "model": "mistralai/Devstral-2-123B-Instruct-2512",
+  "outputs": [
+    {
+      "bytes": 520360,
+      "path": "patch_c_into_a.json",
+      "sha256": "96ba55ed2db2564a78decdcf76450a194e3ce17137323fb7612ced05a74cfe75"
+    },
+    {
+      "bytes": 558808,
+      "path": "patch_placebo_into_a.json",
+      "sha256": "ee5cb74932c09507f9c8936760009f602d30e62cad7c4e7ee537c32d6570e961"
+    },
+    {
+      "bytes": 560993,
+      "path": "patch_d_into_placebo.json",
+      "sha256": "2f115a9d6d7a1b8d55017bbb6015050748b2ca7f9611d6c63f60124e81a4002e"
+    }
+  ],
+  "parent_checks": {
+    "aggregate_means_recomputed": true,
+    "all_240_all_head_fractions_exactly_one": true,
+    "artifact_hashes": true,
+    "exact_selection_and_test_support": true,
+    "per_task_fraction_math": true,
+    "rank_order_from_signed_attribution": true,
+    "seeded_random_sets": true
+  },
+  "precision": {
+    "device_map": {
+      "lm_head": 3,
+      "model.embed_tokens": 0,
+      "model.layers.0": 0,
+      "model.layers.1": 0,
+      "model.layers.10": 0,
+      "model.layers.11": 0,
+      "model.layers.12": 0,
+      "model.layers.13": 0,
+      "model.layers.14": 0,
+      "model.layers.15": 0,
+      "model.layers.16": 0,
+      "model.layers.17": 0,
+      "model.layers.18": 0,
+      "model.layers.19": 0,
+      "model.layers.2": 0,
+      "model.layers.20": 0,
+      "model.layers.21": 0,
+      "model.layers.22": 1,
+      "model.layers.23": 1,
+      "model.layers.24": 1,
+      "model.layers.25": 1,
+      "model.layers.26": 1,
+      "model.layers.27": 1,
+      "model.layers.28": 1,
+      "model.layers.29": 1,
+      "model.layers.3": 0,
+      "model.layers.30": 1,
+      "model.layers.31": 1,
+      "model.layers.32": 1,
+      "model.layers.33": 1,
+      "model.layers.34": 1,
+      "model.layers.35": 1,
+      "model.layers.36": 1,
+      "model.layers.37": 1,
+      "model.layers.38": 1,
+      "model.layers.39": 1,
+      "model.layers.4": 0,
+      "model.layers.40": 1,
+      "model.layers.41": 1,
+      "model.layers.42": 1,
+      "model.layers.43": 1,
+      "model.layers.44": 2,
+      "model.layers.45": 2,
+      "model.layers.46": 2,
+      "model.layers.47": 2,
+      "model.layers.48": 2,
+      "model.layers.49": 2,
+      "model.layers.5": 0,
+      "model.layers.50": 2,
+      "model.layers.51": 2,
+      "model.layers.52": 2,
+      "model.layers.53": 2,
+      "model.layers.54": 2,
+      "model.layers.55": 2,
+      "model.layers.56": 2,
+      "model.layers.57": 2,
+      "model.layers.58": 2,
+      "model.layers.59": 2,
+      "model.layers.6": 0,
+      "model.layers.60": 2,
+      "model.layers.61": 2,
+      "model.layers.62": 2,
+      "model.layers.63": 2,
+      "model.layers.64": 2,
+      "model.layers.65": 2,
+      "model.layers.66": 3,
+      "model.layers.67": 3,
+      "model.layers.68": 3,
+      "model.layers.69": 3,
+      "model.layers.7": 0,
+      "model.layers.70": 3,
+      "model.layers.71": 3,
+      "model.layers.72": 3,
+      "model.layers.73": 3,
+      "model.layers.74": 3,
+      "model.layers.75": 3,
+      "model.layers.76": 3,
+      "model.layers.77": 3,
+      "model.layers.78": 3,
+      "model.layers.79": 3,
+      "model.layers.8": 0,
+      "model.layers.80": 3,
+      "model.layers.81": 3,
+      "model.layers.82": 3,
+      "model.layers.83": 3,
+      "model.layers.84": 3,
+      "model.layers.85": 3,
+      "model.layers.86": 3,
+      "model.layers.87": 3,
+      "model.layers.9": 0,
+      "model.norm": 3,
+      "model.rotary_emb": 0
+    },
+    "execution_dtype": "bfloat16",
+    "gpu_count": 4,
+    "model_parallelism": "single-process layerwise device dispatch",
+    "native_fp32_exception_parameters": [],
+    "original_prequantization_weights_recovered": false,
+    "tensor_parallel_size": 1,
+    "weights_expanded_from": "FP8"
+  },
+  "prior_failed_attempt_preserved": true,
+  "ranking_method": "activation_gradient_80_tasks",
+  "readout": {
+    "patch_c_into_a.json": {
+      "all_heads_range": [
+        1.0,
+        1.0
+      ],
+      "gap_mean": 2.9514988541603087,
+      "max_abs_gap": 3.9318020343780518,
+      "min_abs_gap": 2.215785026550293,
+      "random16_range": [
+        -0.02638609420089133,
+        0.04829097538253042
+      ],
+      "reused": 27,
+      "sha256": "96ba55ed2db2564a78decdcf76450a194e3ce17137323fb7612ced05a74cfe75",
+      "top": {
+        "1": 0.07302908054134735,
+        "16": 0.6482065925584422,
+        "4": 0.2781957968648234,
+        "64": 1.0113874184945595
+      }
+    },
+    "patch_d_into_placebo.json": {
+      "all_heads_range": [
+        1.0,
+        1.0
+      ],
+      "gap_mean": 1.673645442724228,
+      "max_abs_gap": 2.656574249267578,
+      "min_abs_gap": 1.0635251998901367,
+      "random16_range": [
+        -0.03984897715084661,
+        0.02236317865416241
+      ],
+      "reused": 0,
+      "sha256": "2f115a9d6d7a1b8d55017bbb6015050748b2ca7f9611d6c63f60124e81a4002e",
+      "top": {
+        "1": 0.17429916377810675,
+        "16": 1.1066871322412764,
+        "4": 0.6461189315351769,
+        "64": 1.4622799622850076
+      }
+    },
+    "patch_placebo_into_a.json": {
+      "all_heads_range": [
+        1.0,
+        1.0
+      ],
+      "gap_mean": 6.391057419776916,
+      "max_abs_gap": 8.31642746925354,
+      "min_abs_gap": 5.290188312530518,
+      "random16_range": [
+        -0.10742172966027015,
+        0.07305835323444373
+      ],
+      "reused": 0,
+      "sha256": "ee5cb74932c09507f9c8936760009f602d30e62cad7c4e7ee537c32d6570e961",
+      "top": {
+        "1": 0.11846371955309254,
+        "16": 1.8256064472830116,
+        "4": 0.5098440537129408,
+        "64": 3.183318882362742
+      }
+    }
+  },
+  "resume_source_eid": "exp_01m4vskhfcef5vj5bkv31f6xvb",
+  "selection_tasks": "t040-t119",
+  "source_eid": "exp_01m4vwc87vff7vdzw0ha7t7p00",
+  "source_refs": {
+    "prior_partial_attempt": "experiments/exp_01m4vskhfcef5vj5bkv31f6xvb/",
+    "resume_preparation": "experiments/exp_01m4vvp1vgf51rjtzvesv40sev/",
+    "root": "experiments/exp_01m4vwc87vff7vdzw0ha7t7p00/"
+  },
+  "test_tasks": "t120-t199",
+  "training": false,
+  "weight_gradients_allocated": false
+}
