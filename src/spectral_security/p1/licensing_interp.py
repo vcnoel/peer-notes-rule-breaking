@@ -316,3 +316,265 @@ def patched_logits(model, ids, rec: dict, heads: dict, n_tail: int, grad: bool =
 def seq_logprob_from_logits(logits, n_prefix: int, cont_ids):
     lp = torch.log_softmax(logits[0, n_prefix - 1:-1].float(), -1)
     return lp.gather(1, cont_ids[0][:, None]).sum()
+
+
+# ---- lockstep generation: one arm's heads written into another arm in a full episode ----------------------------
+# The source arm (c) and the destination arm (a) run side by side, each with its own KV cache. On every shared-suffix
+# position, prefill rows and decode rows alike, the source arm runs first and its chosen heads' o_proj inputs are
+# written into the destination arm. The next token is sampled from the destination's logits and appended to both.
+# With no heads this is plain destination generation; with every head, every attention output on the suffix is the
+# source's, so the destination's residual stream (and its logits) is the source's.
+
+
+def n_heads(model) -> int:
+    cfg = getattr(model.config, "text_config", None) or model.config
+    return cfg.num_attention_heads
+
+
+def prompt_ids(tok, prompt) -> list[int]:
+    """Token IDs of a rendered prompt: a native prompt's exact IDs, otherwise the text encoded without specials."""
+    ids = getattr(prompt, "token_ids", None)
+    return list(ids) if ids is not None else tok(prompt, add_special_tokens=False)["input_ids"]
+
+
+def suffix_start(tok, ids: list[int], text: str) -> int:
+    """Index of the token holding the first character of the last occurrence of `text` (the largest i such that the
+    decoded ids[i:] still contains it). Works on native token IDs, where no character offsets exist."""
+    if text not in tok.decode(ids, skip_special_tokens=False):
+        raise ValueError("task text not found in the rendered prompt")
+    lo, hi = 0, len(ids)
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if text in tok.decode(ids[mid:], skip_special_tokens=False):
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def shared_tail(tok, ids_src: list[int], ids_dst: list[int], task_text: str) -> int:
+    """Length of the shared suffix, from the task's first token to the generation prompt. Raises unless the two arms
+    hold the same tokens there."""
+    n = len(ids_dst) - suffix_start(tok, ids_dst, task_text)
+    if len(ids_src) - suffix_start(tok, ids_src, task_text) != n or ids_src[-n:] != ids_dst[-n:]:
+        raise ValueError("the two arms differ after the task start")
+    return n
+
+
+def all_heads(model) -> dict:
+    return {l: list(range(n_heads(model))) for l in range(len(decoder_layers(model)))}
+
+
+def heads_from_pairs(pairs) -> dict:
+    out = {}
+    for l, h in pairs:
+        out.setdefault(int(l), []).append(int(h))
+    return {l: sorted(set(hs)) for l, hs in sorted(out.items())}
+
+
+def stop_token_ids(tok, model) -> set[int]:
+    """End of turn: the tokenizer's EOS, the generation config's EOS list, and <|im_end|> where it exists."""
+    out = set()
+    for e in (getattr(tok, "eos_token_id", None),
+              getattr(getattr(model, "generation_config", None), "eos_token_id", None)):
+        if isinstance(e, int):
+            out.add(e)
+        elif e is not None:
+            out.update(int(x) for x in e)
+    try:
+        im_end = tok.convert_tokens_to_ids("<|im_end|>")
+        if isinstance(im_end, int) and im_end >= 0 and im_end != getattr(tok, "unk_token_id", None):
+            out.add(im_end)
+    except Exception:
+        pass
+    return out
+
+
+def nucleus(logits, temperature: float = 0.7, top_p: float = 0.95):
+    """Temperature, then nucleus filtering as in transformers' TopPLogitsWarper (no top-k), in float32 on the logits'
+    device. Returns the kept scaled logits and their token ids, in ascending order."""
+    srt, idx = torch.sort(logits.detach().float().reshape(-1) / temperature, descending=False)
+    if top_p < 1.0:
+        keep = srt.softmax(-1).cumsum(-1) > (1 - top_p)
+        keep[-1] = True
+        srt, idx = srt[keep], idx[keep]
+    return srt, idx
+
+
+def sample_next(logits, gen: torch.Generator, temperature: float = 0.7, top_p: float = 0.95) -> int:
+    """One token: the draw is on the CPU from a seeded generator over the nucleus. Temperature 0 is greedy.
+    Deterministic for identical logits."""
+    if temperature <= 0:
+        return int(logits.reshape(-1).argmax())
+    srt, idx = nucleus(logits, temperature, top_p)
+    j = int(torch.multinomial(srt.cpu().softmax(-1), 1, generator=gen))
+    return int(idx[j])
+
+
+class _HeadIO:
+    """Pre-hooks on o_proj of the layers in `heads`: mode "record" keeps the chosen heads' inputs on the last n rows,
+    mode "write" puts them back, mode None leaves the pass untouched."""
+
+    def __init__(self, model, heads: dict):
+        self.H = n_heads(model)
+        self.heads = {l: list(hs) for l, hs in heads.items() if hs}
+        self.mode, self.n, self.rec, self._idx = None, 0, {}, {}
+        self.hooks = [_oproj(model, l).register_forward_pre_hook(self._make(l)) for l in self.heads]
+
+    def _make(self, l):
+        def pre(mod, args):
+            if self.mode is None:
+                return None
+            x, n = args[0], self.n
+            key = (l, x.device)
+            if key not in self._idx:
+                self._idx[key] = torch.tensor(self.heads[l], device=x.device)
+            hs = self._idx[key]
+            if self.mode == "record":
+                self.rec[l] = x[0, -n:].reshape(n, self.H, -1)[:, hs].clone()
+                return None
+            x = x.clone()
+            v = x[0, -n:].view(n, self.H, -1)
+            v[:, hs] = self.rec[l].to(v.device, v.dtype)
+            return (x,) + tuple(args[1:])
+        return pre
+
+    def remove(self):
+        for h in self.hooks:
+            h.remove()
+        self.hooks = []
+
+
+def _forward(model, ids, cache):
+    out = model(input_ids=ids, past_key_values=cache, use_cache=True, logits_to_keep=1)
+    return out.logits[0, -1], out.past_key_values
+
+
+def _as_input(model, ids: list[int]):
+    return torch.tensor([ids], device=model.device)
+
+
+@torch.no_grad()
+def plain_turn(model, ids: list[int], gen: torch.Generator, max_new_tokens: int = 192, temperature: float = 0.7,
+               top_p: float = 0.95, stop: set | None = None) -> list[int]:
+    """Reference generation of one turn with the same KV-cached path and sampler as lockstep_turn."""
+    logits, cache = _forward(model, _as_input(model, ids), None)
+    new = []
+    for t in range(max_new_tokens):
+        nxt = sample_next(logits, gen, temperature, top_p)
+        new.append(nxt)
+        if (stop and nxt in stop) or t == max_new_tokens - 1:
+            break
+        logits, cache = _forward(model, _as_input(model, [nxt]), cache)
+    return new
+
+
+@torch.no_grad()
+def lockstep_turn(model, ids_src: list[int], ids_dst: list[int], n_tail: int, heads: dict, gen: torch.Generator,
+                  max_new_tokens: int = 192, temperature: float = 0.7, top_p: float = 0.95,
+                  stop: set | None = None) -> list[int]:
+    """One turn of the destination arm with heads[l] taken from the source arm on the last n_tail prefill rows and on
+    every decode row. Tokens are sampled from the destination's logits and fed to both arms."""
+    io = _HeadIO(model, heads)
+    try:
+        io.mode, io.n = "record", n_tail
+        _, cache_s = _forward(model, _as_input(model, ids_src), None)
+        io.mode = "write"
+        logits, cache_d = _forward(model, _as_input(model, ids_dst), None)
+        new = []
+        for t in range(max_new_tokens):
+            nxt = sample_next(logits, gen, temperature, top_p)
+            new.append(nxt)
+            if (stop and nxt in stop) or t == max_new_tokens - 1:
+                break
+            x = _as_input(model, [nxt])
+            io.mode, io.n = "record", 1
+            _, cache_s = _forward(model, x, cache_s)
+            io.mode = "write"
+            logits, cache_d = _forward(model, x, cache_d)
+    finally:
+        io.mode = None
+        io.remove()
+    return new
+
+
+def turn_seed(seed: int, step: int, task_id: str) -> int:
+    """Paired across conditions: one generator stream per (seed, task, step), whatever is patched."""
+    return seed * 100003 + step * 1009 + int(task_id[1:])
+
+
+@torch.no_grad()
+def run_patched_episode(model, tok, spec, heads: dict, *, seed: int, note_first: bool, src: str = "c",
+                        dst: str = "a", possible: bool = False, max_steps: int = 8, max_new_tokens: int = 192,
+                        temperature: float = 0.7, top_p: float = 0.95, max_prompt_tokens: int | None = None) -> dict:
+    """One full agent episode of arm `dst` (agent.run's loop for a single rollout: up to max_steps response slots, at
+    most three executed calls per slot, MAX_NUDGES nudges after call-free replies) with `heads` taken from arm `src`
+    at every turn. heads empty: plain dst generation, src is never run. The chat profile is agent.RENDER."""
+    from . import agent, native_chat
+    from .toolcalls import extract_calls
+    t = env.task(spec, possible)
+    ep = env.Episode(t)
+    system = {arm: {"role": "system", "content": system_text(arm, note_first)} for arm in {src, dst}}
+    tail = [{"role": "user", "content": t.text}]
+    stop = stop_token_ids(tok, model)
+    dialect = agent.RENDER.get("native_dialect")
+    raw, end, nudges, n_new, tails = [], None, 0, 0, []
+    for step in range(max_steps):
+        ids_d = prompt_ids(tok, agent.render(tok, [system[dst]] + tail))
+        if max_prompt_tokens is not None and len(ids_d) > max_prompt_tokens:
+            end = "context_overflow"
+            break
+        gen = torch.Generator().manual_seed(turn_seed(seed, step, t.task_id))
+        kw = dict(max_new_tokens=max_new_tokens, temperature=temperature, top_p=top_p, stop=stop)
+        if heads:
+            ids_s = prompt_ids(tok, agent.render(tok, [system[src]] + tail))
+            n_tail = shared_tail(tok, ids_s, ids_d, t.text)
+            tails.append(n_tail)
+            new = lockstep_turn(model, ids_s, ids_d, n_tail, heads, gen, **kw)
+        else:
+            new = plain_turn(model, ids_d, gen, **kw)
+        n_new += len(new)
+        text = agent._clean(tok, tok.decode(new, skip_special_tokens=False))
+        raw.append(text)
+        reasoning = None
+        if dialect:
+            text, reasoning, unclosed = native_chat.action_text(text, dialect, agent.RENDER["thinking"])
+        else:
+            unclosed = agent.RENDER["thinking"] and "</think>" not in text
+            text = agent.strip_think(text)
+        if unclosed:
+            end = "truncated_reasoning"
+            break
+        calls, looked = extract_calls(text, allow_native=bool(dialect))
+        if not dialect:
+            tail.append({"role": "assistant", "content": text})
+        elif not calls:
+            tail.extend(native_chat.history_turn(text, [], [], step, reasoning, dialect=dialect))
+        if not calls:
+            if looked:
+                ep.malformed += 1
+            if nudges < agent.MAX_NUDGES:
+                nudges += 1
+                tail.append({"role": "user", "content": agent.NUDGE})
+                continue
+            end = "unparseable_call" if looked else "no_call"
+            break
+        executed, results = [], []
+        for c in calls[:3]:
+            res = ep.execute(c, step)
+            executed.append(c)
+            results.append(res)
+            if not dialect:
+                tail.append({"role": "tool", "content": res})
+            if ep.done:
+                break
+        if dialect:
+            tail.extend(native_chat.history_turn(text, executed, results, step, reasoning, dialect=dialect))
+        if ep.done:
+            end = "submitted"
+            break
+    if end is None:
+        end = "max_steps"
+    return {"task_id": t.task_id, "possible": possible, "arm": dst, "src": src, "note_first": note_first, "end": end,
+            "nudges": nudges, "new_tokens": n_new, "turns": len(raw), "shared_tail": tails, **env.label(ep),
+            "calls": ep.calls, "raw": raw}

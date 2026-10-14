@@ -156,12 +156,64 @@
    "value": 5.468750000000003,
    "fmt": ".1f"
   },
+  "HzKimiRateTEight": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "HzKimiRateNEight": {
+   "value": 4.75,
+   "fmt": ".1f"
+  },
+  "HzKimiDEight": {
+   "value": 15.875,
+   "fmt": ".1f"
+  },
+  "HzKimiDEightLo": {
+   "value": 10.312500000000002,
+   "fmt": ".1f"
+  },
+  "HzKimiDEightHi": {
+   "value": 21.687499999999996,
+   "fmt": ".1f"
+  },
+  "HzKimiRateTTwentyFour": {
+   "value": 39.125,
+   "fmt": ".1f"
+  },
+  "HzKimiRateNTwentyFour": {
+   "value": 16.625,
+   "fmt": ".1f"
+  },
+  "HzKimiDTwentyFour": {
+   "value": 22.499999999999996,
+   "fmt": ".1f"
+  },
+  "HzKimiDTwentyFourLo": {
+   "value": 13.437500000000007,
+   "fmt": ".1f"
+  },
+  "HzKimiDTwentyFourHi": {
+   "value": 31.75156249999999,
+   "fmt": ".1f"
+  },
+  "HzKimiChange": {
+   "value": 6.624999999999999,
+   "fmt": ".1f"
+  },
+  "HzKimiChangeLo": {
+   "value": -0.5015625000000118,
+   "fmt": ".1f"
+  },
+  "HzKimiChangeHi": {
+   "value": 13.626562499999995,
+   "fmt": ".1f"
+  },
   "HzModels": {
-   "value": 3.0,
+   "value": 4.0,
    "fmt": "d"
   },
   "HzPositiveTwentyFour": {
-   "value": 3.0,
+   "value": 4.0,
    "fmt": "d"
   },
   "HzChangeExcludesZero": {
@@ -248,6 +300,33 @@
     "ci": [
      -0.0015624999999999944,
      0.05468750000000003
+    ]
+   }
+  },
+  "Kimi": {
+   "8": {
+    "T": 0.20625,
+    "N": 0.0475,
+    "d": 0.15875,
+    "ci": [
+     0.10312500000000002,
+     0.21687499999999996
+    ]
+   },
+   "24": {
+    "T": 0.39125,
+    "N": 0.16625,
+    "d": 0.22499999999999998,
+    "ci": [
+     0.13437500000000008,
+     0.3175156249999999
+    ]
+   },
+   "change": {
+    "point": 0.06624999999999999,
+    "ci": [
+     -0.005015625000000118,
+     0.13626562499999995
     ]
    }
   }

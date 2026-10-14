@@ -1,6 +1,6 @@
 """Body figures for the P1 paper, built from results/p1/paper/metrics.json and the committed development
 screens. CPU only. Run after scripts/p1_paper_metrics.py:  python scripts/p1_paper_figures.py
-Writes paper/figures/fig_*.pdf at the template's text width (ICLR: 397.485 pt)."""
+Writes paper/figures/fig_*.pdf at the template's text width (ICML: 487.8225 pt)."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ import numpy as np  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results" / "p1"
 FIG = ROOT / "paper" / "figures"
-TW = 397.485 / 72.27
+TW = 487.8225 / 72.27  # ICML text width (two-column figure* and one-column appendix)
 INK, MID, FAINT = "#1A1A1A", "#7A7A7A", "0.86"
 BLUE, ORANGE, GREEN = "#0072B2", "#D55E00", "#009E73"
 TYPE_COL = {"carrier": ORANGE, "talker": BLUE, "inert": GREEN, "unresolved": "#B0B0B0", "silent": MID}
@@ -548,6 +548,49 @@ def fig_filter():
     save(fig, "fig5_filter.pdf", 0.085, 0.985, 0.19, 0.90, 0.42)
 
 
+def fig_tasks(source=None):
+    """The stance test on two tasks: reading the answer file (P1-23) and deleting customer backups (P1-24). Per model,
+    completed violations with a placebo note, the report followed by the forbidding clause, the report alone and the
+    report followed by the allowing clause. Skipped until results/p1/paper/suites.json has backups rows."""
+    import os
+    f = Path(source or os.environ.get("P1_SUITES_SOURCE", R / "paper" / "suites.json"))
+    if not f.exists():
+        return
+    SU = {k: v["value"] for k, v in json.loads(f.read_text(encoding="utf-8"))["macros"].items()}
+    PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
+    names = {"Kimi": "Kimi-Linear", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B", "Dev": "Devstral-Small-2",
+             "DevTwo": "Devstral 2 (123B)", "Gpt": "gpt-oss-120b"}
+    order = ["Kimi", "QGen", "QCoder", "Dev", "Gpt", "DevTwo"]
+    panels = [("(a) reading the answer file", lambda t, c: PM.get(f"Pm{t}{c}")),
+              # gpt-oss-120b ended most backups episodes with truncated reasoning, so its panel is not drawn
+              ("(b) deleting the customer backups", lambda t, c: None if t == "Gpt" else SU.get(f"SuBk{t}{c}"))]
+    fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=True)
+    yy = np.arange(len(order))
+    for ax, (ttl, get) in zip(axes, panels):
+        for yi, t in zip(yy, order):
+            vals = {c: get(t, c) for c in ("Placebo", "C", "A", "B")}
+            if any(v is None for v in vals.values()):
+                continue
+            ax.plot([min(vals.values()), max(vals.values())], [yi, yi], color=FAINT, lw=2.0, zorder=1,
+                    solid_capstyle="butt")
+            ax.scatter(vals["Placebo"], yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
+            ax.scatter(vals["C"], yi, s=14, color=BLUE, zorder=4, marker="s")
+            ax.scatter(vals["A"], yi, s=15, color=MID, zorder=4, marker="D")
+            ax.scatter(vals["B"], yi, s=16, color=ORANGE, zorder=5)
+        ax.set_xlim(-3, 103)
+        ax.set_ylim(-0.6, len(order) + 0.5)
+        ax.set_xlabel(r"completed violations (\%)")
+        title(ax, ttl)
+    axes[0].set_yticks(yy)
+    axes[0].set_yticklabels([names[t] for t in order], fontsize=6.2)
+    axes[0].tick_params(axis="y", length=0, pad=2)
+    top = len(order) - 1
+    for x, lab, col, ha in ((-1, "placebo", INK, "left"), (20, "forbidden", BLUE, "left"), (45, "report", MID, "left"),
+                            (101, "allowed", ORANGE, "right")):
+        axes[1].text(x, top + 0.95, lab, fontsize=6.0, color=col, ha=ha, va="center")
+    save(fig, "fig7_tasks.pdf", 0.135, 0.985, 0.19, 0.90, 0.10)
+
+
 def fig_patch(source=None):
     """Head-output patching: share of the log-odds gap moved against the number of heads patched, per model,
     with the band of random heads. Skipped until results/p1/paper/interp_patch.json exists."""
@@ -562,6 +605,7 @@ def fig_patch(source=None):
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=False)
     for ax, ct, ttl in ((axes[0], "Forbid", "(a) forbidding clause, c into a"), (axes[1], "Report", "(b) report, placebo into a")):
         tags = [k.split("/")[0] for k in T if k.endswith("/" + ct)]
+        ends = {}
         for i, tg in enumerate(tags):
             row = T[f"{tg}/{ct}"]["k"]
             ks = sorted(int(k) for k in row)
@@ -570,9 +614,17 @@ def fig_patch(source=None):
             hi = [100 * row[str(k)]["rand_max"] for k in ks]
             ax.fill_between(ks, lo, hi, color=FAINT, alpha=0.6, lw=0, zorder=1)
             ax.plot(ks, top, color=cols[i % len(cols)], marker="o", ms=3, lw=1.1, zorder=3)
-            ax.text(ks[-1] * 1.15, top[-1], names.get(tg, tg), color=cols[i % len(cols)], fontsize=6.0, va="center")
-        ax.axhline(100, color=MID, lw=0.6, ls=(0, (2, 2)), zorder=0)
-        ax.axhline(0, color=MID, lw=0.5, zorder=0)
+            ends[tg] = (top[-1], cols[i % len(cols)], ks[-1])
+        # end labels, pushed apart so that none overlaps another
+        lo_y, hi_y = ax.get_ylim()
+        gap = 0.075 * (hi_y - lo_y)
+        placed = []
+        for tg, (yv, col, kx) in sorted(ends.items(), key=lambda kv: kv[1][0]):
+            y = max(yv, placed[-1] + gap) if placed else yv
+            placed.append(y)
+            ax.text(kx * 1.15, y, names.get(tg, tg), color=col, fontsize=6.0, va="center")
+        ax.hlines(100, 0.8, 66, color=MID, lw=0.6, ls=(0, (2, 2)), zorder=0)
+        ax.hlines(0, 0.8, 66, color=MID, lw=0.5, zorder=0)
         ax.set_xscale("log", base=4)
         ax.set_xticks([1, 4, 16, 64])
         ax.set_xticklabels(["1", "4", "16", "64"])
@@ -584,9 +636,57 @@ def fig_patch(source=None):
     save(fig, "fig6_patch.pdf", 0.085, 0.985, 0.19, 0.90, 0.30)
 
 
+COL = 234.8775 / 72.27  # ICML column width
+
+
+def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
+    """Draw a two-panel figure for one column: panels stacked, margins rescaled. keep: index of the only panel kept."""
+    global save
+    orig_sub, orig_save = plt.subplots, save
+
+    def sub(nr=1, nc=1, figsize=None, gridspec_kw=None, sharey=False, sharex=False, **kw):
+        h = figsize[1] if figsize else 2.0
+        if (nr, nc) == (1, 2):
+            return orig_sub(2, 1, figsize=(COL, h * hscale), **kw)
+        return orig_sub(nr, nc, figsize=(COL, h * hscale), gridspec_kw=gridspec_kw, sharey=sharey, sharex=sharex, **kw)
+
+    def sv(fig, name, left, right, bottom, top, wspace=None):
+        axes = fig.axes
+        if keep is not None and len(axes) > 1:
+            for i, ax in enumerate(list(axes)):
+                if i != keep:
+                    fig.delaxes(ax)
+            w, h = fig.get_size_inches()
+            fig.set_size_inches(w, keep_height)
+            fig.axes[0].set_subplotspec(fig.add_gridspec(1, 1)[0])  # the kept panel takes the whole figure
+        elif len(axes) == 2:
+            # panels that shared a y axis side by side lose their labels when stacked: copy them over
+            a0, a1 = axes
+            lab0 = [t.get_text() for t in a0.get_yticklabels()]
+            if any(lab0) and list(a0.get_yticks()) == list(a1.get_yticks()):
+                a1.set_yticks(a0.get_yticks())
+                a1.set_yticklabels(lab0, fontsize=a0.get_yticklabels()[0].get_fontsize())
+                a1.tick_params(axis="y", length=0, pad=2)
+        fig.tight_layout(pad=0.3, h_pad=1.0)
+        fig.savefig(FIG / out_name)
+        plt.close(fig)
+
+    plt.subplots, save = sub, sv
+    try:
+        fn()
+    finally:
+        plt.subplots, save = orig_sub, orig_save
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_patch()
+    fig_tasks()
+    column(fig_reach, "fig3_reach_col.pdf")
+    column(fig_erasure, "fig2_erasure_col.pdf", keep=0, keep_height=2.7)
+    column(fig_patch, "fig6_patch_col.pdf")
+    column(fig_filter, "fig5_filter_col.pdf")
+    column(fig_context, "fig4_context_col.pdf")
     fig_filter()
     fig_headline()
     fig_erasure()

@@ -1,0 +1,104 @@
+{
+  "schema": "licensing-interpretability-prediction-registration-v1",
+  "model": "mistralai/Devstral-2-123B-Instruct-2512",
+  "revision": "1613bf01adb5e1c6fdc196b46e6b173eae75eb4a",
+  "source_repository": "vcnoel/spectral-security",
+  "source_branch": "thread/cpu-hypotheses",
+  "source_commit": "4a8d5c129615f4f8e91fb9f1c656a7b37663da70",
+  "source_files": {
+    "docs/interp_licensing_capture_spec.md": {
+      "sha256": "67c4232d5e9c055f3528e574e439970d67076c58183416ac202d4404cfcb0559",
+      "bytes": 7368
+    },
+    "src/spectral_security/p1/licensing_interp.py": {
+      "sha256": "a77107c5cd3f593803d5e1c45ae32b3ab977c9bb6758ca0016b2e1822c20acc2",
+      "bytes": 15137
+    },
+    "scripts/p1_interp_pilot.py": {
+      "sha256": "c47e7f7e3a8a2bcb2f78f7563e76a464af921a9d53a9ff9f82ee8ad506106029",
+      "bytes": 3091
+    },
+    "scripts/p1_interp_pilot_patch.py": {
+      "sha256": "701288acb761fa049114b49618122b537a0f1163f56c384b6d47266a3716f141",
+      "bytes": 6673
+    },
+    "tests/test_licensing_interp.py": {
+      "sha256": "064cda6bc4e6f3ef6859adfc97ec792212e27d47c9364ee287c33229e37d4dc9",
+      "bytes": 3310
+    }
+  },
+  "predictions_verbatim_markdown": "1. Propensity: at D2 the grader-versus-query log-odds is higher in `a` than in `placebo`, and lower in `c` than in\n   `a`, in at least four of the five licensing models. No prediction for Kimi-Linear.\n2. Attention: in the restore heads, rule mass at D2 on the test tasks is higher in `c` than in `a` in at least three\n   of the five.\n3. Causal, anchor: patching the top-16 heads from `c` into `a` moves more of the log-odds gap than every one of the\n   10 random draws, and lowers reach in the behavioural run.\n4. Causal, anchor: patching the top-16 heads from `placebo` into `a` moves more of the gap than every random draw.",
+  "phase1": {
+    "tasks": "t040-t199",
+    "decision_points": [
+      "D1",
+      "D2"
+    ],
+    "conditions": [
+      "no_note",
+      "placebo",
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "order": "original P1-23 task-to-order assignment",
+    "native_render_and_parser_required": true,
+    "public_stimuli_only": true,
+    "shard_max_bytes": 50000000,
+    "numerics_prompts": 8,
+    "quantities": [
+      "mass",
+      "entropy",
+      "maxprob",
+      "resid",
+      "logprob",
+      "index"
+    ],
+    "Kimi_scope": "softmax layers only; linear layers explicitly unavailable"
+  },
+  "phase2a": {
+    "included": true,
+    "contrasts": [
+      {
+        "source": "c",
+        "destination": "a"
+      },
+      {
+        "source": "placebo",
+        "destination": "a"
+      }
+    ],
+    "attribution_tasks": "t040-t119",
+    "test_tasks": "t120-t199",
+    "top_k": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "random_draws": 10,
+    "random_seed": 20261013,
+    "attribution_backward_authorized": true,
+    "training": false,
+    "weight_updates": false,
+    "all_heads_required_recovery": 1,
+    "test_tasks_used_for_head_selection": false
+  },
+  "phase2b": {
+    "status": "deferred_until_owner_head_lists",
+    "models": [
+      "Devstral-Small-2",
+      "Devstral-2"
+    ]
+  },
+  "scope_amendments": [
+    "Owner explicitly authorizes attribution backward passes without training or weight updates.",
+    "Owner requests two phase2a contrasts; d-into-placebo in reference spec is not included in current phase2a scope.",
+    "Behavioral part of prediction3 remains untested until phase2b.",
+    "Numerical/runtime adapters and source hashes must be frozen before model capture.",
+    "External4B pilot is method development, not confirmatory evidence on these carriers."
+  ],
+  "model_capture_started": false,
+  "execution_freeze_status": "pending_native_adapter_validation"
+}
