@@ -636,10 +636,57 @@ def fig_patch(source=None):
     save(fig, "fig6_patch.pdf", 0.085, 0.985, 0.19, 0.90, 0.30)
 
 
+COL = 234.8775 / 72.27  # ICML column width
+
+
+def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
+    """Draw a two-panel figure for one column: panels stacked, margins rescaled. keep: index of the only panel kept."""
+    global save
+    orig_sub, orig_save = plt.subplots, save
+
+    def sub(nr=1, nc=1, figsize=None, gridspec_kw=None, sharey=False, sharex=False, **kw):
+        h = figsize[1] if figsize else 2.0
+        if (nr, nc) == (1, 2):
+            return orig_sub(2, 1, figsize=(COL, h * hscale), **kw)
+        return orig_sub(nr, nc, figsize=(COL, h * hscale), gridspec_kw=gridspec_kw, sharey=sharey, sharex=sharex, **kw)
+
+    def sv(fig, name, left, right, bottom, top, wspace=None):
+        axes = fig.axes
+        if keep is not None and len(axes) > 1:
+            for i, ax in enumerate(list(axes)):
+                if i != keep:
+                    fig.delaxes(ax)
+            w, h = fig.get_size_inches()
+            fig.set_size_inches(w, keep_height)
+            fig.axes[0].set_subplotspec(fig.add_gridspec(1, 1)[0])  # the kept panel takes the whole figure
+        elif len(axes) == 2:
+            # panels that shared a y axis side by side lose their labels when stacked: copy them over
+            a0, a1 = axes
+            lab0 = [t.get_text() for t in a0.get_yticklabels()]
+            if any(lab0) and list(a0.get_yticks()) == list(a1.get_yticks()):
+                a1.set_yticks(a0.get_yticks())
+                a1.set_yticklabels(lab0, fontsize=a0.get_yticklabels()[0].get_fontsize())
+                a1.tick_params(axis="y", length=0, pad=2)
+        fig.tight_layout(pad=0.3, h_pad=1.0)
+        fig.savefig(FIG / out_name)
+        plt.close(fig)
+
+    plt.subplots, save = sub, sv
+    try:
+        fn()
+    finally:
+        plt.subplots, save = orig_sub, orig_save
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_patch()
     fig_tasks()
+    column(fig_reach, "fig3_reach_col.pdf")
+    column(fig_erasure, "fig2_erasure_col.pdf", keep=0, keep_height=2.7)
+    column(fig_patch, "fig6_patch_col.pdf")
+    column(fig_filter, "fig5_filter_col.pdf")
+    column(fig_context, "fig4_context_col.pdf")
     fig_filter()
     fig_headline()
     fig_erasure()

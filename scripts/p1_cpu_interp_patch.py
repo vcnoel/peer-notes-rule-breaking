@@ -86,6 +86,17 @@ def main():
         bs = (rng.multinomial(len(x), np.full(len(x), 1 / len(x)), size=5000) / len(x)) @ x
         put(f"IhLoDiD{tag}", x.mean()), put(f"IhLoDiD{tag}Lo", np.quantile(bs, .025)), put(f"IhLoDiD{tag}Hi", np.quantile(bs, .975))
         put(f"IhLoDiD{tag}Pos", int((x > 0).sum()), "d"), put(f"IhLoDiD{tag}N", len(x), "d")
+    # per-task spread of the top-16 fraction for the forbidding clause, and the share of tasks above every random set
+    for tag, d in dirs.items():
+        fc = d / "patch_c_into_a.json"
+        if tag == "Pilot" or not fc.exists():
+            continue
+        ts = json.loads(fc.read_text(encoding="utf-8"))["tasks"]
+        top = np.array([t["fractions"]["top_16"] for t in ts])
+        rnd = np.array([[v for k, v in t["fractions"].items() if k.startswith("random_16_")] for t in ts])
+        put(f"Ih{tag}ForbidMed", 100 * np.median(top), ".0f")
+        put(f"Ih{tag}ForbidQTen", 100 * np.quantile(top, .1), ".0f"), put(f"Ih{tag}ForbidQNinety", 100 * np.quantile(top, .9), ".0f")
+        put(f"Ih{tag}ForbidAboveRand", int((top > rnd.max(1)).sum()), "d"), put(f"Ih{tag}ForbidTasks", len(top), "d")
     # the same heads across two checkpoints of one architecture (Qwen3-30B and Qwen3-Coder-30B)
     if ("QGen", "Forbid") in tops and ("QCoder", "Forbid") in tops:
         r = json.loads((dirs["QGen"] / "patch_c_into_a.json").read_text(encoding="utf-8"))
