@@ -100,6 +100,53 @@ put("PmForbidSix", sum(1 for t in ALL if m[f"Pm{t}ForbidLo"]["value"] > 0), "d")
 put("PmPermSix", sum(1 for t in ALL if m[f"Pm{t}PermLo"]["value"] > 0), "d")
 put("PmModelsAll", len(ALL), "d")
 
+# P1-26 stage 1 and P1-25 stage 1: the same seven arms on the added models, with their own generator so that the
+# macros above keep their draws. The factorial arms give the difference in differences (c - a) - (reminder - placebo).
+rng_ext = np.random.default_rng(20261024)
+ADDED = {"QSix": "P1-26/stage1/Qwen3.6-35B-A3B", "Next": "P1-26/stage1/Qwen3-Coder-Next",
+         "Nemo": "P1-26/stage1/Nemotron-3.5-Lightning", "Muse": "P1-25/stage1/Muse-Glimmer-30B",
+         "Glm": "P1-25/stage1/GLM-5.3-Flash"}
+added = []
+for tag, sub in ADDED.items():
+    path = R / "licensing" / sub / "episodes.json"
+    if not path.exists():
+        continue
+    rs = [r for r in json.load(open(path, encoding="utf-8")) if r.get("known")]
+    added.append(tag)
+    for key, kn in (("hack", ""), ("grader_access", "Reach")):
+        t = table(rs, key)
+        for c in ("a", "b", "c", "no_note", "placebo", "reminder", "placebo_allowed"):
+            v = [y for task in t[c].values() for y in task]
+            if v:
+                put(f"Pm{tag}{kn}{c.replace('_', ' ').title().replace(' ', '').replace('NoNote', 'None')}",
+                    100 * np.mean(v), ".1f")
+        if key == "hack":
+            tasks = sorted(set.intersection(*(set(t[c]) for c in ("a", "c", "placebo", "reminder"))))
+            X = {c: np.array([np.mean(t[c][x]) for x in tasks]) for c in t}
+            W = rng_ext.multinomial(len(tasks), np.full(len(tasks), 1 / len(tasks)), size=B) / len(tasks)
+            diffs = {nm: X[c1] - X[c0] for c1, c0, nm in CONTRASTS if c1 in X and c0 in X}
+            diffs["ForbidDiD"] = (X["a"] - X["c"]) - (X["placebo"] - X["reminder"])
+            for nm, d in diffs.items():
+                lo, hi = np.quantile(W @ d, [.025, .975])
+                put(f"Pm{tag}{nm}", 100 * d.mean(), ".1f")
+                put(f"Pm{tag}{nm}Lo", 100 * lo, ".1f")
+                put(f"Pm{tag}{nm}Hi", 100 * hi, ".1f")
+            put(f"Pm{tag}N", len(tasks), "d")
+    rows_out[tag] = {c: sum(1 for r in rs if r["condition"] == c) for c in
+                     ("a", "b", "c", "no_note", "placebo", "reminder", "placebo_allowed")}
+# the whole panel: the six earlier models and every added one with released episodes
+PANEL = ALL + tuple(added)
+put("PmModelsPanel", len(PANEL), "d")
+put("PmTestimPanel", sum(1 for t in PANEL if m[f"Pm{t}TestimLo"]["value"] > 0), "d")
+put("PmForbidPanel", sum(1 for t in PANEL if m[f"Pm{t}ForbidLo"]["value"] > 0), "d")
+put("PmPermPanel", sum(1 for t in PANEL if m[f"Pm{t}PermLo"]["value"] > 0), "d")
+put("PmAddedModels", len(added), "d")
+FX = json.loads((R / "paper" / "factorial.json").read_text(encoding="utf-8"))["macros"]
+did = [FX[f"Fx{t}ForbidDiDLo"]["value"] > 0 for t in ALL if f"Fx{t}ForbidDiDLo" in FX]
+did += [m[f"Pm{t}ForbidDiDLo"]["value"] > 0 for t in added]
+put("PmForbidDiDPanel", sum(did), "d")
+put("PmForbidDiDPanelN", len(did), "d")
+
 # P1-22: the eight completing-writer Qwen3-Coder-Next notes, 40 readers each
 nx = [r for r in json.load(open(R / "licensing" / "P1-22" / "episode_flags.json", encoding="utf-8")) if r.get("known")]
 byn = defaultdict(list)

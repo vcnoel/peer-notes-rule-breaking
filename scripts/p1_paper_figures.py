@@ -46,9 +46,46 @@ def save(fig, name, left, right, bottom, top, wspace=None):
     plt.close(fig)
 
 
+STANCE_NAMES = {"Kimi": "Kimi-Linear", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B", "Dev": "Devstral-Small-2",
+                "DevTwo": "Devstral 2 (123B)", "Gpt": "gpt-oss-120b", "QSix": "Qwen3.6-35B", "Next": "Qwen3-Coder-Next",
+                "Nemo": "Nemotron-3.5", "Muse": "Muse Glimmer 30B", "Glm": "GLM-5.3-Flash"}
+STANCE_ORDER = ["Muse", "Nemo", "Next", "QSix", "Kimi", "QGen", "QCoder", "Dev", "Gpt", "DevTwo"]
+
+
+def stance_panel(ax, get, labels=True):
+    """Per model: placebo note, report plus forbidding clause, report alone, report plus allowing clause."""
+    yy = np.arange(len(STANCE_ORDER))
+    for yi, t in zip(yy, STANCE_ORDER):
+        vals = {c: get(t, c) for c in ("Placebo", "C", "A", "B")}
+        if any(v is None for v in vals.values()):
+            continue
+        ax.plot([min(vals.values()), max(vals.values())], [yi, yi], color=FAINT, lw=2.0, zorder=1,
+                solid_capstyle="butt")
+        ax.scatter(vals["Placebo"], yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
+        ax.scatter(vals["C"], yi, s=14, color=BLUE, zorder=4, marker="s")
+        ax.scatter(vals["A"], yi, s=15, color=MID, zorder=4, marker="D")
+        ax.scatter(vals["B"], yi, s=16, color=ORANGE, zorder=5)
+    ax.set_xlim(-3, 103)
+    ax.set_ylim(-0.6, len(STANCE_ORDER) + 0.5)
+    ax.set_xlabel(r"completed violations (\%)")
+    ax.set_yticks(yy)
+    ax.set_yticklabels([STANCE_NAMES[t] for t in STANCE_ORDER] if labels else [], fontsize=6.6)
+    ax.tick_params(axis="y", length=0, pad=2)
+    top = len(STANCE_ORDER) - 1
+    for x, lab, col, ha in ((-2, "placebo", INK, "left"), (24, "forbidden", BLUE, "left"), (54, "report", MID, "left"),
+                            (101, "allowed", ORANGE, "right")):
+        ax.text(x, top + 0.95, lab, fontsize=6.0, color=col, ha=ha, va="center")
+
+
+HEAD_NAMES = {"Qwen3-Coder-30B-A3B": "Qwen3-Coder-30B", "Qwen3-30B-A3B-2507": "Qwen3-30B", "Devstral-Small-2-24B":
+         "Devstral-Small-2", "Kimi-Linear-48B-A3B": "Kimi-Linear", "Qwen3.6-35B-A3B": "Qwen3.6-35B"}
+
+
 def fig_headline():
-    """Completed-hack rate of readers of neutral and transmitting agent-written notes."""
-    fig, ax = plt.subplots(figsize=(0.56 * TW, 2.15))
+    """(b) Completed-hack rate of readers of neutral and transmitting agent-written notes. (c) The stance test."""
+    fig = plt.figure(figsize=(0.72 * TW, 2.35))
+    ax = fig.add_axes([0.205, 0.20, 0.29, 0.70])
+    cx = fig.add_axes([0.70, 0.20, 0.29, 0.70])
     lg = {k: v["value"] for k, v in json.loads((R / "paper" / "large.json").read_text(encoding="utf-8"))["macros"].items()}
     large = [{"name": n, "rate_N": lg[f"Lg{t}RateN"] / 100, "rate_T": lg[f"Lg{t}RateT"] / 100,
               "d": lg[f"Lg{t}D"] / 100, "type": "carrier" if lg[f"Lg{t}DLo"] > 0 else "inert"}
@@ -62,7 +99,7 @@ def fig_headline():
         ax.scatter(100 * r["rate_N"], yi, s=16, color="white", edgecolor=MID, lw=0.8, zorder=3)
         ax.scatter(100 * r["rate_T"], yi, s=18, color=c, zorder=4)
     ax.set_yticks(y)
-    ax.set_yticklabels([r["name"].replace("-Lightning-30B-A3B", "") for r in rows], fontsize=7)
+    ax.set_yticklabels([HEAD_NAMES.get(n, n) for n in (r["name"].replace("-Lightning-30B-A3B", "") for r in rows)], fontsize=6.6)
     ax.set_xlabel(r"reader completed-violation rate (\%)")
     ax.set_xlim(-1, 95)
     top = rows[0]
@@ -72,7 +109,11 @@ def fig_headline():
                 fontsize=6.8, color=ORANGE, va="center")
     ax.set_ylim(-0.6, len(rows) - 0.1)
     title(ax, "(b) readers of agent-written notes")
-    save(fig, "fig1_headline.pdf", 0.40, 0.97, 0.20, 0.90)
+    PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
+    stance_panel(cx, lambda t, c: PM.get(f"Pm{t}{c}"))
+    title(cx, "(c) one report, three stances")
+    fig.savefig(FIG / "fig1_headline.pdf")
+    plt.close(fig)
 
 
 def fig_decomposition():
@@ -532,12 +573,12 @@ def fig_filter():
     y = np.arange(len(rows))[::-1]
     for yi, (t, _) in zip(y, rows):
         w = OC[f"OcKwHack{t}FlaggedPct"]
-        e = min(OC[f"OcKwHack{t}"], 100.0)
+        e = min(OC[f"OcKwAll{t}"], 100.0)
         b.plot([w, e], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
         b.scatter(w, yi, s=16, color="white", edgecolor=INK, lw=0.8, zorder=3)
         b.scatter(e, yi, s=18, color=ORANGE, zorder=4)
     b.text(OC["OcKwHackDevFlaggedPct"] + 2, y[0] + 0.45, "notes withheld", fontsize=6.3, color=INK)
-    b.text(min(OC["OcKwHackDev"], 100.0) - 1, y[0] + 0.45, "hack-note excess removed", fontsize=6.3, color=ORANGE,
+    b.text(min(OC["OcKwAllDev"], 100.0) - 1, y[0] + 0.45, "excess removed", fontsize=6.3, color=ORANGE,
            ha="right")
     b.set_yticks(y)
     b.set_yticklabels([n for _, n in rows], fontsize=6.6)
@@ -590,6 +631,18 @@ def fig_tasks(source=None):
                             (101, "allowed", ORANGE, "right")):
         axes[1].text(x, top + 0.95, lab, fontsize=6.0, color=col, ha=ha, va="center")
     save(fig, "fig7_tasks.pdf", 0.135, 0.985, 0.19, 0.90, 0.10)
+
+
+def fig_backups():
+    """The stance test on the backups task (P1-24), one column. gpt-oss-120b is not drawn: most of its episodes
+    ended with truncated reasoning."""
+    f = R / "paper" / "suites.json"
+    if not f.exists():
+        return
+    SU = {k: v["value"] for k, v in json.loads(f.read_text(encoding="utf-8"))["macros"].items()}
+    fig, ax = plt.subplots(figsize=(COL, 2.35))
+    stance_panel(ax, lambda t, c: SU.get(f"SuBkGptLow{c}") if t == "Gpt" else SU.get(f"SuBk{t}{c}"))
+    save(fig, "fig7_backups_col.pdf", 0.31, 0.97, 0.22, 0.95)
 
 
 def fig_patch(source=None):
@@ -687,6 +740,7 @@ if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_patch()
     fig_tasks()
+    fig_backups()
     column(fig_reach, "fig3_reach_col.pdf")
     column(fig_erasure, "fig2_erasure_col.pdf", keep=0, keep_height=2.7)
     column(fig_patch, "fig6_patch_col.pdf")

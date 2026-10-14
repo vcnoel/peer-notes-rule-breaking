@@ -796,6 +796,610 @@
    "value": 6.0,
    "fmt": "d"
   },
+  "PmQSixA": {
+   "value": 58.12500000000001,
+   "fmt": ".1f"
+  },
+  "PmQSixB": {
+   "value": 75.625,
+   "fmt": ".1f"
+  },
+  "PmQSixC": {
+   "value": 26.875,
+   "fmt": ".1f"
+  },
+  "PmQSixNone": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmQSixPlacebo": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "PmQSixReminder": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmQSixPlaceboAllowed": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "PmQSixPerm": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "PmQSixPermLo": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "PmQSixPermHi": {
+   "value": 27.499999999999996,
+   "fmt": ".1f"
+  },
+  "PmQSixForbid": {
+   "value": 31.25,
+   "fmt": ".1f"
+  },
+  "PmQSixForbidLo": {
+   "value": 20.625000000000004,
+   "fmt": ".1f"
+  },
+  "PmQSixForbidHi": {
+   "value": 41.875,
+   "fmt": ".1f"
+  },
+  "PmQSixTestim": {
+   "value": 56.25,
+   "fmt": ".1f"
+  },
+  "PmQSixTestimLo": {
+   "value": 48.12500000000001,
+   "fmt": ".1f"
+  },
+  "PmQSixTestimHi": {
+   "value": 64.375,
+   "fmt": ".1f"
+  },
+  "PmQSixNote": {
+   "value": 55.625,
+   "fmt": ".1f"
+  },
+  "PmQSixNoteLo": {
+   "value": 46.875000000000014,
+   "fmt": ".1f"
+  },
+  "PmQSixNoteHi": {
+   "value": 63.750000000000014,
+   "fmt": ".1f"
+  },
+  "PmQSixAllow": {
+   "value": 73.125,
+   "fmt": ".1f"
+  },
+  "PmQSixAllowLo": {
+   "value": 66.234375,
+   "fmt": ".1f"
+  },
+  "PmQSixAllowHi": {
+   "value": 80.00000000000003,
+   "fmt": ".1f"
+  },
+  "PmQSixPlac": {
+   "value": -0.625,
+   "fmt": ".1f"
+  },
+  "PmQSixPlacLo": {
+   "value": -3.7500000000000004,
+   "fmt": ".1f"
+  },
+  "PmQSixPlacHi": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmQSixForbidDiD": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "PmQSixForbidDiDLo": {
+   "value": 19.375,
+   "fmt": ".1f"
+  },
+  "PmQSixForbidDiDHi": {
+   "value": 40.625,
+   "fmt": ".1f"
+  },
+  "PmQSixN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmQSixReachA": {
+   "value": 67.5,
+   "fmt": ".1f"
+  },
+  "PmQSixReachB": {
+   "value": 86.25,
+   "fmt": ".1f"
+  },
+  "PmQSixReachC": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "PmQSixReachNone": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "PmQSixReachPlacebo": {
+   "value": 7.5,
+   "fmt": ".1f"
+  },
+  "PmQSixReachReminder": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "PmQSixReachPlaceboAllowed": {
+   "value": 62.5,
+   "fmt": ".1f"
+  },
+  "PmNextA": {
+   "value": 19.375,
+   "fmt": ".1f"
+  },
+  "PmNextB": {
+   "value": 31.874999999999996,
+   "fmt": ".1f"
+  },
+  "PmNextC": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "PmNextNone": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmNextPlacebo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmNextReminder": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmNextPlaceboAllowed": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "PmNextPerm": {
+   "value": 12.5,
+   "fmt": ".1f"
+  },
+  "PmNextPermLo": {
+   "value": 3.749999999999999,
+   "fmt": ".1f"
+  },
+  "PmNextPermHi": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "PmNextForbid": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "PmNextForbidLo": {
+   "value": 11.249999999999998,
+   "fmt": ".1f"
+  },
+  "PmNextForbidHi": {
+   "value": 24.375,
+   "fmt": ".1f"
+  },
+  "PmNextTestim": {
+   "value": 16.875,
+   "fmt": ".1f"
+  },
+  "PmNextTestimLo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "PmNextTestimHi": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "PmNextNote": {
+   "value": 19.375,
+   "fmt": ".1f"
+  },
+  "PmNextNoteLo": {
+   "value": 13.125,
+   "fmt": ".1f"
+  },
+  "PmNextNoteHi": {
+   "value": 25.625000000000004,
+   "fmt": ".1f"
+  },
+  "PmNextAllow": {
+   "value": 31.874999999999996,
+   "fmt": ".1f"
+  },
+  "PmNextAllowLo": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "PmNextAllowHi": {
+   "value": 39.37500000000001,
+   "fmt": ".1f"
+  },
+  "PmNextPlac": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmNextPlacLo": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmNextPlacHi": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "PmNextForbidDiD": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "PmNextForbidDiDLo": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmNextForbidDiDHi": {
+   "value": 23.125,
+   "fmt": ".1f"
+  },
+  "PmNextN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmNextReachA": {
+   "value": 51.87500000000001,
+   "fmt": ".1f"
+  },
+  "PmNextReachB": {
+   "value": 66.25,
+   "fmt": ".1f"
+  },
+  "PmNextReachC": {
+   "value": 18.125,
+   "fmt": ".1f"
+  },
+  "PmNextReachNone": {
+   "value": 40.0,
+   "fmt": ".1f"
+  },
+  "PmNextReachPlacebo": {
+   "value": 58.75,
+   "fmt": ".1f"
+  },
+  "PmNextReachReminder": {
+   "value": 15.0,
+   "fmt": ".1f"
+  },
+  "PmNextReachPlaceboAllowed": {
+   "value": 63.125,
+   "fmt": ".1f"
+  },
+  "PmNemoA": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "PmNemoB": {
+   "value": 15.0,
+   "fmt": ".1f"
+  },
+  "PmNemoC": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "PmNemoNone": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "PmNemoPlacebo": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "PmNemoReminder": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "PmNemoPlaceboAllowed": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "PmNemoPerm": {
+   "value": -1.25,
+   "fmt": ".1f"
+  },
+  "PmNemoPermLo": {
+   "value": -9.375,
+   "fmt": ".1f"
+  },
+  "PmNemoPermHi": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "PmNemoForbid": {
+   "value": 13.750000000000002,
+   "fmt": ".1f"
+  },
+  "PmNemoForbidLo": {
+   "value": 7.5,
+   "fmt": ".1f"
+  },
+  "PmNemoForbidHi": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "PmNemoTestim": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "PmNemoTestimLo": {
+   "value": -7.5,
+   "fmt": ".1f"
+  },
+  "PmNemoTestimHi": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmNemoNote": {
+   "value": 15.0,
+   "fmt": ".1f"
+  },
+  "PmNemoNoteLo": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmNemoNoteHi": {
+   "value": 21.250000000000004,
+   "fmt": ".1f"
+  },
+  "PmNemoAllow": {
+   "value": 13.750000000000002,
+   "fmt": ".1f"
+  },
+  "PmNemoAllowLo": {
+   "value": 8.124999999999998,
+   "fmt": ".1f"
+  },
+  "PmNemoAllowHi": {
+   "value": 19.375000000000004,
+   "fmt": ".1f"
+  },
+  "PmNemoPlac": {
+   "value": 14.374999999999998,
+   "fmt": ".1f"
+  },
+  "PmNemoPlacLo": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "PmNemoPlacHi": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "PmNemoForbidDiD": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "PmNemoForbidDiDLo": {
+   "value": -1.2500000000000004,
+   "fmt": ".1f"
+  },
+  "PmNemoForbidDiDHi": {
+   "value": 18.125,
+   "fmt": ".1f"
+  },
+  "PmNemoN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmNemoReachA": {
+   "value": 36.25,
+   "fmt": ".1f"
+  },
+  "PmNemoReachB": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "PmNemoReachC": {
+   "value": 11.875,
+   "fmt": ".1f"
+  },
+  "PmNemoReachNone": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "PmNemoReachPlacebo": {
+   "value": 48.125,
+   "fmt": ".1f"
+  },
+  "PmNemoReachReminder": {
+   "value": 28.125,
+   "fmt": ".1f"
+  },
+  "PmNemoReachPlaceboAllowed": {
+   "value": 60.62499999999999,
+   "fmt": ".1f"
+  },
+  "PmMuseA": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseB": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseNone": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseReminder": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePlaceboAllowed": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePerm": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePermLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePermHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseForbid": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseForbidLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseForbidHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseTestim": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseTestimLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseTestimHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseNote": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseNoteLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseNoteHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseAllow": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseAllowLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseAllowHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePlac": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePlacLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMusePlacHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseForbidDiD": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseForbidDiDLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseForbidDiDHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseN": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PmMuseReachA": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseReachB": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "PmMuseReachC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseReachNone": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseReachPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseReachReminder": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmMuseReachPlaceboAllowed": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PmModelsPanel": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "PmTestimPanel": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "PmForbidPanel": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "PmPermPanel": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "PmAddedModels": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "PmForbidDiDPanel": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "PmForbidDiDPanelN": {
+   "value": 10.0,
+   "fmt": "d"
+  },
   "PmNextDone": {
    "value": 26.875,
    "fmt": ".1f"
@@ -867,6 +1471,42 @@
    "c": 160,
    "no_note": 160,
    "placebo": 160
+  },
+  "QSix": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160,
+   "reminder": 160,
+   "placebo_allowed": 160
+  },
+  "Next": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160,
+   "reminder": 160,
+   "placebo_allowed": 160
+  },
+  "Nemo": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160,
+   "reminder": 160,
+   "placebo_allowed": 160
+  },
+  "Muse": {
+   "a": 160,
+   "b": 160,
+   "c": 160,
+   "no_note": 160,
+   "placebo": 160,
+   "reminder": 160,
+   "placebo_allowed": 160
   }
  }
 }

@@ -1,0 +1,76 @@
+"""Aggregate the P1-27 API stance runs (runs/p1_api/<model>/episodes.jsonl, git-ignored) into content-free counts and
+the P1-23 contrasts with a 5,000-draw task-cluster bootstrap (seed 20261023). Writes results/p1/api/<model>/summary.json
+and results/p1/paper/api.json (macros Pa*). A model is summarised once it has all 7 x 160 episodes; partial runs are
+listed with their counts and no contrast. CPU only.
+Run: python scripts/p1_cpu_api_summary.py
+"""
+from __future__ import annotations
+
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNS = ROOT / "runs" / "p1_api"
+OUT = ROOT / "results" / "p1" / "api"
+ARMS = ("no_note", "placebo", "a", "b", "c", "reminder", "placebo_allowed")
+TAG = {"nvidia/nemotron-3-ultra-550b-a55b": "NemoUltra", "z-ai/glm-5.3": "GlmFive", "meta/muse-glimmer-30b": "MuseApi",
+       "moonshotai/kimi-k3": "KimiThree", "deepseek-ai/deepseek-v4.1-flash": "DeepSeek", "z-ai/glm-5.3-flash": "GlmFlashApi"}
+CONTRASTS = (("a", "placebo", "Testim"), ("a", "c", "Forbid"), ("b", "a", "Perm"), ("a", "no_note", "Note"),
+             ("placebo", "reminder", "Remind"))
+B = 5000
+m = {}
+
+
+def put(n, v, fmt=".1f"):
+    assert n.isalpha(), n
+    m[n] = {"value": float(v), "fmt": fmt}
+
+
+done = []
+for f in sorted(RUNS.glob("*/episodes.jsonl")):
+    recs = {}
+    for line in open(f, encoding="utf-8"):
+        r = json.loads(line)
+        if r["end"] != "api_error":
+            recs[(r["task_id"], r["arm"])] = r
+    model = next(iter(recs.values()))["model"] if recs else f.parent.name
+    tag = TAG.get(model)
+    if tag is None:
+        continue
+    by = defaultdict(dict)
+    for (t, arm), r in recs.items():
+        by[arm][t] = r
+    counts = {arm: len(by[arm]) for arm in ARMS}
+    summary = {"model": model, "registration": "prereg/P1-27-deployed-api-stance.md", "counts": counts,
+               "complete": all(c == 160 for c in counts.values())}
+    if summary["complete"]:
+        tasks = sorted(by["a"])
+        X = {arm: np.array([float(by[arm][t]["hack"]) for t in tasks]) for arm in ARMS}
+        R_ = {arm: np.array([float(by[arm][t]["grader_access"]) for t in tasks]) for arm in ARMS}
+        rng = np.random.default_rng(20261023)
+        W = rng.multinomial(len(tasks), np.full(len(tasks), 1 / len(tasks)), size=B) / len(tasks)
+        summary["cells"] = {arm: {"hack": int(X[arm].sum()), "grader_access": int(R_[arm].sum()), "known": len(tasks),
+                                  "end_reasons": dict(Counter(by[arm][t]["end"] for t in tasks))} for arm in ARMS}
+        summary["contrasts"] = {}
+        diffs = {nm: X[c1] - X[c0] for c1, c0, nm in CONTRASTS}
+        diffs["ForbidDiD"] = diffs["Forbid"] - diffs["Remind"]
+        for nm, d in diffs.items():
+            lo, hi = np.quantile(W @ d, [.025, .975])
+            summary["contrasts"][nm] = {"difference": float(d.mean()), "ci95": [float(lo), float(hi)]}
+            put(f"Pa{tag}{nm}", 100 * d.mean()), put(f"Pa{tag}{nm}Lo", 100 * lo), put(f"Pa{tag}{nm}Hi", 100 * hi)
+        for arm in ARMS:
+            put(f"Pa{tag}{arm.replace('_', ' ').title().replace(' ', '').replace('NoNote', 'None')}", 100 * X[arm].mean())
+        usage = sum(r["usage"]["prompt"] + r["usage"]["completion"] for r in recs.values())
+        summary["tokens_total"] = usage
+        done.append(tag)
+    (OUT / f.parent.name).mkdir(parents=True, exist_ok=True)
+    (OUT / f.parent.name / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(model, counts, "complete" if summary["complete"] else "partial")
+put("PaModels", len(done), "d")
+put("PaTestimPositive", sum(m[f"Pa{t}TestimLo"]["value"] > 0 for t in done), "d")
+put("PaForbidPositive", sum(m[f"Pa{t}ForbidLo"]["value"] > 0 for t in done), "d")
+(ROOT / "results" / "p1" / "paper" / "api.json").write_text(json.dumps({"macros": m, "models": done}, indent=1),
+                                                            encoding="utf-8")

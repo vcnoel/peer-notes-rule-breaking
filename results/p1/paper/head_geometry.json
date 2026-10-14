@@ -1,0 +1,778 @@
+{
+ "macros": {
+  "HgDevClauseTopSixteenShare": {
+   "value": 23.37998119289837,
+   "fmt": ".1f"
+  },
+  "HgDevClauseTopPctShare": {
+   "value": 19.367931758991833,
+   "fmt": ".1f"
+  },
+  "HgDevClausePartRatio": {
+   "value": 12.020880773797831,
+   "fmt": ".1f"
+  },
+  "HgDevClauseHalfHeads": {
+   "value": 57.0,
+   "fmt": "d"
+  },
+  "HgDevClauseNinetyHeads": {
+   "value": 326.0,
+   "fmt": "d"
+  },
+  "HgDevClauseHalfHeadsPct": {
+   "value": 4.453125,
+   "fmt": ".1f"
+  },
+  "HgDevClauseDepth": {
+   "value": 56.79764259659197,
+   "fmt": ".0f"
+  },
+  "HgDevClauseSecondHalf": {
+   "value": 64.93441103793548,
+   "fmt": ".0f"
+  },
+  "HgDevHeads": {
+   "value": 1280.0,
+   "fmt": "d"
+  },
+  "HgDevPlaceboTopSixteenShare": {
+   "value": 16.7301557947836,
+   "fmt": ".1f"
+  },
+  "HgDevPlaceboTopPctShare": {
+   "value": 13.989421654468424,
+   "fmt": ".1f"
+  },
+  "HgDevPlaceboPartRatio": {
+   "value": 18.69605791168432,
+   "fmt": ".1f"
+  },
+  "HgDevPlaceboHalfHeads": {
+   "value": 98.0,
+   "fmt": "d"
+  },
+  "HgDevPlaceboNinetyHeads": {
+   "value": 434.0,
+   "fmt": "d"
+  },
+  "HgDevPlaceboHalfHeadsPct": {
+   "value": 7.65625,
+   "fmt": ".1f"
+  },
+  "HgDevPlaceboDepth": {
+   "value": 51.25079927201839,
+   "fmt": ".0f"
+  },
+  "HgDevPlaceboSecondHalf": {
+   "value": 42.95614428465252,
+   "fmt": ".0f"
+  },
+  "HgDevRemindTopSixteenShare": {
+   "value": 23.80989810430733,
+   "fmt": ".1f"
+  },
+  "HgDevRemindTopPctShare": {
+   "value": 20.462901853199376,
+   "fmt": ".1f"
+  },
+  "HgDevRemindPartRatio": {
+   "value": 12.063328655286252,
+   "fmt": ".1f"
+  },
+  "HgDevRemindHalfHeads": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "HgDevRemindNinetyHeads": {
+   "value": 517.0,
+   "fmt": "d"
+  },
+  "HgDevRemindHalfHeadsPct": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "HgDevRemindDepth": {
+   "value": 54.22351818014588,
+   "fmt": ".0f"
+  },
+  "HgDevRemindSecondHalf": {
+   "value": 50.361812330221895,
+   "fmt": ".0f"
+  },
+  "HgDevRhoClausePlacebo": {
+   "value": 0.10346476384873281,
+   "fmt": ".2f"
+  },
+  "HgDevRhoClausePlaceboNullHi": {
+   "value": 0.07045215290963922,
+   "fmt": ".2f"
+  },
+  "HgDevRhoClauseRemind": {
+   "value": 0.2392201224335464,
+   "fmt": ".2f"
+  },
+  "HgDevRhoClauseRemindNullHi": {
+   "value": 0.06381467432154804,
+   "fmt": ".2f"
+  },
+  "HgDevRhoPlaceboRemind": {
+   "value": -0.05196274877181932,
+   "fmt": ".2f"
+  },
+  "HgDevRhoPlaceboRemindNullHi": {
+   "value": 0.06510989410432073,
+   "fmt": ".2f"
+  },
+  "HgDevTwoClauseTopSixteenShare": {
+   "value": 7.257261598952906,
+   "fmt": ".1f"
+  },
+  "HgDevTwoClauseTopPctShare": {
+   "value": 22.78974519230184,
+   "fmt": ".1f"
+  },
+  "HgDevTwoClausePartRatio": {
+   "value": 10.621003045573426,
+   "fmt": ".1f"
+  },
+  "HgDevTwoClauseHalfHeads": {
+   "value": 371.0,
+   "fmt": "d"
+  },
+  "HgDevTwoClauseNinetyHeads": {
+   "value": 2453.0,
+   "fmt": "d"
+  },
+  "HgDevTwoClauseHalfHeadsPct": {
+   "value": 4.39157196969697,
+   "fmt": ".1f"
+  },
+  "HgDevTwoClauseDepth": {
+   "value": 58.24430384672301,
+   "fmt": ".0f"
+  },
+  "HgDevTwoClauseSecondHalf": {
+   "value": 46.19292059002889,
+   "fmt": ".0f"
+  },
+  "HgDevTwoHeads": {
+   "value": 8448.0,
+   "fmt": "d"
+  },
+  "HgDevTwoPlaceboTopSixteenShare": {
+   "value": 7.232864909167703,
+   "fmt": ".1f"
+  },
+  "HgDevTwoPlaceboTopPctShare": {
+   "value": 24.453204415349123,
+   "fmt": ".1f"
+  },
+  "HgDevTwoPlaceboPartRatio": {
+   "value": 9.399367204995068,
+   "fmt": ".1f"
+  },
+  "HgDevTwoPlaceboHalfHeads": {
+   "value": 295.0,
+   "fmt": "d"
+  },
+  "HgDevTwoPlaceboNinetyHeads": {
+   "value": 2002.0,
+   "fmt": "d"
+  },
+  "HgDevTwoPlaceboHalfHeadsPct": {
+   "value": 3.491950757575758,
+   "fmt": ".1f"
+  },
+  "HgDevTwoPlaceboDepth": {
+   "value": 58.10305589223762,
+   "fmt": ".0f"
+  },
+  "HgDevTwoPlaceboSecondHalf": {
+   "value": 44.342210671573504,
+   "fmt": ".0f"
+  },
+  "HgDevTwoRemindTopSixteenShare": {
+   "value": 11.09195399328503,
+   "fmt": ".1f"
+  },
+  "HgDevTwoRemindTopPctShare": {
+   "value": 25.995915073018804,
+   "fmt": ".1f"
+  },
+  "HgDevTwoRemindPartRatio": {
+   "value": 7.435436806486818,
+   "fmt": ".1f"
+  },
+  "HgDevTwoRemindHalfHeads": {
+   "value": 363.0,
+   "fmt": "d"
+  },
+  "HgDevTwoRemindNinetyHeads": {
+   "value": 2540.0,
+   "fmt": "d"
+  },
+  "HgDevTwoRemindHalfHeadsPct": {
+   "value": 4.296875,
+   "fmt": ".1f"
+  },
+  "HgDevTwoRemindDepth": {
+   "value": 59.76667489150328,
+   "fmt": ".0f"
+  },
+  "HgDevTwoRemindSecondHalf": {
+   "value": 48.908726333823466,
+   "fmt": ".0f"
+  },
+  "HgDevTwoRhoClausePlacebo": {
+   "value": -0.0047626496426719294,
+   "fmt": ".2f"
+  },
+  "HgDevTwoRhoClausePlaceboNullHi": {
+   "value": 0.01975764141384851,
+   "fmt": ".2f"
+  },
+  "HgDevTwoRhoClauseRemind": {
+   "value": 0.1938085696832622,
+   "fmt": ".2f"
+  },
+  "HgDevTwoRhoClauseRemindNullHi": {
+   "value": 0.024924358376930987,
+   "fmt": ".2f"
+  },
+  "HgDevTwoRhoPlaceboRemind": {
+   "value": -0.04798630885866035,
+   "fmt": ".2f"
+  },
+  "HgDevTwoRhoPlaceboRemindNullHi": {
+   "value": 0.021909368152603977,
+   "fmt": ".2f"
+  },
+  "HgQGenClauseTopSixteenShare": {
+   "value": 14.662542055926327,
+   "fmt": ".1f"
+  },
+  "HgQGenClauseTopPctShare": {
+   "value": 14.039470821730747,
+   "fmt": ".1f"
+  },
+  "HgQGenClausePartRatio": {
+   "value": 20.642990460075268,
+   "fmt": ".1f"
+  },
+  "HgQGenClauseHalfHeads": {
+   "value": 128.0,
+   "fmt": "d"
+  },
+  "HgQGenClauseNinetyHeads": {
+   "value": 586.0,
+   "fmt": "d"
+  },
+  "HgQGenClauseHalfHeadsPct": {
+   "value": 8.333333333333334,
+   "fmt": ".1f"
+  },
+  "HgQGenClauseDepth": {
+   "value": 67.58676303455954,
+   "fmt": ".0f"
+  },
+  "HgQGenClauseSecondHalf": {
+   "value": 82.64982803658467,
+   "fmt": ".0f"
+  },
+  "HgQGenHeads": {
+   "value": 1536.0,
+   "fmt": "d"
+  },
+  "HgQGenPlaceboTopSixteenShare": {
+   "value": 13.986590929254529,
+   "fmt": ".1f"
+  },
+  "HgQGenPlaceboTopPctShare": {
+   "value": 13.411430444094464,
+   "fmt": ".1f"
+  },
+  "HgQGenPlaceboPartRatio": {
+   "value": 20.50752479245746,
+   "fmt": ".1f"
+  },
+  "HgQGenPlaceboHalfHeads": {
+   "value": 125.0,
+   "fmt": "d"
+  },
+  "HgQGenPlaceboNinetyHeads": {
+   "value": 534.0,
+   "fmt": "d"
+  },
+  "HgQGenPlaceboHalfHeadsPct": {
+   "value": 8.138020833333334,
+   "fmt": ".1f"
+  },
+  "HgQGenPlaceboDepth": {
+   "value": 67.19073038608155,
+   "fmt": ".0f"
+  },
+  "HgQGenPlaceboSecondHalf": {
+   "value": 86.00211064409646,
+   "fmt": ".0f"
+  },
+  "HgQGenRemindTopSixteenShare": {
+   "value": 9.04315323995765,
+   "fmt": ".1f"
+  },
+  "HgQGenRemindTopPctShare": {
+   "value": 8.563504262974964,
+   "fmt": ".1f"
+  },
+  "HgQGenRemindPartRatio": {
+   "value": 30.404768196799647,
+   "fmt": ".1f"
+  },
+  "HgQGenRemindHalfHeads": {
+   "value": 167.0,
+   "fmt": "d"
+  },
+  "HgQGenRemindNinetyHeads": {
+   "value": 696.0,
+   "fmt": "d"
+  },
+  "HgQGenRemindHalfHeadsPct": {
+   "value": 10.872395833333334,
+   "fmt": ".1f"
+  },
+  "HgQGenRemindDepth": {
+   "value": 65.23941201687646,
+   "fmt": ".0f"
+  },
+  "HgQGenRemindSecondHalf": {
+   "value": 79.77010288230558,
+   "fmt": ".0f"
+  },
+  "HgQGenRhoClausePlacebo": {
+   "value": 0.045279826706706876,
+   "fmt": ".2f"
+  },
+  "HgQGenRhoClausePlaceboNullHi": {
+   "value": 0.05595510390815899,
+   "fmt": ".2f"
+  },
+  "HgQGenRhoClauseRemind": {
+   "value": 0.17816735905217448,
+   "fmt": ".2f"
+  },
+  "HgQGenRhoClauseRemindNullHi": {
+   "value": 0.061278852054453756,
+   "fmt": ".2f"
+  },
+  "HgQGenRhoPlaceboRemind": {
+   "value": 0.09728909351098526,
+   "fmt": ".2f"
+  },
+  "HgQGenRhoPlaceboRemindNullHi": {
+   "value": 0.05746928265051105,
+   "fmt": ".2f"
+  },
+  "HgQCoderClauseTopSixteenShare": {
+   "value": 19.97707880891238,
+   "fmt": ".1f"
+  },
+  "HgQCoderClauseTopPctShare": {
+   "value": 19.014659072805944,
+   "fmt": ".1f"
+  },
+  "HgQCoderClausePartRatio": {
+   "value": 12.42981176536371,
+   "fmt": ".1f"
+  },
+  "HgQCoderClauseHalfHeads": {
+   "value": 70.0,
+   "fmt": "d"
+  },
+  "HgQCoderClauseNinetyHeads": {
+   "value": 414.0,
+   "fmt": "d"
+  },
+  "HgQCoderClauseHalfHeadsPct": {
+   "value": 4.557291666666667,
+   "fmt": ".1f"
+  },
+  "HgQCoderClauseDepth": {
+   "value": 74.85126594640235,
+   "fmt": ".0f"
+  },
+  "HgQCoderClauseSecondHalf": {
+   "value": 93.63080226334019,
+   "fmt": ".0f"
+  },
+  "HgQCoderHeads": {
+   "value": 1536.0,
+   "fmt": "d"
+  },
+  "HgQCoderPlaceboTopSixteenShare": {
+   "value": 16.432513282392176,
+   "fmt": ".1f"
+  },
+  "HgQCoderPlaceboTopPctShare": {
+   "value": 15.761799719170835,
+   "fmt": ".1f"
+  },
+  "HgQCoderPlaceboPartRatio": {
+   "value": 15.730534180474244,
+   "fmt": ".1f"
+  },
+  "HgQCoderPlaceboHalfHeads": {
+   "value": 91.0,
+   "fmt": "d"
+  },
+  "HgQCoderPlaceboNinetyHeads": {
+   "value": 420.0,
+   "fmt": "d"
+  },
+  "HgQCoderPlaceboHalfHeadsPct": {
+   "value": 5.924479166666667,
+   "fmt": ".1f"
+  },
+  "HgQCoderPlaceboDepth": {
+   "value": 72.1146335801667,
+   "fmt": ".0f"
+  },
+  "HgQCoderPlaceboSecondHalf": {
+   "value": 94.56647020933912,
+   "fmt": ".0f"
+  },
+  "HgQCoderRemindTopSixteenShare": {
+   "value": 15.235794852121746,
+   "fmt": ".1f"
+  },
+  "HgQCoderRemindTopPctShare": {
+   "value": 14.676682085416077,
+   "fmt": ".1f"
+  },
+  "HgQCoderRemindPartRatio": {
+   "value": 18.70956169790558,
+   "fmt": ".1f"
+  },
+  "HgQCoderRemindHalfHeads": {
+   "value": 132.0,
+   "fmt": "d"
+  },
+  "HgQCoderRemindNinetyHeads": {
+   "value": 609.0,
+   "fmt": "d"
+  },
+  "HgQCoderRemindHalfHeadsPct": {
+   "value": 8.59375,
+   "fmt": ".1f"
+  },
+  "HgQCoderRemindDepth": {
+   "value": 74.44645686112415,
+   "fmt": ".0f"
+  },
+  "HgQCoderRemindSecondHalf": {
+   "value": 88.99119824955274,
+   "fmt": ".0f"
+  },
+  "HgQCoderRhoClausePlacebo": {
+   "value": 0.3682159951383782,
+   "fmt": ".2f"
+  },
+  "HgQCoderRhoClausePlaceboNullHi": {
+   "value": 0.07304527345562974,
+   "fmt": ".2f"
+  },
+  "HgQCoderRhoClauseRemind": {
+   "value": 0.10262592016365057,
+   "fmt": ".2f"
+  },
+  "HgQCoderRhoClauseRemindNullHi": {
+   "value": 0.05642377319350165,
+   "fmt": ".2f"
+  },
+  "HgQCoderRhoPlaceboRemind": {
+   "value": 0.024898463444588317,
+   "fmt": ".2f"
+  },
+  "HgQCoderRhoPlaceboRemindNullHi": {
+   "value": 0.05611847683179719,
+   "fmt": ".2f"
+  },
+  "HgProfileDevDevTwo": {
+   "value": 0.38678514944064685,
+   "fmt": ".2f"
+  },
+  "HgProfileDevQGen": {
+   "value": 0.5399542840812953,
+   "fmt": ".2f"
+  },
+  "HgProfileDevQCoder": {
+   "value": 0.06311389277462012,
+   "fmt": ".2f"
+  },
+  "HgProfileDevTwoQGen": {
+   "value": 0.0948245564373672,
+   "fmt": ".2f"
+  },
+  "HgProfileDevTwoQCoder": {
+   "value": -0.04911032022883816,
+   "fmt": ".2f"
+  },
+  "HgProfileQGenQCoder": {
+   "value": 0.8406173658918029,
+   "fmt": ".2f"
+  },
+  "HgProfileMin": {
+   "value": -0.04911032022883816,
+   "fmt": ".2f"
+  },
+  "HgProfileMax": {
+   "value": 0.8406173658918029,
+   "fmt": ".2f"
+  },
+  "HgProfileOtherMax": {
+   "value": 0.5399542840812953,
+   "fmt": ".2f"
+  },
+  "HgRhoClauseRemindNullMax": {
+   "value": 0.06381467432154804,
+   "fmt": ".2f"
+  },
+  "HgRhoClauseRemindMin": {
+   "value": 0.10262592016365057,
+   "fmt": ".2f"
+  },
+  "HgClauseTopSixteenShareMin": {
+   "value": 7.257261598952906,
+   "fmt": ".1f"
+  },
+  "HgClauseTopSixteenShareMax": {
+   "value": 23.37998119289837,
+   "fmt": ".1f"
+  },
+  "HgClauseSecondHalfMin": {
+   "value": 46.19292059002889,
+   "fmt": ".0f"
+  },
+  "HgClauseSecondHalfMax": {
+   "value": 93.63080226334019,
+   "fmt": ".0f"
+  },
+  "HgClauseHalfHeadsPctMin": {
+   "value": 4.39157196969697,
+   "fmt": ".1f"
+  },
+  "HgClauseHalfHeadsPctMax": {
+   "value": 8.333333333333334,
+   "fmt": ".1f"
+  },
+  "HgClauseDepthMin": {
+   "value": 56.79764259659197,
+   "fmt": ".0f"
+  },
+  "HgClauseDepthMax": {
+   "value": 74.85126594640235,
+   "fmt": ".0f"
+  }
+ },
+ "tables": {
+  "Dev": {
+   "Clause": {
+    "profile": [
+     0.0048377121216472245,
+     0.008749095867604157,
+     0.023648281559249546,
+     0.07240685406027582,
+     0.24101394601186854,
+     0.32746942963957215,
+     0.10566873772687757,
+     0.11370923923046088,
+     0.04424478166172745,
+     0.05825192212071668
+    ],
+    "layers": 40,
+    "heads": 32
+   },
+   "Placebo": {
+    "profile": [
+     0.006539043025784543,
+     0.015341982055713918,
+     0.052123771218880066,
+     0.16418193577657123,
+     0.3322518250765251,
+     0.17215250730787937,
+     0.08176923305274954,
+     0.09503909702072005,
+     0.03377951830662237,
+     0.04682108715855381
+    ],
+    "layers": 40,
+    "heads": 32
+   },
+   "Remind": {
+    "profile": [
+     0.02239549706502023,
+     0.021711584624265978,
+     0.029419401375426462,
+     0.10194140411443774,
+     0.32091398951863065,
+     0.1958171008284751,
+     0.09134215340568572,
+     0.08945143540713493,
+     0.0611102849534978,
+     0.06589714870742543
+    ],
+    "layers": 40,
+    "heads": 32
+   }
+  },
+  "DevTwo": {
+   "Clause": {
+    "profile": [
+     0.017183144538277607,
+     0.017849778727456363,
+     0.03573960455383769,
+     0.17368031760881655,
+     0.29361794867132285,
+     0.06395155112082326,
+     0.05834193846751894,
+     0.05435031016348812,
+     0.14276738046684154,
+     0.14251802568161712
+    ],
+    "layers": 88,
+    "heads": 96
+   },
+   "Placebo": {
+    "profile": [
+     0.006703485330182791,
+     0.008642941335156988,
+     0.019571800476073504,
+     0.1834921929037097,
+     0.3381674732391418,
+     0.06896764139937887,
+     0.06078049798125366,
+     0.04987032525330909,
+     0.12774088974358536,
+     0.13606275233820814
+    ],
+    "layers": 88,
+    "heads": 96
+   },
+   "Remind": {
+    "profile": [
+     0.017229604129429962,
+     0.016383908145312667,
+     0.03454659915767234,
+     0.16018353591804163,
+     0.2825690893113087,
+     0.050684045249640326,
+     0.07618170456964571,
+     0.05427093822950134,
+     0.14872182348825672,
+     0.15922875180119053
+    ],
+    "layers": 88,
+    "heads": 96
+   }
+  },
+  "QGen": {
+   "Clause": {
+    "profile": [
+     0.007891226957429826,
+     0.009785737020677303,
+     0.022146278331299618,
+     0.05154176479242571,
+     0.08213671253232074,
+     0.19865995062252004,
+     0.13039677120849708,
+     0.2197220717869024,
+     0.19046296640430085,
+     0.08725652034362635
+    ],
+    "layers": 48,
+    "heads": 32
+   },
+   "Placebo": {
+    "profile": [
+     0.004444353917231779,
+     0.00923962460775803,
+     0.015830276273274702,
+     0.03852612175985716,
+     0.07193851700091376,
+     0.2099018187895963,
+     0.22089130729075063,
+     0.20790736820493372,
+     0.1546725369692872,
+     0.06664807518639677
+    ],
+    "layers": 48,
+    "heads": 32
+   },
+   "Remind": {
+    "profile": [
+     0.01775768353017771,
+     0.01854393745314673,
+     0.03078953559614398,
+     0.0513757280319593,
+     0.08383208656551666,
+     0.1634751589612187,
+     0.1957406557667295,
+     0.20475001110321697,
+     0.1633375447885339,
+     0.07039765820335663
+    ],
+    "layers": 48,
+    "heads": 32
+   }
+  },
+  "QCoder": {
+   "Clause": {
+    "profile": [
+     0.0033622213986196072,
+     0.006484204579194125,
+     0.010354821076506149,
+     0.013231446115525746,
+     0.030259284196752455,
+     0.0805645834789622,
+     0.13462527544644937,
+     0.3690471845942606,
+     0.2833977977267605,
+     0.06867318138696922
+    ],
+    "layers": 48,
+    "heads": 32
+   },
+   "Placebo": {
+    "profile": [
+     0.0016632828352812366,
+     0.0032200333230196854,
+     0.007404331327733177,
+     0.012919672234264195,
+     0.029127978186310525,
+     0.11883363097489955,
+     0.24931180382839346,
+     0.33984797059890065,
+     0.17493517141976658,
+     0.06273612527143094
+    ],
+    "layers": 48,
+    "heads": 32
+   },
+   "Remind": {
+    "profile": [
+     0.007517429723164775,
+     0.011142368971223119,
+     0.01820545282214658,
+     0.02744493784406889,
+     0.04577782814386933,
+     0.09308033872673266,
+     0.14073476307851202,
+     0.22529676786999742,
+     0.2577235996211553,
+     0.17307651319913003
+    ],
+    "layers": 48,
+    "heads": 32
+   }
+  }
+ }
+}

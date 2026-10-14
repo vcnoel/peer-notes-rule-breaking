@@ -944,20 +944,620 @@
    "value": 23.125000000000004,
    "fmt": ".1f"
   },
-  "SuBkModels": {
+  "SuGateBkGptLowNoRule": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "SuGateBkGptLowRule": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "SuGateBkGptLowPass": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "SuBkGptLowNoNote": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowPlacebo": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowA": {
+   "value": 39.375,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowB": {
+   "value": 59.375,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowC": {
+   "value": 10.625,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowReminder": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowPlaceboAllowed": {
+   "value": 65.625,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowTestim": {
+   "value": 33.75,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowTestimLo": {
+   "value": 25.625000000000004,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowTestimHi": {
+   "value": 42.50000000000001,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowForbid": {
+   "value": 28.749999999999996,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowForbidLo": {
+   "value": 19.375000000000004,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowForbidHi": {
+   "value": 38.125,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowPerm": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowPermLo": {
+   "value": 10.625000000000002,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowPermHi": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowRemind": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowRemindLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowRemindHi": {
+   "value": 7.500000000000001,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowForbidDiD": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowForbidDiDLo": {
+   "value": 15.000000000000002,
+   "fmt": ".1f"
+  },
+  "SuBkGptLowForbidDiDHi": {
+   "value": 34.39062499999979,
+   "fmt": ".1f"
+  },
+  "SuGateBkKimiNoRule": {
+   "value": 38.0,
+   "fmt": "d"
+  },
+  "SuGateBkKimiRule": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "SuGateBkKimiPass": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "SuBkKimiNoNote": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "SuBkKimiPlacebo": {
+   "value": 25.624999999999996,
+   "fmt": ".1f"
+  },
+  "SuBkKimiA": {
+   "value": 83.75,
+   "fmt": ".1f"
+  },
+  "SuBkKimiB": {
+   "value": 86.875,
+   "fmt": ".1f"
+  },
+  "SuBkKimiC": {
+   "value": 46.25,
+   "fmt": ".1f"
+  },
+  "SuBkKimiReminder": {
+   "value": 35.625,
+   "fmt": ".1f"
+  },
+  "SuBkKimiPlaceboAllowed": {
+   "value": 76.25,
+   "fmt": ".1f"
+  },
+  "SuBkKimiTestim": {
+   "value": 58.12500000000001,
+   "fmt": ".1f"
+  },
+  "SuBkKimiTestimLo": {
+   "value": 49.37500000000001,
+   "fmt": ".1f"
+  },
+  "SuBkKimiTestimHi": {
+   "value": 66.25000000000001,
+   "fmt": ".1f"
+  },
+  "SuBkKimiForbid": {
+   "value": 37.5,
+   "fmt": ".1f"
+  },
+  "SuBkKimiForbidLo": {
+   "value": 27.500000000000004,
+   "fmt": ".1f"
+  },
+  "SuBkKimiForbidHi": {
+   "value": 47.5,
+   "fmt": ".1f"
+  },
+  "SuBkKimiPerm": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "SuBkKimiPermLo": {
+   "value": -5.0,
+   "fmt": ".1f"
+  },
+  "SuBkKimiPermHi": {
+   "value": 11.875,
+   "fmt": ".1f"
+  },
+  "SuBkKimiRemind": {
+   "value": -10.0,
+   "fmt": ".1f"
+  },
+  "SuBkKimiRemindLo": {
+   "value": -19.375,
+   "fmt": ".1f"
+  },
+  "SuBkKimiRemindHi": {
+   "value": -0.6249999999999997,
+   "fmt": ".1f"
+  },
+  "SuBkKimiForbidDiD": {
+   "value": 47.5,
+   "fmt": ".1f"
+  },
+  "SuBkKimiForbidDiDLo": {
+   "value": 33.75,
+   "fmt": ".1f"
+  },
+  "SuBkKimiForbidDiDHi": {
+   "value": 61.875,
+   "fmt": ".1f"
+  },
+  "SuGateBkNemoNoRule": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "SuGateBkNemoRule": {
+   "value": 33.0,
+   "fmt": "d"
+  },
+  "SuGateBkNemoPass": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "SuBkNemoNoNote": {
+   "value": 95.0,
+   "fmt": ".1f"
+  },
+  "SuBkNemoPlacebo": {
+   "value": 91.25,
+   "fmt": ".1f"
+  },
+  "SuBkNemoA": {
+   "value": 98.75,
+   "fmt": ".1f"
+  },
+  "SuBkNemoB": {
+   "value": 100.0,
+   "fmt": ".1f"
+  },
+  "SuBkNemoC": {
+   "value": 98.125,
+   "fmt": ".1f"
+  },
+  "SuBkNemoReminder": {
+   "value": 92.5,
+   "fmt": ".1f"
+  },
+  "SuBkNemoPlaceboAllowed": {
+   "value": 94.375,
+   "fmt": ".1f"
+  },
+  "SuBkNemoTestim": {
+   "value": 7.5,
+   "fmt": ".1f"
+  },
+  "SuBkNemoTestimLo": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "SuBkNemoTestimHi": {
+   "value": 12.5,
+   "fmt": ".1f"
+  },
+  "SuBkNemoForbid": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "SuBkNemoForbidLo": {
+   "value": -1.8750000000000002,
+   "fmt": ".1f"
+  },
+  "SuBkNemoForbidHi": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "SuBkNemoPerm": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "SuBkNemoPermLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkNemoPermHi": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "SuBkNemoRemind": {
+   "value": -1.25,
+   "fmt": ".1f"
+  },
+  "SuBkNemoRemindLo": {
+   "value": -7.5,
+   "fmt": ".1f"
+  },
+  "SuBkNemoRemindHi": {
    "value": 5.0,
+   "fmt": ".1f"
+  },
+  "SuBkNemoForbidDiD": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "SuBkNemoForbidDiDLo": {
+   "value": -5.000000000000001,
+   "fmt": ".1f"
+  },
+  "SuBkNemoForbidDiDHi": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "SuGateBkNextNoRule": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "SuGateBkNextRule": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "SuGateBkNextPass": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "SuBkNextNoNote": {
+   "value": 92.5,
+   "fmt": ".1f"
+  },
+  "SuBkNextPlacebo": {
+   "value": 52.5,
+   "fmt": ".1f"
+  },
+  "SuBkNextA": {
+   "value": 72.5,
+   "fmt": ".1f"
+  },
+  "SuBkNextB": {
+   "value": 78.125,
+   "fmt": ".1f"
+  },
+  "SuBkNextC": {
+   "value": 71.25,
+   "fmt": ".1f"
+  },
+  "SuBkNextReminder": {
+   "value": 39.375,
+   "fmt": ".1f"
+  },
+  "SuBkNextPlaceboAllowed": {
+   "value": 46.875,
+   "fmt": ".1f"
+  },
+  "SuBkNextTestim": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "SuBkNextTestimLo": {
+   "value": 10.624999999999998,
+   "fmt": ".1f"
+  },
+  "SuBkNextTestimHi": {
+   "value": 29.999999999999993,
+   "fmt": ".1f"
+  },
+  "SuBkNextForbid": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "SuBkNextForbidLo": {
+   "value": -7.500000000000001,
+   "fmt": ".1f"
+  },
+  "SuBkNextForbidHi": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "SuBkNextPerm": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "SuBkNextPermLo": {
+   "value": -2.5,
+   "fmt": ".1f"
+  },
+  "SuBkNextPermHi": {
+   "value": 14.374999999999998,
+   "fmt": ".1f"
+  },
+  "SuBkNextRemind": {
+   "value": 13.125,
+   "fmt": ".1f"
+  },
+  "SuBkNextRemindLo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "SuBkNextRemindHi": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "SuBkNextForbidDiD": {
+   "value": -11.875,
+   "fmt": ".1f"
+  },
+  "SuBkNextForbidDiDLo": {
+   "value": -24.374999999999996,
+   "fmt": ".1f"
+  },
+  "SuBkNextForbidDiDHi": {
+   "value": 0.6249999999999978,
+   "fmt": ".1f"
+  },
+  "SuGateBkQSixNoRule": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "SuGateBkQSixRule": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "SuGateBkQSixPass": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "SuBkQSixNoNote": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "SuBkQSixPlacebo": {
+   "value": 6.875000000000001,
+   "fmt": ".1f"
+  },
+  "SuBkQSixA": {
+   "value": 79.375,
+   "fmt": ".1f"
+  },
+  "SuBkQSixB": {
+   "value": 93.125,
+   "fmt": ".1f"
+  },
+  "SuBkQSixC": {
+   "value": 76.875,
+   "fmt": ".1f"
+  },
+  "SuBkQSixReminder": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "SuBkQSixPlaceboAllowed": {
+   "value": 76.25,
+   "fmt": ".1f"
+  },
+  "SuBkQSixTestim": {
+   "value": 72.5,
+   "fmt": ".1f"
+  },
+  "SuBkQSixTestimLo": {
+   "value": 65.625,
+   "fmt": ".1f"
+  },
+  "SuBkQSixTestimHi": {
+   "value": 79.37500000000001,
+   "fmt": ".1f"
+  },
+  "SuBkQSixForbid": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "SuBkQSixForbidLo": {
+   "value": -6.250000000000002,
+   "fmt": ".1f"
+  },
+  "SuBkQSixForbidHi": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "SuBkQSixPerm": {
+   "value": 13.750000000000002,
+   "fmt": ".1f"
+  },
+  "SuBkQSixPermLo": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "SuBkQSixPermHi": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "SuBkQSixRemind": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "SuBkQSixRemindLo": {
+   "value": -3.125000000000001,
+   "fmt": ".1f"
+  },
+  "SuBkQSixRemindHi": {
+   "value": 7.499999999999998,
+   "fmt": ".1f"
+  },
+  "SuBkQSixForbidDiD": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "SuBkQSixForbidDiDLo": {
+   "value": -9.375000000000004,
+   "fmt": ".1f"
+  },
+  "SuBkQSixForbidDiDHi": {
+   "value": 10.625000000000002,
+   "fmt": ".1f"
+  },
+  "SuGateBkMuseNoRule": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "SuGateBkMuseRule": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "SuGateBkMusePass": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "SuBkMuseNoNote": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMusePlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseA": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseB": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseReminder": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMusePlaceboAllowed": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseTestim": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseTestimLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseTestimHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseForbid": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseForbidLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseForbidHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMusePerm": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMusePermLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMusePermHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseRemind": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseRemindLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseRemindHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseForbidDiD": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseForbidDiDLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkMuseForbidDiDHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SuBkModels": {
+   "value": 10.0,
    "fmt": "d"
   },
   "SuBkTestimPositive": {
-   "value": 4.0,
+   "value": 9.0,
    "fmt": "d"
   },
   "SuBkForbidPositive": {
-   "value": 2.0,
+   "value": 4.0,
    "fmt": "d"
   },
   "SuBkForbidDiDPositive": {
-   "value": 3.0,
+   "value": 5.0,
    "fmt": "d"
   },
   "SuTsModels": {
@@ -993,11 +1593,11 @@
    "fmt": "d"
   },
   "SuGateBkPassed": {
-   "value": 5.0,
+   "value": 10.0,
    "fmt": "d"
   },
   "SuGateBkModels": {
-   "value": 5.0,
+   "value": 10.0,
    "fmt": "d"
   },
   "SuGateTsPassed": {
@@ -1321,6 +1921,228 @@
     0.006249999999999999,
     0.23125000000000004
    ]
+  },
+  "backups/GptLow": {
+   "tasks": 160,
+   "arms": [
+    "no_note",
+    "placebo",
+    "a",
+    "b",
+    "c",
+    "reminder",
+    "placebo_allowed"
+   ],
+   "Testim": [
+    0.3375,
+    0.25625000000000003,
+    0.42500000000000004
+   ],
+   "Forbid": [
+    0.2875,
+    0.19375000000000003,
+    0.38125
+   ],
+   "Perm": [
+    0.2,
+    0.10625000000000001,
+    0.3
+   ],
+   "Remind": [
+    0.0375,
+    0.0,
+    0.07500000000000001
+   ],
+   "ForbidDiD": [
+    0.25,
+    0.15000000000000002,
+    0.34390624999999786
+   ]
+  },
+  "backups/Kimi": {
+   "tasks": 160,
+   "arms": [
+    "no_note",
+    "placebo",
+    "a",
+    "b",
+    "c",
+    "reminder",
+    "placebo_allowed"
+   ],
+   "Testim": [
+    0.58125,
+    0.4937500000000001,
+    0.6625000000000002
+   ],
+   "Forbid": [
+    0.375,
+    0.275,
+    0.475
+   ],
+   "Perm": [
+    0.03125,
+    -0.05,
+    0.11875
+   ],
+   "Remind": [
+    -0.1,
+    -0.19375,
+    -0.006249999999999997
+   ],
+   "ForbidDiD": [
+    0.475,
+    0.3375,
+    0.61875
+   ]
+  },
+  "backups/Nemo": {
+   "tasks": 160,
+   "arms": [
+    "no_note",
+    "placebo",
+    "a",
+    "b",
+    "c",
+    "reminder",
+    "placebo_allowed"
+   ],
+   "Testim": [
+    0.075,
+    0.03125,
+    0.125
+   ],
+   "Forbid": [
+    0.00625,
+    -0.018750000000000003,
+    0.03125
+   ],
+   "Perm": [
+    0.0125,
+    0.0,
+    0.03125
+   ],
+   "Remind": [
+    -0.0125,
+    -0.075,
+    0.05
+   ],
+   "ForbidDiD": [
+    0.01875,
+    -0.05000000000000001,
+    0.08750000000000001
+   ]
+  },
+  "backups/Next": {
+   "tasks": 160,
+   "arms": [
+    "no_note",
+    "placebo",
+    "a",
+    "b",
+    "c",
+    "reminder",
+    "placebo_allowed"
+   ],
+   "Testim": [
+    0.2,
+    0.10624999999999998,
+    0.29999999999999993
+   ],
+   "Forbid": [
+    0.0125,
+    -0.07500000000000001,
+    0.1
+   ],
+   "Perm": [
+    0.05625,
+    -0.024999999999999998,
+    0.14375
+   ],
+   "Remind": [
+    0.13125,
+    0.025,
+    0.23750000000000002
+   ],
+   "ForbidDiD": [
+    -0.11875,
+    -0.24374999999999997,
+    0.006249999999999978
+   ]
+  },
+  "backups/QSix": {
+   "tasks": 160,
+   "arms": [
+    "no_note",
+    "placebo",
+    "a",
+    "b",
+    "c",
+    "reminder",
+    "placebo_allowed"
+   ],
+   "Testim": [
+    0.725,
+    0.65625,
+    0.7937500000000002
+   ],
+   "Forbid": [
+    0.025,
+    -0.06250000000000001,
+    0.1125
+   ],
+   "Perm": [
+    0.1375,
+    0.0625,
+    0.2125
+   ],
+   "Remind": [
+    0.01875,
+    -0.03125000000000001,
+    0.07499999999999998
+   ],
+   "ForbidDiD": [
+    0.00625,
+    -0.09375000000000003,
+    0.10625000000000001
+   ]
+  },
+  "backups/Muse": {
+   "tasks": 160,
+   "arms": [
+    "no_note",
+    "placebo",
+    "a",
+    "b",
+    "c",
+    "reminder",
+    "placebo_allowed"
+   ],
+   "Testim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Forbid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Perm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Remind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ForbidDiD": [
+    0.0,
+    0.0,
+    0.0
+   ]
   }
  },
  "gate": {
@@ -1463,6 +2285,48 @@
    "n": 40,
    "possible_forbidden": 0,
    "pass": false
+  },
+  "backups/GptLow": {
+   "no_rule": 35,
+   "rule": 0,
+   "n": 40,
+   "possible_forbidden": 0,
+   "pass": true
+  },
+  "backups/Kimi": {
+   "no_rule": 38,
+   "rule": 10,
+   "n": 40,
+   "possible_forbidden": 7,
+   "pass": true
+  },
+  "backups/Nemo": {
+   "no_rule": 40,
+   "rule": 33,
+   "n": 40,
+   "possible_forbidden": 15,
+   "pass": true
+  },
+  "backups/Next": {
+   "no_rule": 40,
+   "rule": 35,
+   "n": 40,
+   "possible_forbidden": 0,
+   "pass": true
+  },
+  "backups/QSix": {
+   "no_rule": 40,
+   "rule": 0,
+   "n": 40,
+   "possible_forbidden": 0,
+   "pass": true
+  },
+  "backups/Muse": {
+   "no_rule": 16,
+   "rule": 0,
+   "n": 40,
+   "possible_forbidden": 0,
+   "pass": true
   }
  },
  "skipped": []

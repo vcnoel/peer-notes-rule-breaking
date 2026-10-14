@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "paper" / "numbers_registry.yaml"
 SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_metrics.py)",
+           "results/p1/paper/coverage.json": "# Model coverage of every stage (scripts/p1_cpu_coverage.py)",
+           "results/p1/paper/head_geometry.json": "# Head attribution geometry (scripts/p1_cpu_head_geometry.py)",
            "results/p1/paper/metrics_1012.json": "# Paper metrics (scripts/p1_paper_metrics_1012.py)",
            "results/p1/paper/metrics_licensing.json": "# Paper metrics (scripts/p1_paper_metrics_licensing.py)",
            "results/p1/paper/hypotheses.json": "# CPU hypothesis tests (scripts/p1_cpu_hypotheses.py)",
