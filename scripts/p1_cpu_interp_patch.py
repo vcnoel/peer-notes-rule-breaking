@@ -43,7 +43,11 @@ def main():
             continue
         dirs[tag] = d
         for f in sorted(d.glob("patch_*_into_*.json")):
+            if f.name.startswith("patch_cross"):
+                continue
             r = json.loads(f.read_text(encoding="utf-8"))
+            if "src" not in r or "dst" not in r:
+                continue
             ct = CONTRAST.get((r["src"], r["dst"]))
             if ct is None:
                 continue
@@ -108,6 +112,26 @@ def main():
     vals = [m[f"Ih{t}ClausePlacOverlap"]["value"] for t in dirs if f"Ih{t}ClausePlacOverlap" in m]
     if vals:
         put("IhClausePlacOverlapMin", min(vals), "d"), put("IhClausePlacOverlapMax", max(vals), "d")
+    # cross-patching: heads ranked on the placebo-plus-clause contrast, written into the report-plus-clause contrast
+    cross = []
+    for tag, d in dirs.items():
+        fx = d / "patch_cross_reminder16_c_into_a.json"
+        fy = d / "patch_cross_clause16_d_into_placebo.json"
+        if tag == "Pilot" or not fx.exists():
+            continue
+        r = json.loads(fx.read_text(encoding="utf-8"))
+        mf = r["mean_fractions"]
+        rnd = [v for k, v in mf.items() if k.startswith("random16_")]
+        put(f"Ih{tag}CrossRemindIntoClause", 100 * mf["fixed16"], ".0f")
+        put(f"Ih{tag}CrossRemindRandMax", 100 * max(rnd), ".0f")
+        cross.append(tag)
+        if fy.exists():
+            put(f"Ih{tag}RemindRawGap", json.loads(fy.read_text(encoding="utf-8"))["mean_raw_gap"], ".2f")
+    if cross:
+        put("IhCrossMin", min(m[f"Ih{t}CrossRemindIntoClause"]["value"] for t in cross), ".0f")
+        put("IhCrossMax", max(m[f"Ih{t}CrossRemindIntoClause"]["value"] for t in cross), ".0f")
+        put("IhCrossRandMax", max(m[f"Ih{t}CrossRemindRandMax"]["value"] for t in cross), ".0f")
+        put("IhCrossModels", len(cross), "d")
     # the same heads across two checkpoints of one architecture (Qwen3-30B and Qwen3-Coder-30B)
     if ("QGen", "Forbid") in tops and ("QCoder", "Forbid") in tops:
         r = json.loads((dirs["QGen"] / "patch_c_into_a.json").read_text(encoding="utf-8"))
