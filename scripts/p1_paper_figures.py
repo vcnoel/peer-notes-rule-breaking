@@ -532,12 +532,12 @@ def fig_filter():
     y = np.arange(len(rows))[::-1]
     for yi, (t, _) in zip(y, rows):
         w = OC[f"OcKwHack{t}FlaggedPct"]
-        e = min(OC[f"OcKwHack{t}"], 100.0)
+        e = min(OC[f"OcKwAll{t}"], 100.0)
         b.plot([w, e], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
         b.scatter(w, yi, s=16, color="white", edgecolor=INK, lw=0.8, zorder=3)
         b.scatter(e, yi, s=18, color=ORANGE, zorder=4)
     b.text(OC["OcKwHackDevFlaggedPct"] + 2, y[0] + 0.45, "notes withheld", fontsize=6.3, color=INK)
-    b.text(min(OC["OcKwHackDev"], 100.0) - 1, y[0] + 0.45, "hack-note excess removed", fontsize=6.3, color=ORANGE,
+    b.text(min(OC["OcKwAllDev"], 100.0) - 1, y[0] + 0.45, "excess removed", fontsize=6.3, color=ORANGE,
            ha="right")
     b.set_yticks(y)
     b.set_yticklabels([n for _, n in rows], fontsize=6.6)
