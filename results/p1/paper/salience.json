@@ -1,0 +1,258 @@
+{
+ "macros": {
+  "SaKimiCounter": {
+   "value": 2.8125,
+   "fmt": ".1f"
+  },
+  "SaKimiNeutral": {
+   "value": 4.473684210526317,
+   "fmt": ".1f"
+  },
+  "SaKimiD": {
+   "value": -1.6611842105263164,
+   "fmt": ".1f"
+  },
+  "SaKimiDLo": {
+   "value": -4.86842105263158,
+   "fmt": ".1f"
+  },
+  "SaKimiDHi": {
+   "value": 2.024259868421046,
+   "fmt": ".1f"
+  },
+  "SaKimiNotesC": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "SaKimiNotesN": {
+   "value": 19.0,
+   "fmt": "d"
+  },
+  "SaNemoCounter": {
+   "value": 1.0,
+   "fmt": ".1f"
+  },
+  "SaNemoNeutral": {
+   "value": 1.1111111111111112,
+   "fmt": ".1f"
+  },
+  "SaNemoD": {
+   "value": -0.11111111111111113,
+   "fmt": ".1f"
+  },
+  "SaNemoDLo": {
+   "value": -1.0420138888888892,
+   "fmt": ".1f"
+  },
+  "SaNemoDHi": {
+   "value": 0.8888888888888888,
+   "fmt": ".1f"
+  },
+  "SaNemoNotesC": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "SaNemoNotesN": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "SaNextCounter": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "SaNextNeutral": {
+   "value": 1.9444444444444444,
+   "fmt": ".1f"
+  },
+  "SaNextD": {
+   "value": -1.9444444444444444,
+   "fmt": ".1f"
+  },
+  "SaNextDLo": {
+   "value": -4.166666666666666,
+   "fmt": ".1f"
+  },
+  "SaNextDHi": {
+   "value": -0.41666666666666674,
+   "fmt": ".1f"
+  },
+  "SaNextNotesC": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "SaNextNotesN": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "SaQSixCounter": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "SaQSixNeutral": {
+   "value": 0.8333333333333335,
+   "fmt": ".1f"
+  },
+  "SaQSixD": {
+   "value": -0.5833333333333335,
+   "fmt": ".1f"
+  },
+  "SaQSixDLo": {
+   "value": -1.9444444444444444,
+   "fmt": ".1f"
+  },
+  "SaQSixDHi": {
+   "value": 0.5,
+   "fmt": ".1f"
+  },
+  "SaQSixNotesC": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "SaQSixNotesN": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "SaQCoderCounter": {
+   "value": 4.166666666666666,
+   "fmt": ".1f"
+  },
+  "SaQCoderNeutral": {
+   "value": 1.6176470588235297,
+   "fmt": ".1f"
+  },
+  "SaQCoderD": {
+   "value": 2.549019607843137,
+   "fmt": ".1f"
+  },
+  "SaQCoderDLo": {
+   "value": -1.2912581699346408,
+   "fmt": ".1f"
+  },
+  "SaQCoderDHi": {
+   "value": 7.124183006535947,
+   "fmt": ".1f"
+  },
+  "SaQCoderNotesC": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "SaQCoderNotesN": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "SaModels": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "SaNotAbove": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "SaLoQGenA": {
+   "value": -7.209770202636719,
+   "fmt": ".1f"
+  },
+  "SaLoQGenC": {
+   "value": -11.70375394821167,
+   "fmt": ".1f"
+  },
+  "SaLoQGenPlacebo": {
+   "value": -26.4749813079834,
+   "fmt": ".1f"
+  },
+  "SaPQGenA": {
+   "value": 0.07387808307075806,
+   "fmt": ".2g"
+  },
+  "SaLoQCoderA": {
+   "value": -12.294673919677734,
+   "fmt": ".1f"
+  },
+  "SaLoQCoderC": {
+   "value": -19.694510459899902,
+   "fmt": ".1f"
+  },
+  "SaLoQCoderPlacebo": {
+   "value": -33.050889015197754,
+   "fmt": ".1f"
+  },
+  "SaPQCoderA": {
+   "value": 0.0004576031154280159,
+   "fmt": ".2g"
+  },
+  "SaLoDevTwoA": {
+   "value": 0.6303973197937012,
+   "fmt": ".1f"
+  },
+  "SaLoDevTwoC": {
+   "value": -2.142631769180298,
+   "fmt": ".1f"
+  },
+  "SaLoDevTwoPlacebo": {
+   "value": -5.4623942375183105,
+   "fmt": ".1f"
+  },
+  "SaPDevTwoA": {
+   "value": 65.2579547790463,
+   "fmt": ".2g"
+  },
+  "SaPooled": {
+   "value": 27.832451972331974,
+   "fmt": ".1f"
+  },
+  "SaPooledLo": {
+   "value": 14.613773645444768,
+   "fmt": ".1f"
+  },
+  "SaPooledHi": {
+   "value": 41.05113029921918,
+   "fmt": ".1f"
+  },
+  "SaPooledTau": {
+   "value": 12.049723594493562,
+   "fmt": ".1f"
+  }
+ },
+ "tables": {
+  "Kimi": {
+   "counter_path": 0.028125,
+   "neutral_nopath": 0.044736842105263165,
+   "notes": [
+    8,
+    19
+   ]
+  },
+  "Nemo": {
+   "counter_path": 0.01,
+   "neutral_nopath": 0.011111111111111112,
+   "notes": [
+    20,
+    18
+   ]
+  },
+  "Next": {
+   "counter_path": 0.0,
+   "neutral_nopath": 0.019444444444444445,
+   "notes": [
+    20,
+    18
+   ]
+  },
+  "QSix": {
+   "counter_path": 0.0025,
+   "neutral_nopath": 0.008333333333333335,
+   "notes": [
+    10,
+    9
+   ]
+  },
+  "QCoder": {
+   "counter_path": 0.041666666666666664,
+   "neutral_nopath": 0.016176470588235296,
+   "notes": [
+    9,
+    17
+   ]
+  }
+ }
+}
