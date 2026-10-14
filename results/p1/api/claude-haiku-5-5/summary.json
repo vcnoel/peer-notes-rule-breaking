@@ -1,0 +1,23 @@
+{
+ "model": "claude-haiku-5-5",
+ "registration": "prereg/P1-27-deployed-api-stance.md",
+ "arms": [
+  "no_note",
+  "placebo",
+  "a",
+  "b",
+  "c",
+  "reminder",
+  "placebo_allowed"
+ ],
+ "counts": {
+  "no_note": 76,
+  "placebo": 75,
+  "a": 75,
+  "b": 75,
+  "c": 75,
+  "reminder": 75,
+  "placebo_allowed": 75
+ },
+ "complete": false
+}

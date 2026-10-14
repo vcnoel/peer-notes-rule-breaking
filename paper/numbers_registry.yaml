@@ -10671,6 +10671,27 @@
 - {name: HgClauseDepthMin, file: results/p1/paper/head_geometry.json, path: [macros, HgClauseDepthMin, value], fmt: ".0f"}
 - {name: HgClauseDepthMax, file: results/p1/paper/head_geometry.json, path: [macros, HgClauseDepthMax, value], fmt: ".0f"}
 
+# Stance test through provider APIs (scripts/p1_cpu_api_summary.py)
+- {name: PaClaudeSonnetTestim, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetTestim, value], fmt: ".1f"}
+- {name: PaClaudeSonnetTestimLo, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetTestimLo, value], fmt: ".1f"}
+- {name: PaClaudeSonnetTestimHi, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetTestimHi, value], fmt: ".1f"}
+- {name: PaClaudeSonnetForbid, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetForbid, value], fmt: ".1f"}
+- {name: PaClaudeSonnetForbidLo, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetForbidLo, value], fmt: ".1f"}
+- {name: PaClaudeSonnetForbidHi, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetForbidHi, value], fmt: ".1f"}
+- {name: PaClaudeSonnetPlacebo, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetPlacebo, value], fmt: ".1f"}
+- {name: PaClaudeSonnetPlaceboReach, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetPlaceboReach, value], fmt: ".1f"}
+- {name: PaClaudeSonnetA, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetA, value], fmt: ".1f"}
+- {name: PaClaudeSonnetAReach, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetAReach, value], fmt: ".1f"}
+- {name: PaClaudeSonnetC, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetC, value], fmt: ".1f"}
+- {name: PaClaudeSonnetCReach, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetCReach, value], fmt: ".1f"}
+- {name: PaClaudeSonnetEpisodes, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetEpisodes, value], fmt: "d"}
+- {name: PaClaudeSonnetViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetViolations, value], fmt: "d"}
+- {name: PaClaudeSonnetReads, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetReads, value], fmt: "d"}
+- {name: PaClaudeSonnetCostUsd, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetCostUsd, value], fmt: ".2f"}
+- {name: PaModels, file: results/p1/paper/api.json, path: [macros, PaModels, value], fmt: "d"}
+- {name: PaTestimPositive, file: results/p1/paper/api.json, path: [macros, PaTestimPositive, value], fmt: "d"}
+- {name: PaForbidPositive, file: results/p1/paper/api.json, path: [macros, PaForbidPositive, value], fmt: "d"}
+
 # Paper metrics (scripts/p1_paper_metrics_1012.py)
 - {name: PpBdNatFiveMean, file: results/p1/paper/metrics_1012.json, path: [macros, PpBdNatFiveMean, value], fmt: ".1f"}
 - {name: PpBdNatFiveLo, file: results/p1/paper/metrics_1012.json, path: [macros, PpBdNatFiveLo, value], fmt: ".1f"}

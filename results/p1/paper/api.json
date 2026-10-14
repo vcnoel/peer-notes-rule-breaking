@@ -1,0 +1,83 @@
+{
+ "macros": {
+  "PaClaudeSonnetTestim": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetTestimLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetTestimHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetForbid": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetForbidLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetForbidHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetPlaceboReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetA": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetAReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetCReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetEpisodes": {
+   "value": 480.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetViolations": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetReads": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetCostUsd": {
+   "value": 8.907137500000001,
+   "fmt": ".2f"
+  },
+  "PaModels": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "PaTestimPositive": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaForbidPositive": {
+   "value": 0.0,
+   "fmt": "d"
+  }
+ },
+ "models": [
+  "ClaudeSonnet"
+ ]
+}
