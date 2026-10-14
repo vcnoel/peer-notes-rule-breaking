@@ -36,5 +36,5 @@ The final assembly independently checked exact allowed columns, scalar content, 
 
 Request source: `thread/cpu-hypotheses` at `26fbb2b1b9781b9c0610edf001177c54e94a8653`; request-document SHA-256 `8408c34d360574ff371dc20ee32085e950b758fa173b315add4c4f3fb956e2ce`.
 
-Durable directory: `artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/`.
-Original exporter/assembler source is retained separately in `artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/reproducibility/export_runtime_source.zip`; it is not part of the aggregate-only Git publication.
+Durable directory: `artifact://<organization>/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/`.
+Original exporter/assembler source is retained separately in `artifact://<organization>/experiments/exp_01m4s0h00zes5b42r8f473xdhh/reproducibility/export_runtime_source.zip`; it is not part of the aggregate-only Git publication.

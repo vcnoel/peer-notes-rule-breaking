@@ -8,4 +8,4 @@ This release is complete for E5 only. E1 and E2–E4 remain in progress; this is
 
 Request branch: `thread/cpu-hypotheses`, commit `26fbb2b1b9781b9c0610edf001177c54e94a8653`. Request document SHA256: `8408c34d360574ff371dc20ee32085e950b758fa173b315add4c4f3fb956e2ce`.
 
-Durable source of these release files: artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/ . Only these root-level exports are staged for parent publication. Runtime scripts and private inputs are not part of this commit.
+Durable source of these release files: artifact://<organization>/experiments/exp_01m4s0h00zes5b42r8f473xdhh/results/p1/exports/ . Only these root-level exports are staged for parent publication. Runtime scripts and private inputs are not part of this commit.
