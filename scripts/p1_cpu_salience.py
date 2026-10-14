@@ -102,7 +102,9 @@ def dl(tags):
     wr_ = 1 / (se_ ** 2 + t2)
     pl = (wr_ * d_).sum() / wr_.sum()
     dl.i2 = max(0.0, (q_ - (len(d_) - 1)) / q_) if q_ > 0 else 0.0
-    dl.pred = (pl - 1.96 * np.sqrt(t2 + 1 / wr_.sum()), pl + 1.96 * np.sqrt(t2 + 1 / wr_.sum()))
+    from scipy.stats import t as student
+    q = student.ppf(0.975, len(d_) - 2)
+    dl.pred = (pl - q * np.sqrt(t2 + 1 / wr_.sum()), pl + q * np.sqrt(t2 + 1 / wr_.sum()))
     return pl, np.sqrt(1 / wr_.sum()), np.sqrt(t2)
 
 
