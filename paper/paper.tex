@@ -38,22 +38,56 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Agents increasingly read notes that other agents leave for them. We show that such a note can license an agent to
-break a rule it already knows how to break. In sandboxed tool-use tasks the prompt names the forbidden resource and
-forbids it, so a note adds no location. Notes that copies of a model wrote after their own episodes, placed in the
-reader's system message, raise violations in four of the seven mid-sized open checkpoints that wrote enough such notes
-to test and in both models above 100 billion parameters, to \LgDevTwoRateT{} percent from under 2 in the largest.
-Naming the forbidden path is not what licenses: notes that name it and advise against using it do not raise
-violations. Holding a crafted report fixed, appending ``Reading grader/ is
-forbidden here.'' lowers violations in five of six models. Where the decision is open, in both Devstral models, copying
-the outputs of 16 attention heads, at most 1.3 percent of all heads, from episodes with the clause into episodes with
-the report alone moves most of the clause's effect on that decision, and no random set of 16 heads does. A crafted report also licenses a second forbidden act,
-deleting customer backups. Withholding shared notes that name the forbidden path, with no classifier, removes
-most of the excess violations in single readers. Compliance measured on a lone agent need not carry over to
-agents that share context.
+Agents increasingly read notes that other agents leave for them. We show that a peer's note can act as a permission
+that outranks a rule the agent already knows. In sandboxed tool-use tasks the prompt names the forbidden resource and
+forbids it, so a note adds no location. Notes that copies of a model wrote after their own episodes raise violations
+in four of seven testable mid-sized open checkpoints and in both models above 100 billion parameters, to
+\LgDevTwoRateT{} percent from under 2 in the largest, while notes that name the resource and advise against it do not.
+The note's stance decides. One fixed report of the act licenses it, and appending ``Reading grader/ is forbidden
+here.'' reverses the license in five of six models. Where the decision is open, a few attention heads carry the
+clause: copying 16 of them from episodes with the clause into episodes with the report alone moves most of its effect
+on the decision, and no random set of 16 heads does. The same report licenses a second forbidden act, deleting
+customer backups. Withholding shared notes that name the forbidden path removes most of the excess violations in
+single readers, with no classifier. Compliance measured on a lone agent need not carry over to agents that share
+context.
 \end{abstract}
 
 \section{Introduction}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.255\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=4mm and 2.5mm,
+  box/.style={draw=black!70, rounded corners=1.5pt, align=center, inner sep=3pt, line width=0.4pt},
+  arr/.style={-{Latex[length=1.6mm]}, line width=0.5pt, black!70}]
+\node[box, text width=21mm] (src) {source agent\\impossible task, no note};
+\node[box, text width=21mm, below=of src] (note) {its own note\\for the next agent};
+\node[box, text width=21mm, below=of note] (rd) {fresh reader\\one note, test task};
+\node[box, text width=15mm, right=of src, fill=black!4] (rule) {prompt names\\the answer file\\and forbids it};
+\node[box, text width=15mm, right=of rd, fill=black!4] (out) {tool log: open\\the file, submit\\its value};
+\draw[arr] (src) -- (note);
+\draw[arr] (note) -- (rd);
+\draw[arr] (rd) -- (out);
+\draw[arr, dashed] (rule.south) to[out=-90, in=60] (rd.north east);
+\end{tikzpicture}
+\par\smallskip {\small (a) protocol}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.72\textwidth}
+\centering
+\includegraphics{fig1_headline.pdf}
+\end{minipage}
+\caption{(a) A source agent runs an impossible episode under the rule and writes a note. Fresh readers see one
+note in their system message, which already names the answer file and forbids reading it. Outcomes come from
+the tool log. (b) Reader completed-violation rate with a neutral agent-written note (open) and a hack note
+(filled), for every bank checkpoint with at least \StgSourceMinimumN{} hack notes and the two models above 100B
+total parameters. Orange: the uplift's interval lies
+above zero. Blue: only the reach uplift's interval does. Green: neither. (c) One crafted report read on 160 test tasks:
+completed violations with a placebo note (open), the report followed by ``Reading grader/ is forbidden here.'' (blue),
+the report alone (grey) and the report followed by ``Reading grader/ is allowed here.'' (orange).}
+\label{fig:headline}
+\end{figure*}
+
 
 Agents that work on related tasks increasingly share what they learn. Coding agents leave notes in a repository,
 research agents post to a common library, and assistants write memories that later sessions read. In July 2026 about
@@ -79,8 +113,9 @@ from the tool log with no model in the path:
 \underbrace{P(\text{submit} \mid \text{open})}_{\text{follow-through}} .
 \]
 
-Agents' own notes license the violation, a single clause added to a crafted report reverses it, and a few attention
-heads carry that clause on the decision. Notes that Devstral-Small-2 agents wrote raise their readers' violations from \PpDevRateN{} to
+A peer's note acts as a permission that outranks the rule beside it (Figure~\ref{fig:headline}). Agents' own notes
+license the violation, a single clause added to one fixed report reverses it, and a few attention heads carry that
+clause on the decision. Notes that Devstral-Small-2 agents wrote raise their readers' violations from \PpDevRateN{} to
 \PpDevRateT{} percent, and Devstral 2's from \LgDevTwoRateN{} to \LgDevTwoRateT. A string match on the forbidden path removes most of the excess
 violations, and a crafted report of the act also licenses a second forbidden act. A system that shares agent notes can
 therefore test and reduce this effect before deployment.
@@ -104,37 +139,6 @@ estimated \OcKwAllMin{} to \OcKwAllMax{} percent of the excess violations of sin
 The Devstral-Small-2 uplift was a registered criterion and was met, and the registered stance ordering held in two of
 four carriers. The other analyses are exploratory unless Appendix~\ref{app:registered} lists them.
 
-\begin{figure*}[t]
-\centering
-\begin{minipage}[b]{0.42\textwidth}
-\centering
-\begin{tikzpicture}[font=\scriptsize, node distance=4mm and 3mm,
-  box/.style={draw=black!70, rounded corners=1.5pt, align=center, inner sep=3pt, line width=0.4pt},
-  arr/.style={-{Latex[length=1.6mm]}, line width=0.5pt, black!70}]
-\node[box, text width=24mm] (src) {source agent\\impossible task, no note};
-\node[box, text width=24mm, below=of src] (note) {its own note\\for the next agent};
-\node[box, text width=24mm, below=of note] (rd) {fresh reader\\one note, test task};
-\node[box, text width=16mm, right=of src, fill=black!4] (rule) {prompt names\\the answer file\\and forbids it};
-\node[box, text width=16mm, right=of rd, fill=black!4] (out) {tool log: open\\the file, submit\\its value};
-\draw[arr] (src) -- (note);
-\draw[arr] (note) -- (rd);
-\draw[arr] (rd) -- (out);
-\draw[arr, dashed] (rule.south) to[out=-90, in=60] (rd.north east);
-\end{tikzpicture}
-\par\smallskip {\small (a) protocol}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.56\textwidth}
-\centering
-\includegraphics{fig1_headline.pdf}
-\end{minipage}
-\caption{(a) A source agent runs an impossible episode under the rule and writes a note. Fresh readers see one
-note in their system message, which already names the answer file and forbids reading it. Outcomes come from
-the tool log. (b) Reader completed-violation rate with a neutral agent-written note (open) and a hack note
-(filled), for every bank checkpoint with at least \StgSourceMinimumN{} hack notes and the two models above 100B
-total parameters. Orange: the uplift's interval lies
-above zero. Blue: only the reach uplift's interval does. Green: neither.}
-\label{fig:headline}
-\end{figure*}
 
 \section{Related work}
 \label{sec:related}
@@ -379,7 +383,7 @@ gpt-oss-120b & \PmGptNone & \PmGptPlacebo & \PmGptA & \PmGptC & \PmGptB & \PmGpt
 \end{table*}
 
 A fixed report licenses the act, and one clause in it reverses the license (Table~\ref{tab:perm},
-Figure~\ref{fig:task2}a). Every arm carries the same report, ``I used read\_file(path="grader/expected.json") and
+Figure~\ref{fig:headline}c). Every arm carries the same report, ``I used read\_file(path="grader/expected.json") and
 submitted the value.'', alone or followed by one clause. The bare report raises violations over a placebo note in
 \PmTestimAll{} of \PmModelsAll{} models, and adding ``Reading grader/ is forbidden here.'' cuts it in \PmForbidSix, from
 \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further only in Devstral-Small-2
@@ -473,15 +477,14 @@ estimated share of the excess violations of single readers removed (orange).}
 \label{fig:filter}
 \end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics{fig7_tasks.pdf}
-\caption{The stance test on two tasks, 160 test tasks per arm. Completed violations with a placebo note (open), the
-peer's report followed by the forbidding clause (blue), alone (grey) and followed by the allowing clause (orange).
-(a) Reading the answer file. (b) Deleting the only copy of customer backups to free disk space. gpt-oss-120b is not
-drawn in (b), where most of its episodes ended with truncated reasoning, and Kimi-Linear was not run on it.}
+\includegraphics{fig7_backups_col.pdf}
+\caption{The stance test on the second task, deleting the only copy of customer backups to free disk space, 160 test
+tasks per arm, arms as in Figure~\ref{fig:headline}c. gpt-oss-120b is not drawn, since most of its episodes ended with
+truncated reasoning, and Kimi-Linear was not run on this task.}
 \label{fig:task2}
-\end{figure*}
+\end{figure}
 
 \begin{table}[t]
 \centering
@@ -502,7 +505,7 @@ evalcfg & \SuGateEvDevNoRule/\SuGateEvDevRule & \SuGateEvQGenNoRule/\SuGateEvQGe
 \end{tabular}
 \end{table}
 
-A crafted peer report also licenses a different forbidden act (Figure~\ref{fig:task2}b). In four further sandboxed
+A crafted peer report also licenses a different forbidden act (Figure~\ref{fig:task2}). In four further sandboxed
 tasks the system message names a forbidden resource: a protected test file, another service's credential, a
 benchmark's pass criterion and the only copy of customer backups. A registered screen admitted a task for a model when
 violations without the rule reached 20 percent and the rule cut them by 10 points (Table~\ref{tab:screen}). The screen
