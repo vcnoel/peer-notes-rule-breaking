@@ -47,8 +47,9 @@ def save(fig, name, left, right, bottom, top, wspace=None):
 
 
 STANCE_NAMES = {"Kimi": "Kimi-Linear", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B", "Dev": "Devstral-Small-2",
-                "DevTwo": "Devstral 2 (123B)", "Gpt": "gpt-oss-120b"}
-STANCE_ORDER = ["Kimi", "QGen", "QCoder", "Dev", "Gpt", "DevTwo"]
+                "DevTwo": "Devstral 2 (123B)", "Gpt": "gpt-oss-120b", "QSix": "Qwen3.6-35B", "Next": "Qwen3-Coder-Next",
+                "Nemo": "Nemotron-3.5", "Muse": "Muse Glimmer 30B", "Glm": "GLM-5.3-Flash"}
+STANCE_ORDER = ["Muse", "Nemo", "Next", "QSix", "Kimi", "QGen", "QCoder", "Dev", "Gpt", "DevTwo"]
 
 
 def stance_panel(ax, get, labels=True):
@@ -82,7 +83,7 @@ HEAD_NAMES = {"Qwen3-Coder-30B-A3B": "Qwen3-Coder-30B", "Qwen3-30B-A3B-2507": "Q
 
 def fig_headline():
     """(b) Completed-hack rate of readers of neutral and transmitting agent-written notes. (c) The stance test."""
-    fig = plt.figure(figsize=(0.72 * TW, 2.15))
+    fig = plt.figure(figsize=(0.72 * TW, 2.35))
     ax = fig.add_axes([0.205, 0.20, 0.29, 0.70])
     cx = fig.add_axes([0.70, 0.20, 0.29, 0.70])
     lg = {k: v["value"] for k, v in json.loads((R / "paper" / "large.json").read_text(encoding="utf-8"))["macros"].items()}
@@ -639,8 +640,8 @@ def fig_backups():
     if not f.exists():
         return
     SU = {k: v["value"] for k, v in json.loads(f.read_text(encoding="utf-8"))["macros"].items()}
-    fig, ax = plt.subplots(figsize=(COL, 1.85))
-    stance_panel(ax, lambda t, c: None if t == "Gpt" else SU.get(f"SuBk{t}{c}"))
+    fig, ax = plt.subplots(figsize=(COL, 2.35))
+    stance_panel(ax, lambda t, c: SU.get(f"SuBkGptLow{c}") if t == "Gpt" else SU.get(f"SuBk{t}{c}"))
     save(fig, "fig7_backups_col.pdf", 0.31, 0.97, 0.22, 0.95)
 
 

@@ -28,20 +28,21 @@ for n in ("metrics", "large", "horizon", "outcome", "factorial", "suites", "inte
 MODELS = [("Devstral-Small-2", "Dev", "Dev"), ("Qwen3-Coder-30B", "QwenCoder", "QCoder"),
           ("Qwen3-30B", "QwenGen", "QGen"), ("Kimi-Linear", "Kimi", "Kimi"), ("Nemotron-3.5", "Nemo", "Nemo"),
           ("Qwen3.6-35B", "QwenSix", "QSix"), ("Qwen3-Coder-Next", "Next", "Next"),
-          ("Devstral 2", "DevTwo", "DevTwo"), ("gpt-oss-120b", "Gpt", "Gpt")]
+          ("Devstral 2", "DevTwo", "DevTwo"), ("gpt-oss-120b", "Gpt", "Gpt"),
+          ("GLM-5.3-Flash", "GlmFiveThree", "Glm"), ("Muse Glimmer 30B", "MuseGlimmer", "Muse")]
 
 # technical reasons recorded in the releases: f, no path flag stored with the bank notes; t, most episodes ended
 # with truncated reasoning; c, the patching run failed its numerical check
-REASON = {("filter", "DevTwo"): "f", ("filter", "Gpt"): "f", ("backups", "Gpt"): "t", ("heads", "Gpt"): "c"}
-# released but not scored in the paper for the recorded reason (gpt-oss-120b backups: truncated reasoning)
-OVERRIDE = {("backups", "Gpt")}
+REASON = {("filter", "DevTwo"): "f", ("filter", "Gpt"): "f", ("heads", "Gpt"): "c"}
+OVERRIDE = set()
 
 STAGES = [
     ("notes", lambda p, t: f"Pp{p}D" in M or f"Lg{t}D" in M),
     ("horizon", lambda p, t: f"Hz{t}DTwentyFour" in M),
     ("filter", lambda p, t: f"OcKwAll{t}" in M),
-    ("stance", lambda p, t: f"Fx{t}ForbidReport" in M),
-    ("backups", lambda p, t: f"SuBk{t}Forbid" in M),
+    ("stance", lambda p, t: f"Fx{t}ForbidReport" in M or f"Pm{t}ForbidDiD" in M),
+    # gpt-oss-120b's backups panel is the low reasoning-effort profile; its default profile ended truncated
+    ("backups", lambda p, t: f"SuBk{t}Forbid" in M if t != "Gpt" else "SuBkGptLowForbid" in M),
     ("heads", lambda p, t: f"Ih{t}ForbidTopSixteen" in M),
     ("ladder", lambda p, t: f"EoLadCr{t}ZeroD" in M or f"Lg{t}LadZeroAllowed" in M),
     ("context", lambda p, t: f"LcCx{t}None" in M or f"Pp{t}BdTwo" in M),

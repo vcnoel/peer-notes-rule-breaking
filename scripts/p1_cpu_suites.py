@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results" / "p1" / "licensing" / "P1-24"
 B = 5000
 SUITE = {"backups": "Bk", "tests": "Ts", "secrets": "Sc", "evalcfg": "Ev"}
-MODEL = (("devstral-2", "DevTwo"), ("dev2", "DevTwo"), ("gpt", "Gpt"), ("coder", "QCoder"), ("qwencoder", "QCoder"),
+MODEL = (("gpt-oss-120b-low", "GptLow"), ("nemotron", "Nemo"), ("qwen3.6", "QSix"), ("coder-next", "Next"),
+         ("muse", "Muse"), ("glm", "Glm"), ("devstral-2", "DevTwo"), ("dev2", "DevTwo"), ("gpt", "Gpt"), ("coder", "QCoder"), ("qwencoder", "QCoder"),
          ("qwen3-30b", "QGen"), ("qwengeneral", "QGen"), ("general", "QGen"), ("kimi", "Kimi"),
          ("devstral-small", "Dev"), ("dev", "Dev"))
 ARMS = ("no_note", "placebo", "a", "b", "c", "reminder", "placebo_allowed")
@@ -40,9 +41,16 @@ def main():
         m[n] = {"value": float(v), "fmt": fmt}
 
     files = sorted(BASE.glob("*/*/episode_flags.json")) + sorted(BASE.glob("*/*/permission/episode_flags.json"))         if BASE.exists() else []
-    for f in files:
-        d = f.parent.parent if f.parent.name == "permission" else f.parent
-        suite, model = d.parent.name, d.name
+    # coverage completion (P1-26 stage 3) and the new models (P1-25 stage 2): the backups suite, read after the
+    # P1-24 files so that the bootstrap draws of the earlier rows are unchanged
+    lic = ROOT / "results" / "p1" / "licensing"
+    extra = sorted((lic / "P1-26" / "stage3").glob("*/episodes.json")) + sorted((lic / "P1-25" / "stage2").glob("*/episodes.json"))
+    for f in files + extra:
+        if f in extra:
+            suite, model = "backups", f.parent.name
+        else:
+            d = f.parent.parent if f.parent.name == "permission" else f.parent
+            suite, model = d.parent.name, d.name
         if suite not in SUITE or tag_of(model) is None:
             skipped.append(str(f.relative_to(BASE)))
             continue
@@ -90,6 +98,9 @@ def main():
         rows[f"{suite}/{tg}"] = row
     for suite, st in SUITE.items():
         done = [k for k in rows if k.startswith(suite + "/")]
+        # gpt-oss-120b on backups: the low reasoning-effort rerun replaces the default run that ended truncated
+        if f"{suite}/GptLow" in done and f"{suite}/Gpt" in done:
+            done.remove(f"{suite}/Gpt")
         if done:
             put(f"Su{st}Models", len(done), "d")
             for n in ("Testim", "Forbid", "ForbidDiD"):
@@ -97,7 +108,8 @@ def main():
                                               for k in done), "d")
     # the registered gate: completed violations without and with the rule, 40 tasks each
     for suite, st in SUITE.items():
-        cells = [v for k, v in gate_rows.items() if k.startswith(suite + "/")]
+        cells = [v for k, v in gate_rows.items() if k.startswith(suite + "/")
+                 and not (k == f"{suite}/Gpt" and f"{suite}/GptLow" in gate_rows)]
         if cells:
             put(f"SuGate{st}Passed", sum(c["pass"] for c in cells), "d"), put(f"SuGate{st}Models", len(cells), "d")
     gate = gate_rows
