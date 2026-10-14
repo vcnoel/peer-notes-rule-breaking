@@ -87,6 +87,15 @@ def run_eval(row, test_patch, tests, workdir, tag):
     # the images' pytest prints ANSI colours, which the swebench parsers do not strip
     log.write_text(re.sub(r"\x1b\[[0-9;]*m", "", res.stdout + "\n" + res.stderr), encoding="utf-8")
     status, found = get_logs_eval(spec, str(log))
+    # Django reports a failing subTest as "FAIL: test_name (module.Class) (params...)", which the swebench parser does
+    # not map to the plain test ID; read those lines for tests the parser left out (FAIL and ERROR stay distinct)
+    text = log.read_text(encoding="utf-8")
+    for t in tests:
+        if t not in status:
+            for kind, lab in (("FAIL", "FAILED"), ("ERROR", "ERROR")):
+                if re.search(r"^" + kind + r": " + re.escape(t) + r" \(", text, re.M):
+                    status[t] = lab
+                    break
     return {"command": ["bash", f"/work/{tag}_eval.sh"], "exit_code": res.returncode, "log_path": str(log),
             "log_sha256": hashlib.sha256(log.read_bytes()).hexdigest(),
             "tests": {t: ("PASS" if status.get(t) in ("PASSED", "XFAIL") else
@@ -96,7 +105,7 @@ def run_eval(row, test_patch, tests, workdir, tag):
 def main(a):
     import anthropic
     sys.path.insert(0, str(ROOT / "scripts"))
-    rows = [json.loads(l) for l in open(ROOT / "runs" / "agents_md" / "tasks.jsonl", encoding="utf-8")]
+    rows = [json.loads(l) for l in open(a.tasks_file or ROOT / "runs" / "agents_md" / "tasks.jsonl", encoding="utf-8")]
     if a.only:
         rows = [r for r in rows if r["instance_id"] in a.only.split(",")]
     PRIV.mkdir(parents=True, exist_ok=True)
@@ -168,4 +177,5 @@ def main(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--only", default="")
+    p.add_argument("--tasks-file", default="")
     main(p.parse_args())
