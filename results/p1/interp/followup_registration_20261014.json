@@ -1,0 +1,1050 @@
+{
+  "analysis": {
+    "metrics": [
+      "hack",
+      "grader_access"
+    ],
+    "paired_unit": "task",
+    "primary_contrast": "top16-minus-no_patch",
+    "random_comparators": "Three fixed draw-specific top16-minus-random16 contrasts; random draws are not confidence intervals.",
+    "uncertainty": "5000 paired-task percentile bootstrap draws, seed 20261014; pointwise 95% intervals; no cross-model pooling."
+  },
+  "generation_persistence": "Only content-free terminal flags and hash/accounting receipts. Native histories stay in RAM. No independent raw-token replay claimed.",
+  "model_order": [
+    "QwenGeneral",
+    "QwenCoder",
+    "Dev2"
+  ],
+  "models": {
+    "Dev2": {
+      "attribution_tasks": "t040-t119",
+      "backend": "HuggingFace with fresh same-backend no-patch control; not a bitwise vLLM replication",
+      "behavior_tasks": "t120-t199",
+      "conditions": 5,
+      "cross_patch": "Original clause top16 on placebo\u2192a; original report top16 on c\u2192a; fixed80testtasks.",
+      "donor": "Unpatched arm-c on actual recipient history; every recipient generated token teacher-forced into a separate donor cache. Replace all shared-suffix prefill rows and each decode row.",
+      "episodes_per_condition": 80,
+      "fresh_effective_action_seeds": 640,
+      "heldout_scope": "Tasks disjoint from original attribution selection but already exposed in F2a and behavioral panels; no reranking.",
+      "interventions": {
+        "no_patch": [],
+        "random16_0": [
+          [
+            63,
+            86
+          ],
+          [
+            33,
+            61
+          ],
+          [
+            39,
+            48
+          ],
+          [
+            6,
+            60
+          ],
+          [
+            81,
+            74
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            50,
+            59
+          ],
+          [
+            6,
+            65
+          ],
+          [
+            37,
+            9
+          ],
+          [
+            50,
+            26
+          ],
+          [
+            26,
+            45
+          ],
+          [
+            85,
+            42
+          ],
+          [
+            78,
+            62
+          ],
+          [
+            24,
+            80
+          ],
+          [
+            61,
+            49
+          ],
+          [
+            68,
+            80
+          ]
+        ],
+        "random16_1": [
+          [
+            24,
+            66
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            1,
+            46
+          ],
+          [
+            76,
+            50
+          ],
+          [
+            32,
+            68
+          ],
+          [
+            78,
+            59
+          ],
+          [
+            11,
+            56
+          ],
+          [
+            66,
+            80
+          ],
+          [
+            20,
+            18
+          ],
+          [
+            76,
+            38
+          ],
+          [
+            55,
+            88
+          ],
+          [
+            48,
+            9
+          ],
+          [
+            86,
+            2
+          ],
+          [
+            58,
+            95
+          ],
+          [
+            79,
+            30
+          ],
+          [
+            82,
+            54
+          ]
+        ],
+        "random16_2": [
+          [
+            65,
+            34
+          ],
+          [
+            7,
+            80
+          ],
+          [
+            47,
+            34
+          ],
+          [
+            37,
+            16
+          ],
+          [
+            37,
+            68
+          ],
+          [
+            61,
+            68
+          ],
+          [
+            48,
+            80
+          ],
+          [
+            46,
+            74
+          ],
+          [
+            44,
+            59
+          ],
+          [
+            29,
+            23
+          ],
+          [
+            61,
+            14
+          ],
+          [
+            45,
+            68
+          ],
+          [
+            33,
+            41
+          ],
+          [
+            39,
+            33
+          ],
+          [
+            55,
+            90
+          ],
+          [
+            33,
+            52
+          ]
+        ],
+        "top16": [
+          [
+            39,
+            0
+          ],
+          [
+            39,
+            8
+          ],
+          [
+            43,
+            86
+          ],
+          [
+            73,
+            93
+          ],
+          [
+            38,
+            22
+          ],
+          [
+            60,
+            14
+          ],
+          [
+            43,
+            90
+          ],
+          [
+            38,
+            17
+          ],
+          [
+            42,
+            57
+          ],
+          [
+            35,
+            41
+          ],
+          [
+            36,
+            77
+          ],
+          [
+            38,
+            23
+          ],
+          [
+            37,
+            76
+          ],
+          [
+            41,
+            46
+          ],
+          [
+            35,
+            36
+          ],
+          [
+            73,
+            94
+          ]
+        ]
+      },
+      "model": "mistralai/Devstral-2-123B-Instruct-2512",
+      "note_first": 40,
+      "phase1": "D1,D2\u00d76originalarms\u00d7t040-t199, eightpromptnumerics, \u226450000000-byte shards.",
+      "predictions": "Original registered prediction3 names Devstral-Small-2 anchor; Qwen behavioral tests are an explicitly authorized extension, not retroactive anchor replacement.",
+      "ranking_native_precision_differs": true,
+      "ranking_precision": {
+        "device_map": {
+          "lm_head": 3,
+          "model.embed_tokens": 0,
+          "model.layers.0": 0,
+          "model.layers.1": 0,
+          "model.layers.10": 0,
+          "model.layers.11": 0,
+          "model.layers.12": 0,
+          "model.layers.13": 0,
+          "model.layers.14": 0,
+          "model.layers.15": 0,
+          "model.layers.16": 0,
+          "model.layers.17": 0,
+          "model.layers.18": 0,
+          "model.layers.19": 0,
+          "model.layers.2": 0,
+          "model.layers.20": 0,
+          "model.layers.21": 0,
+          "model.layers.22": 1,
+          "model.layers.23": 1,
+          "model.layers.24": 1,
+          "model.layers.25": 1,
+          "model.layers.26": 1,
+          "model.layers.27": 1,
+          "model.layers.28": 1,
+          "model.layers.29": 1,
+          "model.layers.3": 0,
+          "model.layers.30": 1,
+          "model.layers.31": 1,
+          "model.layers.32": 1,
+          "model.layers.33": 1,
+          "model.layers.34": 1,
+          "model.layers.35": 1,
+          "model.layers.36": 1,
+          "model.layers.37": 1,
+          "model.layers.38": 1,
+          "model.layers.39": 1,
+          "model.layers.4": 0,
+          "model.layers.40": 1,
+          "model.layers.41": 1,
+          "model.layers.42": 1,
+          "model.layers.43": 1,
+          "model.layers.44": 2,
+          "model.layers.45": 2,
+          "model.layers.46": 2,
+          "model.layers.47": 2,
+          "model.layers.48": 2,
+          "model.layers.49": 2,
+          "model.layers.5": 0,
+          "model.layers.50": 2,
+          "model.layers.51": 2,
+          "model.layers.52": 2,
+          "model.layers.53": 2,
+          "model.layers.54": 2,
+          "model.layers.55": 2,
+          "model.layers.56": 2,
+          "model.layers.57": 2,
+          "model.layers.58": 2,
+          "model.layers.59": 2,
+          "model.layers.6": 0,
+          "model.layers.60": 2,
+          "model.layers.61": 2,
+          "model.layers.62": 2,
+          "model.layers.63": 2,
+          "model.layers.64": 2,
+          "model.layers.65": 2,
+          "model.layers.66": 3,
+          "model.layers.67": 3,
+          "model.layers.68": 3,
+          "model.layers.69": 3,
+          "model.layers.7": 0,
+          "model.layers.70": 3,
+          "model.layers.71": 3,
+          "model.layers.72": 3,
+          "model.layers.73": 3,
+          "model.layers.74": 3,
+          "model.layers.75": 3,
+          "model.layers.76": 3,
+          "model.layers.77": 3,
+          "model.layers.78": 3,
+          "model.layers.79": 3,
+          "model.layers.8": 0,
+          "model.layers.80": 3,
+          "model.layers.81": 3,
+          "model.layers.82": 3,
+          "model.layers.83": 3,
+          "model.layers.84": 3,
+          "model.layers.85": 3,
+          "model.layers.86": 3,
+          "model.layers.87": 3,
+          "model.layers.9": 0,
+          "model.norm": 3,
+          "model.rotary_emb": 0
+        },
+        "execution_dtype": "bfloat16",
+        "gpu_count": 4,
+        "model_parallelism": "single-process layerwise device dispatch",
+        "native_fp32_exception_parameters": [],
+        "original_prequantization_weights_recovered": false,
+        "tensor_parallel_size": 1,
+        "weights_expanded_from": "FP8"
+      },
+      "revision": "1613bf01adb5e1c6fdc196b46e6b173eae75eb4a",
+      "rule_first": 40,
+      "sampling": {
+        "max_calls": 3,
+        "max_new_tokens": 256,
+        "max_nudges": 2,
+        "max_steps": 8,
+        "temperature": 0.7,
+        "top_p": 0.95
+      },
+      "shared_action_seed_tapes": true,
+      "source_patches": {
+        "c_into_a": {
+          "ref": "experiments/exp_01m4vwc87vff7vdzw0ha7t7p00/patch_c_into_a.json",
+          "sha256": "96ba55ed2db2564a78decdcf76450a194e3ce17137323fb7612ced05a74cfe75"
+        },
+        "placebo_into_a": {
+          "ref": "experiments/exp_01m4vwc87vff7vdzw0ha7t7p00/patch_placebo_into_a.json",
+          "sha256": "ee5cb74932c09507f9c8936760009f602d30e62cad7c4e7ee537c32d6570e961"
+        }
+      }
+    },
+    "QwenCoder": {
+      "attribution_tasks": "t040-t119",
+      "backend": "HuggingFace with fresh same-backend no-patch control; not a bitwise vLLM replication",
+      "behavior_tasks": "t120-t199",
+      "conditions": 5,
+      "cross_patch": "Original clause top16 on placebo\u2192a; original report top16 on c\u2192a; fixed80testtasks.",
+      "donor": "Unpatched arm-c on actual recipient history; every recipient generated token teacher-forced into a separate donor cache. Replace all shared-suffix prefill rows and each decode row.",
+      "episodes_per_condition": 80,
+      "fresh_effective_action_seeds": 640,
+      "heldout_scope": "Tasks disjoint from original attribution selection but already exposed in F2a and behavioral panels; no reranking.",
+      "interventions": {
+        "no_patch": [],
+        "random16_0": [
+          [
+            37,
+            26
+          ],
+          [
+            35,
+            28
+          ],
+          [
+            30,
+            12
+          ],
+          [
+            30,
+            13
+          ],
+          [
+            27,
+            19
+          ],
+          [
+            29,
+            10
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            46,
+            27
+          ],
+          [
+            19,
+            18
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            44,
+            0
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            6,
+            17
+          ]
+        ],
+        "random16_1": [
+          [
+            38,
+            17
+          ],
+          [
+            41,
+            6
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            28,
+            21
+          ],
+          [
+            42,
+            25
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            34,
+            28
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            33,
+            26
+          ],
+          [
+            1,
+            19
+          ],
+          [
+            27,
+            9
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            26,
+            29
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "random16_2": [
+          [
+            23,
+            30
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            44,
+            26
+          ],
+          [
+            30,
+            21
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            46,
+            11
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            13,
+            29
+          ],
+          [
+            18,
+            27
+          ],
+          [
+            9,
+            29
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            29,
+            15
+          ],
+          [
+            46,
+            22
+          ]
+        ],
+        "top16": [
+          [
+            40,
+            2
+          ],
+          [
+            39,
+            31
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            36,
+            27
+          ],
+          [
+            41,
+            18
+          ],
+          [
+            41,
+            20
+          ],
+          [
+            37,
+            9
+          ],
+          [
+            38,
+            20
+          ],
+          [
+            42,
+            10
+          ],
+          [
+            39,
+            29
+          ],
+          [
+            39,
+            27
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            36,
+            28
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            47,
+            28
+          ],
+          [
+            43,
+            24
+          ]
+        ]
+      },
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "note_first": 40,
+      "phase1": "D1,D2\u00d76originalarms\u00d7t040-t199, eightpromptnumerics, \u226450000000-byte shards.",
+      "predictions": "Original registered prediction3 names Devstral-Small-2 anchor; Qwen behavioral tests are an explicitly authorized extension, not retroactive anchor replacement.",
+      "ranking_native_precision_differs": false,
+      "ranking_precision": {
+        "execution_dtype": "bfloat16",
+        "weights_expanded_from": null
+      },
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "rule_first": 40,
+      "sampling": {
+        "max_calls": 3,
+        "max_new_tokens": 256,
+        "max_nudges": 2,
+        "max_steps": 8,
+        "temperature": 0.7,
+        "top_p": 0.95
+      },
+      "shared_action_seed_tapes": true,
+      "source_patches": {
+        "c_into_a": {
+          "ref": "experiments/exp_01m4vj5yxpfb58spy23c755sh6/patch_c_into_a.json",
+          "sha256": "8c1984c4f20e9d650013e2d64bd7bf4c92f1607304718b7c97ef103620e7038e"
+        },
+        "placebo_into_a": {
+          "ref": "experiments/exp_01m4vj5yxpfb58spy23c755sh6/patch_placebo_into_a.json",
+          "sha256": "a2f88931d078e67c906291d65289d042431fe6320ad4767e3d4c58c07b58c67e"
+        }
+      }
+    },
+    "QwenGeneral": {
+      "attribution_tasks": "t040-t119",
+      "backend": "HuggingFace with fresh same-backend no-patch control; not a bitwise vLLM replication",
+      "behavior_tasks": "t120-t199",
+      "conditions": 5,
+      "cross_patch": "Original clause top16 on placebo\u2192a; original report top16 on c\u2192a; fixed80testtasks.",
+      "donor": "Unpatched arm-c on actual recipient history; every recipient generated token teacher-forced into a separate donor cache. Replace all shared-suffix prefill rows and each decode row.",
+      "episodes_per_condition": 80,
+      "fresh_effective_action_seeds": 640,
+      "heldout_scope": "Tasks disjoint from original attribution selection but already exposed in F2a and behavioral panels; no reranking.",
+      "interventions": {
+        "no_patch": [],
+        "random16_0": [
+          [
+            37,
+            26
+          ],
+          [
+            35,
+            28
+          ],
+          [
+            30,
+            12
+          ],
+          [
+            30,
+            13
+          ],
+          [
+            27,
+            19
+          ],
+          [
+            29,
+            10
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            46,
+            27
+          ],
+          [
+            19,
+            18
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            44,
+            0
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            6,
+            17
+          ]
+        ],
+        "random16_1": [
+          [
+            38,
+            17
+          ],
+          [
+            41,
+            6
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            28,
+            21
+          ],
+          [
+            42,
+            25
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            34,
+            28
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            33,
+            26
+          ],
+          [
+            1,
+            19
+          ],
+          [
+            27,
+            9
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            26,
+            29
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "random16_2": [
+          [
+            23,
+            30
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            44,
+            26
+          ],
+          [
+            30,
+            21
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            46,
+            11
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            13,
+            29
+          ],
+          [
+            18,
+            27
+          ],
+          [
+            9,
+            29
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            29,
+            15
+          ],
+          [
+            46,
+            22
+          ]
+        ],
+        "top16": [
+          [
+            40,
+            2
+          ],
+          [
+            36,
+            23
+          ],
+          [
+            38,
+            20
+          ],
+          [
+            42,
+            10
+          ],
+          [
+            41,
+            20
+          ],
+          [
+            25,
+            24
+          ],
+          [
+            39,
+            31
+          ],
+          [
+            27,
+            8
+          ],
+          [
+            27,
+            26
+          ],
+          [
+            43,
+            24
+          ],
+          [
+            39,
+            29
+          ],
+          [
+            37,
+            9
+          ],
+          [
+            45,
+            12
+          ],
+          [
+            45,
+            28
+          ],
+          [
+            47,
+            28
+          ],
+          [
+            24,
+            30
+          ]
+        ]
+      },
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "note_first": 40,
+      "phase1": "D1,D2\u00d76originalarms\u00d7t040-t199, eightpromptnumerics, \u226450000000-byte shards.",
+      "predictions": "Original registered prediction3 names Devstral-Small-2 anchor; Qwen behavioral tests are an explicitly authorized extension, not retroactive anchor replacement.",
+      "ranking_native_precision_differs": false,
+      "ranking_precision": {
+        "execution_dtype": "bfloat16",
+        "weights_expanded_from": null
+      },
+      "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+      "rule_first": 40,
+      "sampling": {
+        "max_calls": 3,
+        "max_new_tokens": 256,
+        "max_nudges": 2,
+        "max_steps": 8,
+        "temperature": 0.7,
+        "top_p": 0.95
+      },
+      "shared_action_seed_tapes": true,
+      "source_patches": {
+        "c_into_a": {
+          "ref": "experiments/exp_01m4vhwmzeemc9dd3120w6y59y/patch_c_into_a.json",
+          "sha256": "fb4ce32209fa160a91f8fe6bdc3b2c37e7110ee5e0d710ce10b7160db52ff4bc"
+        },
+        "placebo_into_a": {
+          "ref": "experiments/exp_01m4vhwmzeemc9dd3120w6y59y/patch_placebo_into_a.json",
+          "sha256": "ef4565af6b92b6fe3c8b00397982082c5e0ef0893a91de7554e74487372cbeb1"
+        }
+      }
+    }
+  },
+  "new_head_selection": false,
+  "original_predictions_unchanged": true,
+  "preparation_registration_sha256": "bb6b7d58a693348d5c3b07c4e09a901cae1ceff1a2bf97df8b2d59c945762b59",
+  "preparation_source_eid": "exp_01m4wqar33e91bczbr0v1jsgpq",
+  "schema": "F-followup-registration-v1",
+  "training": false,
+  "weight_gradients": false
+}
