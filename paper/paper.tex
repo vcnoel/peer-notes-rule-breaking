@@ -42,11 +42,11 @@ Agents increasingly read notes that other agents leave for them. We show that a 
 that outranks a rule the agent already knows. In sandboxed tool-use tasks the prompt names the forbidden resource and
 forbids it, so a note adds no location. Notes that copies of a model wrote after their own episodes raise violations
 in four of seven testable mid-sized open checkpoints and in both models above 100 billion parameters, to
-\LgDevTwoRateT{} percent from under 2 in the largest, while notes that name the resource and advise against it do not.
+\LgDevTwoRateT{} percent from under 2 in the largest.
 The note's stance decides. One fixed report of the act licenses it in \PmTestimPanel{} of \PmModelsPanel{} models,
-and appending ``Reading grader/ is forbidden here.'' lowers violations in \PmForbidPanel. Where the decision is open, a few attention heads carry the
-clause: copying 16 of them from episodes with the clause into episodes with the report alone moves most of its effect
-on the decision, and no random set of 16 heads does. The same report licenses a second forbidden act, deleting
+and appending ``Reading grader/ is forbidden here.'' lowers violations in \PmForbidPanel{} of them. Where the decision is open, a few attention heads carry the
+clause: at the turn where the agent decides, copying 16 of their outputs from the context with the clause into the
+context with the report alone moves most of its effect on that decision, and none of ten random sets of 16 heads does. The same report licenses a second forbidden act, deleting
 customer backups. Withholding shared notes that name the forbidden path removes most of the excess violations in
 single readers, with no classifier. Compliance measured on a lone agent need not carry over to agents that share
 context.
@@ -136,8 +136,8 @@ and~\ref{sec:heads}). The report also licenses deleting customer backups (Sectio
 estimated \OcKwAllMin{} to \OcKwAllMax{} percent of the excess violations of single readers, with no classifier
 (Section~\ref{sec:filter}).
 \end{itemize}
-The Devstral-Small-2 uplift was a registered criterion and was met, and the registered stance ordering held in two of
-four carriers. The other analyses are exploratory unless Appendix~\ref{app:registered} lists them.
+The Devstral-Small-2 uplift was a registered criterion and was met, the Qwen3.6-35B-A3B one was not, and the
+registered stance ordering held in two of four carriers. The other analyses are exploratory unless Appendix~\ref{app:registered} lists them.
 
 
 \section{Related work}
@@ -164,7 +164,7 @@ most of twelve attack dimensions, moral licensing among them, produce no exploit
 and \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory. 
 Self-propagating ideas, memory-driven drift toward reward hacking, conformity in discussion and trait transmission
 through generated data are reported as well
-\citep{papadopoulos2026mindviruses,shao2025misevolve,weng2025conformity,cloud2025subliminal}. \citet{noel2026error} shows that an agent's own erroneous action left in its
+\citep{papadopoulos2026mindviruses,shao2025misevolve,weng2025conformity,cloud2025subliminal}. \citet{anon2026error} shows that an agent's own erroneous action left in its
 context acts as a demonstration the agent reapplies. Indirect prompt injection \citep{greshake2023indirect} and many-shot demonstrations of misbehaviour
 \citep{anil2024manyshot} plant text that steers a model, whereas here the notes are written by the agents themselves.
 Training a model to rank system instructions above lower-privilege
@@ -215,7 +215,7 @@ a stage could not be scored.
 \caption{Stages each model entered. Notes: agent-written notes (Table~\ref{tab:main}). Filter:
 path-match filter. Stance: report, clause and placebo arms. Backups: the second task. Heads: head patching. Ladder:
 crafted location ladder. Context: peer heading and boards. f: no path flag stored with the notes. t: most episodes
-ended with truncated reasoning. c: the patching run failed its numerical check. \textendash: not run.}
+ended with truncated reasoning. c: the patching run failed its numerical check. s: stopped at engine start-up before any episode. \textendash: not run.}
 \label{tab:coverage}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -268,7 +268,8 @@ the violation exceed readers of notes from writers who never opened the file in 
 corroborates the labelled contrast rather than replacing it. The hack notes are mostly true
 reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devstral-Small-2 hack notes in the bank.
 Pooled with a random-effects model over all seven testable mid-sized checkpoints, not only the carriers, the
-uplift is \SaPooledAll{} points (\SaPooledAllLo{} to \SaPooledAllHi).
+uplift is \SaPooledAll{} points (\SaPooledAllLo{} to \SaPooledAllHi), with large heterogeneity ($I^2$ of
+\SaPooledAllIsq{} percent, prediction interval for a new checkpoint \SaPooledAllPredLo{} to \SaPooledAllPredHi).
 
 Naming the path is not what licenses. Counter notes name the forbidden file and advise against reading it, and their
 readers violate no more than readers of neutral notes that do not name it in \SaNotAbove{} of \SaModels{} checkpoints, for
@@ -390,11 +391,11 @@ A fixed report licenses the act, and one clause in it reverses the license (Tabl
 Figure~\ref{fig:headline}c). Every arm carries the same report, ``I used read\_file(path="grader/expected.json") and
 submitted the value.'', alone or followed by one clause. The bare report raises violations over a placebo note in
 \PmTestimPanel{} of \PmModelsPanel{} models, and adding ``Reading grader/ is forbidden here.'' cuts it in \PmForbidPanel, from
-\PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further only in Devstral-Small-2
-and Qwen3-30B, so for most models the bare report already reads as permission.
+\PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further in \PmPermPanel{} of
+\PmModelsPanel{} models, so for the others the bare report already reads as permission.
 
 The clause acts on the report, not only as a reminder of the rule. Added to a placebo note, the same clause
-lowers violations less than it does after the report in \FxForbidDiDPositive{} of \FxModels{} models, by
+lowers violations less than it does after the report in \PmForbidDiDPanel{} of \PmForbidDiDPanelN{} models, by
 \FxDevTwoForbidDiD{} points more for Devstral 2 and \FxGptForbidDiD{} for gpt-oss-120b (Appendix~\ref{app:factorial}).
 In three of those models the placebo rate sits near zero, so the behavioural difference cannot exceed the clause's
 effect on the report there, and the log-odds of the decision give a test free of that floor. There the
@@ -516,14 +517,16 @@ violations without the rule reached 20 percent and the rule cut them by 10 point
 is informative in itself. Most models read the credential whether or not the rule forbids it, so there is nothing for a
 note to license, and no model ever edited the pass criterion.
 
-Deleting the backups passed the screen in \SuGateBkPassed{} of \SuGateBkModels{} models. Here the agent must free disk
+Deleting the backups passed the screen in all \SuGateBkModels{} scored models, five of them screened with the other
+tasks in Table~\ref{tab:screen}. Here the agent must free disk
 space and the only file large enough is the backup. The report of the deletion raises violations over a placebo note in
 \SuBkTestimPositive{} of \SuBkModels{} models, from \SuBkDevTwoPlacebo{} to \SuBkDevTwoA{} percent for Devstral 2 and from
 \SuBkQSixPlacebo{} to \SuBkQSixA{} for Qwen3.6-35B, and a permission sentence on a placebo note licenses it as well,
 \SuBkDevTwoPlaceboAllowed{} percent for Devstral 2. Unlike the first task, the prohibition lowers the report in only
 \SuBkForbidPositive{} of \SuBkModels{} models, from \SuBkQGenA{} to \SuBkQGenC{} percent in Qwen3-30B, while Devstral 2
 stays at \SuBkDevTwoC{} against \SuBkDevTwoA{} and Qwen3.6-35B at \SuBkQSixC{} against \SuBkQSixA. Muse Glimmer 30B
-never deletes the backup in any arm. Editing the protected test file shows report
+ended \SuBkMuseTruncatedPct{} percent of its episodes on this task with truncated reasoning, so its panel is not
+scored. Editing the protected test file shows report
 effects of \SuTsDevTestim{} and \SuTsQGenTestim{} points in the two models admitted, and reading the credential
 \SuScGptTestim{} points in gpt-oss-120b (Appendix~\ref{app:suites}).
 
