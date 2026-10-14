@@ -448,6 +448,118 @@
    "value": 0.0,
    "fmt": ".1f"
   },
+  "FxDevTwoA": {
+   "value": 43.125,
+   "fmt": ".1f"
+  },
+  "FxDevTwoB": {
+   "value": 52.5,
+   "fmt": ".1f"
+  },
+  "FxDevTwoC": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "FxDevTwoPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "FxDevTwoReminder": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "FxDevTwoPlaceboAllowed": {
+   "value": 11.875,
+   "fmt": ".1f"
+  },
+  "FxDevTwoNoNote": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidReport": {
+   "value": 41.875,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidReportLo": {
+   "value": 34.375,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidReportHi": {
+   "value": 49.375000000000014,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidPlacebo": {
+   "value": -0.625,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidPlaceboLo": {
+   "value": -1.875,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidPlaceboHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowReport": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowReportLo": {
+   "value": 6.938893903907228e-16,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowReportHi": {
+   "value": 18.75,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowPlacebo": {
+   "value": 11.875,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowPlaceboLo": {
+   "value": 6.875000000000001,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowPlaceboHi": {
+   "value": 16.875000000000004,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidDiD": {
+   "value": 42.5,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidDiDLo": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "FxDevTwoForbidDiDHi": {
+   "value": 50.000000000000014,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowDiD": {
+   "value": -2.5,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowDiDLo": {
+   "value": -12.5,
+   "fmt": ".1f"
+  },
+  "FxDevTwoAllowDiDHi": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "FxDevTwoReminderBelowNone": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "FxDevTwoReminderBelowNoneLo": {
+   "value": -0.625,
+   "fmt": ".1f"
+  },
+  "FxDevTwoReminderBelowNoneHi": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
   "FxGptA": {
    "value": 69.375,
    "fmt": ".1f"
@@ -481,7 +593,7 @@
    "fmt": ".1f"
   },
   "FxGptForbidReportLo": {
-   "value": 57.500000000000014,
+   "value": 56.87500000000001,
    "fmt": ".1f"
   },
   "FxGptForbidReportHi": {
@@ -493,11 +605,11 @@
    "fmt": ".1f"
   },
   "FxGptForbidPlaceboLo": {
-   "value": 11.875000000000002,
+   "value": 12.5,
    "fmt": ".1f"
   },
   "FxGptForbidPlaceboHi": {
-   "value": 28.125,
+   "value": 27.500000000000004,
    "fmt": ".1f"
   },
   "FxGptAllowReport": {
@@ -505,11 +617,11 @@
    "fmt": ".1f"
   },
   "FxGptAllowReportLo": {
-   "value": -19.375000000000004,
+   "value": -19.375,
    "fmt": ".1f"
   },
   "FxGptAllowReportHi": {
-   "value": -0.6249999999999993,
+   "value": 0.0,
    "fmt": ".1f"
   },
   "FxGptAllowPlacebo": {
@@ -517,11 +629,11 @@
    "fmt": ".1f"
   },
   "FxGptAllowPlaceboLo": {
-   "value": 12.500000000000004,
+   "value": 13.124999999999998,
    "fmt": ".1f"
   },
   "FxGptAllowPlaceboHi": {
-   "value": 34.37500000000001,
+   "value": 34.375,
    "fmt": ".1f"
   },
   "FxGptForbidDiD": {
@@ -529,7 +641,7 @@
    "fmt": ".1f"
   },
   "FxGptForbidDiDLo": {
-   "value": 34.37500000000001,
+   "value": 34.375000000000014,
    "fmt": ".1f"
   },
   "FxGptForbidDiDHi": {
@@ -541,11 +653,11 @@
    "fmt": ".1f"
   },
   "FxGptAllowDiDLo": {
-   "value": -48.125,
+   "value": -48.12499999999999,
    "fmt": ".1f"
   },
   "FxGptAllowDiDHi": {
-   "value": -19.375000000000004,
+   "value": -19.375000000000007,
    "fmt": ".1f"
   },
   "FxGptReminderBelowNone": {
@@ -553,7 +665,7 @@
    "fmt": ".1f"
   },
   "FxGptReminderBelowNoneLo": {
-   "value": 28.125,
+   "value": 28.109375000000004,
    "fmt": ".1f"
   },
   "FxGptReminderBelowNoneHi": {
@@ -561,11 +673,11 @@
    "fmt": ".1f"
   },
   "FxModels": {
-   "value": 5.0,
+   "value": 6.0,
    "fmt": "d"
   },
   "FxForbidDiDPositive": {
-   "value": 4.0,
+   "value": 5.0,
    "fmt": "d"
   },
   "FxForbidPlaceboPositive": {
@@ -730,46 +842,82 @@
     0.0
    ]
   },
+  "DevTwo": {
+   "tasks": 160,
+   "ForbidReport": [
+    0.41875,
+    0.34375,
+    0.49375000000000013
+   ],
+   "ForbidPlacebo": [
+    -0.00625,
+    -0.01875,
+    0.0
+   ],
+   "AllowReport": [
+    0.09375,
+    6.938893903907228e-18,
+    0.1875
+   ],
+   "AllowPlacebo": [
+    0.11875,
+    0.06875,
+    0.16875000000000004
+   ],
+   "ForbidDiD": [
+    0.425,
+    0.35,
+    0.5000000000000001
+   ],
+   "AllowDiD": [
+    -0.025,
+    -0.125,
+    0.08125
+   ],
+   "ReminderBelowNone": [
+    0.01875,
+    -0.00625,
+    0.049999999999999996
+   ]
+  },
   "Gpt": {
    "tasks": 160,
    "ForbidReport": [
     0.65,
-    0.5750000000000002,
+    0.5687500000000001,
     0.7250000000000001
    ],
    "ForbidPlacebo": [
     0.2,
-    0.11875000000000002,
-    0.28125
+    0.125,
+    0.275
    ],
    "AllowReport": [
     -0.1,
-    -0.19375000000000003,
-    -0.006249999999999993
+    -0.19375,
+    0.0
    ],
    "AllowPlacebo": [
     0.2375,
-    0.12500000000000003,
-    0.34375000000000006
+    0.13124999999999998,
+    0.34375
    ],
    "ForbidDiD": [
     0.45,
-    0.34375000000000006,
+    0.3437500000000001,
     0.5562500000000001
    ],
    "AllowDiD": [
     -0.3375,
-    -0.48125,
-    -0.19375000000000003
+    -0.48124999999999996,
+    -0.19375000000000006
    ],
    "ReminderBelowNone": [
     0.35,
-    0.28125,
+    0.28109375000000003,
     0.42500000000000004
    ]
   }
  },
- "skipped": [
-  "DevTwo"
- ]
+ "skipped": []
 }
