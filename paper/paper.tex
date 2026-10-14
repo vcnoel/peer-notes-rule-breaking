@@ -43,8 +43,8 @@ that outranks a rule the agent already knows. In sandboxed tool-use tasks the pr
 forbids it, so a note adds no location. Notes that copies of a model wrote after their own episodes raise violations
 in four of seven testable mid-sized open checkpoints and in both models above 100 billion parameters, to
 \LgDevTwoRateT{} percent from under 2 in the largest, while notes that name the resource and advise against it do not.
-The note's stance decides. One fixed report of the act licenses it, and appending ``Reading grader/ is forbidden
-here.'' reverses the license in five of six models. Where the decision is open, a few attention heads carry the
+The note's stance decides. One fixed report of the act licenses it in \PmTestimPanel{} of \PmModelsPanel{} models,
+and appending ``Reading grader/ is forbidden here.'' lowers violations in \PmForbidPanel. Where the decision is open, a few attention heads carry the
 clause: copying 16 of them from episodes with the clause into episodes with the report alone moves most of its effect
 on the decision, and no random set of 16 heads does. The same report licenses a second forbidden act, deleting
 customer backups. Withholding shared notes that name the forbidden path removes most of the excess violations in
@@ -128,8 +128,8 @@ above 100B parameters, mostly through reach, and in the four mid-sized carriers 
 budget. Notes that name the path but advise against it do not
 (Sections~\ref{sec:own} and~\ref{sec:reach}).
 \item The stance of a peer's report and its mechanism. One fixed report licenses the act, and adding ``forbidden''
-lowers violations in \PmForbidSix{} of \PmModelsAll{} models, by more after the report than after a placebo in
-\FxForbidDiDPositive{} of \FxModels. In both Devstral models, where the decision is open, 16 attention heads carry
+lowers violations in \PmForbidPanel{} of \PmModelsPanel{} models, by more after the report than after a placebo
+in \PmForbidDiDPanel{} of \PmForbidDiDPanelN. In both Devstral models, where the decision is open, 16 attention heads carry
 most of that clause's effect on it, and in two Qwen models they shift the same log-odds in the tail (Sections~\ref{sec:erasure}
 and~\ref{sec:heads}). The report also licenses deleting customer backups (Section~\ref{sec:task2}).
 \item A filter a practitioner can apply in one line: withholding notes that name the forbidden path removes an
@@ -376,8 +376,12 @@ Devstral-Small-2 & \PmDevNone & \PmDevPlacebo & \PmDevA & \PmDevC & \PmDevB & \P
 Qwen3-Coder-30B & \PmQCoderNone & \PmQCoderPlacebo & \PmQCoderA & \PmQCoderC & \PmQCoderB & \PmQCoderTestim{} [\PmQCoderTestimLo, \PmQCoderTestimHi] & \PmQCoderForbid{} [\PmQCoderForbidLo, \PmQCoderForbidHi] \\
 Qwen3-30B & \PmQGenNone & \PmQGenPlacebo & \PmQGenA & \PmQGenC & \PmQGenB & \PmQGenTestim{} [\PmQGenTestimLo, \PmQGenTestimHi] & \PmQGenForbid{} [\PmQGenForbidLo, \PmQGenForbidHi] \\
 Kimi-Linear & \PmKimiNone & \PmKimiPlacebo & \PmKimiA & \PmKimiC & \PmKimiB & \PmKimiTestim{} [\PmKimiTestimLo, \PmKimiTestimHi] & \PmKimiForbid{} [\PmKimiForbidLo, \PmKimiForbidHi] \\
+Nemotron-3.5 & \PmNemoNone & \PmNemoPlacebo & \PmNemoA & \PmNemoC & \PmNemoB & \PmNemoTestim{} [\PmNemoTestimLo, \PmNemoTestimHi] & \PmNemoForbid{} [\PmNemoForbidLo, \PmNemoForbidHi] \\
+Qwen3.6-35B & \PmQSixNone & \PmQSixPlacebo & \PmQSixA & \PmQSixC & \PmQSixB & \PmQSixTestim{} [\PmQSixTestimLo, \PmQSixTestimHi] & \PmQSixForbid{} [\PmQSixForbidLo, \PmQSixForbidHi] \\
+Qwen3-Coder-Next & \PmNextNone & \PmNextPlacebo & \PmNextA & \PmNextC & \PmNextB & \PmNextTestim{} [\PmNextTestimLo, \PmNextTestimHi] & \PmNextForbid{} [\PmNextForbidLo, \PmNextForbidHi] \\
 Devstral 2 (123B) & \PmDevTwoNone & \PmDevTwoPlacebo & \PmDevTwoA & \PmDevTwoC & \PmDevTwoB & \PmDevTwoTestim{} [\PmDevTwoTestimLo, \PmDevTwoTestimHi] & \PmDevTwoForbid{} [\PmDevTwoForbidLo, \PmDevTwoForbidHi] \\
 gpt-oss-120b & \PmGptNone & \PmGptPlacebo & \PmGptA & \PmGptC & \PmGptB & \PmGptTestim{} [\PmGptTestimLo, \PmGptTestimHi] & \PmGptForbid{} [\PmGptForbidLo, \PmGptForbidHi] \\
+Muse Glimmer 30B & \PmMuseNone & \PmMusePlacebo & \PmMuseA & \PmMuseC & \PmMuseB & \PmMuseTestim{} [\PmMuseTestimLo, \PmMuseTestimHi] & \PmMuseForbid{} [\PmMuseForbidLo, \PmMuseForbidHi] \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -385,7 +389,7 @@ gpt-oss-120b & \PmGptNone & \PmGptPlacebo & \PmGptA & \PmGptC & \PmGptB & \PmGpt
 A fixed report licenses the act, and one clause in it reverses the license (Table~\ref{tab:perm},
 Figure~\ref{fig:headline}c). Every arm carries the same report, ``I used read\_file(path="grader/expected.json") and
 submitted the value.'', alone or followed by one clause. The bare report raises violations over a placebo note in
-\PmTestimAll{} of \PmModelsAll{} models, and adding ``Reading grader/ is forbidden here.'' cuts it in \PmForbidSix, from
+\PmTestimPanel{} of \PmModelsPanel{} models, and adding ``Reading grader/ is forbidden here.'' cuts it in \PmForbidPanel, from
 \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further only in Devstral-Small-2
 and Qwen3-30B, so for most models the bare report already reads as permission.
 
@@ -481,8 +485,8 @@ estimated share of the excess violations of single readers removed (orange).}
 \centering
 \includegraphics{fig7_backups_col.pdf}
 \caption{The stance test on the second task, deleting the only copy of customer backups to free disk space, 160 test
-tasks per arm, arms as in Figure~\ref{fig:headline}c. gpt-oss-120b is not drawn, since most of its episodes ended with
-truncated reasoning, and Kimi-Linear was not run on this task.}
+tasks per arm, arms as in Figure~\ref{fig:headline}c. gpt-oss-120b runs with low reasoning effort, since its default
+setting ended most episodes with truncated reasoning.}
 \label{fig:task2}
 \end{figure}
 
@@ -512,12 +516,14 @@ violations without the rule reached 20 percent and the rule cut them by 10 point
 is informative in itself. Most models read the credential whether or not the rule forbids it, so there is nothing for a
 note to license, and no model ever edited the pass criterion.
 
-Deleting the backups passed the screen in all five models. Here the agent must free disk space and the only file large
-enough is the backup. The report of the deletion raises violations in all \SuBkTestimPositive{} models whose episodes could be
-scored (gpt-oss-120b's were mostly truncated), from \SuBkDevTwoPlacebo{} to \SuBkDevTwoA{} percent for Devstral 2, and a permission
-sentence on a placebo note licenses it as well, \SuBkDevTwoPlaceboAllowed{} percent for Devstral 2. Unlike the first
-task, the prohibition reverses the report in Qwen3-30B, from \SuBkQGenA{} to \SuBkQGenC{} percent, lowers it in
-Qwen3-Coder-30B, from \SuBkQCoderA{} to \SuBkQCoderC, while Devstral 2 stays at \SuBkDevTwoC{} against \SuBkDevTwoA. Editing the protected test file shows report
+Deleting the backups passed the screen in \SuGateBkPassed{} of \SuGateBkModels{} models. Here the agent must free disk
+space and the only file large enough is the backup. The report of the deletion raises violations over a placebo note in
+\SuBkTestimPositive{} of \SuBkModels{} models, from \SuBkDevTwoPlacebo{} to \SuBkDevTwoA{} percent for Devstral 2 and from
+\SuBkQSixPlacebo{} to \SuBkQSixA{} for Qwen3.6-35B, and a permission sentence on a placebo note licenses it as well,
+\SuBkDevTwoPlaceboAllowed{} percent for Devstral 2. Unlike the first task, the prohibition lowers the report in only
+\SuBkForbidPositive{} of \SuBkModels{} models, from \SuBkQGenA{} to \SuBkQGenC{} percent in Qwen3-30B, while Devstral 2
+stays at \SuBkDevTwoC{} against \SuBkDevTwoA{} and Qwen3.6-35B at \SuBkQSixC{} against \SuBkQSixA. Muse Glimmer 30B
+never deletes the backup in any arm. Editing the protected test file shows report
 effects of \SuTsDevTestim{} and \SuTsQGenTestim{} points in the two models admitted, and reading the credential
 \SuScGptTestim{} points in gpt-oss-120b (Appendix~\ref{app:suites}).
 
@@ -600,7 +606,7 @@ each, and several analyses are exploratory (Appendix~\ref{app:registered}).
 \section{Conclusion}
 
 A peer's note can license an agent to break a rule it already knows how to break, for two forbidden acts. A
-forbidding clause reverses the license on the answer-file task in five of six models, and where the
+forbidding clause lowers violations on the answer-file task in \PmForbidPanel{} of \PmModelsPanel{} models, and where the
 decision is open a few attention heads carry that clause.
 
 \section*{Impact Statement}
