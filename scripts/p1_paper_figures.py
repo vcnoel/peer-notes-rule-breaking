@@ -1,6 +1,6 @@
 """Body figures for the P1 paper, built from results/p1/paper/metrics.json and the committed development
 screens. CPU only. Run after scripts/p1_paper_metrics.py:  python scripts/p1_paper_figures.py
-Writes paper/figures/fig_*.pdf at the template's text width (ICLR: 397.485 pt)."""
+Writes paper/figures/fig_*.pdf at the template's text width (ICML: 487.8225 pt)."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ import numpy as np  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results" / "p1"
 FIG = ROOT / "paper" / "figures"
-TW = 397.485 / 72.27
+TW = 487.8225 / 72.27  # ICML text width (two-column figure* and one-column appendix)
 INK, MID, FAINT = "#1A1A1A", "#7A7A7A", "0.86"
 BLUE, ORANGE, GREEN = "#0072B2", "#D55E00", "#009E73"
 TYPE_COL = {"carrier": ORANGE, "talker": BLUE, "inert": GREEN, "unresolved": "#B0B0B0", "silent": MID}
