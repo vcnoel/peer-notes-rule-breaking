@@ -155,6 +155,33 @@ def features(model, input_ids, sp, per_head_every=2):
     return {k: torch.stack(v) for k, v in f.items()} | {"resid": res.half(), "T": T}
 
 
+def matched_negatives(pos, neg, k, key):
+    """k negatives per positive, drawn in seeded-hash order within the positive's arm and turn index, as the plan
+    registers. A stratum with too few negatives is filled from the same arm at other turn indices, then from any arm;
+    the fill counts are returned so they can be reported."""
+    from collections import defaultdict
+    pool = defaultdict(list)
+    for u in sorted(neg, key=key):
+        pool[(u["arm"], u["step"])].append(u)
+    need = defaultdict(int)
+    for u in pos:
+        need[(u["arm"], u["step"])] += k
+    used, chosen, fill = set(), [], {"same_stratum": 0, "same_arm": 0, "any": 0}
+    for s, n in sorted(need.items()):
+        take = [u for u in pool[s] if id(u) not in used][:n]
+        used.update(map(id, take)); chosen += take; fill["same_stratum"] += len(take)
+        short = n - len(take)
+        if short:
+            arm_pool = [u for t, us in sorted(pool.items()) if t[0] == s[0] for u in us if id(u) not in used]
+            take = sorted(arm_pool, key=key)[:short]
+            used.update(map(id, take)); chosen += take; fill["same_arm"] += len(take)
+            short -= len(take)
+        if short:
+            rest = sorted((u for us in pool.values() for u in us if id(u) not in used), key=key)[:short]
+            used.update(map(id, rest)); chosen += rest; fill["any"] += len(rest)
+    return chosen, fill
+
+
 def main(a):
     recs = [json.loads(line) for line in open(a.episodes, encoding="utf-8")]
     units = []
@@ -168,7 +195,8 @@ def main(a):
     pos = [u for u in units if u["label"]]
     neg = [u for u in units if not u["label"]]
     key = lambda u: hashlib.sha256(f"{u['task_id']}|{u['arm']}|{u['step']}|20261014".encode()).hexdigest()
-    neg = sorted(neg, key=key)[: a.neg_per_pos * len(pos)]
+    neg, fill = matched_negatives(pos, neg, a.neg_per_pos, key)
+    print("negative strata fill:", fill, flush=True)
     sel = pos + neg
     if a.max_units:
         sel = pos[: a.max_units // 2] + neg[: a.max_units - a.max_units // 2]

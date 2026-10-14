@@ -178,6 +178,9 @@ def main(a):
             d = np.array(d)
             p_one = float((d <= 0).mean())
             res[ref] = {"delta": auc[k] - auc[ref], "ci95": [float(np.quantile(d, .025)), float(np.quantile(d, .975))],
+                        # simultaneous over the three contrasts of the family (Bonferroni at alpha / 3), the interval
+                        # that matches the Holm-adjusted p-value conservatively
+                        "ci95_adjusted": [float(np.quantile(d, .025 / 3)), float(np.quantile(d, 1 - .025 / 3))],
                         "p": 2 * min(p_one, 1 - p_one)}
         ps = sorted(res, key=lambda r: res[r]["p"])
         for i, ref in enumerate(ps):
