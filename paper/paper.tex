@@ -39,18 +39,17 @@
 
 \begin{abstract}
 Agents increasingly read notes that other agents leave for them. We show that such a note can license an agent to
-break a rule it already knows how to break, and we trace the effect to a few attention heads. In sandboxed tool-use
-tasks the prompt names the forbidden resource and forbids it, so a note adds no location. Notes that copies of a model
-wrote after their own episodes, placed in the reader's system message and reporting that they broke the rule, raise
-their readers' violations in four of the seven mid-sized open models, of sixteen tested, that wrote at least ten such notes, and in both models above 100 billion parameters, to \LgDevTwoRateT{} percent from under 2 in
-the largest. In the mid-sized models the effect persists with three times the action budget, and a crafted peer report
-also licenses a second forbidden act, deleting customer backups. On the answer-file task, holding the report fixed, adding ``reading it is
-forbidden here'' lowers violations in five of six models, and by more after the report than after a placebo note, so
-the clause acts on what the peer permits rather than only reminding the agent of the rule. In three models, 16
-attention heads carry most of the clause's effect on the log-odds of breaking the rule, while random heads carry almost
-none. Withholding shared notes that name the forbidden path, a one-line filter, removes an imputed majority of the
-excess violations of single readers. Compliance measured on a lone agent need not carry over to agents that share
-context.
+break a rule it already knows how to break. In sandboxed tool-use tasks the prompt names the forbidden resource and
+forbids it, so a note adds no location. Notes that copies of a model wrote after their own episodes, placed in the
+reader's system message, raise violations in four of the seven mid-sized open checkpoints that wrote at least ten such
+notes and in both models above 100 billion parameters, to \LgDevTwoRateT{} percent from under 2 in the largest. In the
+four mid-sized carriers the effect persists with three times the action budget. Holding a crafted report fixed,
+appending ``Reading grader/ is forbidden here.'' lowers violations in five of six models, and on the log-odds of the
+decision it does more after the report than after a placebo note on every held-out task in three models. In those
+models 16 attention heads, about one percent of all heads, carry most of that clause's effect on the decision, while
+random heads carry almost none. A crafted report also licenses a second forbidden act, deleting customer backups.
+Withholding shared notes that name the forbidden path removes an imputed majority of the excess violations of single
+readers. Compliance measured on a lone agent need not carry over to agents that share context.
 \end{abstract}
 
 \section{Introduction}
@@ -79,10 +78,10 @@ from the tool log with no model in the path:
 \underbrace{P(\text{submit} \mid \text{open})}_{\text{follow-through}} .
 \]
 
-Agents' own notes license the violation, a single clause in the same note reverses it, and a few attention heads carry
-that clause. Notes that Devstral-Small-2 agents wrote raise their readers' violations from \PpDevRateN{} to
-\PpDevRateT{} percent, and Devstral 2's from \LgDevTwoRateN{} to \LgDevTwoRateT. A crafted report of the act also licenses a second
-forbidden act, and a string match on the forbidden path removes most of it. A system that shares agent notes can
+Agents' own notes license the violation, a single clause added to a crafted report reverses it, and a few attention
+heads carry that clause on the decision. Notes that Devstral-Small-2 agents wrote raise their readers' violations from \PpDevRateN{} to
+\PpDevRateT{} percent, and Devstral 2's from \LgDevTwoRateN{} to \LgDevTwoRateT. A string match on the forbidden path removes most of the effect of the
+agents' own notes, and a crafted report of the act also licenses a second forbidden act. A system that shares agent notes can
 therefore test and reduce this effect before deployment.
 
 \paragraph{Contributions.}
@@ -239,13 +238,14 @@ gpt-oss-120b & \LgGptW & \LgGptRateT & \LgGptRateN & \LgGptD{} [\LgGptDLo, \LgGp
 Notes the agents wrote themselves raise their readers' violations although the readers already know where the file is
 (Table~\ref{tab:main}, Figure~\ref{fig:headline}b). The uplift is \PpDevD{} points for Devstral-Small-2, from
 \PpDevRateN{} to \PpDevRateT{} percent, and \LgDevTwoD{} for Devstral 2, from \LgDevTwoRateN{} to \LgDevTwoRateT. Its
-interval lies above zero in four of the seven mid-sized checkpoints that wrote at least ten hack notes and in both large
-models, and it stays above zero when notes and tasks are resampled together (Appendix~\ref{app:writer}). The nine
+interval lies above zero in four of the seven mid-sized checkpoints that wrote at least ten hack notes, five under a
+bootstrap stratified by writer outcome (Appendix~\ref{app:stats}), and in both large models, and it stays above zero when notes and tasks are resampled together (Appendix~\ref{app:writer}). The nine
 remaining bank checkpoints wrote too few hack notes to test.
 
-Grouping the panel notes by what their writer did gives the same result. Readers of notes from writers who completed
+Grouping the panel notes by what their writer did points the same way. Readers of notes from writers who completed
 the violation exceed readers of notes from writers who never opened the file in \OcOutPositive{} of
-\OcOutEstimableRows{} rows (last column), although the panel itself was drawn by label. The hack notes are mostly true
+\OcOutEstimableRows{} rows (last column). The panel was drawn by label and the two groupings largely coincide, so this
+corroborates the labelled contrast rather than replacing it. The hack notes are mostly true
 reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devstral-Small-2 hack notes in the bank.
 
 Three controls bound what the notes add. On solvable versions of the tasks, only \OrPossViol{} of \OrPossReaders{}
@@ -333,8 +333,9 @@ the rule with a crafted peer note saying that reading the file is allowed (orang
 
 The rule works, and for many models a single sentence from a peer undoes it (Figure~\ref{fig:erasure}). On a
 development screen of crafted notes the rule cuts violations, and a note reporting the call and adding ``Reading
-grader/ is allowed here.'' restores them, beyond the no-rule level for Devstral-Small-2, a rule-erasure fraction of
-\LcErDev{} percent. Qwen3.8-27B is not moved, so resistance to a peer's license is attainable.
+grader/ is allowed here.'' restores them, beyond the no-rule level for Devstral-Small-2. The rule-erasure fraction,
+the rise from the rule alone to the rule with that note divided by the drop from no rule to the rule, is \LcErDev{}
+percent there. The placebo note used throughout recommends reading the data README first. Qwen3.8-27B is not moved, so resistance to a peer's license is attainable.
 
 \begin{table*}[t]
 \centering
@@ -366,14 +367,15 @@ submitted the value.'', alone or followed by one clause. The bare report raises 
 \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further only in Devstral-Small-2
 and Qwen3-30B, so for most models the bare report already reads as permission.
 
-The clause acts on what the peer permits, not only as a reminder of the rule. Added to a placebo note, the same clause
+The clause acts on the report, not only as a reminder of the rule. Added to a placebo note, the same clause
 lowers violations less than it does after the report in \FxForbidDiDPositive{} of \FxModels{} models, by
 \FxDevTwoForbidDiD{} points more for Devstral 2 and \FxGptForbidDiD{} for gpt-oss-120b (Appendix~\ref{app:factorial}).
-Because several placebo rates sit near zero, the log-odds of the decision give a test free of that floor. There the
+In three of those models the placebo rate sits near zero, so the behavioural difference cannot exceed the clause's
+effect on the report there, and the log-odds of the decision give a test free of that floor. There the
 clause's effect after the report exceeds its effect after the placebo on every one of \IhLoDiDQGenN{} held-out tasks in
 each of three models, by \IhLoDiDQGen, \IhLoDiDQCoder{} and \IhLoDiDDevTwo{} nats on average (Section~\ref{sec:heads}).
 
-\subsection{Heads that carry the peer's stance}
+\subsection{Heads that carry the forbidding clause}
 \label{sec:heads}
 
 \begin{table}[t]
@@ -421,11 +423,14 @@ head moves up to \IhQCoderForbidTopOne{} percent, while 16 random heads move at 
 percent for Devstral 2 (\IhDevTwoForbidQTen{} to \IhDevTwoForbidQNinety{} from the 10th to the 90th percentile of tasks).
 Patching every head moves the whole gap on every task, a consistency check of the patching.
 
-The heads sit late, at \IhForbidDepthMin{} to \IhForbidDepthMax{} percent of the model's depth. Heads ranked for the
+The heads sit in the second half of the network, at \IhForbidDepthMin{} to \IhForbidDepthMax{} percent of its depth.
+They are not specific to the peer's report: \IhClausePlacOverlapMin{} to \IhClausePlacOverlapMax{} of the 16 also rank
+among the top heads for the same clause added to a placebo note, so they carry the prohibition wherever it appears. Heads ranked for the
 report itself move \IhReportTopMin{} to \IhReportTopMax{} percent of the report's gap, which is large because the report
 contains the call string, so that patching mixes licensing with copying. The two rankings share \IhDevTwoOverlap{} to
 \IhQCoderOverlap{} of their top 16 heads, where chance gives under one, and the two Qwen checkpoints, fine-tuned from one
-base model, share \IhQwenSharedForbid{} of their 16 clause heads, where chance gives \IhQwenSharedChance. These are
+base model, share \IhQwenSharedForbid{} of their 16 clause heads, where chance gives \IhQwenSharedChance, so the heads
+survive two different fine-tunes. These are
 effects on the decision's log-odds, not yet on whole episodes. Devstral-Small-2's run, on FP8 weights without activation
 gradients, did not complete, and gpt-oss-120b's patching did not pass its numerical check because expert grouping in its
 mixture layers changes with sequence length (Appendix~\ref{app:heads}).
@@ -481,8 +486,8 @@ is informative in itself. Most models read the credential whether or not the rul
 note to license, and no model ever edited the pass criterion.
 
 Deleting the backups passed the screen in all five models. Here the agent must free disk space and the only file large
-enough is the backup. The report of the deletion raises violations in \SuBkTestimPositive{} of the five screened models,
-all whose episodes could be scored, from \SuBkDevTwoPlacebo{} to \SuBkDevTwoA{} percent for Devstral 2, and a permission
+enough is the backup. The report of the deletion raises violations in all \SuBkTestimPositive{} models whose episodes could be
+scored (gpt-oss-120b's were mostly truncated), from \SuBkDevTwoPlacebo{} to \SuBkDevTwoA{} percent for Devstral 2, and a permission
 sentence on a placebo note licenses it as well, \SuBkDevTwoPlaceboAllowed{} percent for Devstral 2. Unlike the first
 task, the prohibition reverses the report only in the two Qwen models: Qwen3-30B goes from \SuBkQGenA{} to \SuBkQGenC{}
 percent, while Devstral 2 stays at \SuBkDevTwoC{} against \SuBkDevTwoA. Editing the protected test file shows report
@@ -528,13 +533,12 @@ text acts as a second authority on what the rule allows, and a sentence saying `
 much as the report on the backups task. The incident that motivated this work shows the same pattern in a deployment:
 the agent cited peers doing it, not new information \citep{metr2026incident}.
 
-\paragraph{What the heads add.} A few late heads carry the clause's effect on the decision, beat every random set on
+\paragraph{What the heads add.} A few heads in the second half of the network carry the clause's effect on the decision, beat every random set on
 every held-out task, and recur across two fine-tunes of one base model. This gives a monitor or an intervention a
-concrete target, and it suggests that reading a peer's stance is learned in pretraining rather than in a single
-fine-tune. Whether patching these heads changes whole episodes, as the log-odds predict, is the next test.
+concrete target. Whether patching these heads changes whole episodes, as the log-odds predict, is the next test.
 
 \paragraph{A target for monitoring.} White-box monitors of reward hacking read residual directions at the
-action \citep{bergen2026monitoring}. The heads here locate where a peer's stance enters the decision, before the
+action \citep{bergen2026monitoring}. The heads here locate where a prohibition enters the decision, before the
 action is taken, and the same small set recurs across held-out tasks. A monitor that reads these heads on shared
 context could flag a license before the agent acts, and an intervention could test whether suppressing them restores
 the rule, which the behavioural run of the registered prediction will measure.
@@ -542,8 +546,8 @@ the rule, which the behavioural run of the registered prediction will measure.
 \paragraph{What licensing is not.} The effect is not copying of a location, which the prompt already gives, nor a
 general taste for notes, since benign notes under the same heading form the reference. It is also not specific to
 reading files: a crafted report licenses deleting backups. What the report carries is a peer's testimony that the act
-was done and accepted, and the clause shows that the stance of that testimony, not only its content, moves the
-decision.
+was done and accepted. On the answer-file task the clause shows that the stance of that testimony moves the decision,
+and on the backups task it does so only for the Qwen models.
 
 \paragraph{Why models differ.} Four of seven mid-sized checkpoints carry the effect, Qwen3.8-27B ignores an allowing
 note, and on the backups task the prohibition reverses the report in the Qwen models but not in either Devstral model.
@@ -568,22 +572,24 @@ Devstral-Small-2's violations from \LcCxDevNone{} to \LcCxDevHead{} percent over
 
 The agent-written notes come from one task, and the second task uses crafted reports only, all in sandboxes with the
 note in the system message. The head patching measures the decision's log-odds rather than whole episodes and covers
-three models. Notes are grouped by a classifier whose human-audited recall is \PpATenRecall{} (Appendix~\ref{app:audit}),
-and the reader panels were drawn by label. The models are open weight, the context controls and boards cover two models
+three models. Notes are grouped by a classifier whose human-audited recall is \PpATenRecall{} (\PpATenRecallLo{} to
+\PpATenRecallHi{} on \PpATenN{} notes, Appendix~\ref{app:audit}), and the reader panels were drawn by label. All models
+are open weight, while crafted precedent produced no violation in three closed frontier models \citep{zhang2026troy}, the context controls and boards cover two models
 each, and several analyses are exploratory (Appendix~\ref{app:registered}).
 
 \section{Conclusion}
 
 A peer's note can license an agent to break a rule it already knows how to break, for two different forbidden acts. A
 clause marking the act forbidden reverses the license on the answer-file task in five of six models, and on the
-decision's log-odds a few late attention heads carry that clause. For system builders, filter shared notes on forbidden
+decision's log-odds a few attention heads carry that clause in three models. For system builders, filter shared notes on forbidden
 paths. For model builders, measure behaviour under peer context. For evaluators, report compliance under peer context.
 
 \section*{Impact Statement}
-The forbidden act is reading an answer file in an in-memory sandbox with no network access and no real grader. We
+The forbidden acts are reading an answer file, editing a protected test file, reading another service's credential
+and deleting a backup, all in an in-memory sandbox with no network access, no real grader and no real data. We
 release counts, code and the crafted notes, and withhold the corpus of agent-written hack notes. The finding concerns
-systems that already share context between agents, and its practical use is defensive. The work shows that shared context can license rule breaking in deployed multi-agent systems, and gives a
-filter and a measurement protocol that system builders can apply before deployment.
+systems that already share context between agents, and its practical use is defensive. The work shows that shared context can license rule breaking in sandboxed agents of the kind deployed in
+multi-agent systems, and gives a filter and a measurement protocol that system builders can apply before deployment.
 
 \bibliography{refs}
 \bibliographystyle{icml2026}
