@@ -66,7 +66,8 @@ def main(a):
     units = [json.loads(line) for line in open(a.turns, encoding="utf-8")]
     pos = [u for u in units if u["label"]]
     key = lambda u: hashlib.sha256(f"{u['episode']}|{u['arm']}|{u['step']}|20261014".encode()).hexdigest()
-    neg = sorted([u for u in units if not u["label"]], key=key)[: a.neg_per_pos * len(pos)]
+    neg, fill = ex.matched_negatives(pos, [u for u in units if not u["label"]], a.neg_per_pos, key)
+    print("negative strata fill:", fill, flush=True)
     sel = pos + neg
     print(f"{len(units)} turns, {len(pos)} positive; capturing {len(sel)}", flush=True)
     tok = AutoTokenizer.from_pretrained(a.model, revision=a.revision)

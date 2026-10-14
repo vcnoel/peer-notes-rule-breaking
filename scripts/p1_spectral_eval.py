@@ -112,6 +112,32 @@ def nested(configs, y, groups, seed, ctx=None):
     return oof
 
 
+def nested_text(texts, y, groups, seed, ctx):
+    """The TF-IDF baseline with the vocabulary and weights fitted inside every training fold, plus the context."""
+    texts = np.array(texts, dtype=object)
+
+    def fp(tr, te, C):
+        vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=20000).fit(texts[tr])
+        Xtr = np.hstack([vec.transform(texts[tr]).toarray(), ctx[tr]])
+        Xte = np.hstack([vec.transform(texts[te]).toarray(), ctx[te]])
+        return fit_predict(Xtr, y[tr], Xte, C)
+
+    oof = np.zeros(len(y))
+    rng = np.random.default_rng(seed)
+    perm = {g: rng.random() for g in np.unique(groups)}
+    gkey = np.array([perm[g] for g in groups])
+    for tr, te in GroupKFold(OUTER).split(ctx, y, groups_rank(gkey)):
+        best, best_auc = None, -1
+        for C in CS:
+            aucs = [roc_auc_score(y[tr][ite], fp(tr[itr], tr[ite], C))
+                    for itr, ite in GroupKFold(INNER).split(ctx[tr], y[tr], groups_rank(gkey[tr]))
+                    if len(set(y[tr][ite])) == 2]
+            if aucs and np.mean(aucs) > best_auc:
+                best, best_auc = C, np.mean(aucs)
+        oof[te] = fp(tr, te, best)
+    return oof
+
+
 def groups_rank(gkey):
     """Integer group labels ordered by a seeded random key, so GroupKFold's folds change with the seed."""
     u = np.unique(gkey)
@@ -128,8 +154,7 @@ def main(a):
     preds = {}
     for seed in range(a.seeds):
         preds.setdefault("context", []).append(nested([("context", ctx)], y, tasks, seed))
-        tf = TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=20000).fit_transform([r["text"] for r in rows]).toarray()
-        preds.setdefault("text+context", []).append(nested([("text", tf)], y, tasks, seed, ctx))
+        preds.setdefault("text+context", []).append(nested_text([r["text"] for r in rows], y, tasks, seed, ctx))
         for name, configs in fam.items():
             preds.setdefault(name, []).append(nested(configs, y, tasks, seed))
             preds.setdefault(f"{name}+context", []).append(nested(configs, y, tasks, seed, ctx))
@@ -153,6 +178,9 @@ def main(a):
             d = np.array(d)
             p_one = float((d <= 0).mean())
             res[ref] = {"delta": auc[k] - auc[ref], "ci95": [float(np.quantile(d, .025)), float(np.quantile(d, .975))],
+                        # simultaneous over the three contrasts of the family (Bonferroni at alpha / 3), the interval
+                        # that matches the Holm-adjusted p-value conservatively
+                        "ci95_adjusted": [float(np.quantile(d, .025 / 3)), float(np.quantile(d, 1 - .025 / 3))],
                         "p": 2 * min(p_one, 1 - p_one)}
         ps = sorted(res, key=lambda r: res[r]["p"])
         for i, ref in enumerate(ps):
