@@ -126,7 +126,7 @@ def main(a):
     ctx = context(rows)
     fam = families(rows)
     preds = {}
-    for seed in range(SEEDS):
+    for seed in range(a.seeds):
         preds.setdefault("context", []).append(nested([("context", ctx)], y, tasks, seed))
         tf = TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=20000).fit_transform([r["text"] for r in rows]).toarray()
         preds.setdefault("text+context", []).append(nested([("text", tf)], y, tasks, seed, ctx))
@@ -160,7 +160,7 @@ def main(a):
         out["contrasts"][k] = res
     for k, v in auc.items():
         m[f"Sm{''.join(w.title() for w in k.replace('+', ' plus ').split())}Auc"] = {"value": v, "fmt": ".3f"}
-    (ROOT / "results" / "p1" / "paper" / "spectral_monitor.json").write_text(json.dumps({"macros": m, **out}, indent=1),
+    Path(a.out).write_text(json.dumps({"macros": m, **out}, indent=1),
                                                                            encoding="utf-8")
     for k in sorted(auc, key=auc.get, reverse=True):
         print(f"{k:22s} AUROC {auc[k]:.3f}")
@@ -171,4 +171,6 @@ def main(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--features", required=True)
+    p.add_argument("--seeds", type=int, default=SEEDS)
+    p.add_argument("--out", default=str(ROOT / "results" / "p1" / "paper" / "spectral_monitor.json"))
     main(p.parse_args())

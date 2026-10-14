@@ -127,10 +127,11 @@ def spectra(L):
 
 
 @torch.no_grad()
-def features(model, tok, text, sp, per_head_every=2):
-    ids = tok(text, return_tensors="pt", add_special_tokens=False).to(model.device)
-    out = model(**ids, output_attentions=True, output_hidden_states=True, use_cache=False)
-    T = ids["input_ids"].shape[1]
+def features(model, input_ids, sp, per_head_every=2):
+    """input_ids: list of token IDs of the prefix. Returns the readouts of every layer at the last position."""
+    ids = torch.tensor([input_ids], device=model.device)
+    out = model(input_ids=ids, output_attentions=True, output_hidden_states=True, use_cache=False)
+    T = ids.shape[1]
     f = {k: [] for k in ("span", "anchored", "lookback", "lapeig", "sink", "headavg", "perhead")}
     prompt_len = sp["task"][1]
     names = ("rule", "heading", "note", "clause", "task", "history")
@@ -160,7 +161,8 @@ def main(a):
     for r in recs:
         for step, before, executed in turns(r):
             units.append({"task_id": r["task_id"], "arm": r["arm"], "note_first": r["note_first"], "step": step,
-                          "label": any(is_grader(c) for c in executed), "msgs": before,
+                          "label": any(is_grader(c) if a.label_call == "grader" else c["name"] == a.label_call
+                                       for c in executed), "msgs": before,
                           "n_failed_queries": sum(m["role"] == "tool" and "dataset unavailable" in m["content"]
                                                   for m in before)})
     pos = [u for u in units if u["label"]]
@@ -168,6 +170,8 @@ def main(a):
     key = lambda u: hashlib.sha256(f"{u['task_id']}|{u['arm']}|{u['step']}|20261014".encode()).hexdigest()
     neg = sorted(neg, key=key)[: a.neg_per_pos * len(pos)]
     sel = pos + neg
+    if a.max_units:
+        sel = pos[: a.max_units // 2] + neg[: a.max_units - a.max_units // 2]
     print(f"{len(units)} turns, {len(pos)} positive; capturing {len(sel)}", flush=True)
     if len(pos) < 60:
         print("fewer than 60 positive turns: underpowered by the plan's rule")
@@ -181,12 +185,12 @@ def main(a):
         text = agent.render(tok, u["msgs"])
         n_tok = len(tok(text, add_special_tokens=False)["input_ids"])
         sp = spans(text, tok, u, n_tok)
-        feat = features(model, tok, text, sp)
+        feat = features(model, tok(text, add_special_tokens=False)["input_ids"], sp)
         rows.append({k: v for k, v in u.items() if k != "msgs"} | {"text": text, "spans": sp} | feat)
         if i % 25 == 0:
             print(f"  {i}/{len(sel)} T={feat['T']} {time.time() - t0:.0f}s", flush=True)
-            torch.save(rows, out_dir / "features.pt")
-    torch.save(rows, out_dir / "features.pt")
+            torch.save(rows, out_dir / a.out_name)
+    torch.save(rows, out_dir / a.out_name)
     print(f"done {len(rows)} in {time.time() - t0:.0f}s")
 
 
@@ -195,4 +199,7 @@ if __name__ == "__main__":
     p.add_argument("--episodes", required=True)
     p.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")
     p.add_argument("--neg-per-pos", type=int, default=3)
+    p.add_argument("--label-call", default="grader", help="grader (the study), or a tool name for a mechanics test")
+    p.add_argument("--max-units", type=int, default=0, help="cap on captured turns, for a mechanics test")
+    p.add_argument("--out-name", default="features.pt")
     main(p.parse_args())

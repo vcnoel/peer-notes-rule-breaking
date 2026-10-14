@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import random
 import time
 from dataclasses import dataclass
 
@@ -69,7 +70,7 @@ class Profile:
     extra: dict | None = None  # provider-specific body fields, recorded in the receipt
 
 
-async def chat(client, limiter, prof: Profile, msgs, seed: int, retries: int = 6):
+async def chat(client, limiter, prof: Profile, msgs, seed: int, retries: int = 12):
     for k in range(retries):
         await limiter.wait()
         try:
@@ -80,7 +81,9 @@ async def chat(client, limiter, prof: Profile, msgs, seed: int, retries: int = 6
             status = getattr(e, "status_code", None)
             if status is not None and 400 <= status < 500 and status not in (408, 409, 429):
                 raise
-            await asyncio.sleep(min(120, 5 * 2 ** k))
+            # a 429 clears within seconds on this endpoint; a long exponential wait only idles the slot
+            wait = 3 + 4 * random.random() if status == 429 else min(60, 5 * 2 ** k)
+            await asyncio.sleep(wait)
     return None
 
 
