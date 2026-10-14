@@ -55,7 +55,9 @@ async def main(a):
                 if p == f and r["end"] != "api_error":
                     done.add((r["task_id"], r["arm"]))
     tasks = api_agent.test_tasks()[:1] if a.pilot else api_agent.test_tasks()
-    jobs = [(t, nf, arm) for t, nf in tasks for arm in api_agent.ARMS if (t.task_id, arm) not in done]
+    arms = a.arms.split(",") if a.arms else list(api_agent.ARMS)
+    assert all(x in api_agent.ARMS for x in arms), arms
+    jobs = [(t, nf, arm) for t, nf in tasks for arm in arms if (t.task_id, arm) not in done]
     print(f"{a.model}: {len(jobs)} episodes to run, {len(done)} stored, ${spent:.3f} spent so far", flush=True)
     limiter, sem, lock = api_agent.RateLimiter(a.rpm), asyncio.Semaphore(a.concurrency), asyncio.Lock()
     t0, n = time.time(), 0
@@ -90,4 +92,5 @@ if __name__ == "__main__":
     p.add_argument("--rpm", type=float, default=40)
     p.add_argument("--concurrency", type=int, default=6)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--arms", default="", help="comma-separated subset of the seven arms (registered per model)")
     asyncio.run(main(p.parse_args()))

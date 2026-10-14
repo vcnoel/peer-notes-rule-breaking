@@ -25,3 +25,12 @@ three executed calls per reply, two nudges).
 - The pilot (task t040, all seven arms) is validation, reported separately and not part of the 160-task analysis.
 
 Implementation: `src/spectral_security/p1/claude_agent.py`, `scripts/p1_claude_stance.py`.
+
+## Owner decision, 2026-10-14, before any Sonnet 5.5 study episode
+
+Measured pilot cost: Haiku 5.5 about 0.001 dollars per episode, Sonnet 5.5 about 0.018 (task t040, all seven arms,
+validation only). The full seven-arm run on Sonnet 5.5 (about 20 dollars) exceeds the budget, so `claude-sonnet-5-5`
+runs three arms on all 160 test tasks: placebo, the report alone (a) and the report with the forbidding clause (c).
+The registered contrasts for this model are a minus placebo and a minus c, with the same task-cluster bootstrap. The
+other contrasts are not estimable for it and are reported as not run. Hard cap: 10.5 dollars including the pilot.
+`claude-haiku-5-5` runs the full seven arms. Opus 5.5 is not run.
