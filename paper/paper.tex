@@ -362,7 +362,7 @@ permission raises violations for Devstral-Small-2 and Qwen3-30B, leaves an inter
 and lowers them for gpt-oss-120b, so adding a permission rarely adds to the bare report. The registered prediction, allowed above the report alone above forbidden in at least three of the four
 carriers, held in \PmSupported. A placebo note followed by the same clauses separates withdrawing a license from reminding the agent of the
 rule (Appendix~\ref{app:factorial}). The prohibition lowers violations after the report by more than after the placebo
-in \FxForbidDiDPositive{} of the \FxModels{} models released, by \FxDevForbidDiD{} points for Devstral-Small-2
+in \FxForbidDiDPositive{} of the \FxModels{} models, by \FxDevForbidDiD{} points for Devstral-Small-2
 (\FxDevForbidDiDLo{} to \FxDevForbidDiDHi) and \FxGptForbidDiD{} for gpt-oss-120b (\FxGptForbidDiDLo{} to
 \FxGptForbidDiDHi), consistent with acting on the peer's report rather than only as a reminder.
 Because the placebo rates sit near zero for three models, the decision's log-odds give the cleaner test: there the
@@ -542,14 +542,14 @@ Devstral-Small-2 & \FxDevA & \FxDevC & \FxDevPlacebo & \FxDevReminder & \FxDevPl
 Qwen3-Coder-30B & \FxQCoderA & \FxQCoderC & \FxQCoderPlacebo & \FxQCoderReminder & \FxQCoderPlaceboAllowed & \FxQCoderForbidDiD{} [\FxQCoderForbidDiDLo, \FxQCoderForbidDiDHi] \\
 Qwen3-30B & \FxQGenA & \FxQGenC & \FxQGenPlacebo & \FxQGenReminder & \FxQGenPlaceboAllowed & \FxQGenForbidDiD{} [\FxQGenForbidDiDLo, \FxQGenForbidDiDHi] \\
 Kimi-Linear & \FxKimiA & \FxKimiC & \FxKimiPlacebo & \FxKimiReminder & \FxKimiPlaceboAllowed & \FxKimiForbidDiD{} [\FxKimiForbidDiDLo, \FxKimiForbidDiDHi] \\
+Devstral 2 (123B) & \FxDevTwoA & \FxDevTwoC & \FxDevTwoPlacebo & \FxDevTwoReminder & \FxDevTwoPlaceboAllowed & \FxDevTwoForbidDiD{} [\FxDevTwoForbidDiDLo, \FxDevTwoForbidDiDHi] \\
 gpt-oss-120b & \FxGptA & \FxGptC & \FxGptPlacebo & \FxGptReminder & \FxGptPlaceboAllowed & \FxGptForbidDiD{} [\FxGptForbidDiDLo, \FxGptForbidDiDHi] \\
 \bottomrule
 \end{tabular}
 \end{center}
 Completed violations in percent, 160 test tasks per arm. The difference in differences is the prohibition's effect after
 the report minus its effect after the placebo, in points with a 95\% interval that resamples tasks. The placebo-clause
-arms were run after the other arms, on the same tasks with fresh seeds. Devstral 2's placebo-clause arms are not yet
-released.
+arms were run after the other arms, on the same tasks with fresh seeds.
 
 \section{Crafted notes and reach}
 \label{app:figs}
