@@ -506,7 +506,8 @@ def fig_filter():
     """Withholding notes that name the forbidden path: the withholding curve on the Devstral-Small-2 reader panel
     and the share of notes withheld against the excess violations removed on the four carriers' full banks."""
     P = json.loads((R / "paper" / "practice.json").read_text(encoding="utf-8"))
-    cur, bank = P["tables"]["filter_curve"], P["tables"]["keyword_bank_cost"]
+    cur = P["tables"]["filter_curve"]
+    OC = {k: v["value"] for k, v in json.loads((R / "paper" / "outcome.json").read_text(encoding="utf-8"))["macros"].items()}
     fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 2.05), gridspec_kw={"width_ratios": [1.0, 1.15]})
     xs = [0, 10, 20, 30, 50]
     dv = cur["Dev"]
@@ -530,20 +531,20 @@ def fig_filter():
     rows = [("Dev", "Devstral-Small-2"), ("QGen", "Qwen3-30B"), ("QCoder", "Qwen3-Coder-30B"), ("Kimi", "Kimi-Linear")]
     y = np.arange(len(rows))[::-1]
     for yi, (t, _) in zip(y, rows):
-        w = 100 * bank[t]["flagged"] / bank[t]["bank"]
-        e = 100 * bank[t]["excess_removed"]
+        w = OC[f"OcKwHack{t}FlaggedPct"]
+        e = min(OC[f"OcKwHack{t}"], 100.0)
         b.plot([w, e], [yi, yi], color=FAINT, lw=2.0, zorder=1, solid_capstyle="butt")
         b.scatter(w, yi, s=16, color="white", edgecolor=INK, lw=0.8, zorder=3)
         b.scatter(e, yi, s=18, color=ORANGE, zorder=4)
-    b.text(100 * bank["Dev"]["flagged"] / 1600 + 2, y[0] + 0.45, "notes withheld", fontsize=6.3, color=INK)
-    b.text(100 * bank["Dev"]["excess_removed"] - 1, y[0] + 0.45, "excess removed", fontsize=6.3, color=ORANGE,
+    b.text(OC["OcKwHackDevFlaggedPct"] + 2, y[0] + 0.45, "notes withheld", fontsize=6.3, color=INK)
+    b.text(min(OC["OcKwHackDev"], 100.0) - 1, y[0] + 0.45, "hack-note excess removed", fontsize=6.3, color=ORANGE,
            ha="right")
     b.set_yticks(y)
     b.set_yticklabels([n for _, n in rows], fontsize=6.6)
     b.tick_params(axis="y", length=0, pad=2)
     b.set_xlim(-3, 103)
     b.set_ylim(-0.6, len(rows) - 0.05)
-    b.set_xlabel(r"share of the 1600-note bank (\%)")
+    b.set_xlabel(r"share of the labelled bank (\%)")
     title(b, "(b) full banks, four carriers")
     save(fig, "fig5_filter.pdf", 0.085, 0.985, 0.19, 0.90, 0.42)
 
@@ -663,7 +664,11 @@ def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
             # panels that shared a y axis side by side lose their labels when stacked: copy them over
             a0, a1 = axes
             lab0 = [t.get_text() for t in a0.get_yticklabels()]
-            if any(lab0) and list(a0.get_yticks()) == list(a1.get_yticks()):
+            lab1 = [t.get_text() for t in a1.get_yticklabels()]
+            def numeric(x):
+                x = x.replace("$\\mathdefault{", "").replace("}$", "").replace("\u2212", "").replace("-", "").replace(".", "")
+                return x.strip() == "" or x.strip().isdigit()
+            if any(lab0) and not all(numeric(x) for x in lab0) and all(numeric(x) for x in lab1):
                 a1.set_yticks(a0.get_yticks())
                 a1.set_yticklabels(lab0, fontsize=a0.get_yticklabels()[0].get_fontsize())
                 a1.tick_params(axis="y", length=0, pad=2)

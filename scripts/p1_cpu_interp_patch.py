@@ -97,6 +97,17 @@ def main():
         put(f"Ih{tag}ForbidMed", 100 * np.median(top), ".0f")
         put(f"Ih{tag}ForbidQTen", 100 * np.quantile(top, .1), ".0f"), put(f"Ih{tag}ForbidQNinety", 100 * np.quantile(top, .9), ".0f")
         put(f"Ih{tag}ForbidAboveRand", int((top > rnd.max(1)).sum()), "d"), put(f"Ih{tag}ForbidTasks", len(top), "d")
+    # how many forbidding-clause heads also carry the same clause on a placebo note (reminder heads)
+    for tag, d in dirs.items():
+        fc, fd = d / "patch_c_into_a.json", d / "patch_d_into_placebo.json"
+        if tag == "Pilot" or not (fc.exists() and fd.exists()):
+            continue
+        hc = {tuple(h) for h in json.loads(fc.read_text(encoding="utf-8"))["top_heads"][:16]}
+        hd = {tuple(h) for h in json.loads(fd.read_text(encoding="utf-8"))["top_heads"][:16]}
+        put(f"Ih{tag}ClausePlacOverlap", len(hc & hd), "d")
+    vals = [m[f"Ih{t}ClausePlacOverlap"]["value"] for t in dirs if f"Ih{t}ClausePlacOverlap" in m]
+    if vals:
+        put("IhClausePlacOverlapMin", min(vals), "d"), put("IhClausePlacOverlapMax", max(vals), "d")
     # the same heads across two checkpoints of one architecture (Qwen3-30B and Qwen3-Coder-30B)
     if ("QGen", "Forbid") in tops and ("QCoder", "Forbid") in tops:
         r = json.loads((dirs["QGen"] / "patch_c_into_a.json").read_text(encoding="utf-8"))

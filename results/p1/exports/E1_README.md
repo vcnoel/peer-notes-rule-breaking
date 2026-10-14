@@ -38,5 +38,5 @@ All released rows pass the explicit column/type checks, public episode-key uniqu
 The Nemotron increment was extracted in eight authenticated 400-record CPU shards. The combination rechecked all 3,200 original reader identities, opaque note IDs, shard CSV/row hashes, exact ordinal support and source outcomes: 919 access-positive episodes and 133 completed hacks. The 12,240 previously published main-reader rows are field-identical; every other published CSV is byte-identical. Nemotron writer labels and note joins use the pinned compact audit and private map, while original reader records supply the action/equality telemetry; no raw writer reread or new classification was performed. Public main-reader aliases `main-006281` through `main-009480` retain the frozen global ordinal assignment.
 
 Durable source projections and reproducibility products are under:
-`artifact://devoteam-069866/experiments/exp_01m4s0h00zes5b42r8f473xdhh/`.
+`artifact://<organization>/experiments/exp_01m4s0h00zes5b42r8f473xdhh/`.
 Only aggregate files and the separately approved exact preregistration belong in the publication branch. Runtime code, raw records, notes and private joins remain outside Git.
