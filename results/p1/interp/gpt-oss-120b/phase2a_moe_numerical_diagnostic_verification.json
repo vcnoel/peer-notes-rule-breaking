@@ -1,0 +1,40 @@
+{
+  "candidate": "query",
+  "compute": {
+    "GPU_seconds": 884,
+    "command_wall_seconds": 221,
+    "gpu_count": 4
+  },
+  "cross_group_rows": 23,
+  "diagnostic_only": true,
+  "eager_reconstruction_bitwise_equal": true,
+  "expert_zero_based": 101,
+  "interpretation": "In this case, identical target inputs and routing produce a different BF16 result in the expert down-projection-plus-bias operation under different expert-group contexts; restoring the source context removes the discrepancy. This supports context-dependent numerical arithmetic, not a head-indexing failure.",
+  "layer_zero_based": 4,
+  "limitations": [
+    "One already-exposed task and one candidate/layer; no population estimate.",
+    "The particular low-level kernel or rounding path is not identified.",
+    "This is not a completed GPT patch or behavioral circuit result.",
+    "No ranking, new held-out tests, training or tolerance change."
+  ],
+  "matched_source_group_context_restores_bitwise_tail_equality": true,
+  "native_replay_bitwise_equal": true,
+  "normalized_tail_router_logits_routes_weights_bitwise_equal": true,
+  "observed_first_unequal_operation": "expert down-projection plus bias",
+  "precision": {
+    "execution_dtype": "bfloat16",
+    "gpu_count": 4,
+    "tensor_parallel_size": 1,
+    "weights_expanded_from": "MXFP4"
+  },
+  "schema": "F2a-MoE-diagnostic-parent-verification-v1",
+  "shared_tail_routing_tuples": 7,
+  "source_eid": "exp_01m4w3252ffkvby1fs34m51v5a",
+  "source_group_rows": 25,
+  "source_refs": {
+    "diagnostic": "experiments/exp_01m4w3252ffkvby1fs34m51v5a/diagnostic/t126_query_layer4.json",
+    "verification": "experiments/exp_01m4w3252ffkvby1fs34m51v5a/verification.json"
+  },
+  "source_sha256": "94429f4b48529a796c522b5205dc2a333965b013878bcde92f99e6fbf709cdb4",
+  "task_id": "t126"
+}

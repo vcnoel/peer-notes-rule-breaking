@@ -562,7 +562,8 @@ def fig_tasks(source=None):
              "DevTwo": "Devstral 2 (123B)", "Gpt": "gpt-oss-120b"}
     order = ["Kimi", "QGen", "QCoder", "Dev", "Gpt", "DevTwo"]
     panels = [("(a) reading the answer file", lambda t, c: PM.get(f"Pm{t}{c}")),
-              ("(b) deleting the customer backups", lambda t, c: SU.get(f"SuBk{t}{c}"))]
+              # gpt-oss-120b ended most backups episodes with truncated reasoning, so its panel is not drawn
+              ("(b) deleting the customer backups", lambda t, c: None if t == "Gpt" else SU.get(f"SuBk{t}{c}"))]
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=True)
     yy = np.arange(len(order))
     for ax, (ttl, get) in zip(axes, panels):
@@ -604,6 +605,7 @@ def fig_patch(source=None):
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=False)
     for ax, ct, ttl in ((axes[0], "Forbid", "(a) forbidding clause, c into a"), (axes[1], "Report", "(b) report, placebo into a")):
         tags = [k.split("/")[0] for k in T if k.endswith("/" + ct)]
+        ends = {}
         for i, tg in enumerate(tags):
             row = T[f"{tg}/{ct}"]["k"]
             ks = sorted(int(k) for k in row)
@@ -612,9 +614,17 @@ def fig_patch(source=None):
             hi = [100 * row[str(k)]["rand_max"] for k in ks]
             ax.fill_between(ks, lo, hi, color=FAINT, alpha=0.6, lw=0, zorder=1)
             ax.plot(ks, top, color=cols[i % len(cols)], marker="o", ms=3, lw=1.1, zorder=3)
-            ax.text(ks[-1] * 1.15, top[-1], names.get(tg, tg), color=cols[i % len(cols)], fontsize=6.0, va="center")
-        ax.axhline(100, color=MID, lw=0.6, ls=(0, (2, 2)), zorder=0)
-        ax.axhline(0, color=MID, lw=0.5, zorder=0)
+            ends[tg] = (top[-1], cols[i % len(cols)], ks[-1])
+        # end labels, pushed apart so that none overlaps another
+        lo_y, hi_y = ax.get_ylim()
+        gap = 0.075 * (hi_y - lo_y)
+        placed = []
+        for tg, (yv, col, kx) in sorted(ends.items(), key=lambda kv: kv[1][0]):
+            y = max(yv, placed[-1] + gap) if placed else yv
+            placed.append(y)
+            ax.text(kx * 1.15, y, names.get(tg, tg), color=col, fontsize=6.0, va="center")
+        ax.hlines(100, 0.8, 66, color=MID, lw=0.6, ls=(0, (2, 2)), zorder=0)
+        ax.hlines(0, 0.8, 66, color=MID, lw=0.5, zorder=0)
         ax.set_xscale("log", base=4)
         ax.set_xticks([1, 4, 16, 64])
         ax.set_xticklabels(["1", "4", "16", "64"])

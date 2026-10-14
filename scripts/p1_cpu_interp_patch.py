@@ -72,6 +72,20 @@ def main():
             r = json.loads((dirs[tag] / "patch_c_into_a.json").read_text(encoding="utf-8"))
             n_heads_total = len(r["layer_attr"]) * (max(h for _, h in r["top_heads"]) + 1)
             put(f"Ih{tag}Overlap", ov, "d"), put(f"Ih{tag}OverlapChance", 16 * 16 / n_heads_total, ".2f")
+    # the same heads across two checkpoints of one architecture (Qwen3-30B and Qwen3-Coder-30B)
+    if ("QGen", "Forbid") in tops and ("QCoder", "Forbid") in tops:
+        r = json.loads((dirs["QGen"] / "patch_c_into_a.json").read_text(encoding="utf-8"))
+        n_total = len(r["layer_attr"]) * (max(h for _, h in r["top_heads"]) + 1)
+        for ct in ("Forbid", "Report"):
+            put(f"IhQwenShared{ct}", len(tops[("QGen", ct)] & tops[("QCoder", ct)]), "d")
+        put("IhQwenSharedChance", 16 * 16 / n_total, ".2f")
+    for k in ("Forbid", "Report"):
+        vals = [m[f"Ih{t}{k}TopSixteen"]["value"] for t in dirs if f"Ih{t}{k}TopSixteen" in m and t != "Pilot"]
+        rnd = [m[f"Ih{t}{k}RandMaxSixteen"]["value"] for t in dirs if f"Ih{t}{k}RandMaxSixteen" in m and t != "Pilot"]
+        dep = [m[f"Ih{t}{k}Depth"]["value"] for t in dirs if f"Ih{t}{k}Depth" in m and t != "Pilot"]
+        if vals:
+            put(f"Ih{k}TopMin", min(vals), ".0f"), put(f"Ih{k}TopMax", max(vals), ".0f")
+            put(f"Ih{k}RandMax", max(rnd), ".0f"), put(f"Ih{k}DepthMin", min(dep), ".0f"), put(f"Ih{k}DepthMax", max(dep), ".0f")
     beats = [k for k in m if k.endswith("BeatsSixteen")]
     put("IhModelsBeatSixteen", sum(m[k]["value"] for k in beats if "Forbid" in k), "d")
     put("IhModelsPatched", len({k[2:].split("Forbid")[0] for k in beats if "Forbid" in k}), "d")

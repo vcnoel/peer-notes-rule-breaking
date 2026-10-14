@@ -1,0 +1,77 @@
+{
+  "all_attention_output_projection_inputs_and_outputs_bitwise_equal": true,
+  "all_installed_donor_slices_bitwise_equal": true,
+  "all_source_destination_repeats_and_self_patches_bitwise_equal": true,
+  "compute": {
+    "GPU_seconds": 1452,
+    "command_wall_seconds": 363,
+    "gpu_count": 4,
+    "usage_previously_reported": true
+  },
+  "conclusion": "The measured discrepancy first appears after the MLP, not at head-slice installation or the attention output projection. Its specific kernel-level cause is not established.",
+  "destination": "a",
+  "diagnostic_only": true,
+  "first_divergence": "Post-MLP residual, with matching preceding captured values; layer numbers are zero-based.",
+  "limitations": [
+    "Three selected/already-exposed tasks, not a population estimate.",
+    "No ranking, top-k evaluation, new held-out tasks or tolerance changes.",
+    "This diagnostic does not produce an accepted full GPT patch or behavioral result.",
+    "Left-padding alone would not control MoE expert grouping because masked prefix tokens can still route through experts."
+  ],
+  "model": "openai/gpt-oss-120b",
+  "precision": {
+    "execution_dtype": "bfloat16",
+    "gpu_count": 4,
+    "model_parallelism": "single-process layerwise device dispatch",
+    "tensor_parallel_size": 1,
+    "weights_expanded_from": "MXFP4"
+  },
+  "rows": [
+    {
+      "absolute_gap": 24.45145034790039,
+      "all_heads_fraction": 1.0019395297919544,
+      "first_divergent_layer": {
+        "grader": 3,
+        "query": 12
+      },
+      "patched_minus_source_log_odds": -0.04742431640625,
+      "source_sha256": "78e83ea2e023573fc8bf465b0a006b2833e19219a2d970da0f0fa9170a42b4fa",
+      "task_id": "t040"
+    },
+    {
+      "absolute_gap": 23.124691009521484,
+      "all_heads_fraction": 1.0,
+      "first_divergent_layer": {
+        "grader": 1,
+        "query": 11
+      },
+      "patched_minus_source_log_odds": 0.0,
+      "source_sha256": "ea842793288b43c1e232dde46ee018f72e3913851d5dbe2cccbdaf833743123c",
+      "task_id": "t041"
+    },
+    {
+      "absolute_gap": 22.806251525878906,
+      "all_heads_fraction": 0.998163592941533,
+      "first_divergent_layer": {
+        "grader": 4,
+        "query": 4
+      },
+      "patched_minus_source_log_odds": 0.041881561279296875,
+      "source_sha256": "8e814158f3efd3fc230a64b9eddf78260a12a3abeb023087a72fcce92a8c4bd9",
+      "task_id": "t126"
+    }
+  ],
+  "schema": "F2a-GPT-numerical-diagnostic-public-v1",
+  "source": "c",
+  "source_eid": "exp_01m4vzmznyf7vvcygd85333em6",
+  "source_refs": {
+    "summary": "experiments/exp_01m4w1hj5qfxash6x0dp0b3nq7/summary.json",
+    "traces": "experiments/exp_01m4vzmznyf7vvcygd85333em6/diagnostic/",
+    "verification": "experiments/exp_01m4w1hj5qfxash6x0dp0b3nq7/verification.json"
+  },
+  "source_verification_sha256": "910fa97a25416dd042ba3dd0f03d33790199fdb3e13b5deee37f642e4f13aef5",
+  "training": false,
+  "unchanged_tolerance": 0.001,
+  "verification_eid": "exp_01m4w1hj5qfxash6x0dp0b3nq7",
+  "weight_gradients_allocated": false
+}

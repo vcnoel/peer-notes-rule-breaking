@@ -39,8 +39,10 @@ def main():
         assert n.isalpha(), n
         m[n] = {"value": float(v), "fmt": fmt}
 
-    for f in sorted(BASE.glob("*/*/episode_flags.json")) if BASE.exists() else []:
-        suite, model = f.parent.parent.name, f.parent.name
+    files = sorted(BASE.glob("*/*/episode_flags.json")) + sorted(BASE.glob("*/*/permission/episode_flags.json"))         if BASE.exists() else []
+    for f in files:
+        d = f.parent.parent if f.parent.name == "permission" else f.parent
+        suite, model = d.parent.name, d.name
         if suite not in SUITE or tag_of(model) is None:
             skipped.append(str(f.relative_to(BASE)))
             continue
