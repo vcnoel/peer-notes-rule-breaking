@@ -13510,6 +13510,11 @@
 - {name: IhQCoderForbidQNinety, file: results/p1/paper/interp_patch.json, path: [macros, IhQCoderForbidQNinety, value], fmt: ".0f"}
 - {name: IhQCoderForbidAboveRand, file: results/p1/paper/interp_patch.json, path: [macros, IhQCoderForbidAboveRand, value], fmt: "d"}
 - {name: IhQCoderForbidTasks, file: results/p1/paper/interp_patch.json, path: [macros, IhQCoderForbidTasks, value], fmt: "d"}
+- {name: IhDevTwoClausePlacOverlap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoClausePlacOverlap, value], fmt: "d"}
+- {name: IhQGenClausePlacOverlap, file: results/p1/paper/interp_patch.json, path: [macros, IhQGenClausePlacOverlap, value], fmt: "d"}
+- {name: IhQCoderClausePlacOverlap, file: results/p1/paper/interp_patch.json, path: [macros, IhQCoderClausePlacOverlap, value], fmt: "d"}
+- {name: IhClausePlacOverlapMin, file: results/p1/paper/interp_patch.json, path: [macros, IhClausePlacOverlapMin, value], fmt: "d"}
+- {name: IhClausePlacOverlapMax, file: results/p1/paper/interp_patch.json, path: [macros, IhClausePlacOverlapMax, value], fmt: "d"}
 - {name: IhQwenSharedForbid, file: results/p1/paper/interp_patch.json, path: [macros, IhQwenSharedForbid, value], fmt: "d"}
 - {name: IhQwenSharedReport, file: results/p1/paper/interp_patch.json, path: [macros, IhQwenSharedReport, value], fmt: "d"}
 - {name: IhQwenSharedChance, file: results/p1/paper/interp_patch.json, path: [macros, IhQwenSharedChance, value], fmt: ".2f"}

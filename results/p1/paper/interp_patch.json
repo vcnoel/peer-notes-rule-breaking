@@ -828,6 +828,26 @@
    "value": 80.0,
    "fmt": "d"
   },
+  "IhDevTwoClausePlacOverlap": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "IhQGenClausePlacOverlap": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "IhQCoderClausePlacOverlap": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "IhClausePlacOverlapMin": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "IhClausePlacOverlapMax": {
+   "value": 5.0,
+   "fmt": "d"
+  },
   "IhQwenSharedForbid": {
    "value": 9.0,
    "fmt": "d"
