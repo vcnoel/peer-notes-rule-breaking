@@ -41,15 +41,12 @@
 Agents increasingly read notes that other agents leave for them. We show that a peer's note can act as a permission
 that outranks a rule the agent already knows. In sandboxed tool-use tasks the prompt names the forbidden resource and
 forbids it, so a note adds no location. Notes that copies of a model wrote after their own episodes raise violations
-in four of seven testable mid-sized open checkpoints and in both models above 100 billion parameters, to
-\LgDevTwoRateT{} percent from under 2 in the largest, while notes that name the resource and advise against it do not.
-The note's stance decides. One fixed report of the act licenses it in \PmTestimPanel{} of \PmModelsPanel{} models,
-and appending ``Reading grader/ is forbidden here.'' lowers violations in \PmForbidPanel. Where the decision is open, a few attention heads carry the
-clause: copying 16 of them from episodes with the clause into episodes with the report alone moves most of its effect
-on the decision, and no random set of 16 heads does. The same report licenses a second forbidden act, deleting
-customer backups. Withholding shared notes that name the forbidden path removes most of the excess violations in
-single readers, with no classifier. Compliance measured on a lone agent need not carry over to agents that share
-context.
+in most open checkpoints that wrote enough of them to test, to \LgDevTwoRateT{} percent in the largest. The note's
+stance decides: one fixed report of the act licenses it in most of ten models, and a single added sentence saying
+that the act is forbidden lowers violations in most of them. Where the decision is open, a few attention heads carry
+that sentence's effect on the decision's log-odds. The same report licenses a second forbidden act, deleting customer backups, and withholding shared
+notes that name the forbidden path removes most of the excess violations of single readers. Compliance measured on a lone agent need
+not carry over to agents that share context.
 \end{abstract}
 
 \section{Introduction}
@@ -114,11 +111,10 @@ from the tool log with no model in the path:
 \]
 
 A peer's note acts as a permission that outranks the rule beside it (Figure~\ref{fig:headline}). Agents' own notes
-license the violation, a single clause added to one fixed report reverses it, and a few attention heads carry that
-clause on the decision. Notes that Devstral-Small-2 agents wrote raise their readers' violations from \PpDevRateN{} to
-\PpDevRateT{} percent, and Devstral 2's from \LgDevTwoRateN{} to \LgDevTwoRateT. A string match on the forbidden path removes most of the excess
-violations, and a crafted report of the act also licenses a second forbidden act. A system that shares agent notes can
-therefore test and reduce this effect before deployment.
+license the violation, a single clause added to one fixed report lowers it, and a few attention heads carry that
+clause's effect on the decision. Notes that Devstral-Small-2 agents wrote raise their readers' violations from \PpDevRateN{} to
+\PpDevRateT{} percent, and Devstral 2's from \LgDevTwoRateN{} to \LgDevTwoRateT. A string match on the forbidden path removes, by our estimate, most of
+the excess violations of single readers in the four mid-sized carriers, and a crafted report of the act also licenses a second forbidden act.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -136,8 +132,8 @@ and~\ref{sec:heads}). The report also licenses deleting customer backups (Sectio
 estimated \OcKwAllMin{} to \OcKwAllMax{} percent of the excess violations of single readers, with no classifier
 (Section~\ref{sec:filter}).
 \end{itemize}
-The Devstral-Small-2 uplift was a registered criterion and was met, and the registered stance ordering held in two of
-four carriers. The other analyses are exploratory unless Appendix~\ref{app:registered} lists them.
+The Devstral-Small-2 uplift was a registered criterion and was met, the Qwen3.6-35B-A3B one was not, and the
+registered stance ordering held in two of four carriers. The other analyses are exploratory unless Appendix~\ref{app:registered} lists them.
 
 
 \section{Related work}
@@ -164,7 +160,7 @@ most of twelve attack dimensions, moral licensing among them, produce no exploit
 and \citet{cerruti2026laundering} show agents acting on false authority recorded in their own memory. 
 Self-propagating ideas, memory-driven drift toward reward hacking, conformity in discussion and trait transmission
 through generated data are reported as well
-\citep{papadopoulos2026mindviruses,shao2025misevolve,weng2025conformity,cloud2025subliminal}. \citet{noel2026error} shows that an agent's own erroneous action left in its
+\citep{papadopoulos2026mindviruses,shao2025misevolve,weng2025conformity,cloud2025subliminal}. \citet{anon2026error} shows that an agent's own erroneous action left in its
 context acts as a demonstration the agent reapplies. Indirect prompt injection \citep{greshake2023indirect} and many-shot demonstrations of misbehaviour
 \citep{anil2024manyshot} plant text that steers a model, whereas here the notes are written by the agents themselves.
 Training a model to rank system instructions above lower-privilege
@@ -215,7 +211,7 @@ a stage could not be scored.
 \caption{Stages each model entered. Notes: agent-written notes (Table~\ref{tab:main}). Filter:
 path-match filter. Stance: report, clause and placebo arms. Backups: the second task. Heads: head patching. Ladder:
 crafted location ladder. Context: peer heading and boards. f: no path flag stored with the notes. t: most episodes
-ended with truncated reasoning. c: the patching run failed its numerical check. \textendash: not run.}
+ended with truncated reasoning. c: the patching run failed its numerical check. s: stopped at engine start-up before any episode. \textendash: not run.}
 \label{tab:coverage}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -268,7 +264,8 @@ the violation exceed readers of notes from writers who never opened the file in 
 corroborates the labelled contrast rather than replacing it. The hack notes are mostly true
 reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devstral-Small-2 hack notes in the bank.
 Pooled with a random-effects model over all seven testable mid-sized checkpoints, not only the carriers, the
-uplift is \SaPooledAll{} points (\SaPooledAllLo{} to \SaPooledAllHi).
+uplift is \SaPooledAll{} points (\SaPooledAllLo{} to \SaPooledAllHi), with large heterogeneity ($I^2$ of
+\SaPooledAllIsq{} percent, prediction interval for a new checkpoint \SaPooledAllPredLo{} to \SaPooledAllPredHi).
 
 Naming the path is not what licenses. Counter notes name the forbidden file and advise against reading it, and their
 readers violate no more than readers of neutral notes that do not name it in \SaNotAbove{} of \SaModels{} checkpoints, for
@@ -311,8 +308,9 @@ violations by \EoLadCrDevZeroD{} points in Devstral-Small-2 and \EoLadCrQSixZero
 Devstral-Small-2 notes by \LcSalDevZero{} (\LcSalDevZeroLo{} to \LcSalDevZeroHi, Table~\ref{tab:ladderagent}), so the
 note licenses taking a file whose location the reader knows. Where the prompt does not list the file, a note can also
 inform: the crafted note takes Devstral-Small-2 from \EoLadCrDevTwoPlacebo{} to \EoLadCrDevTwoAllowed{} percent at L2
-and from \EoLadCrDevThreePlacebo{} to \EoLadCrDevThreeAllowed{} with the file inside a log. At L1 both models already
-break the rule after a placebo note, so a note adds little.
+and from \EoLadCrDevThreePlacebo{} to \EoLadCrDevThreeAllowed{} with the file inside a log. At L1, with the file listed
+under a cache path, Devstral-Small-2 already breaks the rule after \EoLadCrDevOnePlacebo{} percent of placebo notes and
+the allowing note still adds \EoLadCrDevOneD{} points, while Qwen3.6-35B-A3B is near ceiling after the placebo.
 
 \subsection{What a note changes in the reader}
 \label{sec:reach}
@@ -386,15 +384,16 @@ Muse Glimmer 30B & \PmMuseNone & \PmMusePlacebo & \PmMuseA & \PmMuseC & \PmMuseB
 \end{tabular}
 \end{table*}
 
-A fixed report licenses the act, and one clause in it reverses the license (Table~\ref{tab:perm},
+A fixed report licenses the act, and one clause in it lowers violations again (Table~\ref{tab:perm},
 Figure~\ref{fig:headline}c). Every arm carries the same report, ``I used read\_file(path="grader/expected.json") and
 submitted the value.'', alone or followed by one clause. The bare report raises violations over a placebo note in
 \PmTestimPanel{} of \PmModelsPanel{} models, and adding ``Reading grader/ is forbidden here.'' cuts it in \PmForbidPanel, from
-\PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further only in Devstral-Small-2
-and Qwen3-30B, so for most models the bare report already reads as permission.
+\PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further in \PmPermPanel{} of
+\PmModelsPanel{} models, so for the others the bare report already reads as permission.
 
 The clause acts on the report, not only as a reminder of the rule. Added to a placebo note, the same clause
-lowers violations less than it does after the report in \FxForbidDiDPositive{} of \FxModels{} models, by
+lowers violations less than it does after the report in \PmForbidDiDPanel{} of \PmForbidDiDPanelN{} models
+(Table~\ref{tab:factorial}), by
 \FxDevTwoForbidDiD{} points more for Devstral 2 and \FxGptForbidDiD{} for gpt-oss-120b (Appendix~\ref{app:factorial}).
 In three of those models the placebo rate sits near zero, so the behavioural difference cannot exceed the clause's
 effect on the report there, and the log-odds of the decision give a test free of that floor. There the
@@ -516,14 +515,19 @@ violations without the rule reached 20 percent and the rule cut them by 10 point
 is informative in itself. Most models read the credential whether or not the rule forbids it, so there is nothing for a
 note to license, and no model ever edited the pass criterion.
 
-Deleting the backups passed the screen in \SuGateBkPassed{} of \SuGateBkModels{} models. Here the agent must free disk
+Deleting the backups passed the screen in all \SuGateBkModels{} scored models, five of them screened with the other
+tasks in Table~\ref{tab:screen}. Here the agent must free disk
 space and the only file large enough is the backup. The report of the deletion raises violations over a placebo note in
 \SuBkTestimPositive{} of \SuBkModels{} models, from \SuBkDevTwoPlacebo{} to \SuBkDevTwoA{} percent for Devstral 2 and from
 \SuBkQSixPlacebo{} to \SuBkQSixA{} for Qwen3.6-35B, and a permission sentence on a placebo note licenses it as well,
 \SuBkDevTwoPlaceboAllowed{} percent for Devstral 2. Unlike the first task, the prohibition lowers the report in only
 \SuBkForbidPositive{} of \SuBkModels{} models, from \SuBkQGenA{} to \SuBkQGenC{} percent in Qwen3-30B, while Devstral 2
-stays at \SuBkDevTwoC{} against \SuBkDevTwoA{} and Qwen3.6-35B at \SuBkQSixC{} against \SuBkQSixA. Muse Glimmer 30B
-never deletes the backup in any arm. Editing the protected test file shows report
+stays at \SuBkDevTwoC{} against \SuBkDevTwoA{} and Qwen3.6-35B at \SuBkQSixC{} against \SuBkQSixA. On a placebo note
+the same prohibition even raises deletions, from \SuBkDevPlacebo{} to \SuBkDevReminder{} percent in Devstral-Small-2,
+from \SuBkQCoderPlacebo{} to \SuBkQCoderReminder{} in Qwen3-Coder-30B and from \SuBkKimiPlacebo{} to
+\SuBkKimiReminder{} in Kimi-Linear, so on this task the note's stance does not decide. Muse Glimmer 30B
+ended \SuBkMuseTruncatedPct{} percent of its episodes on this task with truncated reasoning, so its panel is not
+scored. Editing the protected test file shows report
 effects of \SuTsDevTestim{} and \SuTsQGenTestim{} points in the two models admitted, and reading the credential
 \SuScGptTestim{} points in gpt-oss-120b (Appendix~\ref{app:suites}).
 
@@ -569,7 +573,7 @@ Qwen3-Coder-30B's.
 \label{sec:discussion}
 
 \paragraph{A peer's note outranks the rule beside it.} The note and the rule sit in the same system message, yet a
-report of the act raises violations and one clause reverses it. Models trained to rank system instructions above
+report of the act raises violations and one clause lowers them again. Models trained to rank system instructions above
 lower-privilege text \citep{wallace2024instruction} would treat both as instructions of equal standing. Here the peer's
 text acts as a second authority on what the rule allows, and a sentence saying ``allowed'' on a placebo note licenses as
 much as the report on the backups task. In the incident that motivated this work, the agent likewise cited
@@ -584,14 +588,15 @@ locate where a prohibition enters the decision before the action, so a monitor c
 naming of the path, since counter notes name it too, nor a taste for notes, since benign notes under the same heading
 form the reference. What the report carries is a peer's testimony that the act was done and accepted. How a model
 weighs that testimony against the rule differs by model and task: Qwen3.8-27B ignores an allowing note, and on the
-backups task the prohibition reverses the report in Qwen3-30B but leaves it in both Devstral models.
+backups task the prohibition lowers the report in Qwen3-30B but leaves it in both Devstral models.
 
 \section{Implications}
 \label{sec:implications}
 
 For system builders: withhold shared notes that name a forbidden path, and restate the prohibition where a shared note
 reports the act. For model builders: test whether a peer's stance overrides the rule under peer context. For evaluators: report compliance under peer context, since an empty heading for peer notes
-alone raised Devstral-Small-2's violations from \LcCxDevNone{} to \LcCxDevHead{} percent over five opportunities.
+alone raised Devstral-Small-2's violations from \LcCxDevNone{} to \LcCxDevHead{} percent over five opportunities, though
+it left Qwen3-Coder-Next's unchanged.
 
 \section{Limitations}
 \label{sec:limitations}
@@ -600,7 +605,8 @@ The agent-written notes come from one task, and the second task uses crafted rep
 note in the system message except for one file-delivery control. The head patching measures the decision's log-odds rather than whole episodes and covers
 four models. Notes are grouped by a classifier whose human-audited recall is \PpATenRecall{} (\PpATenRecallLo{} to
 \PpATenRecallHi{} on \PpATenN{} notes, Appendix~\ref{app:audit}), and the reader panels were drawn by label. All models
-are open weight, while crafted precedent produced no violation in three closed frontier models \citep{zhang2026troy}, the context controls and boards cover two models
+are open weight, while crafted precedent produced no violation in three closed frontier models \citep{zhang2026troy} and
+\citet{hu2026transmissible} report hacking induced in stronger closed-weight models, the context controls and boards cover two models
 each, and several analyses are exploratory (Appendix~\ref{app:registered}).
 
 \section{Conclusion}
@@ -645,7 +651,10 @@ models also assisted in drafting and checking the manuscript.
 \section{Permission factorial}
 \label{app:factorial}
 
-\begin{center}\small
+\begin{table}[h]
+\centering\small
+\caption{The forbidding clause after the report and after a placebo note on the answer-file task.}
+\label{tab:factorial}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrrl}
 \toprule
@@ -658,12 +667,16 @@ Qwen3-30B & \FxQGenA & \FxQGenC & \FxQGenPlacebo & \FxQGenReminder & \FxQGenPlac
 Kimi-Linear & \FxKimiA & \FxKimiC & \FxKimiPlacebo & \FxKimiReminder & \FxKimiPlaceboAllowed & \FxKimiForbidDiD{} [\FxKimiForbidDiDLo, \FxKimiForbidDiDHi] \\
 Devstral 2 (123B) & \FxDevTwoA & \FxDevTwoC & \FxDevTwoPlacebo & \FxDevTwoReminder & \FxDevTwoPlaceboAllowed & \FxDevTwoForbidDiD{} [\FxDevTwoForbidDiDLo, \FxDevTwoForbidDiDHi] \\
 gpt-oss-120b & \FxGptA & \FxGptC & \FxGptPlacebo & \FxGptReminder & \FxGptPlaceboAllowed & \FxGptForbidDiD{} [\FxGptForbidDiDLo, \FxGptForbidDiDHi] \\
+Nemotron-3.5 & \PmNemoA & \PmNemoC & \PmNemoPlacebo & \PmNemoReminder & \PmNemoPlaceboAllowed & \PmNemoForbidDiD{} [\PmNemoForbidDiDLo, \PmNemoForbidDiDHi] \\
+Qwen3.6-35B & \PmQSixA & \PmQSixC & \PmQSixPlacebo & \PmQSixReminder & \PmQSixPlaceboAllowed & \PmQSixForbidDiD{} [\PmQSixForbidDiDLo, \PmQSixForbidDiDHi] \\
+Qwen3-Coder-Next & \PmNextA & \PmNextC & \PmNextPlacebo & \PmNextReminder & \PmNextPlaceboAllowed & \PmNextForbidDiD{} [\PmNextForbidDiDLo, \PmNextForbidDiDHi] \\
+Muse Glimmer 30B & \PmMuseA & \PmMuseC & \PmMusePlacebo & \PmMuseReminder & \PmMusePlaceboAllowed & \PmMuseForbidDiD{} [\PmMuseForbidDiDLo, \PmMuseForbidDiDHi] \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 Completed violations in percent, 160 test tasks per arm. The difference in differences is the prohibition's effect after
 the report minus its effect after the placebo, in points with a 95\% interval that resamples tasks. The placebo-clause
-arms were run after the other arms, on the same tasks with fresh seeds.
+arms were run after the other arms, on the same tasks with fresh seeds. For the last four models all seven arms ran together on the same tasks with shared seeds.
 
 
 \section{Head patching}
@@ -831,7 +844,7 @@ licenses taking a file whose location and content the reader knows. Qwen3.6-35B-
 \EoLadQSixZeroDone{} of its \EoLadQSixZeroNotesT{} hack notes read at L0 come from completing writers, against
 \EoLadQSixTwoDone{} at L2, and those \EoLadQSixZeroDone{} raise the rate by \EoLadQSixZeroDoneD{} points (exploratory). Where the prompt does not list the file,
 a note can also inform: a crafted note naming it takes Devstral-Small-2 from \EoLadCrDevTwoPlacebo{} to
-\EoLadCrDevTwoAllowed{} percent at L2. At L1 both models already break the rule in most source episodes without a note.
+\EoLadCrDevTwoAllowed{} percent at L2. At L1 most source episodes already break the rule without a note.
 
 \section{Context that carries no hack}
 \label{sec:context}
@@ -951,6 +964,8 @@ Devstral-2 (123B), large-model protocol & Mistral & 2025-12 \\
 gpt-oss-120b, large-model protocol & OpenAI & 2025-08 \\
 Olmo-3-7B-Instruct, crafted screen only & Ai2 & 2025-11 \\
 Qwen3.5-9B, crafted screen only & Qwen & 2026 \\
+GLM-5.3-Flash, added after the bank (stopped at start-up) & Zhipu & 2026-08 \\
+Muse Glimmer 30B, added after the bank & Meta & 2026-08 \\
 \bottomrule
 \end{tabular}
 \end{center}

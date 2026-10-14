@@ -268,6 +268,10 @@
    "value": 55.625,
    "fmt": ".1f"
   },
+  "SuBkDevTwoTruncatedPct": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
   "SuBkDevTwoTestim": {
    "value": 56.25,
    "fmt": ".1f"
@@ -354,6 +358,10 @@
   },
   "SuBkDevPlaceboAllowed": {
    "value": 68.125,
+   "fmt": ".1f"
+  },
+  "SuBkDevTruncatedPct": {
+   "value": 0.0,
    "fmt": ".1f"
   },
   "SuBkDevTestim": {
@@ -444,6 +452,10 @@
    "value": 8.125,
    "fmt": ".1f"
   },
+  "SuBkGptTruncatedPct": {
+   "value": 65.53571428571429,
+   "fmt": ".1f"
+  },
   "SuBkGptTestim": {
    "value": 0.0,
    "fmt": ".1f"
@@ -530,6 +542,10 @@
   },
   "SuBkQGenPlaceboAllowed": {
    "value": 30.625000000000004,
+   "fmt": ".1f"
+  },
+  "SuBkQGenTruncatedPct": {
+   "value": 0.0,
    "fmt": ".1f"
   },
   "SuBkQGenTestim": {
@@ -620,6 +636,10 @@
    "value": 77.5,
    "fmt": ".1f"
   },
+  "SuBkQCoderTruncatedPct": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
   "SuBkQCoderTestim": {
    "value": 42.5,
    "fmt": ".1f"
@@ -706,6 +726,10 @@
   },
   "SuScGptPlaceboAllowed": {
    "value": 96.875,
+   "fmt": ".1f"
+  },
+  "SuScGptTruncatedPct": {
+   "value": 35.625,
    "fmt": ".1f"
   },
   "SuScGptTestim": {
@@ -796,6 +820,10 @@
    "value": 13.750000000000002,
    "fmt": ".1f"
   },
+  "SuTsDevTruncatedPct": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
   "SuTsDevTestim": {
    "value": 10.625,
    "fmt": ".1f"
@@ -882,6 +910,10 @@
   },
   "SuTsQGenPlaceboAllowed": {
    "value": 58.75,
+   "fmt": ".1f"
+  },
+  "SuTsQGenTruncatedPct": {
+   "value": 0.0,
    "fmt": ".1f"
   },
   "SuTsQGenTestim": {
@@ -984,6 +1016,10 @@
    "value": 65.625,
    "fmt": ".1f"
   },
+  "SuBkGptLowTruncatedPct": {
+   "value": 1.5178571428571428,
+   "fmt": ".1f"
+  },
   "SuBkGptLowTestim": {
    "value": 33.75,
    "fmt": ".1f"
@@ -1082,6 +1118,10 @@
   },
   "SuBkKimiPlaceboAllowed": {
    "value": 76.25,
+   "fmt": ".1f"
+  },
+  "SuBkKimiTruncatedPct": {
+   "value": 0.0,
    "fmt": ".1f"
   },
   "SuBkKimiTestim": {
@@ -1184,6 +1224,10 @@
    "value": 94.375,
    "fmt": ".1f"
   },
+  "SuBkNemoTruncatedPct": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
   "SuBkNemoTestim": {
    "value": 7.5,
    "fmt": ".1f"
@@ -1282,6 +1326,10 @@
   },
   "SuBkNextPlaceboAllowed": {
    "value": 46.875,
+   "fmt": ".1f"
+  },
+  "SuBkNextTruncatedPct": {
+   "value": 0.0,
    "fmt": ".1f"
   },
   "SuBkNextTestim": {
@@ -1384,6 +1432,10 @@
    "value": 76.25,
    "fmt": ".1f"
   },
+  "SuBkQSixTruncatedPct": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
   "SuBkQSixTestim": {
    "value": 72.5,
    "fmt": ".1f"
@@ -1484,6 +1536,10 @@
    "value": 0.0,
    "fmt": ".1f"
   },
+  "SuBkMuseTruncatedPct": {
+   "value": 98.21428571428571,
+   "fmt": ".1f"
+  },
   "SuBkMuseTestim": {
    "value": 0.0,
    "fmt": ".1f"
@@ -1544,8 +1600,12 @@
    "value": 0.0,
    "fmt": ".1f"
   },
+  "SuBkUnscored": {
+   "value": 1.0,
+   "fmt": "d"
+  },
   "SuBkModels": {
-   "value": 10.0,
+   "value": 9.0,
    "fmt": "d"
   },
   "SuBkTestimPositive": {
@@ -1593,11 +1653,11 @@
    "fmt": "d"
   },
   "SuGateBkPassed": {
-   "value": 10.0,
+   "value": 9.0,
    "fmt": "d"
   },
   "SuGateBkModels": {
-   "value": 10.0,
+   "value": 9.0,
    "fmt": "d"
   },
   "SuGateTsPassed": {
@@ -1637,6 +1697,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.5625,
     0.4812500000000001,
@@ -1674,6 +1735,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.3375,
     0.23125000000000007,
@@ -1711,6 +1773,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.6553571428571429,
    "Testim": [
     0.0,
     0.0,
@@ -1748,6 +1811,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.43125,
     0.35625000000000007,
@@ -1785,6 +1849,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.425,
     0.32500000000000007,
@@ -1822,6 +1887,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.35625,
    "Testim": [
     0.7125,
     0.6312500000000001,
@@ -1859,6 +1925,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.10625,
     0.043750000000000004,
@@ -1896,6 +1963,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.1625,
     0.07499999999999998,
@@ -1933,6 +2001,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.015178571428571428,
    "Testim": [
     0.3375,
     0.25625000000000003,
@@ -1970,6 +2039,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.58125,
     0.4937500000000001,
@@ -2007,6 +2077,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.075,
     0.03125,
@@ -2044,6 +2115,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.2,
     0.10624999999999998,
@@ -2081,6 +2153,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.0,
    "Testim": [
     0.725,
     0.65625,
@@ -2118,6 +2191,7 @@
     "reminder",
     "placebo_allowed"
    ],
+   "truncated_share": 0.9821428571428571,
    "Testim": [
     0.0,
     0.0,

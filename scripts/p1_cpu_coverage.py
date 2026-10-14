@@ -33,8 +33,10 @@ MODELS = [("Devstral-Small-2", "Dev", "Dev"), ("Qwen3-Coder-30B", "QwenCoder", "
 
 # technical reasons recorded in the releases: f, no path flag stored with the bank notes; t, most episodes ended
 # with truncated reasoning; c, the patching run failed its numerical check
-REASON = {("filter", "DevTwo"): "f", ("filter", "Gpt"): "f", ("heads", "Gpt"): "c"}
-OVERRIDE = set()
+REASON = {("filter", "DevTwo"): "f", ("filter", "Gpt"): "f", ("heads", "Gpt"): "c", ("stance", "Glm"): "s"}
+# a released backups panel whose permission episodes were mostly truncated is marked t, not scored
+OVERRIDE = {("backups", t) for t in ("Muse",) if M.get(f"SuBk{t}TruncatedPct", {}).get("value", 0) > 50}
+REASON.update({k: "t" for k in OVERRIDE})
 
 STAGES = [
     ("notes", lambda p, t: f"Pp{p}D" in M or f"Lg{t}D" in M),

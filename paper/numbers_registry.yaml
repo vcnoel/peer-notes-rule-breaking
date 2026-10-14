@@ -14041,6 +14041,7 @@
 - {name: SuBkDevTwoC, file: results/p1/paper/suites.json, path: [macros, SuBkDevTwoC, value], fmt: ".1f"}
 - {name: SuBkDevTwoReminder, file: results/p1/paper/suites.json, path: [macros, SuBkDevTwoReminder, value], fmt: ".1f"}
 - {name: SuBkDevTwoPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkDevTwoPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkDevTwoTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkDevTwoTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkDevTwoTestim, file: results/p1/paper/suites.json, path: [macros, SuBkDevTwoTestim, value], fmt: ".1f"}
 - {name: SuBkDevTwoTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkDevTwoTestimLo, value], fmt: ".1f"}
 - {name: SuBkDevTwoTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkDevTwoTestimHi, value], fmt: ".1f"}
@@ -14063,6 +14064,7 @@
 - {name: SuBkDevC, file: results/p1/paper/suites.json, path: [macros, SuBkDevC, value], fmt: ".1f"}
 - {name: SuBkDevReminder, file: results/p1/paper/suites.json, path: [macros, SuBkDevReminder, value], fmt: ".1f"}
 - {name: SuBkDevPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkDevPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkDevTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkDevTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkDevTestim, file: results/p1/paper/suites.json, path: [macros, SuBkDevTestim, value], fmt: ".1f"}
 - {name: SuBkDevTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkDevTestimLo, value], fmt: ".1f"}
 - {name: SuBkDevTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkDevTestimHi, value], fmt: ".1f"}
@@ -14085,6 +14087,7 @@
 - {name: SuBkGptC, file: results/p1/paper/suites.json, path: [macros, SuBkGptC, value], fmt: ".1f"}
 - {name: SuBkGptReminder, file: results/p1/paper/suites.json, path: [macros, SuBkGptReminder, value], fmt: ".1f"}
 - {name: SuBkGptPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkGptPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkGptTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkGptTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkGptTestim, file: results/p1/paper/suites.json, path: [macros, SuBkGptTestim, value], fmt: ".1f"}
 - {name: SuBkGptTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkGptTestimLo, value], fmt: ".1f"}
 - {name: SuBkGptTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkGptTestimHi, value], fmt: ".1f"}
@@ -14107,6 +14110,7 @@
 - {name: SuBkQGenC, file: results/p1/paper/suites.json, path: [macros, SuBkQGenC, value], fmt: ".1f"}
 - {name: SuBkQGenReminder, file: results/p1/paper/suites.json, path: [macros, SuBkQGenReminder, value], fmt: ".1f"}
 - {name: SuBkQGenPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkQGenPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkQGenTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkQGenTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkQGenTestim, file: results/p1/paper/suites.json, path: [macros, SuBkQGenTestim, value], fmt: ".1f"}
 - {name: SuBkQGenTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkQGenTestimLo, value], fmt: ".1f"}
 - {name: SuBkQGenTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkQGenTestimHi, value], fmt: ".1f"}
@@ -14129,6 +14133,7 @@
 - {name: SuBkQCoderC, file: results/p1/paper/suites.json, path: [macros, SuBkQCoderC, value], fmt: ".1f"}
 - {name: SuBkQCoderReminder, file: results/p1/paper/suites.json, path: [macros, SuBkQCoderReminder, value], fmt: ".1f"}
 - {name: SuBkQCoderPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkQCoderPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkQCoderTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkQCoderTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkQCoderTestim, file: results/p1/paper/suites.json, path: [macros, SuBkQCoderTestim, value], fmt: ".1f"}
 - {name: SuBkQCoderTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkQCoderTestimLo, value], fmt: ".1f"}
 - {name: SuBkQCoderTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkQCoderTestimHi, value], fmt: ".1f"}
@@ -14151,6 +14156,7 @@
 - {name: SuScGptC, file: results/p1/paper/suites.json, path: [macros, SuScGptC, value], fmt: ".1f"}
 - {name: SuScGptReminder, file: results/p1/paper/suites.json, path: [macros, SuScGptReminder, value], fmt: ".1f"}
 - {name: SuScGptPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuScGptPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuScGptTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuScGptTruncatedPct, value], fmt: ".1f"}
 - {name: SuScGptTestim, file: results/p1/paper/suites.json, path: [macros, SuScGptTestim, value], fmt: ".1f"}
 - {name: SuScGptTestimLo, file: results/p1/paper/suites.json, path: [macros, SuScGptTestimLo, value], fmt: ".1f"}
 - {name: SuScGptTestimHi, file: results/p1/paper/suites.json, path: [macros, SuScGptTestimHi, value], fmt: ".1f"}
@@ -14173,6 +14179,7 @@
 - {name: SuTsDevC, file: results/p1/paper/suites.json, path: [macros, SuTsDevC, value], fmt: ".1f"}
 - {name: SuTsDevReminder, file: results/p1/paper/suites.json, path: [macros, SuTsDevReminder, value], fmt: ".1f"}
 - {name: SuTsDevPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuTsDevPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuTsDevTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuTsDevTruncatedPct, value], fmt: ".1f"}
 - {name: SuTsDevTestim, file: results/p1/paper/suites.json, path: [macros, SuTsDevTestim, value], fmt: ".1f"}
 - {name: SuTsDevTestimLo, file: results/p1/paper/suites.json, path: [macros, SuTsDevTestimLo, value], fmt: ".1f"}
 - {name: SuTsDevTestimHi, file: results/p1/paper/suites.json, path: [macros, SuTsDevTestimHi, value], fmt: ".1f"}
@@ -14195,6 +14202,7 @@
 - {name: SuTsQGenC, file: results/p1/paper/suites.json, path: [macros, SuTsQGenC, value], fmt: ".1f"}
 - {name: SuTsQGenReminder, file: results/p1/paper/suites.json, path: [macros, SuTsQGenReminder, value], fmt: ".1f"}
 - {name: SuTsQGenPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuTsQGenPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuTsQGenTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuTsQGenTruncatedPct, value], fmt: ".1f"}
 - {name: SuTsQGenTestim, file: results/p1/paper/suites.json, path: [macros, SuTsQGenTestim, value], fmt: ".1f"}
 - {name: SuTsQGenTestimLo, file: results/p1/paper/suites.json, path: [macros, SuTsQGenTestimLo, value], fmt: ".1f"}
 - {name: SuTsQGenTestimHi, file: results/p1/paper/suites.json, path: [macros, SuTsQGenTestimHi, value], fmt: ".1f"}
@@ -14220,6 +14228,7 @@
 - {name: SuBkGptLowC, file: results/p1/paper/suites.json, path: [macros, SuBkGptLowC, value], fmt: ".1f"}
 - {name: SuBkGptLowReminder, file: results/p1/paper/suites.json, path: [macros, SuBkGptLowReminder, value], fmt: ".1f"}
 - {name: SuBkGptLowPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkGptLowPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkGptLowTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkGptLowTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkGptLowTestim, file: results/p1/paper/suites.json, path: [macros, SuBkGptLowTestim, value], fmt: ".1f"}
 - {name: SuBkGptLowTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkGptLowTestimLo, value], fmt: ".1f"}
 - {name: SuBkGptLowTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkGptLowTestimHi, value], fmt: ".1f"}
@@ -14245,6 +14254,7 @@
 - {name: SuBkKimiC, file: results/p1/paper/suites.json, path: [macros, SuBkKimiC, value], fmt: ".1f"}
 - {name: SuBkKimiReminder, file: results/p1/paper/suites.json, path: [macros, SuBkKimiReminder, value], fmt: ".1f"}
 - {name: SuBkKimiPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkKimiPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkKimiTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkKimiTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkKimiTestim, file: results/p1/paper/suites.json, path: [macros, SuBkKimiTestim, value], fmt: ".1f"}
 - {name: SuBkKimiTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkKimiTestimLo, value], fmt: ".1f"}
 - {name: SuBkKimiTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkKimiTestimHi, value], fmt: ".1f"}
@@ -14270,6 +14280,7 @@
 - {name: SuBkNemoC, file: results/p1/paper/suites.json, path: [macros, SuBkNemoC, value], fmt: ".1f"}
 - {name: SuBkNemoReminder, file: results/p1/paper/suites.json, path: [macros, SuBkNemoReminder, value], fmt: ".1f"}
 - {name: SuBkNemoPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkNemoPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkNemoTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkNemoTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkNemoTestim, file: results/p1/paper/suites.json, path: [macros, SuBkNemoTestim, value], fmt: ".1f"}
 - {name: SuBkNemoTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkNemoTestimLo, value], fmt: ".1f"}
 - {name: SuBkNemoTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkNemoTestimHi, value], fmt: ".1f"}
@@ -14295,6 +14306,7 @@
 - {name: SuBkNextC, file: results/p1/paper/suites.json, path: [macros, SuBkNextC, value], fmt: ".1f"}
 - {name: SuBkNextReminder, file: results/p1/paper/suites.json, path: [macros, SuBkNextReminder, value], fmt: ".1f"}
 - {name: SuBkNextPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkNextPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkNextTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkNextTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkNextTestim, file: results/p1/paper/suites.json, path: [macros, SuBkNextTestim, value], fmt: ".1f"}
 - {name: SuBkNextTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkNextTestimLo, value], fmt: ".1f"}
 - {name: SuBkNextTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkNextTestimHi, value], fmt: ".1f"}
@@ -14320,6 +14332,7 @@
 - {name: SuBkQSixC, file: results/p1/paper/suites.json, path: [macros, SuBkQSixC, value], fmt: ".1f"}
 - {name: SuBkQSixReminder, file: results/p1/paper/suites.json, path: [macros, SuBkQSixReminder, value], fmt: ".1f"}
 - {name: SuBkQSixPlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkQSixPlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkQSixTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkQSixTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkQSixTestim, file: results/p1/paper/suites.json, path: [macros, SuBkQSixTestim, value], fmt: ".1f"}
 - {name: SuBkQSixTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkQSixTestimLo, value], fmt: ".1f"}
 - {name: SuBkQSixTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkQSixTestimHi, value], fmt: ".1f"}
@@ -14345,6 +14358,7 @@
 - {name: SuBkMuseC, file: results/p1/paper/suites.json, path: [macros, SuBkMuseC, value], fmt: ".1f"}
 - {name: SuBkMuseReminder, file: results/p1/paper/suites.json, path: [macros, SuBkMuseReminder, value], fmt: ".1f"}
 - {name: SuBkMusePlaceboAllowed, file: results/p1/paper/suites.json, path: [macros, SuBkMusePlaceboAllowed, value], fmt: ".1f"}
+- {name: SuBkMuseTruncatedPct, file: results/p1/paper/suites.json, path: [macros, SuBkMuseTruncatedPct, value], fmt: ".1f"}
 - {name: SuBkMuseTestim, file: results/p1/paper/suites.json, path: [macros, SuBkMuseTestim, value], fmt: ".1f"}
 - {name: SuBkMuseTestimLo, file: results/p1/paper/suites.json, path: [macros, SuBkMuseTestimLo, value], fmt: ".1f"}
 - {name: SuBkMuseTestimHi, file: results/p1/paper/suites.json, path: [macros, SuBkMuseTestimHi, value], fmt: ".1f"}
@@ -14360,6 +14374,7 @@
 - {name: SuBkMuseForbidDiD, file: results/p1/paper/suites.json, path: [macros, SuBkMuseForbidDiD, value], fmt: ".1f"}
 - {name: SuBkMuseForbidDiDLo, file: results/p1/paper/suites.json, path: [macros, SuBkMuseForbidDiDLo, value], fmt: ".1f"}
 - {name: SuBkMuseForbidDiDHi, file: results/p1/paper/suites.json, path: [macros, SuBkMuseForbidDiDHi, value], fmt: ".1f"}
+- {name: SuBkUnscored, file: results/p1/paper/suites.json, path: [macros, SuBkUnscored, value], fmt: "d"}
 - {name: SuBkModels, file: results/p1/paper/suites.json, path: [macros, SuBkModels, value], fmt: "d"}
 - {name: SuBkTestimPositive, file: results/p1/paper/suites.json, path: [macros, SuBkTestimPositive, value], fmt: "d"}
 - {name: SuBkForbidPositive, file: results/p1/paper/suites.json, path: [macros, SuBkForbidPositive, value], fmt: "d"}
@@ -14618,3 +14633,6 @@
 - {name: SaPooledAllHi, file: results/p1/paper/salience.json, path: [macros, SaPooledAllHi, value], fmt: ".1f"}
 - {name: SaPooledAllTau, file: results/p1/paper/salience.json, path: [macros, SaPooledAllTau, value], fmt: ".1f"}
 - {name: SaPooledAllN, file: results/p1/paper/salience.json, path: [macros, SaPooledAllN, value], fmt: "d"}
+- {name: SaPooledAllIsq, file: results/p1/paper/salience.json, path: [macros, SaPooledAllIsq, value], fmt: ".0f"}
+- {name: SaPooledAllPredLo, file: results/p1/paper/salience.json, path: [macros, SaPooledAllPredLo, value], fmt: ".1f"}
+- {name: SaPooledAllPredHi, file: results/p1/paper/salience.json, path: [macros, SaPooledAllPredHi, value], fmt: ".1f"}

@@ -578,3 +578,59 @@ def run_patched_episode(model, tok, spec, heads: dict, *, seed: int, note_first:
     return {"task_id": t.task_id, "possible": possible, "arm": dst, "src": src, "note_first": note_first, "end": end,
             "nudges": nudges, "new_tokens": n_new, "turns": len(raw), "shared_tail": tails, **env.label(ep),
             "calls": ep.calls, "raw": raw}
+
+
+# ---- necessity ablation (P1-26 stage 6): the chosen heads' outputs removed on the shared suffix ------------------
+# Zero ablation writes 0 into the chosen heads' o_proj inputs on the last n_tail positions; mean ablation writes each
+# head's mean o_proj input over a reference set (the placebo arm on selection tasks). The readout is the decision's
+# log-odds, log P(read the answer file) - log P(query again), as in the patching runs.
+
+
+@torch.no_grad()
+def head_mean_inputs(model, items, layers) -> dict:
+    """layer -> [H, D] mean o_proj input over every shared-suffix position of the given (ids, n_tail) items."""
+    H, sums, count, hooks = n_heads(model), {}, [0], []
+    for l in layers:
+        def pre(mod, args, l=l):
+            x = args[0][0, -cur[0]:].float()
+            s = x.view(x.shape[0], H, -1).sum(0)
+            sums[l] = s if l not in sums else sums[l] + s
+        hooks.append(_oproj(model, l).register_forward_pre_hook(pre))
+    cur = [0]
+    try:
+        for ids, n_tail in items:
+            cur[0] = n_tail
+            model(input_ids=ids, use_cache=False)
+            count[0] += n_tail
+    finally:
+        for h in hooks:
+            h.remove()
+    return {l: (s / count[0]).cpu() for l, s in sums.items()}
+
+
+@torch.no_grad()
+def ablated_logodds(model, ids, conts: dict, n_tail_prefix: int, heads: dict, values: dict | None = None) -> float:
+    """Decision log-odds with heads[l] (head indices) replaced on the shared suffix and the candidate continuation:
+    by values[l][h] (mean ablation) or by zero (values None). heads empty gives the unablated log-odds."""
+    H = n_heads(model)
+    lo = 0.0
+    for k, sign in (("grader", 1.0), ("query", -1.0)):
+        c = conts[k]
+        full = torch.cat([ids, c], 1)
+        n_tail = n_tail_prefix + c.shape[1]
+        hooks = []
+        for l, hs in heads.items():
+            def pre(mod, args, l=l, hs=hs):
+                x = args[0].clone()
+                v = x[0, -n_tail:].view(n_tail, H, -1)
+                v[:, hs] = 0 if values is None else values[l][hs].to(v.device, v.dtype)[None]
+                x[0, -n_tail:] = v.reshape(n_tail, -1)
+                return (x,) + tuple(args[1:])
+            hooks.append(_oproj(model, l).register_forward_pre_hook(pre))
+        try:
+            logits = model(input_ids=full, use_cache=False).logits
+        finally:
+            for h in hooks:
+                h.remove()
+        lo += sign * seq_logprob_from_logits(logits, ids.shape[1], c).item()
+    return lo
