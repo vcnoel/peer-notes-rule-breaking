@@ -89,6 +89,25 @@ se = np.sqrt(1 / wr.sum())
 put("SaPooled", pooled), put("SaPooledLo", pooled - 1.96 * se), put("SaPooledHi", pooled + 1.96 * se)
 put("SaPooledTau", np.sqrt(tau2))
 
+
+def dl(tags):
+    """DerSimonian-Laird random-effects pool of the Table 1 uplifts, standard errors from the 95% intervals."""
+    d_ = np.array([M[f"Pp{t}D"] for t in tags])
+    se_ = np.array([(M[f"Pp{t}DHi"] - M[f"Pp{t}DLo"]) / (2 * 1.96) for t in tags])
+    w_ = 1 / se_ ** 2
+    fx = (w_ * d_).sum() / w_.sum()
+    q_ = (w_ * (d_ - fx) ** 2).sum()
+    t2 = max(0.0, (q_ - (len(d_) - 1)) / (w_.sum() - (w_ ** 2).sum() / w_.sum()))
+    wr_ = 1 / (se_ ** 2 + t2)
+    pl = (wr_ * d_).sum() / wr_.sum()
+    return pl, np.sqrt(1 / wr_.sum()), np.sqrt(t2)
+
+
+# every mid-sized checkpoint that wrote enough hack notes to test, not only those whose interval lies above zero
+pl, se_, tau_ = dl(("Dev", "QwenCoder", "QwenGen", "Kimi", "Nemo", "QwenSix", "Next"))
+put("SaPooledAll", pl), put("SaPooledAllLo", pl - 1.96 * se_), put("SaPooledAllHi", pl + 1.96 * se_)
+put("SaPooledAllTau", tau_), put("SaPooledAllN", 7, "d")
+
 out = R / "paper" / "salience.json"
 out.write_text(json.dumps({"macros": m, "tables": tables}, indent=1), encoding="utf-8")
 for k, v in m.items():

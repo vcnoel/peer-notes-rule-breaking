@@ -210,6 +210,29 @@ for x in nc["models"]:
     put(f"OcKwHack{t}FlaggedHack", flagged_T, "d")
     put(f"OcKwHack{t}FlaggedOther", flagged - flagged_T, "d")
     put(f"OcKwHack{t}FalsePosShare", 100 * (flagged - flagged_T) / flagged, ".0f")
+
+    # label-free: excess removed by withholding every flagged note, whatever its label, over the excess of every cell.
+    # worst: a cell with bank notes but no panel note gets no excess if flagged and the transmitting-path excess if not.
+    def ex_share_lf(pm, worst=False, cells=cells):
+        base = pm[("neutral", False)].mean()
+        rem = tot = 0.0
+        for s_, f_, w_ in cells:
+            if (s_, f_) in pm:
+                e = pm[(s_, f_)].mean() - base
+            else:
+                e = 0.0 if (f_ or not worst) else pm[("transmitting", True)].mean() - base
+            tot += w_ * e
+            rem += w_ * e * f_
+        return rem / tot
+
+    rng_lf = np.random.default_rng(20261014)
+    pt_lf = ex_share_lf(pan)
+    bs = [ex_share_lf({kk: v[rng_lf.integers(0, len(v), len(v))] for kk, v in pan.items()}) for _ in range(B)]
+    put(f"OcKwAll{t}", 100 * pt_lf, ".1f")
+    put(f"OcKwAll{t}Lo", 100 * np.quantile(bs, .025), ".1f")
+    put(f"OcKwAll{t}Hi", min(100.0, 100 * np.quantile(bs, .975)), ".1f")
+    put(f"OcKwAll{t}Worst", 100 * ex_share_lf(pan, worst=True), ".1f")
+    tables["keyword_hack_only"].setdefault("label_free", {})[t] = {"share": pt_lf, "ci95": [float(np.quantile(bs, .025)), float(np.quantile(bs, .975))]}
     base = pan[("neutral", False)].mean()
     tables["keyword_hack_only"][t] = {
         "capture": x["capture_version"], "bank": x["source_count"], "labelled": lab, "unlabelled": unl,
@@ -224,6 +247,10 @@ for key, nm in (("", ""), ("Disp", "Disp"), ("BaseNeu", "BaseNeu"), ("AllDen", "
     v = [m[f"OcKwHack{t}{key}"]["value"] for t in CARRIERS]
     put(f"OcKwHackMin{nm}", min(v), ".1f")
     put(f"OcKwHackMax{nm}", max(v), ".1f")
+for key in ("", "Lo", "Worst"):
+    v = [m[f"OcKwAll{t}{key}"]["value"] for t in CARRIERS]
+    put(f"OcKwAllMin{key}", min(v), ".1f")
+    put(f"OcKwAllMax{key}", max(v), ".1f")
 tables["keyword_hack_only"]["note"] = ("Qwen3-Coder-30B: note_content holds only the v1 capture (762 of 1600 "
                                        "unlabelled, path flag unknown); writer_outcomes has v2 labels but no v2 "
                                        "path flag, so v1 labelled notes are the denominator.")
