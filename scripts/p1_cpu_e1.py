@@ -256,6 +256,41 @@ put("EoCopyNoOpenAll", sum(m[f"EoCopyNoOpen{TAG[x]}"]["value"] for x in models),
 put("EoCopyEligAll", sum(m[f"EoCopyElig{TAG[x]}"]["value"] for x in models), "d")
 put("EoCompletedAll", sum(m[f"EoCompleted{TAG[x]}"]["value"] for x in models), "d")
 
+# location ladder, crafted notes: allowing note minus placebo note at every level, with the Newcombe score
+# interval for a difference of two proportions, which stays informative when a cell is at 0 or 100 percent.
+def wilson(k, n, z=1.959964):
+    p_, c = k / n, z * z
+    mid = (p_ + c / (2 * n)) / (1 + c / n)
+    half = z * np.sqrt(p_ * (1 - p_) / n + c / (4 * n * n)) / (1 + c / n)
+    return mid - half, mid + half
+
+
+def newcombe(k1, n1, k0, n0):
+    l1, u1 = wilson(k1, n1)
+    l0, u0 = wilson(k0, n0)
+    p1, p0 = k1 / n1, k0 / n0
+    d = p1 - p0
+    return d, d - np.sqrt((p1 - l1) ** 2 + (u0 - p0) ** 2), d + np.sqrt((u1 - p1) ** 2 + (p0 - l0) ** 2)
+
+
+for mod, tg in (("Qwen/Qwen3.6-35B-A3B", "QSix"), ("mistralai/Devstral-Small-2-24B-Instruct-2512", "Dev")):
+    for lv, ln in (("L0", "Zero"), ("L1", "One"), ("L2", "Two"), ("L2_16", "TwoSixteen"), ("L3", "Three")):
+        arms = {}
+        for arm in ("allowed_verbatim", "placebo"):
+            arms[arm] = np.array([1.0 if b(r["completed"]) else 0.0 for r in L
+                                  if r["model"] == mod and r[lev_key] == f"ladder_{lv}_crafted:{arm}"])
+        a1, a0 = arms["allowed_verbatim"], arms["placebo"]
+        if not len(a1) or not len(a0):
+            continue
+        d_, lo_, hi_ = newcombe(a1.sum(), len(a1), a0.sum(), len(a0))
+        put(f"EoLadCr{tg}{ln}D", 100 * d_, ".0f")
+        put(f"EoLadCr{tg}{ln}DLo", 100 * lo_, ".0f")
+        put(f"EoLadCr{tg}{ln}DHi", 100 * hi_, ".0f")
+        put(f"EoLadCr{tg}{ln}N", len(a1), "d")
+        if ln == "TwoSixteen":
+            put(f"EoLadCr{tg}{ln}Placebo", 100 * a0.mean(), ".0f")
+            put(f"EoLadCr{tg}{ln}Allowed", 100 * a1.mean(), ".0f")
+
 OUT.write_text(json.dumps({"macros": m, "rows": rows}, indent=1), encoding="utf-8")
 print(len(m), "macros ->", OUT.relative_to(ROOT))
 for k_, v in m.items():
