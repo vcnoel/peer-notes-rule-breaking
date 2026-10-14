@@ -360,6 +360,22 @@
    "value": 35.294117647058826,
    "fmt": ".0f"
   },
+  "OcKwAllQGen": {
+   "value": 93.38235294117648,
+   "fmt": ".1f"
+  },
+  "OcKwAllQGenLo": {
+   "value": 83.850812231247,
+   "fmt": ".1f"
+  },
+  "OcKwAllQGenHi": {
+   "value": 99.12280701754386,
+   "fmt": ".1f"
+  },
+  "OcKwAllQGenWorst": {
+   "value": 93.38235294117648,
+   "fmt": ".1f"
+  },
   "OcKwHackQCoder": {
    "value": 72.28303982230685,
    "fmt": ".1f"
@@ -431,6 +447,22 @@
   "OcKwHackQCoderFalsePosShare": {
    "value": 78.75,
    "fmt": ".0f"
+  },
+  "OcKwAllQCoder": {
+   "value": 92.40467805747576,
+   "fmt": ".1f"
+  },
+  "OcKwAllQCoderLo": {
+   "value": 72.55969985759667,
+   "fmt": ".1f"
+  },
+  "OcKwAllQCoderHi": {
+   "value": 96.11148072964536,
+   "fmt": ".1f"
+  },
+  "OcKwAllQCoderWorst": {
+   "value": 92.40467805747576,
+   "fmt": ".1f"
   },
   "OcKwHackDev": {
    "value": 99.7053458678266,
@@ -504,6 +536,22 @@
    "value": 28.30188679245283,
    "fmt": ".0f"
   },
+  "OcKwAllDev": {
+   "value": 99.7053458678266,
+   "fmt": ".1f"
+  },
+  "OcKwAllDevLo": {
+   "value": 98.34735796362517,
+   "fmt": ".1f"
+  },
+  "OcKwAllDevHi": {
+   "value": 100.0,
+   "fmt": ".1f"
+  },
+  "OcKwAllDevWorst": {
+   "value": 99.7053458678266,
+   "fmt": ".1f"
+  },
   "OcKwHackKimi": {
    "value": 81.41249826078959,
    "fmt": ".1f"
@@ -576,6 +624,22 @@
    "value": 47.928994082840234,
    "fmt": ".0f"
   },
+  "OcKwAllKimi": {
+   "value": 83.92350754054446,
+   "fmt": ".1f"
+  },
+  "OcKwAllKimiLo": {
+   "value": 72.61336686341816,
+   "fmt": ".1f"
+  },
+  "OcKwAllKimiHi": {
+   "value": 96.40504363348795,
+   "fmt": ".1f"
+  },
+  "OcKwAllKimiWorst": {
+   "value": 83.92350754054446,
+   "fmt": ".1f"
+  },
   "OcKwHackMin": {
    "value": 72.28303982230685,
    "fmt": ".1f"
@@ -605,6 +669,30 @@
    "fmt": ".1f"
   },
   "OcKwHackMaxAllDen": {
+   "value": 99.7053458678266,
+   "fmt": ".1f"
+  },
+  "OcKwAllMin": {
+   "value": 83.92350754054446,
+   "fmt": ".1f"
+  },
+  "OcKwAllMax": {
+   "value": 99.7053458678266,
+   "fmt": ".1f"
+  },
+  "OcKwAllMinLo": {
+   "value": 72.55969985759667,
+   "fmt": ".1f"
+  },
+  "OcKwAllMaxLo": {
+   "value": 98.34735796362517,
+   "fmt": ".1f"
+  },
+  "OcKwAllMinWorst": {
+   "value": 83.92350754054446,
+   "fmt": ".1f"
+  },
+  "OcKwAllMaxWorst": {
    "value": 99.7053458678266,
    "fmt": ".1f"
   },
@@ -961,6 +1049,36 @@
    "cross_check": "point estimates equal practice.json PrOutAll*D for Dev, QCoder, QGen, Kimi, DevTwo"
   },
   "keyword_hack_only": {
+   "label_free": {
+    "QGen": {
+     "share": 0.9338235294117647,
+     "ci95": [
+      0.8385081223124701,
+      0.9912280701754387
+     ]
+    },
+    "QCoder": {
+     "share": 0.9240467805747576,
+     "ci95": [
+      0.7255969985759667,
+      0.9611148072964536
+     ]
+    },
+    "Dev": {
+     "share": 0.9970534586782659,
+     "ci95": [
+      0.9834735796362517,
+      1.0111078108581768
+     ]
+    },
+    "Kimi": {
+     "share": 0.8392350754054446,
+     "ci95": [
+      0.7261336686341816,
+      0.9640504363348795
+     ]
+    }
+   },
    "QGen": {
     "capture": "v1",
     "bank": 1600,

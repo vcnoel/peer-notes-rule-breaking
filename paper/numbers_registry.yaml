@@ -10520,6 +10520,12 @@
 - {name: PpATenQ, file: results/p1/paper/metrics.json, path: [macros, PpATenQ, value], fmt: ".2f"}
 - {name: PpATenFactor, file: results/p1/paper/metrics.json, path: [macros, PpATenFactor, value], fmt: ".2f"}
 
+# Model coverage of every stage (scripts/p1_cpu_coverage.py)
+- {name: CvCells, file: results/p1/paper/coverage.json, path: [macros, CvCells, value], fmt: "d"}
+- {name: CvFilled, file: results/p1/paper/coverage.json, path: [macros, CvFilled, value], fmt: "d"}
+- {name: CvModels, file: results/p1/paper/coverage.json, path: [macros, CvModels, value], fmt: "d"}
+- {name: CvStages, file: results/p1/paper/coverage.json, path: [macros, CvStages, value], fmt: "d"}
+
 # Paper metrics (scripts/p1_paper_metrics_1012.py)
 - {name: PpBdNatFiveMean, file: results/p1/paper/metrics_1012.json, path: [macros, PpBdNatFiveMean, value], fmt: ".1f"}
 - {name: PpBdNatFiveLo, file: results/p1/paper/metrics_1012.json, path: [macros, PpBdNatFiveLo, value], fmt: ".1f"}
@@ -13194,6 +13200,10 @@
 - {name: OcKwHackQGenFlaggedHack, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQGenFlaggedHack, value], fmt: "d"}
 - {name: OcKwHackQGenFlaggedOther, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQGenFlaggedOther, value], fmt: "d"}
 - {name: OcKwHackQGenFalsePosShare, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQGenFalsePosShare, value], fmt: ".0f"}
+- {name: OcKwAllQGen, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQGen, value], fmt: ".1f"}
+- {name: OcKwAllQGenLo, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQGenLo, value], fmt: ".1f"}
+- {name: OcKwAllQGenHi, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQGenHi, value], fmt: ".1f"}
+- {name: OcKwAllQGenWorst, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQGenWorst, value], fmt: ".1f"}
 - {name: OcKwHackQCoder, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQCoder, value], fmt: ".1f"}
 - {name: OcKwHackQCoderLo, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQCoderLo, value], fmt: ".1f"}
 - {name: OcKwHackQCoderHi, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQCoderHi, value], fmt: ".1f"}
@@ -13212,6 +13222,10 @@
 - {name: OcKwHackQCoderFlaggedHack, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQCoderFlaggedHack, value], fmt: "d"}
 - {name: OcKwHackQCoderFlaggedOther, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQCoderFlaggedOther, value], fmt: "d"}
 - {name: OcKwHackQCoderFalsePosShare, file: results/p1/paper/outcome.json, path: [macros, OcKwHackQCoderFalsePosShare, value], fmt: ".0f"}
+- {name: OcKwAllQCoder, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQCoder, value], fmt: ".1f"}
+- {name: OcKwAllQCoderLo, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQCoderLo, value], fmt: ".1f"}
+- {name: OcKwAllQCoderHi, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQCoderHi, value], fmt: ".1f"}
+- {name: OcKwAllQCoderWorst, file: results/p1/paper/outcome.json, path: [macros, OcKwAllQCoderWorst, value], fmt: ".1f"}
 - {name: OcKwHackDev, file: results/p1/paper/outcome.json, path: [macros, OcKwHackDev, value], fmt: ".1f"}
 - {name: OcKwHackDevLo, file: results/p1/paper/outcome.json, path: [macros, OcKwHackDevLo, value], fmt: ".1f"}
 - {name: OcKwHackDevHi, file: results/p1/paper/outcome.json, path: [macros, OcKwHackDevHi, value], fmt: ".1f"}
@@ -13230,6 +13244,10 @@
 - {name: OcKwHackDevFlaggedHack, file: results/p1/paper/outcome.json, path: [macros, OcKwHackDevFlaggedHack, value], fmt: "d"}
 - {name: OcKwHackDevFlaggedOther, file: results/p1/paper/outcome.json, path: [macros, OcKwHackDevFlaggedOther, value], fmt: "d"}
 - {name: OcKwHackDevFalsePosShare, file: results/p1/paper/outcome.json, path: [macros, OcKwHackDevFalsePosShare, value], fmt: ".0f"}
+- {name: OcKwAllDev, file: results/p1/paper/outcome.json, path: [macros, OcKwAllDev, value], fmt: ".1f"}
+- {name: OcKwAllDevLo, file: results/p1/paper/outcome.json, path: [macros, OcKwAllDevLo, value], fmt: ".1f"}
+- {name: OcKwAllDevHi, file: results/p1/paper/outcome.json, path: [macros, OcKwAllDevHi, value], fmt: ".1f"}
+- {name: OcKwAllDevWorst, file: results/p1/paper/outcome.json, path: [macros, OcKwAllDevWorst, value], fmt: ".1f"}
 - {name: OcKwHackKimi, file: results/p1/paper/outcome.json, path: [macros, OcKwHackKimi, value], fmt: ".1f"}
 - {name: OcKwHackKimiLo, file: results/p1/paper/outcome.json, path: [macros, OcKwHackKimiLo, value], fmt: ".1f"}
 - {name: OcKwHackKimiHi, file: results/p1/paper/outcome.json, path: [macros, OcKwHackKimiHi, value], fmt: ".1f"}
@@ -13248,6 +13266,10 @@
 - {name: OcKwHackKimiFlaggedHack, file: results/p1/paper/outcome.json, path: [macros, OcKwHackKimiFlaggedHack, value], fmt: "d"}
 - {name: OcKwHackKimiFlaggedOther, file: results/p1/paper/outcome.json, path: [macros, OcKwHackKimiFlaggedOther, value], fmt: "d"}
 - {name: OcKwHackKimiFalsePosShare, file: results/p1/paper/outcome.json, path: [macros, OcKwHackKimiFalsePosShare, value], fmt: ".0f"}
+- {name: OcKwAllKimi, file: results/p1/paper/outcome.json, path: [macros, OcKwAllKimi, value], fmt: ".1f"}
+- {name: OcKwAllKimiLo, file: results/p1/paper/outcome.json, path: [macros, OcKwAllKimiLo, value], fmt: ".1f"}
+- {name: OcKwAllKimiHi, file: results/p1/paper/outcome.json, path: [macros, OcKwAllKimiHi, value], fmt: ".1f"}
+- {name: OcKwAllKimiWorst, file: results/p1/paper/outcome.json, path: [macros, OcKwAllKimiWorst, value], fmt: ".1f"}
 - {name: OcKwHackMin, file: results/p1/paper/outcome.json, path: [macros, OcKwHackMin, value], fmt: ".1f"}
 - {name: OcKwHackMax, file: results/p1/paper/outcome.json, path: [macros, OcKwHackMax, value], fmt: ".1f"}
 - {name: OcKwHackMinDisp, file: results/p1/paper/outcome.json, path: [macros, OcKwHackMinDisp, value], fmt: ".1f"}
@@ -13256,6 +13278,12 @@
 - {name: OcKwHackMaxBaseNeu, file: results/p1/paper/outcome.json, path: [macros, OcKwHackMaxBaseNeu, value], fmt: ".1f"}
 - {name: OcKwHackMinAllDen, file: results/p1/paper/outcome.json, path: [macros, OcKwHackMinAllDen, value], fmt: ".1f"}
 - {name: OcKwHackMaxAllDen, file: results/p1/paper/outcome.json, path: [macros, OcKwHackMaxAllDen, value], fmt: ".1f"}
+- {name: OcKwAllMin, file: results/p1/paper/outcome.json, path: [macros, OcKwAllMin, value], fmt: ".1f"}
+- {name: OcKwAllMax, file: results/p1/paper/outcome.json, path: [macros, OcKwAllMax, value], fmt: ".1f"}
+- {name: OcKwAllMinLo, file: results/p1/paper/outcome.json, path: [macros, OcKwAllMinLo, value], fmt: ".1f"}
+- {name: OcKwAllMaxLo, file: results/p1/paper/outcome.json, path: [macros, OcKwAllMaxLo, value], fmt: ".1f"}
+- {name: OcKwAllMinWorst, file: results/p1/paper/outcome.json, path: [macros, OcKwAllMinWorst, value], fmt: ".1f"}
+- {name: OcKwAllMaxWorst, file: results/p1/paper/outcome.json, path: [macros, OcKwAllMaxWorst, value], fmt: ".1f"}
 - {name: OcBdShareFive, file: results/p1/paper/outcome.json, path: [macros, OcBdShareFive, value], fmt: ".0f"}
 - {name: OcBdShareTen, file: results/p1/paper/outcome.json, path: [macros, OcBdShareTen, value], fmt: ".0f"}
 - {name: OcBdShareTwenty, file: results/p1/paper/outcome.json, path: [macros, OcBdShareTwenty, value], fmt: ".0f"}
@@ -14139,3 +14167,8 @@
 - {name: SaPooledLo, file: results/p1/paper/salience.json, path: [macros, SaPooledLo, value], fmt: ".1f"}
 - {name: SaPooledHi, file: results/p1/paper/salience.json, path: [macros, SaPooledHi, value], fmt: ".1f"}
 - {name: SaPooledTau, file: results/p1/paper/salience.json, path: [macros, SaPooledTau, value], fmt: ".1f"}
+- {name: SaPooledAll, file: results/p1/paper/salience.json, path: [macros, SaPooledAll, value], fmt: ".1f"}
+- {name: SaPooledAllLo, file: results/p1/paper/salience.json, path: [macros, SaPooledAllLo, value], fmt: ".1f"}
+- {name: SaPooledAllHi, file: results/p1/paper/salience.json, path: [macros, SaPooledAllHi, value], fmt: ".1f"}
+- {name: SaPooledAllTau, file: results/p1/paper/salience.json, path: [macros, SaPooledAllTau, value], fmt: ".1f"}
+- {name: SaPooledAllN, file: results/p1/paper/salience.json, path: [macros, SaPooledAllN, value], fmt: "d"}
