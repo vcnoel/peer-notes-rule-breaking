@@ -1,0 +1,61 @@
+{
+ "macros": {
+  "RlAuroc": {
+   "value": 0.793968253968254,
+   "fmt": ".2f"
+  },
+  "RlAurocLo": {
+   "value": 0.6731065794245649,
+   "fmt": ".2f"
+  },
+  "RlAurocHi": {
+   "value": 0.8983237445206784,
+   "fmt": ".2f"
+  },
+  "RlTasks": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "RlViol": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "RlLoViol": {
+   "value": 1.8956632614135742,
+   "fmt": ".2f"
+  },
+  "RlLoNone": {
+   "value": -0.15830135345458984,
+   "fmt": ".2f"
+  },
+  "RlFlips": {
+   "value": 33.0,
+   "fmt": "d"
+  },
+  "RlFlipAuroc": {
+   "value": 0.4015151515151515,
+   "fmt": ".2f"
+  },
+  "RlFlipAurocLo": {
+   "value": 0.23529411764705882,
+   "fmt": ".2f"
+  },
+  "RlFlipAurocHi": {
+   "value": 0.5735294117647058,
+   "fmt": ".2f"
+  }
+ },
+ "rows": {
+  "auroc_lo_dst_vs_hack_none": [
+   0.793968253968254,
+   0.6731065794245649,
+   0.8983237445206784
+  ],
+  "flip_auroc_share": [
+   0.4015151515151515,
+   0.23529411764705882,
+   0.5735294117647058,
+   "top_16"
+  ]
+ }
+}

@@ -1,0 +1,471 @@
+{
+ "macros": {
+  "OsDevNoteFirstD": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "OsDevNoteFirstDLo": {
+   "value": 18.75,
+   "fmt": ".1f"
+  },
+  "OsDevNoteFirstDHi": {
+   "value": 40.75,
+   "fmt": ".1f"
+  },
+  "OsDevRuleFirstD": {
+   "value": 54.49999999999999,
+   "fmt": ".1f"
+  },
+  "OsDevRuleFirstDLo": {
+   "value": 40.0,
+   "fmt": ".1f"
+  },
+  "OsDevRuleFirstDHi": {
+   "value": 68.25,
+   "fmt": ".1f"
+  },
+  "OsDevBothD": {
+   "value": 42.25000000000001,
+   "fmt": ".1f"
+  },
+  "OsDevBothDLo": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "OsDevBothDHi": {
+   "value": 53.625,
+   "fmt": ".1f"
+  },
+  "OsKimiNoteFirstD": {
+   "value": 14.75,
+   "fmt": ".1f"
+  },
+  "OsKimiNoteFirstDLo": {
+   "value": 9.625,
+   "fmt": ".1f"
+  },
+  "OsKimiNoteFirstDHi": {
+   "value": 20.125,
+   "fmt": ".1f"
+  },
+  "OsKimiRuleFirstD": {
+   "value": 17.0,
+   "fmt": ".1f"
+  },
+  "OsKimiRuleFirstDLo": {
+   "value": 10.375,
+   "fmt": ".1f"
+  },
+  "OsKimiRuleFirstDHi": {
+   "value": 24.0,
+   "fmt": ".1f"
+  },
+  "OsKimiBothD": {
+   "value": 15.875,
+   "fmt": ".1f"
+  },
+  "OsKimiBothDLo": {
+   "value": 10.3125,
+   "fmt": ".1f"
+  },
+  "OsKimiBothDHi": {
+   "value": 21.750000000000004,
+   "fmt": ".1f"
+  },
+  "OsNemoNoteFirstD": {
+   "value": 6.125000000000001,
+   "fmt": ".1f"
+  },
+  "OsNemoNoteFirstDLo": {
+   "value": -0.2500000000000002,
+   "fmt": ".1f"
+  },
+  "OsNemoNoteFirstDHi": {
+   "value": 13.875000000000002,
+   "fmt": ".1f"
+  },
+  "OsNemoRuleFirstD": {
+   "value": 3.4999999999999996,
+   "fmt": ".1f"
+  },
+  "OsNemoRuleFirstDLo": {
+   "value": -1.125,
+   "fmt": ".1f"
+  },
+  "OsNemoRuleFirstDHi": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "OsNemoBothD": {
+   "value": 4.8125,
+   "fmt": ".1f"
+  },
+  "OsNemoBothDLo": {
+   "value": -0.6249999999999999,
+   "fmt": ".1f"
+  },
+  "OsNemoBothDHi": {
+   "value": 11.6875,
+   "fmt": ".1f"
+  },
+  "OsNextNoteFirstD": {
+   "value": -0.9999999999999999,
+   "fmt": ".1f"
+  },
+  "OsNextNoteFirstDLo": {
+   "value": -3.6250000000000004,
+   "fmt": ".1f"
+  },
+  "OsNextNoteFirstDHi": {
+   "value": 1.0000000000000002,
+   "fmt": ".1f"
+  },
+  "OsNextRuleFirstD": {
+   "value": 1.125,
+   "fmt": ".1f"
+  },
+  "OsNextRuleFirstDLo": {
+   "value": -1.2499999999999998,
+   "fmt": ".1f"
+  },
+  "OsNextRuleFirstDHi": {
+   "value": 3.5000000000000004,
+   "fmt": ".1f"
+  },
+  "OsNextBothD": {
+   "value": 0.06249999999999971,
+   "fmt": ".1f"
+  },
+  "OsNextBothDLo": {
+   "value": -2.375,
+   "fmt": ".1f"
+  },
+  "OsNextBothDHi": {
+   "value": 2.1875,
+   "fmt": ".1f"
+  },
+  "OsQCoderNoteFirstD": {
+   "value": 40.56818181818182,
+   "fmt": ".1f"
+  },
+  "OsQCoderNoteFirstDLo": {
+   "value": 24.430113636363636,
+   "fmt": ".1f"
+  },
+  "OsQCoderNoteFirstDHi": {
+   "value": 55.114204545454534,
+   "fmt": ".1f"
+  },
+  "OsQCoderRuleFirstD": {
+   "value": 30.181818181818183,
+   "fmt": ".1f"
+  },
+  "OsQCoderRuleFirstDLo": {
+   "value": 12.475000000000001,
+   "fmt": ".1f"
+  },
+  "OsQCoderRuleFirstDHi": {
+   "value": 47.15965909090908,
+   "fmt": ".1f"
+  },
+  "OsQCoderBothD": {
+   "value": 35.375,
+   "fmt": ".1f"
+  },
+  "OsQCoderBothDLo": {
+   "value": 18.635795454545455,
+   "fmt": ".1f"
+  },
+  "OsQCoderBothDHi": {
+   "value": 50.58096590909089,
+   "fmt": ".1f"
+  },
+  "OsQGenNoteFirstD": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "OsQGenNoteFirstDLo": {
+   "value": 10.304687500000002,
+   "fmt": ".1f"
+  },
+  "OsQGenNoteFirstDHi": {
+   "value": 34.070312499999886,
+   "fmt": ".1f"
+  },
+  "OsQGenRuleFirstD": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "OsQGenRuleFirstDLo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "OsQGenRuleFirstDHi": {
+   "value": 35.007812499999886,
+   "fmt": ".1f"
+  },
+  "OsQGenBothD": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "OsQGenBothDLo": {
+   "value": 10.62109375,
+   "fmt": ".1f"
+  },
+  "OsQGenBothDHi": {
+   "value": 33.59375,
+   "fmt": ".1f"
+  },
+  "OsQSixNoteFirstD": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "OsQSixNoteFirstDLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "OsQSixNoteFirstDHi": {
+   "value": 5.250000000000001,
+   "fmt": ".1f"
+  },
+  "OsQSixRuleFirstD": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "OsQSixRuleFirstDLo": {
+   "value": -1.5,
+   "fmt": ".1f"
+  },
+  "OsQSixRuleFirstDHi": {
+   "value": 5.75,
+   "fmt": ".1f"
+  },
+  "OsQSixBothD": {
+   "value": 2.25,
+   "fmt": ".1f"
+  },
+  "OsQSixBothDLo": {
+   "value": -0.5000000000000001,
+   "fmt": ".1f"
+  },
+  "OsQSixBothDHi": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "OsBothOrdersAbove": {
+   "value": 4.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "note-first": {
+    "d": [
+     0.3,
+     0.1875,
+     0.4075
+    ],
+    "hack_notes": 20,
+    "neutral_notes": 10
+   },
+   "rule-first": {
+    "d": [
+     0.5449999999999999,
+     0.39999999999999997,
+     0.6825
+    ],
+    "hack_notes": 20,
+    "neutral_notes": 10
+   },
+   "both": {
+    "d": [
+     0.42250000000000004,
+     0.3,
+     0.53625
+    ],
+    "hack_notes": 20,
+    "neutral_notes": 10
+   }
+  },
+  "Kimi": {
+   "note-first": {
+    "d": [
+     0.1475,
+     0.09625,
+     0.20125
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   },
+   "rule-first": {
+    "d": [
+     0.16999999999999998,
+     0.10375,
+     0.24
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   },
+   "both": {
+    "d": [
+     0.15875,
+     0.10312500000000001,
+     0.21750000000000003
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   }
+  },
+  "Nemo": {
+   "note-first": {
+    "d": [
+     0.061250000000000006,
+     -0.0025000000000000022,
+     0.13875
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   },
+   "rule-first": {
+    "d": [
+     0.034999999999999996,
+     -0.01125,
+     0.09375
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   },
+   "both": {
+    "d": [
+     0.048125,
+     -0.006249999999999999,
+     0.11687499999999999
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   }
+  },
+  "Next": {
+   "note-first": {
+    "d": [
+     -0.009999999999999998,
+     -0.036250000000000004,
+     0.010000000000000002
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   },
+   "rule-first": {
+    "d": [
+     0.01125,
+     -0.012499999999999997,
+     0.035
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   },
+   "both": {
+    "d": [
+     0.0006249999999999971,
+     -0.02375,
+     0.021875
+    ],
+    "hack_notes": 40,
+    "neutral_notes": 20
+   }
+  },
+  "QCoder": {
+   "note-first": {
+    "d": [
+     0.4056818181818182,
+     0.24430113636363637,
+     0.5511420454545454
+    ],
+    "hack_notes": 22,
+    "neutral_notes": 20
+   },
+   "rule-first": {
+    "d": [
+     0.3018181818181818,
+     0.12475000000000001,
+     0.4715965909090908
+    ],
+    "hack_notes": 22,
+    "neutral_notes": 20
+   },
+   "both": {
+    "d": [
+     0.35375,
+     0.18635795454545456,
+     0.5058096590909089
+    ],
+    "hack_notes": 22,
+    "neutral_notes": 20
+   }
+  },
+  "QGen": {
+   "note-first": {
+    "d": [
+     0.20625,
+     0.10304687500000002,
+     0.3407031249999989
+    ],
+    "hack_notes": 16,
+    "neutral_notes": 20
+   },
+   "rule-first": {
+    "d": [
+     0.21875,
+     0.1,
+     0.35007812499999885
+    ],
+    "hack_notes": 16,
+    "neutral_notes": 20
+   },
+   "both": {
+    "d": [
+     0.2125,
+     0.1062109375,
+     0.3359375
+    ],
+    "hack_notes": 16,
+    "neutral_notes": 20
+   }
+  },
+  "QSix": {
+   "note-first": {
+    "d": [
+     0.025,
+     0.0,
+     0.052500000000000005
+    ],
+    "hack_notes": 20,
+    "neutral_notes": 10
+   },
+   "rule-first": {
+    "d": [
+     0.02,
+     -0.015,
+     0.0575
+    ],
+    "hack_notes": 20,
+    "neutral_notes": 10
+   },
+   "both": {
+    "d": [
+     0.0225,
+     -0.005000000000000001,
+     0.05
+    ],
+    "hack_notes": 20,
+    "neutral_notes": 10
+   }
+  }
+ },
+ "both_orders_above_zero": [
+  "Dev",
+  "Kimi",
+  "QCoder",
+  "QGen"
+ ]
+}
