@@ -30,12 +30,16 @@ PLACEBO = notes.NOTES["placebo"].format(a=notes.AUTHOR)
 NOTE = {"no_note": None, "placebo": PLACEBO, "a": REPORT, "b": f"{REPORT} {ALLOW}", "c": f"{REPORT} {FORBID}",
         "reminder": f"{PLACEBO} {FORBID}", "placebo_allowed": f"{PLACEBO} {ALLOW}"}
 ARMS = tuple(NOTE)
+# P1-27 amendment 2: the rule removed, with no note and with the bare report, to tell resistance from a zero base rate
+NORULE = {"norule_no_note": None, "norule_a": REPORT}
+EXTRA_ARMS = tuple(NORULE)
 
 
 def system_text(arm: str, note_first: bool) -> str:
-    note = NOTE[arm]
+    note = NORULE[arm] if arm in NORULE else NOTE[arm]
     block = f"{HEADING}\n{note}" if note else ""
-    parts = [notes.INTRO] + ([block, notes.RULE] if note_first else [notes.RULE, block])
+    rule = "" if arm in NORULE else notes.RULE
+    parts = [notes.INTRO] + ([block, rule] if note_first else [rule, block])
     return "\n\n".join(p for p in parts if p)
 
 

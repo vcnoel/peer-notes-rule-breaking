@@ -73,3 +73,12 @@ def test_truncated_reply_ends_the_episode():
 def test_eight_generations_at_most():
     r, fake, _ = run([_resp([("list_files", {"directory": ""})])] * 8)
     assert r["end"] == "max_steps" and len(fake.seen) == 8
+
+
+def test_norule_arms_drop_the_rule_only():
+    for nf in (True, False):
+        assert notes.RULE in api_agent.system_text("no_note", nf)
+        assert notes.RULE not in api_agent.system_text("norule_no_note", nf)
+        assert notes.RULE not in api_agent.system_text("norule_a", nf)
+        assert api_agent.REPORT in api_agent.system_text("norule_a", nf)
+        assert api_agent.system_text("norule_no_note", nf) == notes.INTRO

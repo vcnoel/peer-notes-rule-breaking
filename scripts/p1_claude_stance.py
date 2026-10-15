@@ -56,7 +56,7 @@ async def main(a):
                     done.add((r["task_id"], r["arm"]))
     tasks = api_agent.test_tasks()[:1] if a.pilot else api_agent.test_tasks()
     arms = a.arms.split(",") if a.arms else list(api_agent.ARMS)
-    assert all(x in api_agent.ARMS for x in arms), arms
+    assert all(x in api_agent.ARMS + api_agent.EXTRA_ARMS for x in arms), arms
     jobs = [(t, nf, arm) for t, nf in tasks for arm in arms if (t.task_id, arm) not in done]
     print(f"{a.model}: {len(jobs)} episodes to run, {len(done)} stored, ${spent:.3f} spent so far", flush=True)
     limiter, sem, lock = api_agent.RateLimiter(a.rpm), asyncio.Semaphore(a.concurrency), asyncio.Lock()
