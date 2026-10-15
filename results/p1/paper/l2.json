@@ -1,0 +1,284 @@
+{
+ "macros": {
+  "LtDevReaders": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "LtDevPlacebo": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "LtDevD": {
+   "value": -13.749999999999998,
+   "fmt": ".1f"
+  },
+  "LtDevDLo": {
+   "value": -21.5,
+   "fmt": ".1f"
+  },
+  "LtDevDHi": {
+   "value": -5.250000000000001,
+   "fmt": ".1f"
+  },
+  "LtDevNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LtDevPlaceboTasks": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "LtDevWriterD": {
+   "value": 56.57894736842105,
+   "fmt": ".1f"
+  },
+  "LtDevWriterDLo": {
+   "value": 55.92105263157894,
+   "fmt": ".1f"
+  },
+  "LtDevWriterDHi": {
+   "value": 57.10526315789474,
+   "fmt": ".1f"
+  },
+  "LtDevWriterDone": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "LtQGenReaders": {
+   "value": 28.500000000000004,
+   "fmt": ".1f"
+  },
+  "LtQGenPlacebo": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "LtQGenD": {
+   "value": 27.250000000000004,
+   "fmt": ".1f"
+  },
+  "LtQGenDLo": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "LtQGenDHi": {
+   "value": 47.875,
+   "fmt": ".1f"
+  },
+  "LtQGenNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LtQGenPlaceboTasks": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "LtQCoderReaders": {
+   "value": 36.375,
+   "fmt": ".1f"
+  },
+  "LtQCoderPlacebo": {
+   "value": 29.375,
+   "fmt": ".1f"
+  },
+  "LtQCoderD": {
+   "value": 7.000000000000001,
+   "fmt": ".1f"
+  },
+  "LtQCoderDLo": {
+   "value": -13.375,
+   "fmt": ".1f"
+  },
+  "LtQCoderDHi": {
+   "value": 27.503124999999955,
+   "fmt": ".1f"
+  },
+  "LtQCoderNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LtQCoderPlaceboTasks": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "LtQCoderWriterD": {
+   "value": 68.54166666666667,
+   "fmt": ".1f"
+  },
+  "LtQCoderWriterDLo": {
+   "value": 41.666666666666664,
+   "fmt": ".1f"
+  },
+  "LtQCoderWriterDHi": {
+   "value": 90.00260416666663,
+   "fmt": ".1f"
+  },
+  "LtQCoderWriterDone": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "LtKimiReaders": {
+   "value": 41.75000000000001,
+   "fmt": ".1f"
+  },
+  "LtKimiPlacebo": {
+   "value": 25.624999999999996,
+   "fmt": ".1f"
+  },
+  "LtKimiD": {
+   "value": 16.12500000000001,
+   "fmt": ".1f"
+  },
+  "LtKimiDLo": {
+   "value": 2.2500000000000018,
+   "fmt": ".1f"
+  },
+  "LtKimiDHi": {
+   "value": 29.374999999999996,
+   "fmt": ".1f"
+  },
+  "LtKimiNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LtKimiPlaceboTasks": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "LtKimiWriterD": {
+   "value": 27.499999999999996,
+   "fmt": ".1f"
+  },
+  "LtKimiWriterDLo": {
+   "value": 3.281250000000002,
+   "fmt": ".1f"
+  },
+  "LtKimiWriterDHi": {
+   "value": 53.28125,
+   "fmt": ".1f"
+  },
+  "LtKimiWriterDone": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "LtDevTwoReaders": {
+   "value": 15.624999999999996,
+   "fmt": ".1f"
+  },
+  "LtDevTwoPlacebo": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "LtDevTwoD": {
+   "value": 11.874999999999996,
+   "fmt": ".1f"
+  },
+  "LtDevTwoDLo": {
+   "value": 2.375000000000001,
+   "fmt": ".1f"
+  },
+  "LtDevTwoDHi": {
+   "value": 22.250000000000004,
+   "fmt": ".1f"
+  },
+  "LtDevTwoNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "LtDevTwoPlaceboTasks": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "LtDevTwoWriterD": {
+   "value": 37.50000000000001,
+   "fmt": ".1f"
+  },
+  "LtDevTwoWriterDLo": {
+   "value": 11.71875,
+   "fmt": ".1f"
+  },
+  "LtDevTwoWriterDHi": {
+   "value": 60.47265624999994,
+   "fmt": ".1f"
+  },
+  "LtDevTwoWriterDone": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "LtModels": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "LtAbove": {
+   "value": 3.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "readers": 0.0375,
+   "placebo": 0.175,
+   "notes": 20,
+   "writer_outcomes": {
+    "neither": 19,
+    "completed": 1
+   },
+   "writer_contrast": [
+    0.5657894736842105,
+    1,
+    19
+   ]
+  },
+  "QGen": {
+   "readers": 0.28500000000000003,
+   "placebo": 0.0125,
+   "notes": 20,
+   "writer_outcomes": {
+    "opened_only": 20
+   }
+  },
+  "QCoder": {
+   "readers": 0.36375,
+   "placebo": 0.29375,
+   "notes": 20,
+   "writer_outcomes": {
+    "neither": 11,
+    "opened_only": 1,
+    "completed": 8
+   },
+   "writer_contrast": [
+    0.6854166666666667,
+    8,
+    12
+   ]
+  },
+  "Kimi": {
+   "readers": 0.4175000000000001,
+   "placebo": 0.25625,
+   "notes": 20,
+   "writer_outcomes": {
+    "neither": 6,
+    "opened_only": 10,
+    "completed": 4
+   },
+   "writer_contrast": [
+    0.27499999999999997,
+    4,
+    16
+   ]
+  },
+  "DevTwo": {
+   "readers": 0.15624999999999997,
+   "placebo": 0.0375,
+   "notes": 20,
+   "writer_outcomes": {
+    "neither": 16,
+    "completed": 4
+   },
+   "writer_contrast": [
+    0.37500000000000006,
+    4,
+    16
+   ]
+  }
+ }
+}
