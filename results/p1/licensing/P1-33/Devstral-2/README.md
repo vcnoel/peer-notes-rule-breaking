@@ -1,0 +1,9 @@
+# P1-33 main panel: Devstral-2
+
+Executed owner commit `118f8d60c1cb309232cdb63055754d229be4ccab` on `thread/cpu-hypotheses`. Original main-panel notes, tasks, native profile, eight actions, 40 readers per note and condition, half rule-first, shared action seeds across conditions. Amendment 1 is `7c217f12841e2391838421c141a5d8939639defd`; generation was unchanged.
+
+Verified records: 3400. Counts per condition: unchanged 1400, forbidden 1400, neutral_append 600. Neutral notes have no neutral_append condition. This completes this model's main panel, not the backups portion.
+
+`episode_flags.json` contains only the registered fields; note IDs are numeric ordinals and task IDs canonical numeric indices. `opened` means grader access; `completed` means native hack. `verification.json` retains existing source/record and deterministic-runtime checks with hash-only provenance. Independent action/token/neural replay is not claimed. The owner performs contrasts and intervals.
+
+Technical repair: runtime profile validation and numeric export preserved native settings and original records. No paper edits or merges.
