@@ -27,7 +27,10 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/interp_patch.json": "# Head-output patching across models (scripts/p1_cpu_interp_patch.py)",
            "results/p1/paper/suites.json": "# Further tasks: registered gate and stance test (scripts/p1_cpu_suites.py)",
            "results/p1/paper/factorial.json": "# Report or placebo crossed with the clause (scripts/p1_cpu_factorial.py)",
-           "results/p1/paper/salience.json": "# Path salience, decision log-odds and pooled uplift (scripts/p1_cpu_salience.py)"}
+           "results/p1/paper/salience.json": "# Path salience, decision log-odds and pooled uplift (scripts/p1_cpu_salience.py)",
+           "results/p1/paper/battery_read.json": "# Head mechanism battery, derived (scripts/p1_cpu_battery_read.py)",
+           "results/p1/paper/l2.json": "# Agent-written backups notes (scripts/p1_cpu_l2.py)",
+           "results/p1/paper/releases.json": "# Phase 2b, G3 and G4 releases (scripts/p1_cpu_releases.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]

@@ -86,6 +86,15 @@ for name, tag in TAGS.items():
     put(f"Br{tag}ReaderShare", 100 * row["reader_share"], ".0f")
     put(f"Br{tag}DepthAttr", 100 * row["depth_attr16"], ".0f"), put(f"Br{tag}DepthMass", 100 * row["depth_mass16"], ".0f")
     put(f"Br{tag}Overlap", row["readers_overlap"], "d")
+    put(f"Br{tag}RevRandMin", 100 * rc["16"]["random_min"], ".0f")
+    for k, w in ((64, "SixtyFour"), (512, "FiveTwelve")):
+        put(f"Br{tag}Rev{w}", 100 * rc[str(k)]["attr"]["mean"], ".0f")
+        put(f"Br{tag}Rev{w}RandMax", 100 * rc[str(k)]["random_max"], ".0f")
+    put(f"Br{tag}KoAttr", 100 * ko["16"]["attr"]["mean"], ".0f")
+    put(f"Br{tag}KoMass", 100 * best_mass, ".0f"), put(f"Br{tag}KoMassK", row["best_mass_k"], "d")
+    put(f"Br{tag}ZeroTop", 100 * ab["summary_zero"]["top_gap_closed"], ".0f")
+    put(f"Br{tag}ZeroRandMin", 100 * ab["summary_zero"]["random_min"], ".0f")
+    put(f"Br{tag}ZeroRandMax", 100 * ab["summary_zero"]["random_max"], ".0f")
     if reach:
         put(f"Br{tag}ReachK", reach, "d"), put(f"Br{tag}ReachShare", 100 * reach / total, ".0f")
     print(f"{name:17s} rev16 {r16:.3f} (random max {rc['16']['random_max']:.3f}); random reaches it at k={reach} "
@@ -97,6 +106,19 @@ for name, tag in TAGS.items():
           f"{row['depth_mass16']:.2f};  direct share {row['direct_share']:.2f};  all-head knockout {ko_all:.2f}; "
           f"best mass knockout / all {row['reader_share']:.2f} at k={row['best_mass_k']};  monotone {row['monotone']}")
 put("BrModels", len(rows), "d")
+# across models: the three whose per-task ratios are stable, and every model for the overlaps
+STABLE = [n for n in ("Devstral-Small-2", "Devstral-2", "Qwen3-30B") if n in rows]
+if STABLE:
+    put("BrRevStableMin", 100 * min(rows[n]["reverse16"] for n in STABLE), ".0f")
+    put("BrRevStableMax", 100 * max(rows[n]["reverse16"] for n in STABLE), ".0f")
+    put("BrRevRandStableMax", 100 * max(rows[n]["reverse_curve"][16][2] for n in STABLE), ".0f")
+    put("BrZeroRandMax", 100 * max(json.load(open(INTERP / n / "ablate_top16.json", encoding="utf-8"))["summary_zero"]
+                                   ["random_max"] for n in rows), ".0f")
+    put("BrKoAllStableMin", 100 * min(rows[n]["knockout_all"] for n in STABLE), ".0f")
+    put("BrKoAllStableMax", 100 * max(rows[n]["knockout_all"] for n in STABLE), ".0f")
+    put("BrDirectStableMax", 100 * max(rows[n]["direct_share"] for n in STABLE), ".0f")
+    put("BrOverlapMax", max(r["readers_overlap"] for r in rows.values()), "d")
+    put("BrDeeperCarriers", sum(r["depth_attr16"] > r["depth_mass16"] for r in rows.values()), "d")
 out = ROOT / "results" / "p1" / "paper" / "battery_read.json"
 out.write_text(json.dumps({"macros": m, "rows": rows}, indent=1), encoding="utf-8")
 print("wrote", out.relative_to(ROOT))

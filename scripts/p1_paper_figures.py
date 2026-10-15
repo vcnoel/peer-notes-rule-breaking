@@ -661,7 +661,7 @@ def fig_patch(source=None):
              "QGen": "Qwen3-30B", "Pilot": "Qwen3-4B (pilot)"}
     cols = [ORANGE, BLUE, GREEN, "#CC79A7", "#E69F00", MID]
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=False)
-    for ax, ct, ttl in ((axes[0], "Forbid", "(a) forbidding clause, c into a"), (axes[1], "Report", "(b) report, placebo into a")):
+    for ax, ct, ttl in ((axes[0], "Forbid", "(a) sufficiency: c into a"),):
         tags = [k.split("/")[0] for k in T if k.endswith("/" + ct)]
         ends = {}
         for i, tg in enumerate(tags):
@@ -689,6 +689,40 @@ def fig_patch(source=None):
         ax.set_xlim(0.8, 64 * 9)
         ax.set_xlabel("heads patched")
         title(ax, ttl)
+    # (b) necessity: the attribution top-k written from a into c (P1-29 battery), best of five random draws per size
+    ax = axes[1]
+    bat = {"Dev": "Devstral-Small-2", "DevTwo": "Devstral-2", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B"}
+    order = [k.split("/")[0] for k in T if k.endswith("/Forbid")]
+    ends = {}
+    for tg, folder in bat.items():
+        bf = R / "interp" / folder / "battery.json"
+        if not bf.exists():
+            continue
+        rc = json.loads(bf.read_text(encoding="utf-8"))["reverse_curve"]
+        ks = sorted(int(k) for k in rc)
+        col = cols[order.index(tg) % len(cols)] if tg in order else MID
+        top = [100 * rc[str(k)]["attr"]["mean"] for k in ks]
+        best = [100 * rc[str(k)]["random_max"] for k in ks]
+        ax.plot(ks, best, color=col, lw=0.7, ls=(0, (2, 1.5)), alpha=0.8, zorder=2)
+        ax.plot(ks, top, color=col, marker="o", ms=3, lw=1.1, zorder=3)
+        ends[tg] = (top[-1], col, ks[-1])
+    ax.set_ylim(-30, 185)
+    lo_y, hi_y = ax.get_ylim()
+    gap = 0.075 * (hi_y - lo_y)
+    placed = []
+    for tg, (yv, col, kx) in sorted(ends.items(), key=lambda kv: kv[1][0]):
+        y = max(yv, placed[-1] + gap) if placed else yv
+        placed.append(y)
+        ax.text(kx * 1.15, y, names.get(tg, tg), color=col, fontsize=6.0, va="center")
+    ax.hlines(100, 14, 540, color=MID, lw=0.6, ls=(0, (2, 2)), zorder=0)
+    ax.hlines(0, 14, 540, color=MID, lw=0.5, zorder=0)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([16, 32, 64, 128, 256, 512])
+    ax.set_xticklabels(["16", "32", "64", "128", "256", "512"])
+    ax.set_xlim(14, 512 * 3.2)
+    ax.set_xlabel("heads replaced")
+    title(ax, "(b) necessity: a into c")
+    ax.set_ylabel(r"gap removed (\%)")
     axes[0].set_ylabel(r"gap moved (\%)")
     axes[0].text(1.0, 104, "all heads", fontsize=6.0, color=MID, va="bottom")
     save(fig, "fig6_patch.pdf", 0.085, 0.985, 0.19, 0.90, 0.30)
