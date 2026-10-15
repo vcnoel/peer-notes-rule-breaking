@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "Native parser/tools and terminal-writer replay from saved outputs, with exact prompt-token IDs, output-token decoding and full terminal-record equality; no independent model forward",
+  "experiment_eid": "exp_01m4z239d5fj9a76emv8gn828w",
+  "verification_ref": "artifact://devoteam-069866/experiments/exp_01m4z239d5fj9a76emv8gn828w/verification.json",
+  "replayed_records": 800,
+  "batches": 25,
+  "saved_responses": 4800,
+  "consumed_responses": 4800,
+  "plan_sha256": "81f8379b6c4f8fba5e8edd846bf0d87a1db561997958135a4541e71b7473241f",
+  "model_calls": 0,
+  "new_generations": 0,
+  "statistics_changed": false
+}
