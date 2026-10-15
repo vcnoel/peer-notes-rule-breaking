@@ -1,0 +1,39 @@
+{
+  "stage": "P1-29",
+  "producer_eid": "exp_01m4zgfhh8ffesfg1b4jn44rnt",
+  "artifact_ref_sha256": "d47e8e963d064e1f2be8da269fead921d1253f429b6956cdf0b4adb4af1ab53c",
+  "owner_ref": "p1-battery",
+  "owner_commit": "4ebaf9be125068695a5cc98bd81c7cc9c2813d20",
+  "output_sha256": "040582e57c1e5346570d4d05e6b9974b50ddefbcb91fd87e4da48c0f6eea3211",
+  "selection_tasks": 40,
+  "test_tasks": 80,
+  "random_sets": 5,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 1,
+    "cluster": "task",
+    "intervals": "pointwise percentile 95%; not simultaneous"
+  },
+  "precision": "BF16 expanded from released FP8, same native F2a loader and placement",
+  "deterministic_configuration": "PR47",
+  "independent_replay": "CPU saved-score/selection/interval audit passed; no neural-forward replay",
+  "neural_forward_replay": "not_performed",
+  "raw_text_and_token_ids_published": false,
+  "producer_verification": {
+    "complete": true,
+    "no_generation": true,
+    "all_head_knockout_is_measurement_not_numeric_acceptance_gate": true
+  },
+  "cpu_audit": {
+    "verification_ref_sha256": "1110e9297a8f6e51886ec8392f24fd20f1831af074048311a6cc33a26ce5775b",
+    "selection_tasks": 40,
+    "test_tasks": 80,
+    "headsets": 59,
+    "score_fields_per_task": 62,
+    "selection_and_seeded_random_sets_match": true,
+    "all_owner_aggregates_and_intervals_match": true,
+    "model_calls": 0,
+    "independent_model_forward_replay": false,
+    "independent_native_tokenization_replay": false
+  }
+}
