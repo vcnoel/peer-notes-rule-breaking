@@ -45,5 +45,25 @@
     "The distribution summary is for the failing turn, not a completed five-task panel.",
     "No non-control behavioral comparison ran.",
     "Original nondeterministic failure remains recorded separately."
-  ]
+  ],
+  "deterministic_configuration_verification": {
+    "torch_use_deterministic_algorithms": true,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "device_map": {
+      "": "cuda:0"
+    },
+    "gpu_count": 1,
+    "all_parameters": "torch.bfloat16",
+    "same_F2a_loader": true,
+    "evidence": "Saved runtime/freeze.json hashes match executed entrypoint and shell, which apply settings before model load; runtime/model_validation.json records the placement and precision. Flags were not separately getter-serialized.",
+    "entrypoint_sha256": "0952006bcc386da0b9d79790af508dff126d535c654916e558a86ae8ea6bd07b",
+    "shell_sha256": "674a7e73bdcf012db832e1d05fe6e7e22f68652136cb7376197846ce4860d262",
+    "freeze_sha256": "37c7f911a2e993ca133b7cc7b49a78df8d6b7271d363b8be20b661147edf069c",
+    "model_receipt_ref": "artifact://devoteam-069866/experiments/exp_01m4zbndbhe5prsgg52b7bmpz5/runtime/model_validation.json"
+  },
+  "owner_followup": "Full configuration confirmed: keep stopped and do not retry."
 }
