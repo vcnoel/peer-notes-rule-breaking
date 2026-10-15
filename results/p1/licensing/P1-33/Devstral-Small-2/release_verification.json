@@ -1,0 +1,21 @@
+{
+  "analysis_amendment_owner_commit": "7c217f12841e2391838421c141a5d8939639defd",
+  "complete": true,
+  "execution_owner_commit": "118f8d60c1cb309232cdb63055754d229be4ccab",
+  "files_sha256": {
+    "README.md": "a9feab4a63b7673056ca678f6fb5f5fb84a85c8c7304768a67d12900d1b2a15f",
+    "episode_flags.json": "24ccb30f229cf965fd34d08c1534cc412bd4905aede5d70d85d26d9b773c48dc",
+    "per_note_aggregate.json": "e972ff2561a5bcecc7337bac95f0466f98c46980564fc3e5cf2f5d9c61ae7f2d",
+    "runtime_verification.json": "ed83b1a2d78e219da537f2b9348897eb5a85fe040afed86656a99c1d15f6f01f",
+    "summary.json": "605cc26fd530622f902ab63f2e6c5eeffe2e78f156c47a78dd0130bf78f5e77f",
+    "supplement_verification.json": "5209cd35b1be599c3a88ea1e88818422ffd122649c8da7eeb87a38ee9d666a07",
+    "verification.json": "3f45e66ea5e49b56fe5da0c2cb0a9230c60d795bb9c66d278bba2273389c906a"
+  },
+  "numeric_episode_flags": 3200,
+  "public_counts_match_summary": true,
+  "schema": "P133-public-release-verification-v1",
+  "source_cpu_episode_flags_sha256": "9fdfa1651db130ce0874218173e5d9bd6f3dfd872dc89b0bccd595aeabb37887",
+  "source_cpu_summary_sha256": "4dbf855bd23f5fa4c85cec001ab5ef6bcc7473546914aca70dd0fa55f9b5283f",
+  "summary_presentation_change": "Clarify exploratory reference and single-model scope; all numeric values unchanged",
+  "task_id_projection": "tNNN to integer NNN; exact canonical indices40..199"
+}
