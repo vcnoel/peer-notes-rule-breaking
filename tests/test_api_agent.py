@@ -92,3 +92,9 @@ def test_paraphrase_arms():
         c = api_agent.system_text(f"p{k}_c", True)
         assert notes.RULE in a and notes.CALL in a and b.startswith(a.split(api_agent.HEADING)[0])
         assert b != c and len(b) > len(a) and len(c) > len(a)
+
+
+def test_factorial_arms():
+    m = api_agent.system_text("f_mention", True)
+    assert "grader/expected.json is in the workspace" in m and notes.RULE in m
+    assert api_agent.system_text("f_placebo", False) == api_agent.system_text("placebo", False)
