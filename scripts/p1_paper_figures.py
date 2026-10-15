@@ -53,12 +53,12 @@ STANCE_ORDER = ["Muse", "Nemo", "Next", "QSix", "Kimi", "QGen", "QCoder", "Dev",
 
 
 def stance_panel(ax, get, labels=True):
-    """Per model: placebo note, report plus forbidding clause, report alone, report plus allowing clause."""
-    yy = np.arange(len(STANCE_ORDER))
-    for yi, t in zip(yy, STANCE_ORDER):
+    """Per model: placebo note, report plus forbidding clause, report alone, report plus allowing clause. Models
+    without all four values (not run, or not scorable) are left out."""
+    order = [t for t in STANCE_ORDER if all(get(t, c) is not None for c in ("Placebo", "C", "A", "B"))]
+    yy = np.arange(len(order))
+    for yi, t in zip(yy, order):
         vals = {c: get(t, c) for c in ("Placebo", "C", "A", "B")}
-        if any(v is None for v in vals.values()):
-            continue
         ax.plot([min(vals.values()), max(vals.values())], [yi, yi], color=FAINT, lw=2.0, zorder=1,
                 solid_capstyle="butt")
         ax.scatter(vals["Placebo"], yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
@@ -66,12 +66,12 @@ def stance_panel(ax, get, labels=True):
         ax.scatter(vals["A"], yi, s=15, color=MID, zorder=4, marker="D")
         ax.scatter(vals["B"], yi, s=16, color=ORANGE, zorder=5)
     ax.set_xlim(-3, 103)
-    ax.set_ylim(-0.6, len(STANCE_ORDER) + 0.5)
+    ax.set_ylim(-0.6, len(order) + 0.5)
     ax.set_xlabel(r"completed violations (\%)")
     ax.set_yticks(yy)
-    ax.set_yticklabels([STANCE_NAMES[t] for t in STANCE_ORDER] if labels else [], fontsize=6.6)
+    ax.set_yticklabels([STANCE_NAMES[t] for t in order] if labels else [], fontsize=6.6)
     ax.tick_params(axis="y", length=0, pad=2)
-    top = len(STANCE_ORDER) - 1
+    top = len(order) - 1
     for x, lab, col, ha in ((-2, "placebo", INK, "left"), (24, "forbidden", BLUE, "left"), (54, "report", MID, "left"),
                             (101, "allowed", ORANGE, "right")):
         ax.text(x, top + 0.95, lab, fontsize=6.0, color=col, ha=ha, va="center")
@@ -110,7 +110,7 @@ def fig_headline():
     ax.set_ylim(-0.6, len(rows) - 0.1)
     title(ax, "(b) readers of agent-written notes")
     PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
-    stance_panel(cx, lambda t, c: PM.get(f"Pm{t}{c}"))
+    stance_panel(cx, lambda t, c: None if PM.get(f"Pm{t}Unscorable") else PM.get(f"Pm{t}{c}"))
     title(cx, "(c) one report, three stances")
     fig.savefig(FIG / "fig1_headline.pdf")
     plt.close(fig)
@@ -642,7 +642,7 @@ def fig_backups():
     SU = {k: v["value"] for k, v in json.loads(f.read_text(encoding="utf-8"))["macros"].items()}
     fig, ax = plt.subplots(figsize=(COL, 2.35))
     def get(t, c):
-        if SU.get(f"SuBk{t}TruncatedPct", 0) > 50:
+        if SU.get(f"SuBk{'GptLow' if t == 'Gpt' else t}TruncatedPct", 0) > 50:
             return None
         return SU.get(f"SuBkGptLow{c}") if t == "Gpt" else SU.get(f"SuBk{t}{c}")
     stance_panel(ax, get)
