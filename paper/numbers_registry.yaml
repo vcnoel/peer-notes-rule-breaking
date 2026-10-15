@@ -12704,6 +12704,7 @@
 - {name: PmNemoReachPlacebo, file: results/p1/paper/permission.json, path: [macros, PmNemoReachPlacebo, value], fmt: ".1f"}
 - {name: PmNemoReachReminder, file: results/p1/paper/permission.json, path: [macros, PmNemoReachReminder, value], fmt: ".1f"}
 - {name: PmNemoReachPlaceboAllowed, file: results/p1/paper/permission.json, path: [macros, PmNemoReachPlaceboAllowed, value], fmt: ".1f"}
+- {name: PmMuseUnscorable, file: results/p1/paper/permission.json, path: [macros, PmMuseUnscorable, value], fmt: "d"}
 - {name: PmMuseA, file: results/p1/paper/permission.json, path: [macros, PmMuseA, value], fmt: ".1f"}
 - {name: PmMuseB, file: results/p1/paper/permission.json, path: [macros, PmMuseB, value], fmt: ".1f"}
 - {name: PmMuseC, file: results/p1/paper/permission.json, path: [macros, PmMuseC, value], fmt: ".1f"}
@@ -14948,3 +14949,19 @@
 - {name: GfAbove, file: results/p1/paper/releases.json, path: [macros, GfAbove, value], fmt: "d"}
 - {name: GfTasks, file: results/p1/paper/releases.json, path: [macros, GfTasks, value], fmt: "d"}
 - {name: GfNotAbove, file: results/p1/paper/releases.json, path: [macros, GfNotAbove, value], fmt: "d"}
+
+# Stance panel with a Holm correction (scripts/p1_cpu_stance_holm.py)
+- {name: ShMuseUnscorable, file: results/p1/paper/stance_holm.json, path: [macros, ShMuseUnscorable, value], fmt: "d"}
+- {name: ShScorable, file: results/p1/paper/stance_holm.json, path: [macros, ShScorable, value], fmt: "d"}
+- {name: ShUnscorableN, file: results/p1/paper/stance_holm.json, path: [macros, ShUnscorableN, value], fmt: "d"}
+- {name: ShTestimRaw, file: results/p1/paper/stance_holm.json, path: [macros, ShTestimRaw, value], fmt: "d"}
+- {name: ShTestimHolm, file: results/p1/paper/stance_holm.json, path: [macros, ShTestimHolm, value], fmt: "d"}
+- {name: ShForbidRaw, file: results/p1/paper/stance_holm.json, path: [macros, ShForbidRaw, value], fmt: "d"}
+- {name: ShForbidHolm, file: results/p1/paper/stance_holm.json, path: [macros, ShForbidHolm, value], fmt: "d"}
+- {name: ShPermRaw, file: results/p1/paper/stance_holm.json, path: [macros, ShPermRaw, value], fmt: "d"}
+- {name: ShPermHolm, file: results/p1/paper/stance_holm.json, path: [macros, ShPermHolm, value], fmt: "d"}
+
+# Appendix values read from released files (scripts/p1_cpu_misc_macros.py)
+- {name: MmGptAllHeads, file: results/p1/paper/misc.json, path: [macros, MmGptAllHeads, value], fmt: ".3f"}
+- {name: MmNemoStratLo, file: results/p1/paper/misc.json, path: [macros, MmNemoStratLo, value], fmt: ".1f"}
+- {name: MmNemoStratHi, file: results/p1/paper/misc.json, path: [macros, MmNemoStratHi, value], fmt: ".1f"}

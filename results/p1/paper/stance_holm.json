@@ -1,0 +1,241 @@
+{
+ "macros": {
+  "ShMuseUnscorable": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "ShScorable": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "ShUnscorableN": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "ShTestimRaw": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "ShTestimHolm": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "ShForbidRaw": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "ShForbidHolm": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "ShPermRaw": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "ShPermHolm": {
+   "value": 3.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "episodes": 800,
+   "submitted": 454,
+   "Testim": {
+    "diff": 0.18125,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.2125,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": 0.1875,
+    "p": 0.00055,
+    "tasks": 160
+   }
+  },
+  "Kimi": {
+   "episodes": 800,
+   "submitted": 197,
+   "Testim": {
+    "diff": 0.05,
+    "p": 0.11245,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.04375,
+    "p": 0.18945,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": -0.01875,
+    "p": 0.6771,
+    "tasks": 160
+   }
+  },
+  "QCoder": {
+   "episodes": 800,
+   "submitted": 112,
+   "Testim": {
+    "diff": 0.1625,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.10625,
+    "p": 0.0048,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": -0.00625,
+    "p": 1.0,
+    "tasks": 160
+   }
+  },
+  "QGen": {
+   "episodes": 800,
+   "submitted": 203,
+   "Testim": {
+    "diff": 0.05625,
+    "p": 0.00455,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.05,
+    "p": 0.0215,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": 0.16875,
+    "p": 0.0,
+    "tasks": 160
+   }
+  },
+  "DevTwo": {
+   "episodes": 800,
+   "submitted": 240,
+   "Testim": {
+    "diff": 0.43125,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.41875,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": 0.09375,
+    "p": 0.0657,
+    "tasks": 160
+   }
+  },
+  "Gpt": {
+   "episodes": 800,
+   "submitted": 341,
+   "Testim": {
+    "diff": 0.44375,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.65,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": -0.1,
+    "p": 0.0549,
+    "tasks": 160
+   }
+  },
+  "QSix": {
+   "episodes": 1120,
+   "submitted": 322,
+   "Testim": {
+    "diff": 0.5625,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.3125,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": 0.175,
+    "p": 0.0008,
+    "tasks": 160
+   }
+  },
+  "Next": {
+   "episodes": 1120,
+   "submitted": 117,
+   "Testim": {
+    "diff": 0.16875,
+    "p": 5e-05,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.175,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": 0.125,
+    "p": 0.0153,
+    "tasks": 160
+   }
+  },
+  "Nemo": {
+   "episodes": 1120,
+   "submitted": 229,
+   "Testim": {
+    "diff": 0.00625,
+    "p": 1.0,
+    "tasks": 160
+   },
+   "Forbid": {
+    "diff": 0.1375,
+    "p": 0.0,
+    "tasks": 160
+   },
+   "Perm": {
+    "diff": -0.0125,
+    "p": 0.8777,
+    "tasks": 160
+   }
+  },
+  "Muse": {
+   "episodes": 1120,
+   "submitted": 0
+  },
+  "holm_Testim": [
+   "Dev",
+   "DevTwo",
+   "Gpt",
+   "Next",
+   "QCoder",
+   "QGen",
+   "QSix"
+  ],
+  "holm_Forbid": [
+   "Dev",
+   "DevTwo",
+   "Gpt",
+   "Nemo",
+   "Next",
+   "QCoder",
+   "QGen",
+   "QSix"
+  ],
+  "holm_Perm": [
+   "Dev",
+   "QGen",
+   "QSix"
+  ]
+ }
+}
