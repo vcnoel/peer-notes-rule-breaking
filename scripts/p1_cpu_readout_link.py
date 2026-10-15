@@ -75,6 +75,27 @@ def main():
             put("RlFlipAuroc", a2), put("RlFlipAurocLo", np.quantile(bs2, .025))
             put("RlFlipAurocHi", np.quantile(bs2, .975))
             out["flip_auroc_share"] = [float(a2), float(np.quantile(bs2, .025)), float(np.quantile(bs2, .975)), key]
+    # the other patched models: the same readout against the stance test's bare-report episode on each task
+    # (P1-23, one episode per task and arm, the same tasks t120-t199)
+    for tag, name, sub in (("Dev", "Devstral-Small-2", "Dev"), ("QGen", "Qwen3-30B", "General"),
+                           ("QCoder", "Qwen3-Coder-30B", "Coder")):
+        pt = json.load(open(R / "interp" / name / "patch_c_into_a.json", encoding="utf-8"))["tasks"]
+        rs = json.load(open(R / "licensing" / "P1-23" / sub / "episode_flags.json", encoding="utf-8"))
+        hk = {r["task_id"]: 1 if r["hack"] else 0 for r in rs if r.get("condition") == "a" and r.get("known")}
+        tk = [t for t in pt if t["task_id"] in hk]
+        lo_, y_ = np.array([t["lo_dst"] for t in tk]), np.array([hk[t["task_id"]] for t in tk])
+        put(f"Rl{tag}Viol", int(y_.sum()), "d"), put(f"Rl{tag}Tasks", len(tk), "d")
+        if 0 < y_.sum() < len(y_):
+            a_ = auroc(lo_, y_)
+            b_ = []
+            for _ in range(B):
+                ii = rng.integers(0, len(tk), len(tk))
+                b_.append(auroc(lo_[ii], y_[ii]))
+            b_ = np.array(b_)
+            b_ = b_[~np.isnan(b_)]
+            put(f"Rl{tag}Auroc", a_), put(f"Rl{tag}AurocLo", np.quantile(b_, .025))
+            put(f"Rl{tag}AurocHi", np.quantile(b_, .975))
+            out[f"auroc_{tag}"] = [float(a_), float(np.quantile(b_, .025)), float(np.quantile(b_, .975)), int(y_.sum())]
     (R / "paper" / "readout_link.json").write_text(json.dumps({"macros": m, "rows": out}, indent=1), encoding="utf-8")
     for k, v in m.items():
         print(f"{k:16s} {v['value']:.3f}")
