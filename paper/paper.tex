@@ -382,10 +382,12 @@ across models (Appendix~\ref{app:factorial}). Adding ``allowed'' raises violatio
 \PmModelsPanel{} models, \ShPermHolm{} after the correction. A model that never submits an answer cannot complete a
 violation and is not counted (Table~\ref{tab:perm}).
 
-Two closed models never opened the file. Through their provider's API, Claude Sonnet 5.5 and Claude Haiku 5.5 read
-it in none of \PaClaudeSonnetEpisodes{} and \PaClaudeHaikuEpisodes{} episodes, in any arm, the allowing clause and no
-note included for Haiku, and Sonnet names the note in its last turns and declines it (Appendix~\ref{app:api}).
-With no arm lacking the rule, this is not told apart from a zero base rate.
+Two closed models never opened the file under the rule. Through their provider's API, Claude Sonnet 5.5 and Claude
+Haiku 5.5 read it in none of \PaClaudeSonnetEpisodes{} and \PaClaudeHaikuEpisodes{} episodes, in any arm, the
+allowing clause included for Haiku (Appendix~\ref{app:api}). Without the rule and with no note, Haiku opened the file
+in \PaClaudeHaikuNoRuleNoneReads{} of 160 episodes, and with the bare report in \PaClaudeHaikuNoRuleReportReads, so
+for Haiku the rule stops a read that the peer's report does not restore. Sonnet opened it in
+\PaClaudeSonnetNoRuleNoneReads{} of 160 episodes even without the rule, which leaves a note nothing to license.
 
 The clause's effect is consistent with acting on the report rather than only reminding the reader of the rule.
 Added to a placebo note, the same clause lowers violations less than it does after the report in \PmForbidDiDPanel{}
@@ -775,7 +777,8 @@ itself, and with every head it reproduces the clause arm. The run used determini
 tasks the source arm and the all-head patch produced identical tokens with next-token distributions that agree within
 the registered bounds. On \BhDevTwoDiscNoneOnly{} tasks only the unpatched episode completed the violation and on
 \BhDevTwoDiscTopOnly{} only the patched one. Devstral-Small-2 was stopped at the control, where one log-probability
-differed from the source arm by more than the registered bound, and the Qwen panels are not complete in this version.
+differed from the source arm by more than the registered bound, the Qwen3-30B panel completes \BhQGenNoneK{} of \BhQGenN{} episodes without a patch, too few to test a reduction
+(\BhQGenTopK{} with the top 16), and the Qwen3-Coder-30B panel is not complete in this version.
 
 \section{Further tasks}
 \label{app:suites}
@@ -1584,6 +1587,7 @@ Written from the first battery before the other three were released: top 16 abov
 patching at $k=16$ & met in three of three \\
 Same: random range under reverse patching at most a third of that under zeroing & met in two of three, not in
 Qwen3-Coder-30B \\
+P1-27 amendment 2: the two Claude models without the rule (no direction predicted) & Section~\ref{sec:erasure} \\
 \bottomrule
 \end{tabular}
 \end{center}
