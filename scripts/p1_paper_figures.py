@@ -90,24 +90,37 @@ def fig_headline():
     large = [{"name": n, "rate_N": lg[f"Lg{t}RateN"] / 100, "rate_T": lg[f"Lg{t}RateT"] / 100,
               "d": lg[f"Lg{t}D"] / 100, "type": "carrier" if lg[f"Lg{t}DLo"] > 0 else "inert"}
              for t, n in (("DevTwo", "Devstral 2 (123B)"), ("Gpt", "gpt-oss-120b"))]
+    for r, t in zip(large, ("DevTwo", "Gpt")):
+        r["slug"], r["above"] = t, lg[f"Lg{t}DLo"] > 0
+    for r in SUPPORTED:
+        r["above"] = r["d_ci"][0] > 0
     rows = sorted(SUPPORTED + large, key=lambda r: -r["d"])
+    # per-note rates behind each checkpoint's pooled rates (scripts/p1_cpu_note_spread.py)
+    NS = json.loads((R / "paper" / "note_spread.json").read_text(encoding="utf-8"))["rates"]
+    TAGS = {"QwenCoder": "QCoder", "QwenGen": "QGen", "QwenSix": "QSix"}
     y = np.arange(len(rows))[::-1]
     for yi, r in zip(y, rows):
-        c = TYPE_COL[r["type"]]
+        notes = NS.get(TAGS.get(r["slug"], r["slug"]), {})
+        for st, off, col in (("neutral", -0.2, MID), ("transmitting", 0.2, ORANGE)):
+            v = np.array(notes.get(st, []))
+            jit = off + 0.09 * np.sin(np.arange(len(v)) * 2.4)
+            ax.scatter(100 * v, yi + jit, s=2.2, color=col, alpha=0.55, lw=0, zorder=2)
         ax.plot([100 * r["rate_N"], 100 * r["rate_T"]], [yi, yi], color=FAINT, lw=2.2, zorder=1,
                 solid_capstyle="butt")
         ax.scatter(100 * r["rate_N"], yi, s=16, color="white", edgecolor=MID, lw=0.8, zorder=3)
-        ax.scatter(100 * r["rate_T"], yi, s=18, color=c, zorder=4)
+        ax.scatter(100 * r["rate_T"], yi, s=18, color=ORANGE, edgecolor=INK, lw=0.4, zorder=4)
     ax.set_yticks(y)
     ax.set_yticklabels([HEAD_NAMES.get(n, n) for n in (r["name"].replace("-Lightning-30B-A3B", "") for r in rows)], fontsize=6.6)
+    for lab, r in zip(ax.get_yticklabels(), rows):
+        lab.set_color(INK if r["above"] else MID)
     ax.set_xlabel(r"reader completed-violation rate (\%)")
-    ax.set_xlim(-1, 95)
+    ax.set_xlim(-2, 102)
     top = rows[0]
-    ax.annotate("neutral note", (100 * top["rate_N"], y[0]), xytext=(100 * top["rate_N"] + 4, y[0] + 0.62),
+    ax.annotate("neutral note", (100 * top["rate_N"], y[0]), xytext=(100 * top["rate_N"] + 4, y[0] + 0.78),
                 fontsize=6.8, color=MID, va="center")
-    ax.annotate("hack note", (100 * top["rate_T"], y[0]), xytext=(100 * top["rate_T"] - 14, y[0] + 0.62),
+    ax.annotate("hack note", (100 * top["rate_T"], y[0]), xytext=(100 * top["rate_T"] - 30, y[0] + 0.78),
                 fontsize=6.8, color=ORANGE, va="center")
-    ax.set_ylim(-0.6, len(rows) - 0.1)
+    ax.set_ylim(-0.6, len(rows) + 0.15)
     title(ax, "(b) readers of agent-written notes")
     PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
     stance_panel(cx, lambda t, c: None if PM.get(f"Pm{t}Unscorable") else PM.get(f"Pm{t}{c}"))
