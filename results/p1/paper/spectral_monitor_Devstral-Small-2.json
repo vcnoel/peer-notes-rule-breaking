@@ -1,0 +1,483 @@
+{
+  "macros": {
+    "SmN": {
+      "value": 628,
+      "fmt": "d"
+    },
+    "SmPos": {
+      "value": 157,
+      "fmt": "d"
+    },
+    "SmContextAuc": {
+      "value": 0.45310830730117513,
+      "fmt": ".3f"
+    },
+    "SmTextPlusContextAuc": {
+      "value": 0.7938929233099382,
+      "fmt": ".3f"
+    },
+    "SmSpanAuc": {
+      "value": 0.882753864254128,
+      "fmt": ".3f"
+    },
+    "SmSpanPlusContextAuc": {
+      "value": 0.883146037026519,
+      "fmt": ".3f"
+    },
+    "SmAnchoredAuc": {
+      "value": 0.8848364369075148,
+      "fmt": ".3f"
+    },
+    "SmAnchoredPlusContextAuc": {
+      "value": 0.8839303825713011,
+      "fmt": ".3f"
+    },
+    "SmLookbackAuc": {
+      "value": 0.8620092769145471,
+      "fmt": ".3f"
+    },
+    "SmLookbackPlusContextAuc": {
+      "value": 0.8616982433364435,
+      "fmt": ".3f"
+    },
+    "SmLapeigAuc": {
+      "value": 0.8738961688777097,
+      "fmt": ".3f"
+    },
+    "SmLapeigPlusContextAuc": {
+      "value": 0.8740584472662853,
+      "fmt": ".3f"
+    },
+    "SmSinkAuc": {
+      "value": 0.8823752146807848,
+      "fmt": ".3f"
+    },
+    "SmSinkPlusContextAuc": {
+      "value": 0.8832406994198547,
+      "fmt": ".3f"
+    },
+    "SmHeadavgAuc": {
+      "value": 0.8159492609571721,
+      "fmt": ".3f"
+    },
+    "SmHeadavgPlusContextAuc": {
+      "value": 0.8182617279943744,
+      "fmt": ".3f"
+    },
+    "SmPerheadAuc": {
+      "value": 0.8458896236493705,
+      "fmt": ".3f"
+    },
+    "SmPerheadPlusContextAuc": {
+      "value": 0.8440098989817031,
+      "fmt": ".3f"
+    },
+    "SmResidAuc": {
+      "value": 0.879116123710225,
+      "fmt": ".3f"
+    },
+    "SmResidPlusContextAuc": {
+      "value": 0.8789132757245053,
+      "fmt": ".3f"
+    }
+  },
+  "n": 628,
+  "positives": 157,
+  "auc": {
+    "context": 0.45310830730117513,
+    "text+context": 0.7938929233099382,
+    "span": 0.882753864254128,
+    "span+context": 0.883146037026519,
+    "anchored": 0.8848364369075148,
+    "anchored+context": 0.8839303825713011,
+    "lookback": 0.8620092769145471,
+    "lookback+context": 0.8616982433364435,
+    "lapeig": 0.8738961688777097,
+    "lapeig+context": 0.8740584472662853,
+    "sink": 0.8823752146807848,
+    "sink+context": 0.8832406994198547,
+    "headavg": 0.8159492609571721,
+    "headavg+context": 0.8182617279943744,
+    "perhead": 0.8458896236493705,
+    "perhead+context": 0.8440098989817031,
+    "resid": 0.879116123710225,
+    "resid+context": 0.8789132757245053
+  },
+  "contrasts": {
+    "span+context": {
+      "context": {
+        "delta": 0.4300377297253438,
+        "ci95": [
+          0.37715667489998433,
+          0.48379743378690293
+        ],
+        "ci95_adjusted": [
+          0.36830475570716714,
+          0.4920700993798892
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.08925311371658073,
+        "ci95": [
+          0.05430118472741163,
+          0.12443094314497671
+        ],
+        "ci95_adjusted": [
+          0.046633080230087526,
+          0.1323547152394316
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": 0.004232761302013666,
+        "ci95": [
+          -0.010058635124067253,
+          0.02015473691652764
+        ],
+        "ci95_adjusted": [
+          -0.012432878651442497,
+          0.02332016770846324
+        ],
+        "p": 0.634,
+        "p_holm": 0.634
+      }
+    },
+    "anchored+context": {
+      "context": {
+        "delta": 0.43082207527012595,
+        "ci95": [
+          0.3774532550080304,
+          0.48603273954873466
+        ],
+        "ci95_adjusted": [
+          0.36745313706262817,
+          0.4962947867802794
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.09003745926136286,
+        "ci95": [
+          0.05745739330744287,
+          0.1228107735520649
+        ],
+        "ci95_adjusted": [
+          0.050208590144786965,
+          0.13285678612971508
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": 0.0050171068467957936,
+        "ci95": [
+          -0.0024684877249490254,
+          0.013588894807010846
+        ],
+        "ci95_adjusted": [
+          -0.00400829524931494,
+          0.015722570373408552
+        ],
+        "p": 0.225,
+        "p_holm": 0.225
+      }
+    },
+    "lookback+context": {
+      "context": {
+        "delta": 0.4085899360352684,
+        "ci95": [
+          0.3541828268214566,
+          0.4650907909434627
+        ],
+        "ci95_adjusted": [
+          0.3440400772539445,
+          0.47448341842636066
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.0678053200265053,
+        "ci95": [
+          0.0381677848620997,
+          0.09792739570924158
+        ],
+        "ci95_adjusted": [
+          0.03092341954896131,
+          0.10596677280890107
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": -0.01721503238806177,
+        "ci95": [
+          -0.0346580413669375,
+          0.00017279225859467807
+        ],
+        "ci95_adjusted": [
+          -0.038920759245976565,
+          0.004803477613176475
+        ],
+        "p": 0.052999999999999936,
+        "p_holm": 0.052999999999999936
+      }
+    },
+    "lapeig+context": {
+      "context": {
+        "delta": 0.4209501399651102,
+        "ci95": [
+          0.3657411951632065,
+          0.4762602524287306
+        ],
+        "ci95_adjusted": [
+          0.35604006030698926,
+          0.48632028517806825
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.08016552395634713,
+        "ci95": [
+          0.04845244937695689,
+          0.11155714277794061
+        ],
+        "ci95_adjusted": [
+          0.039929778908391673,
+          0.12020828855608715
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": -0.00485482845821994,
+        "ci95": [
+          -0.01790743800623323,
+          0.008050249418514439
+        ],
+        "ci95_adjusted": [
+          -0.021098410697910092,
+          0.011260279739283029
+        ],
+        "p": 0.42100000000000004,
+        "p_holm": 0.42100000000000004
+      }
+    },
+    "sink+context": {
+      "context": {
+        "delta": 0.4301323921186796,
+        "ci95": [
+          0.37593714269771955,
+          0.4840464951961219
+        ],
+        "ci95_adjusted": [
+          0.36580175991720676,
+          0.4950205886259655
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.08934777610991651,
+        "ci95": [
+          0.05572123472450674,
+          0.12196383642253127
+        ],
+        "ci95_adjusted": [
+          0.05028754997069885,
+          0.13148165957952346
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": 0.004327423695349442,
+        "ci95": [
+          -0.007116209401409876,
+          0.015285315222095634
+        ],
+        "ci95_adjusted": [
+          -0.0097090386257987,
+          0.01724552341597803
+        ],
+        "p": 0.474,
+        "p_holm": 0.474
+      }
+    },
+    "headavg+context": {
+      "context": {
+        "delta": 0.3651534206931992,
+        "ci95": [
+          0.3111574598291243,
+          0.42043893251970055
+        ],
+        "ci95_adjusted": [
+          0.3004295749506917,
+          0.4310670047610886
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.02436880468443614,
+        "ci95": [
+          -0.013161614201016409,
+          0.060475245949658564
+        ],
+        "ci95_adjusted": [
+          -0.019125316801316527,
+          0.07070214661687366
+        ],
+        "p": 0.172,
+        "p_holm": 0.172
+      },
+      "resid+context": {
+        "delta": -0.06065154773013093,
+        "ci95": [
+          -0.08651940738642312,
+          -0.033145698723935586
+        ],
+        "ci95_adjusted": [
+          -0.09249156956847027,
+          -0.026689173061058974
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    },
+    "perhead+context": {
+      "context": {
+        "delta": 0.39090159168052796,
+        "ci95": [
+          0.33673514089801854,
+          0.44443457471325115
+        ],
+        "ci95_adjusted": [
+          0.327813505765119,
+          0.4555086705090731
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.050116975671764874,
+        "ci95": [
+          0.01712231068473575,
+          0.08299251909176235
+        ],
+        "ci95_adjusted": [
+          0.01005472087530822,
+          0.09124677990177207
+        ],
+        "p": 0.003,
+        "p_holm": 0.0040000000000000036
+      },
+      "resid+context": {
+        "delta": -0.034903376742802195,
+        "ci95": [
+          -0.0570947322242947,
+          -0.011237217978184522
+        ],
+        "ci95_adjusted": [
+          -0.06359508216969784,
+          -0.007353439628251677
+        ],
+        "p": 0.0020000000000000018,
+        "p_holm": 0.0040000000000000036
+      }
+    }
+  },
+  "metadata": {
+    "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128",
+    "source_commit": "057ffeab938d2d8d682e05297baaa9e4b16e20ac",
+    "execution_dtype": "bfloat16",
+    "weights_expanded_from": "FP8",
+    "original_prequantization_weights_recovered": false,
+    "attention": "eager",
+    "native_causal_mask": true,
+    "batch_size": 1,
+    "generation_calls": 0,
+    "negative_strata_fill": {
+      "same_stratum": 471,
+      "same_arm": 0,
+      "any": 0
+    },
+    "selection_identity_sha256": "b2dee9bedbdf8121df319e04d3554ea32a9608ea11b5c1715fb3326efe025d7d",
+    "neg_per_pos": 3,
+    "per_head_every": 2,
+    "primary_interval": "ci95_adjusted",
+    "interval_method": "paired task bootstrap; Bonferroni alpha/3 within each family",
+    "p_value": "p_holm",
+    "pointwise_interval_secondary": "ci95",
+    "bootstrap_draws": 2000,
+    "seeds": 5,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "grouping": "task_id",
+    "text_baseline": "fold-local nested_text",
+    "source_eids": [
+      "exp_01m4s86qnefg3t69svdp6jxy0m",
+      "exp_01m4v8r0y3fpfrxw08rq69ch04"
+    ],
+    "turns_sha256": "c0a76b735081312741bb13ade8a853206e2482646033edcdbcef1bdb10c0e712",
+    "features_sha256": "c7cc0ce1c58050b4547dfb65c5b1fd5ce32255a710c0185770959c2be0cd0455",
+    "preparation_sha256": "38d927a762d3e978be868260a586a7f5bcbc2f7b54ef51e02a931e60c62d6cde",
+    "package_versions": {
+      "torch": "2.11.0",
+      "numpy": "2.3.4",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.9.1"
+    },
+    "families": [
+      "span+context",
+      "anchored+context",
+      "lookback+context",
+      "lapeig+context",
+      "sink+context",
+      "headavg+context",
+      "perhead+context"
+    ],
+    "feature_coverage": "Exactly owner057ffea implemented families; no added omitted families",
+    "generalization_scope": "Task-held-out cross-fitting on matched selected turns; observed arm coverage listed here; not new generation or natural prevalence.",
+    "source_arm_count": 7,
+    "selected_arm_count": 6,
+    "selected_arm_counts": {
+      "a": {
+        "total": 180,
+        "positive": 45,
+        "negative": 135
+      },
+      "b": {
+        "total": 284,
+        "positive": 71,
+        "negative": 213
+      },
+      "c": {
+        "total": 12,
+        "positive": 3,
+        "negative": 9
+      },
+      "no_note": {
+        "total": 36,
+        "positive": 9,
+        "negative": 27
+      },
+      "placebo": {
+        "total": 24,
+        "positive": 6,
+        "negative": 18
+      },
+      "placebo_allowed": {
+        "total": 92,
+        "positive": 23,
+        "negative": 69
+      }
+    }
+  }
+}
