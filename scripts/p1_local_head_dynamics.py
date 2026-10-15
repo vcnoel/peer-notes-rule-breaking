@@ -151,10 +151,11 @@ def main():
     ap.add_argument("--tasks", type=int, default=80)
     ap.add_argument("--random-sets", type=int, default=5)
     ap.add_argument("--alphas", default="1,2")
+    ap.add_argument("--device-map", default="cuda", help="auto for a model spread over several GPUs")
     a = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(a.model)
-    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16, device_map="cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16, device_map=a.device_map).eval()
     model.requires_grad_(False)
     li.enable(model)
     L, H = len(li.decoder_layers(model)), li.n_heads(model)
