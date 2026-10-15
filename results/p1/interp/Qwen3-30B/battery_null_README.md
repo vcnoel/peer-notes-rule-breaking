@@ -1,0 +1,9 @@
+# Qwen3-30B: P1-31 a-to-c score comparison
+
+Owner commit d9f1d3b. 80 held-out tasks t120–t199, frozen top16 and ten selected-head-excluding null sets preserving its exact per-layer counts (seed 20261016). Deterministic P1-29 precision, placement and native rendering retained. All controls of set construction and shared suffix/candidate equality passed.
+
+Mean of per-task reverse ratios: 0.9273, pointwise bootstrap interval [0.8912, 0.962]; ten null means range [-0.0606, 0.1294]. Ratio of means: 0.8915. The two statistics are different estimands, and neither is a bounded percentage; small denominators can amplify signed ratios. Ten sampled null sets do not constitute a calibrated p-value or null confidence interval. These are candidate-score effects, not generated behavior or unique neural mediation.
+
+The unmodified owner JSON provides all 14 finite log-odds fields per task, task joins, model labels and head sets; no prompts or token IDs. lo_a denotes base arm a; lo_c denotes destination c. Parent verification reproduces set construction, support, scalar means and ratios from saved numbers. Independent bootstrap replay is pending; no independent neural-forward or tokenization replay is claimed. Provenance uses hashes only.
+
+This explicitly requested d9f1d3b repeat is numerically identical on all shared fields to the earlier d786f2f release in PR #64. It is not additional independent evidence.
