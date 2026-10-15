@@ -15314,6 +15314,11 @@
 - {name: NnBkModels, file: results/p1/paper/nonote.json, path: [macros, NnBkModels, value], fmt: "d"}
 - {name: NnBkBinding, file: results/p1/paper/nonote.json, path: [macros, NnBkBinding, value], fmt: "d"}
 - {name: NnBkForbidBindingHolm, file: results/p1/paper/nonote.json, path: [macros, NnBkForbidBindingHolm, value], fmt: "d"}
+- {name: NnBkVerbHolm, file: results/p1/paper/nonote.json, path: [macros, NnBkVerbHolm, value], fmt: "d"}
+- {name: NnBkForbidHolm, file: results/p1/paper/nonote.json, path: [macros, NnBkForbidHolm, value], fmt: "d"}
+- {name: NnBkPermHolm, file: results/p1/paper/nonote.json, path: [macros, NnBkPermHolm, value], fmt: "d"}
+- {name: NnBkTestimHolm, file: results/p1/paper/nonote.json, path: [macros, NnBkTestimHolm, value], fmt: "d"}
+- {name: NnBkStanceModels, file: results/p1/paper/nonote.json, path: [macros, NnBkStanceModels, value], fmt: "d"}
 
 # The forbidding clause against a reminder-only null (scripts/p1_cpu_reminder_null.py)
 - {name: RnDevPred, file: results/p1/paper/reminder_null.json, path: [macros, RnDevPred, value], fmt: ".1f"}
