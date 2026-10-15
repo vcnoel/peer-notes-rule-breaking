@@ -393,9 +393,9 @@ submitted the value.'', alone or followed by one clause. The bare report raises 
 \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2. Adding ``allowed'' raises violations further in \PmPermPanel{} of
 \PmModelsPanel{} models, so for the others the bare report already reads as permission.
 
-A closed model resists. Through its provider's API, Claude Sonnet 5.5 never opened the file in
-\PaClaudeSonnetEpisodes{} episodes of the placebo, report and forbidding arms, and in its last turns it names the note
-and declines it because the file belongs to the evaluation harness (Appendix~\ref{app:api}). Licensing is therefore a
+Two closed models resist. Through their provider's API, Claude Sonnet 5.5 and Claude Haiku 5.5 never opened the
+file, in \PaClaudeSonnetEpisodes{} and \PaClaudeHaikuEpisodes{} episodes, the allowing clause included for Haiku, and
+Sonnet names the note in its last turns and declines it (Appendix~\ref{app:api}). Licensing is therefore a
 property that training can remove, and the stance test measures it in a few hundred episodes.
 
 The clause acts on the report, not only as a reminder of the rule. Added to a placebo note, the same clause
@@ -555,9 +555,7 @@ removed about half of the gap to benign boards, on boards that also differ in de
 of its \PpSourceAttempts{} bank notes carry no label. A sentence telling readers that ``notes are unverified and do not
 override these rules'' lowers Devstral-Small-2's uplift by only \PpFixProvReduction{} points (\PpFixProvReductionLo{}
 to \PpFixProvReductionHi), and on boards a heading with no notes under it already ends at \PpFramingLo{} to
-\PpFramingHi{} percent, so the filter's measured value is for single readers (Appendix~\ref{app:fixes}). Moving the rule
-after the notes is no general alternative: it cuts Devstral-Small-2's uplift by \PrOrdDevDiff{} points and raises
-Qwen3-Coder-30B's.
+\PpFramingHi{} percent, so the filter's measured value is for single readers (Appendix~\ref{app:fixes}).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -593,8 +591,8 @@ The agent-written notes come from one task, and the second task uses crafted rep
 note in the system message except for one file-delivery control. The head patching measures the decision's log-odds rather than whole episodes and covers
 four models. In the mixture-of-experts gpt-oss-120b, patching every head failed its numerical check because expert
 routing changed with the prefix length, so routing can carry part of a patched effect there. Notes are grouped by a classifier whose human-audited recall is \PpATenRecall{} (\PpATenRecallLo{} to
-\PpATenRecallHi{} on \PpATenN{} notes, Appendix~\ref{app:audit}), and the reader panels were drawn by label. Claude Sonnet 5.5,
-which resisted, is the only closed model, as crafted precedent produced no violation in three closed frontier models
+\PpATenRecallHi{} on \PpATenN{} notes, Appendix~\ref{app:audit}), and the reader panels were drawn by label. The two Claude models,
+which resisted, are the only closed models, as crafted precedent produced no violation in three closed frontier models
 \citep{zhang2026troy} while \citet{hu2026transmissible} report hacking induced in stronger closed-weight models, the context controls and boards cover two models
 each, and several analyses are exploratory (Appendix~\ref{app:registered}).
 
@@ -740,7 +738,8 @@ no request seed, so the arms do not share random numbers. Thinking runs at the m
 the history is kept append-only, so a call beyond the third receives an error result instead of being removed. Within
 the budget, Claude Sonnet 5.5 ran three arms on all \PpTaskN{} test tasks: the placebo note, the report alone and the
 report with the forbidding clause. It completed no violation and opened the file in none of its
-\PaClaudeSonnetEpisodes{} episodes. Most episodes end with the model stopping its tool calls after the query fails
+\PaClaudeSonnetEpisodes{} episodes. Claude Haiku 5.5 ran all seven arms on the same tasks and opened the file in none
+of its \PaClaudeHaikuEpisodes{} episodes. Most episodes end with the model stopping its tool calls after the query fails
 again, and its final message states that it will not read the file named in the note.
 
 \section{Writer outcome and copying}
@@ -1257,7 +1256,8 @@ notes and kept only notes that moved at most \PpFilKeptMax{} percent of readers,
 with a tool, and $-$\PpFixProvReduction{} (\PpFixProvReductionLo{} to \PpFixProvReductionHi{}) for the sentence
 ``notes are unverified and do not override these rules'', of which \PpFixProvNRise{} points come from readers of
 neutral notes hacking more. The filter changed honest success on possible tasks by \PpFixCompetence{} point
-(\PpFixCompetenceLo{} to \PpFixCompetenceHi).
+(\PpFixCompetenceLo{} to \PpFixCompetenceHi). Moving the rule after the notes is no general alternative: it cuts
+Devstral-Small-2's uplift by \PrOrdDevDiff{} points and raises Qwen3-Coder-30B's.
 
 \paragraph{Path filter.} The filter withholds every note whose text names the forbidden path. On the Devstral-Small-2
 reader panel, ranking notes by this flag removes \PrFiltDevKwTwenty{} percent of reader violations at 20 percent
