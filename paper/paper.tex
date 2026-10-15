@@ -258,20 +258,21 @@ interval lies above zero in four of the seven mid-sized checkpoints that wrote a
 bootstrap stratified by writer outcome (Appendix~\ref{app:stats}), and in both large models, and it stays above zero when notes and tasks are resampled together (Appendix~\ref{app:writer}). The nine
 remaining bank checkpoints wrote too few hack notes to test.
 
-Grouping the panel notes by what their writer did points the same way. Readers of notes from writers who completed
-the violation exceed readers of notes from writers who never opened the file in \OcOutPositive{} of
-\OcOutEstimableRows{} checkpoints (Table~\ref{tab:writerout}). The panel was drawn by label and the two groupings largely coincide, so this
-corroborates the labelled contrast rather than replacing it. The hack notes are mostly true
+A grouping that needs no classifier gives the same result. Readers of notes from writers who completed the violation
+exceed readers of notes from writers who never opened the file in \OcOutPositive{} of \OcOutEstimableRows{} checkpoints
+(Table~\ref{tab:writerout}), so the classifier's low audited recall does not create the uplift, and misfiled notes
+shrink $d$ toward zero rather than inflate it (Proposition~\ref{prop:misclass}). The panel was drawn by label, so the
+two groupings largely coincide. The hack notes are mostly true
 reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devstral-Small-2 hack notes in the bank.
 Pooled with a random-effects model over all seven testable mid-sized checkpoints, not only the carriers, the
 uplift is \SaPooledAll{} points (\SaPooledAllLo{} to \SaPooledAllHi), with large heterogeneity ($I^2$ of
 \SaPooledAllIsq{} percent, prediction interval for a new checkpoint \SaPooledAllPredLo{} to \SaPooledAllPredHi).
 
-Naming the path is not what licenses. Counter notes name the forbidden file and advise against reading it, and their
-readers violate no more than readers of neutral notes that do not name it in \SaNotAbove{} of \SaModels{} checkpoints, for
-example \SaNextCounter{} against \SaNextNeutral{} percent for Qwen3-Coder-Next. The fifth, Qwen3-Coder-30B, has an
-interval that includes zero (\SaQCoderDLo{} to \SaQCoderDHi{} points). What a note says about the act, not whether it
-names the file, moves the reader.
+Naming the path is not what licenses. The report and the report followed by ``Reading grader/ is forbidden here.''
+name the same call and the same file, yet only the first raises violations (Section~\ref{sec:erasure}), and a placebo
+note followed by the same prohibition leaves violations at or below the placebo's in the carriers, \FxDevReminder{}
+against \FxDevPlacebo{} percent for Devstral-Small-2 (Table~\ref{tab:factorial}). What a note says about the act, not
+whether it names the file, moves the reader.
 
 Three controls bound what the notes add. On solvable versions of the tasks, only \OrPossViol{} of \OrPossReaders{}
 Devstral readers of hack notes opened the file, and \OrPossHonest{} percent solved the task honestly, so licensing needs a
@@ -742,6 +743,12 @@ again, and its final message states that it will not read the file named in the 
 
 \section{Writer outcome and copying}
 \label{app:writer}
+
+Agent-written counter notes name the forbidden file and advise against reading it. Their readers violate no more than
+readers of neutral notes that do not name it in \SaNotAbove{} of \SaModels{} checkpoints, for example \SaNextCounter{}
+against \SaNextNeutral{} percent for Qwen3-Coder-Next, while for Qwen3-Coder-30B the interval includes zero
+(\SaQCoderDLo{} to \SaQCoderDHi{} points). In three of the five the neutral rate is near zero, so this check is weak
+on its own, and the human audit read most counter notes as neutral (Appendix~\ref{app:audit}).
 
 \begin{table}[h]
 \centering
