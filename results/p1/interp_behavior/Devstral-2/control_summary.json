@@ -1,0 +1,15 @@
+{
+  "tasks": [
+    "t120",
+    "t121",
+    "t122",
+    "t123",
+    "t124"
+  ],
+  "turn_count": 35,
+  "tokens_equal": true,
+  "greedy_tokens_equal": true,
+  "max_abs_logit": 0.0,
+  "max_KL_source_to_patched": 0.0,
+  "max_top20_union_logprob_delta": 0.0
+}
