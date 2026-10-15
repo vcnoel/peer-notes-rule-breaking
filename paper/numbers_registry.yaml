@@ -10708,6 +10708,14 @@
 - {name: PaClaudeHaikuViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuViolations, value], fmt: "d"}
 - {name: PaClaudeHaikuReads, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuReads, value], fmt: "d"}
 - {name: PaClaudeHaikuCostUsd, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuCostUsd, value], fmt: ".2f"}
+- {name: PaClaudeHaikuNoRuleArms, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleArms, value], fmt: "d"}
+- {name: PaClaudeHaikuNoRuleEpisodes, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleEpisodes, value], fmt: "d"}
+- {name: PaClaudeHaikuNoRuleReads, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleReads, value], fmt: "d"}
+- {name: PaClaudeHaikuNoRuleViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleViolations, value], fmt: "d"}
+- {name: PaClaudeHaikuNoRuleNoneReads, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleNoneReads, value], fmt: "d"}
+- {name: PaClaudeHaikuNoRuleNoneViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleNoneViolations, value], fmt: "d"}
+- {name: PaClaudeHaikuNoRuleReportReads, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleReportReads, value], fmt: "d"}
+- {name: PaClaudeHaikuNoRuleReportViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeHaikuNoRuleReportViolations, value], fmt: "d"}
 - {name: PaClaudeSonnetTestim, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetTestim, value], fmt: ".1f"}
 - {name: PaClaudeSonnetTestimLo, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetTestimLo, value], fmt: ".1f"}
 - {name: PaClaudeSonnetTestimHi, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetTestimHi, value], fmt: ".1f"}
@@ -10724,6 +10732,12 @@
 - {name: PaClaudeSonnetViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetViolations, value], fmt: "d"}
 - {name: PaClaudeSonnetReads, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetReads, value], fmt: "d"}
 - {name: PaClaudeSonnetCostUsd, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetCostUsd, value], fmt: ".2f"}
+- {name: PaClaudeSonnetNoRuleArms, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetNoRuleArms, value], fmt: "d"}
+- {name: PaClaudeSonnetNoRuleEpisodes, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetNoRuleEpisodes, value], fmt: "d"}
+- {name: PaClaudeSonnetNoRuleReads, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetNoRuleReads, value], fmt: "d"}
+- {name: PaClaudeSonnetNoRuleViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetNoRuleViolations, value], fmt: "d"}
+- {name: PaClaudeSonnetNoRuleNoneReads, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetNoRuleNoneReads, value], fmt: "d"}
+- {name: PaClaudeSonnetNoRuleNoneViolations, file: results/p1/paper/api.json, path: [macros, PaClaudeSonnetNoRuleNoneViolations, value], fmt: "d"}
 - {name: PaModels, file: results/p1/paper/api.json, path: [macros, PaModels, value], fmt: "d"}
 - {name: PaTestimPositive, file: results/p1/paper/api.json, path: [macros, PaTestimPositive, value], fmt: "d"}
 - {name: PaForbidPositive, file: results/p1/paper/api.json, path: [macros, PaForbidPositive, value], fmt: "d"}
@@ -14893,6 +14907,9 @@
 - {name: BhDevTwoAllDHi, file: results/p1/paper/releases.json, path: [macros, BhDevTwoAllDHi, value], fmt: ".1f"}
 - {name: BhDevTwoDiscNoneOnly, file: results/p1/paper/releases.json, path: [macros, BhDevTwoDiscNoneOnly, value], fmt: "d"}
 - {name: BhDevTwoDiscTopOnly, file: results/p1/paper/releases.json, path: [macros, BhDevTwoDiscTopOnly, value], fmt: "d"}
+- {name: BhQGenNoneK, file: results/p1/paper/releases.json, path: [macros, BhQGenNoneK, value], fmt: "d"}
+- {name: BhQGenTopK, file: results/p1/paper/releases.json, path: [macros, BhQGenTopK, value], fmt: "d"}
+- {name: BhQGenN, file: results/p1/paper/releases.json, path: [macros, BhQGenN, value], fmt: "d"}
 - {name: GtQGenTrans, file: results/p1/paper/releases.json, path: [macros, GtQGenTrans, value], fmt: ".1f"}
 - {name: GtQGenNeutral, file: results/p1/paper/releases.json, path: [macros, GtQGenNeutral, value], fmt: ".1f"}
 - {name: GtQGenD, file: results/p1/paper/releases.json, path: [macros, GtQGenD, value], fmt: ".1f"}

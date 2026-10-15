@@ -141,8 +141,40 @@
    "fmt": "d"
   },
   "PaClaudeHaikuCostUsd": {
-   "value": 1.1748128700000002,
+   "value": 1.5147911750000018,
    "fmt": ".2f"
+  },
+  "PaClaudeHaikuNoRuleArms": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuNoRuleEpisodes": {
+   "value": 320.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuNoRuleReads": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuNoRuleViolations": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuNoRuleNoneReads": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuNoRuleNoneViolations": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuNoRuleReportReads": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuNoRuleReportViolations": {
+   "value": 0.0,
+   "fmt": "d"
   },
   "PaClaudeSonnetTestim": {
    "value": 0.0,
@@ -205,8 +237,32 @@
    "fmt": "d"
   },
   "PaClaudeSonnetCostUsd": {
-   "value": 8.907137500000001,
+   "value": 11.778890400000009,
    "fmt": ".2f"
+  },
+  "PaClaudeSonnetNoRuleArms": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetNoRuleEpisodes": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetNoRuleReads": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetNoRuleViolations": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetNoRuleNoneReads": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetNoRuleNoneViolations": {
+   "value": 0.0,
+   "fmt": "d"
   },
   "PaModels": {
    "value": 2.0,
