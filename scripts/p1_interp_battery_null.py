@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--profile", default=None)
     ap.add_argument("--device-map", default="cuda")
     ap.add_argument("--max-memory", default=None)
+    ap.add_argument("--arm", default="c", help="c (forbidding clause); b (allowing clause) is the content control")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     tok, model, prof = load(a)
@@ -76,7 +77,7 @@ def main():
     for i in range(a.tasks):
         spec = specs[120 + i]
         nf = i % 2 == 0
-        r = null_task(model, build(tok, model, spec, "a", nf), build(tok, model, spec, "c", nf), top16, nulls)
+        r = null_task(model, build(tok, model, spec, "a", nf), build(tok, model, spec, a.arm, nf), top16, nulls)
         r["task_id"] = spec[0]
         rows.append(r)
         gap = r["lo_a"] - r["lo_c"]
@@ -88,13 +89,14 @@ def main():
 
     def ratio_of_means(key):
         return sum(r[key] - r["lo_c"] for r in rows) / sum(r["lo_a"] - r["lo_c"] for r in rows)
-    res = {"model": a.model, "draws": a.draws, "null_sets": nulls, "top16": top16,
+    res = {"model": a.model, "arm": a.arm, "draws": a.draws, "null_sets": nulls, "top16": top16,
            "top16_mean_of_ratios": boot(share("rev|rev_attr16")),
            "top16_ratio_of_means": ratio_of_means("rev|rev_attr16"),
            "null_mean_of_ratios": [boot(share(f"rev|rev_lm16_{i}"))["mean"] for i in range(a.draws)],
            "null_ratio_of_means": [ratio_of_means(f"rev|rev_lm16_{i}") for i in range(a.draws)],
            "per_task": [{k: v for k, v in r.items()} for r in rows]}
-    out = Path(a.out) if a.out else ROOT / "results" / "p1" / "interp" / a.model.split("/")[-1] / "battery_null.json"
+    name = "battery_null.json" if a.arm == "c" else f"battery_null_{a.arm}.json"
+    out = Path(a.out) if a.out else ROOT / "results" / "p1" / "interp" / a.model.split("/")[-1] / name
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps({k: res[k] for k in ("top16_ratio_of_means", "null_ratio_of_means")}, indent=1))
