@@ -19,12 +19,25 @@
   "means_and_ratios_recomputed": true,
   "producer_shared_suffix_and_candidates_check": true,
   "deterministic_configuration": "PR47/P1-29",
-  "bootstrap_interval_replay": "pending",
+  "bootstrap_interval_replay": "passed",
   "neural_forward_replay": false,
   "tokenization_replay": false,
   "lo_a_means_base_arm": "a",
   "lo_c_means_destination_arm": "c",
   "auxiliary_all_head_knockout": "forbidding clause",
   "prior_d786f2f_numerical_fields_identical": true,
-  "prior_result_sha256": "d23307452027e59be16ab6cfb0dddffd0c6e437f70d49839b7b9423d96096cfb"
+  "prior_result_sha256": "d23307452027e59be16ab6cfb0dddffd0c6e437f70d49839b7b9423d96096cfb",
+  "independent_saved_score_audit": {
+    "status": "passed",
+    "verification_sha256": "0429cd8759a89a092dc417429c6059a921fd82b034f5fd31b851d36c150c7037",
+    "artifact_ref_sha256": "f575fb71b62a731763e094a90e4e2d4a90e73c9f32caaedd5d34ee83fdfc5946",
+    "audit_source_sha256": "fed225cada9c103e0ff5cfd5431a197202ab867e7da62722b00d57764fa4057f",
+    "audit_manifest_sha256": "65f2a3f3832831c506a8863e1a51efa1bdab0192321fdc099eeb3289d28bcfa6",
+    "tasks": 80,
+    "seeded_sets_reproduced": true,
+    "means_ratios_and_selected_bootstrap_match": true,
+    "model_calls": 0,
+    "neural_forward_replay": false,
+    "tokenization_replay": false
+  }
 }
