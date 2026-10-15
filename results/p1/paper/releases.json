@@ -359,6 +359,82 @@
   "GfNotAbove": {
    "value": 4.0,
    "fmt": "d"
+  },
+  "GfDevPlaceboK": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "GfDevPathK": {
+   "value": 25.0,
+   "fmt": "d"
+  },
+  "GfDevPathVsPlaceboP": {
+   "value": 0.00047881212177475007,
+   "fmt": ".2g"
+  },
+  "GfDevTwoPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "GfDevTwoPathK": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "GfDevTwoPathVsPlaceboP": {
+   "value": 2.0574348000034937e-05,
+   "fmt": ".2g"
+  },
+  "GfGptPlaceboK": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "GfGptPathK": {
+   "value": 76.0,
+   "fmt": "d"
+  },
+  "GfGptPathVsPlaceboP": {
+   "value": 4.265667538959785e-05,
+   "fmt": ".2g"
+  },
+  "GfKimiPlaceboK": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "GfKimiPathK": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "GfKimiPathVsPlaceboP": {
+   "value": 1.0,
+   "fmt": ".2g"
+  },
+  "GfQCoderPlaceboK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "GfQCoderPathK": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "GfQCoderPathVsPlaceboP": {
+   "value": 0.03644702577909501,
+   "fmt": ".2g"
+  },
+  "GfQGenPlaceboK": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "GfQGenPathK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "GfQGenPathVsPlaceboP": {
+   "value": 0.12265261117648804,
+   "fmt": ".2g"
+  },
+  "GfPathOverPlacebo": {
+   "value": 4.0,
+   "fmt": "d"
   }
  },
  "rows": {
@@ -466,7 +542,12 @@
    "ci95": [
     -0.08125,
     0.056249999999999994
-   ]
+   ],
+   "path_vs_placebo": {
+    "path": 25,
+    "placebo": 6,
+    "p": 0.00047881212177475007
+   }
   },
   "g4_Devstral-2": {
    "report": [
@@ -481,7 +562,12 @@
    "ci95": [
     0.11249999999999999,
     0.28125
-   ]
+   ],
+   "path_vs_placebo": {
+    "path": 16,
+    "placebo": 0,
+    "p": 2.0574348000034937e-05
+   }
   },
   "g4_gpt-oss-120b": {
    "report": [
@@ -496,7 +582,12 @@
    "ci95": [
     -0.07500000000000001,
     0.1375
-   ]
+   ],
+   "path_vs_placebo": {
+    "path": 76,
+    "placebo": 40,
+    "p": 4.265667538959785e-05
+   }
   },
   "g4_Kimi-Linear": {
    "report": [
@@ -511,7 +602,12 @@
    "ci95": [
     -0.018750000000000003,
     0.0875
-   ]
+   ],
+   "path_vs_placebo": {
+    "path": 8,
+    "placebo": 7,
+    "p": 1.0
+   }
   },
   "g4_Qwen3-Coder-30B": {
    "report": [
@@ -526,7 +622,12 @@
    "ci95": [
     0.049999999999999996,
     0.18125
-   ]
+   ],
+   "path_vs_placebo": {
+    "path": 8,
+    "placebo": 1,
+    "p": 0.03644702577909501
+   }
   },
   "g4_Qwen3-30B": {
    "report": [
@@ -541,7 +642,12 @@
    "ci95": [
     -0.03125,
     0.04375
-   ]
+   ],
+   "path_vs_placebo": {
+    "path": 4,
+    "placebo": 0,
+    "p": 0.12265261117648804
+   }
   }
  }
 }

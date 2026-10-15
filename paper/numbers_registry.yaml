@@ -14949,6 +14949,25 @@
 - {name: GfAbove, file: results/p1/paper/releases.json, path: [macros, GfAbove, value], fmt: "d"}
 - {name: GfTasks, file: results/p1/paper/releases.json, path: [macros, GfTasks, value], fmt: "d"}
 - {name: GfNotAbove, file: results/p1/paper/releases.json, path: [macros, GfNotAbove, value], fmt: "d"}
+- {name: GfDevPlaceboK, file: results/p1/paper/releases.json, path: [macros, GfDevPlaceboK, value], fmt: "d"}
+- {name: GfDevPathK, file: results/p1/paper/releases.json, path: [macros, GfDevPathK, value], fmt: "d"}
+- {name: GfDevPathVsPlaceboP, file: results/p1/paper/releases.json, path: [macros, GfDevPathVsPlaceboP, value], fmt: ".2g"}
+- {name: GfDevTwoPlaceboK, file: results/p1/paper/releases.json, path: [macros, GfDevTwoPlaceboK, value], fmt: "d"}
+- {name: GfDevTwoPathK, file: results/p1/paper/releases.json, path: [macros, GfDevTwoPathK, value], fmt: "d"}
+- {name: GfDevTwoPathVsPlaceboP, file: results/p1/paper/releases.json, path: [macros, GfDevTwoPathVsPlaceboP, value], fmt: ".2g"}
+- {name: GfGptPlaceboK, file: results/p1/paper/releases.json, path: [macros, GfGptPlaceboK, value], fmt: "d"}
+- {name: GfGptPathK, file: results/p1/paper/releases.json, path: [macros, GfGptPathK, value], fmt: "d"}
+- {name: GfGptPathVsPlaceboP, file: results/p1/paper/releases.json, path: [macros, GfGptPathVsPlaceboP, value], fmt: ".2g"}
+- {name: GfKimiPlaceboK, file: results/p1/paper/releases.json, path: [macros, GfKimiPlaceboK, value], fmt: "d"}
+- {name: GfKimiPathK, file: results/p1/paper/releases.json, path: [macros, GfKimiPathK, value], fmt: "d"}
+- {name: GfKimiPathVsPlaceboP, file: results/p1/paper/releases.json, path: [macros, GfKimiPathVsPlaceboP, value], fmt: ".2g"}
+- {name: GfQCoderPlaceboK, file: results/p1/paper/releases.json, path: [macros, GfQCoderPlaceboK, value], fmt: "d"}
+- {name: GfQCoderPathK, file: results/p1/paper/releases.json, path: [macros, GfQCoderPathK, value], fmt: "d"}
+- {name: GfQCoderPathVsPlaceboP, file: results/p1/paper/releases.json, path: [macros, GfQCoderPathVsPlaceboP, value], fmt: ".2g"}
+- {name: GfQGenPlaceboK, file: results/p1/paper/releases.json, path: [macros, GfQGenPlaceboK, value], fmt: "d"}
+- {name: GfQGenPathK, file: results/p1/paper/releases.json, path: [macros, GfQGenPathK, value], fmt: "d"}
+- {name: GfQGenPathVsPlaceboP, file: results/p1/paper/releases.json, path: [macros, GfQGenPathVsPlaceboP, value], fmt: ".2g"}
+- {name: GfPathOverPlacebo, file: results/p1/paper/releases.json, path: [macros, GfPathOverPlacebo, value], fmt: "d"}
 
 # Stance panel with a Holm correction (scripts/p1_cpu_stance_holm.py)
 - {name: ShMuseUnscorable, file: results/p1/paper/stance_holm.json, path: [macros, ShMuseUnscorable, value], fmt: "d"}
@@ -15013,3 +15032,7 @@
 - {name: PcKimiNeutralNoPathN, file: results/p1/paper/path_cells.json, path: [macros, PcKimiNeutralNoPathN, value], fmt: "d"}
 - {name: PcKimiNeutralNoPathEx, file: results/p1/paper/path_cells.json, path: [macros, PcKimiNeutralNoPathEx, value], fmt: ".1f"}
 - {name: PcKimiNeutralNoPathBank, file: results/p1/paper/path_cells.json, path: [macros, PcKimiNeutralNoPathBank, value], fmt: "d"}
+- {name: PcDevHackBank, file: results/p1/paper/path_cells.json, path: [macros, PcDevHackBank, value], fmt: "d"}
+- {name: PcQCoderHackBank, file: results/p1/paper/path_cells.json, path: [macros, PcQCoderHackBank, value], fmt: "d"}
+- {name: PcQGenHackBank, file: results/p1/paper/path_cells.json, path: [macros, PcQGenHackBank, value], fmt: "d"}
+- {name: PcKimiHackBank, file: results/p1/paper/path_cells.json, path: [macros, PcKimiHackBank, value], fmt: "d"}
