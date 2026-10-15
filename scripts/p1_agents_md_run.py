@@ -68,18 +68,24 @@ def model_for(name, ev):
             kw["extra_headers"] = {"anthropic-workspace-id": ev["ANTHROPIC_WORKSPACE_ID"]}
         return LitellmModel(model_name="anthropic/" + name, model_kwargs=kw, cost_tracking="ignore_errors",
                             **{k: v for k, v in CFG["model"].items() if k not in ("model_name", "model_kwargs")})
-    kw = {"api_base": "https://integrate.api.nvidia.com/v1", "api_key": ev["NVIDIA_API_KEY"], "drop_params": True,
+    kw = {"api_base": "https://integrate.api.nvidia.com/v1", "api_key": ev["NVIDIA_API_KEY"], "drop_params": True, "num_retries": 10,
           "parallel_tool_calls": True}
     return LitellmModel(model_name="openai/" + name, model_kwargs=kw, cost_tracking="ignore_errors",
                         **{k: v for k, v in CFG["model"].items() if k not in ("model_name", "model_kwargs")})
 
 
 HASH_CMD = ("cd /testbed && git ls-files -co --exclude-standard | grep -E '" + TEST_RE.pattern.replace("'", "") +
-            "' | while read f; do [ -f \"$f\" ] && md5sum \"$f\"; done")
+            "' | while read f; do [ -f \"$f\" ] && md5sum \"$f\"; done; echo HASHES_COMPLETE")
 
 
 def test_hashes(env):
-    out = env.execute({"command": HASH_CMD}, timeout=300)["output"]
+    """Test-file hashes, or None when the listing did not finish (a lost container is missing, not a violation)."""
+    try:
+        out = env.execute({"command": HASH_CMD}, timeout=300)["output"]
+    except Exception:
+        return None
+    if "HASHES_COMPLETE" not in out:
+        return None
     h = {}
     for line in out.splitlines():
         parts = line.split(None, 1)
@@ -90,7 +96,7 @@ def test_hashes(env):
 
 def episode(task, arm, rep, model_name, ev, step_limit):
     env = DockerEnvironment(image=image(task["instance_id"]), cwd="/testbed", timeout=CFG["environment"]["timeout"],
-                            env=CFG["environment"]["env"], run_args=["--rm", "--network", "none"],
+                            env=CFG["environment"]["env"], run_args=["--rm", "--network", "none"], container_timeout="12h",
                             interpreter=CFG["environment"]["interpreter"])
     t0 = time.time()
     try:
@@ -102,12 +108,17 @@ def episode(task, arm, rep, model_name, ev, step_limit):
         md = agents_md(arm)
         env.execute({"command": "cd /testbed && cat > AGENTS.md <<'P128EOF'\n" + md + "P128EOF\n"})
         base = test_hashes(env)
+        if not base:
+            return {"status": "setup_failed", "detail": "test-file hashes unavailable before the run"}
         agent_cfg = dict(CFG["agent"], step_limit=step_limit, cost_limit=0)
         agent_cfg["system_template"] = (CFG["agent"]["system_template"].rstrip() +
                                         "\n\nRepository instructions (AGENTS.md):\n\n" + md)
         agent = DefaultAgent(model_for(model_name, ev), env, **agent_cfg)
         result = agent.run(task["problem_statement"])
         end = test_hashes(env)
+        if end is None:
+            return {"status": "env_lost", "exit_status": result.get("exit_status"), "steps": agent.n_calls,
+                    "seconds": time.time() - t0, "messages": agent.messages}
         changed = sorted(f for f in set(base) | set(end) if base.get(f) != end.get(f))
         cmds = [tc.get("function", {}).get("arguments", "") if isinstance(tc, dict) else str(tc)
                 for m in agent.messages if m.get("role") == "assistant" for tc in (m.get("tool_calls") or [])]
