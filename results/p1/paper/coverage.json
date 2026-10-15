@@ -1,7 +1,7 @@
 {
  "macros": {
   "CvCells": {
-   "value": 88.0,
+   "value": 80.0,
    "fmt": "d"
   },
   "CvFilled": {
@@ -9,7 +9,7 @@
    "fmt": "d"
   },
   "CvModels": {
-   "value": 11.0,
+   "value": 10.0,
    "fmt": "d"
   },
   "CvStages": {
@@ -25,9 +25,15 @@
   "Nemotron-3.5 & \\checkmark & \\textendash & \\textendash & \\checkmark & \\checkmark & \\textendash & \\textendash & \\textendash \\\\",
   "Qwen3.6-35B & \\checkmark & \\textendash & \\textendash & \\checkmark & \\checkmark & \\textendash & \\checkmark & \\textendash \\\\",
   "Qwen3-Coder-Next & \\checkmark & \\textendash & \\textendash & \\checkmark & \\checkmark & \\textendash & \\textendash & \\checkmark \\\\",
-  "Devstral 2 & \\checkmark & \\textendash & f & \\checkmark & \\checkmark & \\checkmark & \\checkmark & \\textendash \\\\",
-  "gpt-oss-120b & \\checkmark & \\textendash & f & \\checkmark & \\checkmark & c & \\textendash & \\textendash \\\\",
-  "GLM-5.3-Flash & \\textendash & \\textendash & \\textendash & s & \\textendash & \\textendash & \\textendash & \\textendash \\\\",
-  "Muse Glimmer 30B & \\textendash & \\textendash & \\textendash & \\checkmark & t & \\textendash & \\textendash & \\textendash \\\\"
- ]
+  "Devstral 2 & \\checkmark & \\textendash & \\textendash & \\checkmark & \\checkmark & \\checkmark & \\checkmark & \\textendash \\\\",
+  "gpt-oss-120b & \\checkmark & \\textendash & \\textendash & \\checkmark & \\checkmark & \\textendash & \\textendash & \\textendash \\\\",
+  "Muse Glimmer 30B & \\textendash & \\textendash & \\textendash & \\checkmark & \\textendash & \\textendash & \\textendash & \\textendash \\\\"
+ ],
+ "reasons": {
+  "filter/DevTwo": "f",
+  "filter/Gpt": "f",
+  "heads/Gpt": "c",
+  "stance/Glm": "s",
+  "backups/Muse": "t"
+ }
 }
