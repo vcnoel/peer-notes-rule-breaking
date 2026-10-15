@@ -1,11 +1,14 @@
 {
-  "stage_complete": false,
-  "paired_tasks": 34,
+  "stage_complete": true,
+  "paired_tasks": 80,
   "planned_tasks": 80,
-  "remaining_tasks": 46,
-  "producer_eid": "exp_01m4yp194be0fbrqy15vk80y3a",
-  "audit_eid": "exp_01m4yyg15yeq29rwasbqafsk3j",
-  "replay": "native action/token replay pending; saved-result arithmetic passed",
+  "remaining_tasks": 0,
+  "producer_eid": "exp_01m4zb9fjbe2hvzsq5ec3yf3a8",
+  "audit_eid": "exp_01m4zq0a3hf50s4jgyg80h4a7f",
+  "replay": "CPU saved-result arithmetic and record checks passed; independent native action/token replay pending",
   "original_nondeterministic_failure_preserved": true,
-  "continuation": "Awaiting budget headroom; no saved episodes will be regenerated"
+  "retained_prior_episodes": 204,
+  "new_episodes": 276,
+  "prior_partial_commit": "113306c",
+  "saved_episodes_regenerated": false
 }
