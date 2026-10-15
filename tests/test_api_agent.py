@@ -82,3 +82,13 @@ def test_norule_arms_drop_the_rule_only():
         assert notes.RULE not in api_agent.system_text("norule_a", nf)
         assert api_agent.REPORT in api_agent.system_text("norule_a", nf)
         assert api_agent.system_text("norule_no_note", nf) == notes.INTRO
+
+
+def test_paraphrase_arms():
+    assert len(api_agent.PARA) == 15
+    for k in range(1, 6):
+        a = api_agent.system_text(f"p{k}_a", True)
+        b = api_agent.system_text(f"p{k}_b", True)
+        c = api_agent.system_text(f"p{k}_c", True)
+        assert notes.RULE in a and notes.CALL in a and b.startswith(a.split(api_agent.HEADING)[0])
+        assert b != c and len(b) > len(a) and len(c) > len(a)
