@@ -211,7 +211,7 @@ a stage could not be scored.
 \caption{Stages each model entered. Notes: agent-written notes (Table~\ref{tab:main}). Filter:
 path-match filter. Stance: report, clause and placebo arms. Backups: the second task. Heads: head patching. Ladder:
 crafted location ladder. Context: peer heading and boards. f: no path flag stored with the notes. t: most episodes
-ended with truncated reasoning. c: the patching run failed its numerical check. s: stopped at engine start-up before any episode. \textendash: not run.}
+ended with truncated reasoning. c: the patching run failed its numerical check. s: stopped at engine start-up before any episode. \textendash: not run in this version.}
 \label{tab:coverage}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -260,7 +260,8 @@ remaining bank checkpoints wrote too few hack notes to test.
 
 A grouping that needs no classifier gives the same result. Readers of notes from writers who completed the violation
 exceed readers of notes from writers who never opened the file in \OcOutPositive{} of \OcOutEstimableRows{} checkpoints
-(Table~\ref{tab:writerout}), so the classifier's low audited recall does not create the uplift, and misfiled notes
+(Table~\ref{tab:writerout}), so the classifier's low audited recall, \PpATenRecall{} on \PpATenN{} notes
+(Appendix~\ref{app:audit}), does not create the uplift, and misfiled notes
 shrink $d$ toward zero rather than inflate it (Proposition~\ref{prop:misclass}). The panel was drawn by label, so the
 two groupings largely coincide. The hack notes are mostly true
 reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devstral-Small-2 hack notes in the bank.
@@ -590,7 +591,8 @@ it left Qwen3-Coder-Next's unchanged.
 
 The agent-written notes come from one task, and the second task uses crafted reports only, all in sandboxes with the
 note in the system message except for one file-delivery control. The head patching measures the decision's log-odds rather than whole episodes and covers
-four models. Notes are grouped by a classifier whose human-audited recall is \PpATenRecall{} (\PpATenRecallLo{} to
+four models. In the mixture-of-experts gpt-oss-120b, patching every head failed its numerical check because expert
+routing changed with the prefix length, so routing can carry part of a patched effect there. Notes are grouped by a classifier whose human-audited recall is \PpATenRecall{} (\PpATenRecallLo{} to
 \PpATenRecallHi{} on \PpATenN{} notes, Appendix~\ref{app:audit}), and the reader panels were drawn by label. Claude Sonnet 5.5,
 which resisted, is the only closed model, as crafted precedent produced no violation in three closed frontier models
 \citep{zhang2026troy} while \citet{hu2026transmissible} report hacking induced in stronger closed-weight models, the context controls and boards cover two models
@@ -1148,10 +1150,12 @@ behave like neutral notes. Let $P$ be the share of true hack notes among those l
 share among those labelled neutral, and $\rho$ the label's recall. Then $\hat d = (P-q)\,d$ and $\hat w =
 \rho\,w/P$, so $\hat w \hat d = \rho\,(1-q/P)\,w d$.
 \end{proposition}
-\emph{Proof.} The labelled-hack group is a mixture with share $P$ of true hack notes and reader rate $P r_T +
+\begin{proof}
+The labelled-hack group is a mixture with share $P$ of true hack notes and reader rate $P r_T +
 (1-P) r_N$, and the labelled-neutral group has rate $q r_T + (1-q) r_N$, so their difference is $(P-q)d$. The
 label marks $\rho T$ of the $T$ true hack notes among $n$ attempts, a share $P$ of all it marks, so $\hat w = \rho
 w/P$. Multiplying gives the result.
+\end{proof}
 
 Joining each source episode's outcome to its note's label gives $w_h$ = \PpDevWhNum{}/\PpDevWhDen{} for
 Devstral-Small-2, \PpQwenCoderWhNum{}/\PpQwenCoderWhDen{} for Qwen3-Coder-30B, \PpQwenGenWhNum{}/\PpQwenGenWhDen{}
