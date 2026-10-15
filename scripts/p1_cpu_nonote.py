@@ -131,6 +131,35 @@ put("NnBkReportHolm", count_up(bres)), put("NnBkModels", len(bres))
 put("NnBkBinding", len(binding)), put("NnBkForbidBindingHolm", count_up(fres))
 rows["backups"] = {"report_vs_none": {k: {"p": v[0], "diff": v[1]} for k, v in bres.items()},
                    "binding": binding, "forbid_in_binding": {k: {"p": v[0], "diff": v[1]} for k, v in fres.items()}}
+
+# ---- backups: the stance-test contrasts with Holm over the scored models, own generator so the draws above stay ----
+rng_bk = np.random.default_rng(20261019)
+
+
+def paired_bk(t, c1, c0, flips=20000):
+    tasks = sorted(set(t[c1]) & set(t[c0]))
+    d = np.array([np.mean(t[c1][x]) - np.mean(t[c0][x]) for x in tasks])
+    nz = d[d != 0]
+    if len(nz) == 0:
+        return 1.0, float(d.mean())
+    s = rng_bk.choice((-1.0, 1.0), size=(flips, len(nz)))
+    return float((np.abs((s * nz).mean(1)) >= abs(nz.mean()) - 1e-12).mean()), float(d.mean())
+
+
+BK = {"Verb": ("b", "c"), "Forbid": ("a", "c"), "Perm": ("b", "a"), "Testim": ("a", "placebo")}
+bk_res = {nm: {} for nm in BK}
+for tg, t in tables.items():
+    if tg not in bres or any(c not in t for c in ("a", "b", "c", "placebo")):
+        continue
+    for nm, (c1, c0) in BK.items():
+        bk_res[nm][tg] = paired_bk(t, c1, c0)
+for nm, res_ in bk_res.items():
+    put(f"NnBk{nm}Holm", count_up(res_))
+    up_ = {k for k, (p_, dm) in res_.items() if dm > 0}
+    rows["backups"][f"{nm.lower()}_holm"] = sorted(holm({k: (p_ if k in up_ else 1.0)
+                                                         for k, (p_, dm) in res_.items()}) & up_)
+    rows["backups"][nm.lower()] = {k: {"p": v[0], "diff": v[1]} for k, v in res_.items()}
+put("NnBkStanceModels", len(bk_res["Verb"]))
 (R / "paper" / "nonote.json").write_text(json.dumps({"macros": m, "rows": rows}, indent=1), encoding="utf-8")
 for k, v in m.items():
     print(f"{k:24s} {v['value']:.4g}")
