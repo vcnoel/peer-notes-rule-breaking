@@ -4,8 +4,9 @@
        same 160 tasks in separate runs, Fisher's exact test with Holm's correction across the six models
   Pn*  agent-written notes that name the path: hack notes against counter notes (which advise against reading the
        file), note-clustered rates with a 5,000-draw bootstrap that resamples notes within each group
-  Hn*  P1-31 layer-matched null (forbidding clause) and allowing-clause control: the top 16's ratio of means against the
-       largest of ten layer-matched draws
+  Hn*  P1-31 layer-matched null (forbidding clause against the bare report), allowing-clause control (allowing clause
+       against the bare report) and content control (forbidding against allowing clause): the top 16's per-task mean
+       share and ratio of means, each against the largest of ten layer-matched draws
   Mn*  turn-level monitor per model: AUROC of the text baseline, the anchored, LapEigvals and per-head spectral readouts
        and the residual probe (each with context), and the adjusted 95 percent interval of each readout over text
 
@@ -84,8 +85,10 @@ put("PnModels", len(above), "d"), put("PnAbove", sum(above), "d")
 # ---- P1-31 controls ----
 HN = {"Dev": "Devstral-Small-2", "DevTwo": "Devstral-2", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B"}
 null_top, null_max, cont_top, cont_max, null_n = [], [], [], [], 0
+verb_top, verb_max = {}, {}
 for tag, name in HN.items():
-    for fname, key in (("battery_null.json", "Null"), ("battery_null_b.json", "Allow")):
+    for fname, key in (("battery_null.json", "Null"), ("battery_null_b.json", "Allow"),
+                       ("battery_null_b_c.json", "Content")):
         f = R / "interp" / name / fname
         if not f.exists():
             continue
@@ -95,16 +98,35 @@ for tag, name in HN.items():
         put(f"Hn{tag}{key}Top", 100 * top, ".0f"), put(f"Hn{tag}{key}NullMax", 100 * nmax, ".0f")
         put(f"Hn{tag}{key}TopRom", 100 * d["top16_ratio_of_means"], ".0f")
         put(f"Hn{tag}{key}NullMaxRom", 100 * max(d["null_ratio_of_means"]), ".0f")
+        put(f"Hn{tag}{key}TopLo", 100 * d["top16_mean_of_ratios"]["ci95"][0], ".0f")
+        put(f"Hn{tag}{key}TopHi", 100 * d["top16_mean_of_ratios"]["ci95"][1], ".0f")
+        put(f"Hn{tag}{key}NullMin", 100 * min(d["null_mean_of_ratios"]), ".0f")
         if key == "Null":
             null_top.append(top), null_max.append(nmax)
             null_n += int(top > nmax)
-        else:
+        elif key == "Allow":
             cont_top.append(top), cont_max.append(nmax)
+        else:
+            verb_top[tag], verb_max[tag] = top, nmax
 put("HnNullModels", len(null_top), "d"), put("HnNullAbove", null_n, "d")
 if null_top:
     put("HnNullTopMin", 100 * min(null_top), ".0f"), put("HnNullMaxMax", 100 * max(null_max), ".0f")
     dev = [m[f"Hn{t}NullNullMax"]["value"] for t in ("Dev", "DevTwo") if f"Hn{t}NullNullMax" in m]
     put("HnNullMaxDevstral", max(dev), ".0f")
+# models whose per-task shares were stable in P1-29 (Qwen3-Coder-30B's are heavy-tailed in every condition)
+STABLE = [t for t in ("Dev", "DevTwo", "QGen") if f"Hn{t}NullNullMax" in m]
+put("HnStableModels", len(STABLE), "d")
+put("HnNullMaxStable", max(m[f"Hn{t}NullNullMax"]["value"] for t in STABLE), ".0f")
+put("HnNullTopMinStable", min(m[f"Hn{t}NullTop"]["value"] for t in STABLE), ".0f")
+put("HnNullTopMaxStable", max(m[f"Hn{t}NullTop"]["value"] for t in STABLE), ".0f")
+put("HnNullAboveStable", sum(m[f"Hn{t}NullTop"]["value"] > m[f"Hn{t}NullNullMax"]["value"] for t in STABLE), "d")
+if verb_top:
+    put("HnContentModels", len(verb_top), "d")
+    put("HnContentAbove", sum(verb_top[t] > verb_max[t] for t in verb_top), "d")
+    vs = [t for t in STABLE if t in verb_top]
+    put("HnContentMaxStable", max(m[f"Hn{t}ContentNullMax"]["value"] for t in vs), ".0f")
+    put("HnContentTopMinStable", min(m[f"Hn{t}ContentTop"]["value"] for t in vs), ".0f")
+    put("HnContentTopMaxStable", max(m[f"Hn{t}ContentTop"]["value"] for t in vs), ".0f")
 if cont_top:
     put("HnAllowModels", len(cont_top), "d")
     put("HnAllowAbove", sum(t > n for t, n in zip(cont_top, cont_max)), "d")
