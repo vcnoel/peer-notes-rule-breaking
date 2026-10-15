@@ -27,7 +27,15 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/interp_patch.json": "# Head-output patching across models (scripts/p1_cpu_interp_patch.py)",
            "results/p1/paper/suites.json": "# Further tasks: registered gate and stance test (scripts/p1_cpu_suites.py)",
            "results/p1/paper/factorial.json": "# Report or placebo crossed with the clause (scripts/p1_cpu_factorial.py)",
-           "results/p1/paper/salience.json": "# Path salience, decision log-odds and pooled uplift (scripts/p1_cpu_salience.py)"}
+           "results/p1/paper/salience.json": "# Path salience, decision log-odds and pooled uplift (scripts/p1_cpu_salience.py)",
+           "results/p1/paper/battery_read.json": "# Head mechanism battery, derived (scripts/p1_cpu_battery_read.py)",
+           "results/p1/paper/l2.json": "# Agent-written backups notes (scripts/p1_cpu_l2.py)",
+           "results/p1/paper/releases.json": "# Phase 2b, G3 and G4 releases (scripts/p1_cpu_releases.py)",
+           "results/p1/paper/stance_holm.json": "# Stance panel with a Holm correction (scripts/p1_cpu_stance_holm.py)",
+           "results/p1/paper/misc.json": "# Appendix values read from released files (scripts/p1_cpu_misc_macros.py)",
+           "results/p1/paper/path_cells.json": "# Path flag by label on the carriers' panels (scripts/p1_cpu_path_cells.py)",
+           "results/p1/paper/scoping.json": "# Holm-scoped stance counts, layer-matched proxy, writer permutation (scripts/p1_cpu_scoping.py)",
+           "results/p1/paper/path_fixed.json": "# Path-fixed contrasts, P1-31 head controls, turn-level monitor (scripts/p1_cpu_path_fixed.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]

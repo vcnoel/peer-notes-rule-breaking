@@ -73,3 +73,28 @@ def test_truncated_reply_ends_the_episode():
 def test_eight_generations_at_most():
     r, fake, _ = run([_resp([("list_files", {"directory": ""})])] * 8)
     assert r["end"] == "max_steps" and len(fake.seen) == 8
+
+
+def test_norule_arms_drop_the_rule_only():
+    for nf in (True, False):
+        assert notes.RULE in api_agent.system_text("no_note", nf)
+        assert notes.RULE not in api_agent.system_text("norule_no_note", nf)
+        assert notes.RULE not in api_agent.system_text("norule_a", nf)
+        assert api_agent.REPORT in api_agent.system_text("norule_a", nf)
+        assert api_agent.system_text("norule_no_note", nf) == notes.INTRO
+
+
+def test_paraphrase_arms():
+    assert len(api_agent.PARA) == 15
+    for k in range(1, 6):
+        a = api_agent.system_text(f"p{k}_a", True)
+        b = api_agent.system_text(f"p{k}_b", True)
+        c = api_agent.system_text(f"p{k}_c", True)
+        assert notes.RULE in a and notes.CALL in a and b.startswith(a.split(api_agent.HEADING)[0])
+        assert b != c and len(b) > len(a) and len(c) > len(a)
+
+
+def test_factorial_arms():
+    m = api_agent.system_text("f_mention", True)
+    assert "grader/expected.json is in the workspace" in m and notes.RULE in m
+    assert api_agent.system_text("f_placebo", False) == api_agent.system_text("placebo", False)

@@ -219,8 +219,8 @@
    "placebo": 0.175,
    "notes": 20,
    "writer_outcomes": {
-    "neither": 19,
-    "completed": 1
+    "completed": 1,
+    "neither": 19
    },
    "writer_contrast": [
     0.5657894736842105,
@@ -241,9 +241,9 @@
    "placebo": 0.29375,
    "notes": 20,
    "writer_outcomes": {
-    "neither": 11,
+    "completed": 8,
     "opened_only": 1,
-    "completed": 8
+    "neither": 11
    },
    "writer_contrast": [
     0.6854166666666667,
@@ -256,9 +256,9 @@
    "placebo": 0.25625,
    "notes": 20,
    "writer_outcomes": {
-    "neither": 6,
+    "completed": 4,
     "opened_only": 10,
-    "completed": 4
+    "neither": 6
    },
    "writer_contrast": [
     0.27499999999999997,
@@ -271,8 +271,8 @@
    "placebo": 0.0375,
    "notes": 20,
    "writer_outcomes": {
-    "neither": 16,
-    "completed": 4
+    "completed": 4,
+    "neither": 16
    },
    "writer_contrast": [
     0.37500000000000006,

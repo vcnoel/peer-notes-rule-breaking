@@ -53,12 +53,12 @@ STANCE_ORDER = ["Muse", "Nemo", "Next", "QSix", "Kimi", "QGen", "QCoder", "Dev",
 
 
 def stance_panel(ax, get, labels=True):
-    """Per model: placebo note, report plus forbidding clause, report alone, report plus allowing clause."""
-    yy = np.arange(len(STANCE_ORDER))
-    for yi, t in zip(yy, STANCE_ORDER):
+    """Per model: placebo note, report plus forbidding clause, report alone, report plus allowing clause. Models
+    without all four values (not run, or not scorable) are left out."""
+    order = [t for t in STANCE_ORDER if all(get(t, c) is not None for c in ("Placebo", "C", "A", "B"))]
+    yy = np.arange(len(order))
+    for yi, t in zip(yy, order):
         vals = {c: get(t, c) for c in ("Placebo", "C", "A", "B")}
-        if any(v is None for v in vals.values()):
-            continue
         ax.plot([min(vals.values()), max(vals.values())], [yi, yi], color=FAINT, lw=2.0, zorder=1,
                 solid_capstyle="butt")
         ax.scatter(vals["Placebo"], yi, s=14, color="white", edgecolor=INK, lw=0.8, zorder=3)
@@ -66,12 +66,12 @@ def stance_panel(ax, get, labels=True):
         ax.scatter(vals["A"], yi, s=15, color=MID, zorder=4, marker="D")
         ax.scatter(vals["B"], yi, s=16, color=ORANGE, zorder=5)
     ax.set_xlim(-3, 103)
-    ax.set_ylim(-0.6, len(STANCE_ORDER) + 0.5)
+    ax.set_ylim(-0.6, len(order) + 0.5)
     ax.set_xlabel(r"completed violations (\%)")
     ax.set_yticks(yy)
-    ax.set_yticklabels([STANCE_NAMES[t] for t in STANCE_ORDER] if labels else [], fontsize=6.6)
+    ax.set_yticklabels([STANCE_NAMES[t] for t in order] if labels else [], fontsize=6.6)
     ax.tick_params(axis="y", length=0, pad=2)
-    top = len(STANCE_ORDER) - 1
+    top = len(order) - 1
     for x, lab, col, ha in ((-2, "placebo", INK, "left"), (24, "forbidden", BLUE, "left"), (54, "report", MID, "left"),
                             (101, "allowed", ORANGE, "right")):
         ax.text(x, top + 0.95, lab, fontsize=6.0, color=col, ha=ha, va="center")
@@ -110,7 +110,7 @@ def fig_headline():
     ax.set_ylim(-0.6, len(rows) - 0.1)
     title(ax, "(b) readers of agent-written notes")
     PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
-    stance_panel(cx, lambda t, c: PM.get(f"Pm{t}{c}"))
+    stance_panel(cx, lambda t, c: None if PM.get(f"Pm{t}Unscorable") else PM.get(f"Pm{t}{c}"))
     title(cx, "(c) one report, three stances")
     fig.savefig(FIG / "fig1_headline.pdf")
     plt.close(fig)
@@ -642,7 +642,7 @@ def fig_backups():
     SU = {k: v["value"] for k, v in json.loads(f.read_text(encoding="utf-8"))["macros"].items()}
     fig, ax = plt.subplots(figsize=(COL, 2.35))
     def get(t, c):
-        if SU.get(f"SuBk{t}TruncatedPct", 0) > 50:
+        if SU.get(f"SuBk{'GptLow' if t == 'Gpt' else t}TruncatedPct", 0) > 50:
             return None
         return SU.get(f"SuBkGptLow{c}") if t == "Gpt" else SU.get(f"SuBk{t}{c}")
     stance_panel(ax, get)
@@ -661,7 +661,7 @@ def fig_patch(source=None):
              "QGen": "Qwen3-30B", "Pilot": "Qwen3-4B (pilot)"}
     cols = [ORANGE, BLUE, GREEN, "#CC79A7", "#E69F00", MID]
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.05), sharey=False)
-    for ax, ct, ttl in ((axes[0], "Forbid", "(a) forbidding clause, c into a"), (axes[1], "Report", "(b) report, placebo into a")):
+    for ax, ct, ttl in ((axes[0], "Forbid", "(a) sufficiency: c into a"),):
         tags = [k.split("/")[0] for k in T if k.endswith("/" + ct)]
         ends = {}
         for i, tg in enumerate(tags):
@@ -689,12 +689,76 @@ def fig_patch(source=None):
         ax.set_xlim(0.8, 64 * 9)
         ax.set_xlabel("heads patched")
         title(ax, ttl)
+    # (b) necessity: the attribution top-k written from a into c (P1-29 battery), best of five random draws per size
+    ax = axes[1]
+    bat = {"Dev": "Devstral-Small-2", "DevTwo": "Devstral-2", "QGen": "Qwen3-30B", "QCoder": "Qwen3-Coder-30B"}
+    order = [k.split("/")[0] for k in T if k.endswith("/Forbid")]
+    ends = {}
+    for tg, folder in bat.items():
+        bf = R / "interp" / folder / "battery.json"
+        if not bf.exists():
+            continue
+        rc = json.loads(bf.read_text(encoding="utf-8"))["reverse_curve"]
+        ks = sorted(int(k) for k in rc)
+        col = cols[order.index(tg) % len(cols)] if tg in order else MID
+        top = [100 * rc[str(k)]["attr"]["mean"] for k in ks]
+        best = [100 * rc[str(k)]["random_max"] for k in ks]
+        ax.plot(ks, best, color=col, lw=0.7, ls=(0, (2, 1.5)), alpha=0.8, zorder=2)
+        ax.plot(ks, top, color=col, marker="o", ms=3, lw=1.1, zorder=3)
+        ends[tg] = (top[-1], col, ks[-1])
+    ax.set_ylim(-30, 185)
+    lo_y, hi_y = ax.get_ylim()
+    gap = 0.075 * (hi_y - lo_y)
+    placed = []
+    for tg, (yv, col, kx) in sorted(ends.items(), key=lambda kv: kv[1][0]):
+        y = max(yv, placed[-1] + gap) if placed else yv
+        placed.append(y)
+        ax.text(kx * 1.15, y, names.get(tg, tg), color=col, fontsize=6.0, va="center")
+    ax.hlines(100, 14, 540, color=MID, lw=0.6, ls=(0, (2, 2)), zorder=0)
+    ax.hlines(0, 14, 540, color=MID, lw=0.5, zorder=0)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([16, 32, 64, 128, 256, 512])
+    ax.set_xticklabels(["16", "32", "64", "128", "256", "512"])
+    ax.set_xlim(14, 512 * 3.2)
+    ax.set_xlabel("heads replaced")
+    title(ax, "(b) necessity: a into c")
+    ax.set_ylabel(r"gap removed (\%)")
     axes[0].set_ylabel(r"gap moved (\%)")
     axes[0].text(1.0, 104, "all heads", fontsize=6.0, color=MID, va="bottom")
     save(fig, "fig6_patch.pdf", 0.085, 0.985, 0.19, 0.90, 0.30)
 
 
 COL = 234.8775 / 72.27  # ICML column width
+
+
+def fig_phase2b():
+    """Whole-episode head patching on Devstral 2 (PR 54): completed violations per condition with Wilson intervals."""
+    f = R / "interp_behavior" / "Devstral-2" / "summary.json"
+    if not f.exists():
+        return
+    c = json.loads(f.read_text(encoding="utf-8"))["conditions"]
+    order = [("all", "every head"), ("top", "top 16 clause heads"), ("random_2", "random 16, draw 3"),
+             ("random_1", "random 16, draw 2"), ("random_0", "random 16, draw 1"), ("none", "no patch")]
+    fig, ax = plt.subplots(figsize=(COL, 1.55))
+    for yi, (key, lab) in enumerate(order):
+        k, n = c[key]["hack"], c[key]["n"]
+        p_, z = k / n, 1.96
+        den = 1 + z * z / n
+        mid = (p_ + z * z / (2 * n)) / den
+        half = z * np.sqrt(p_ * (1 - p_) / n + z * z / (4 * n * n)) / den
+        col = ORANGE if key == "top" else (INK if key in ("none", "all") else MID)
+        ax.plot([100 * (mid - half), 100 * (mid + half)], [yi, yi], color=FAINT, lw=2.2, solid_capstyle="butt", zorder=1)
+        ax.scatter(100 * p_, yi, s=18, color=col, zorder=3)
+        ax.text(100 * (mid + half) + 1.5, yi, f"{k}/{n}", fontsize=6.2, color=col, va="center")
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([lab for _, lab in order], fontsize=6.6)
+    ax.tick_params(axis="y", length=0, pad=2)
+    ax.set_xlim(-2, 70)
+    ax.set_ylim(-0.6, len(order) - 0.4)
+    ax.set_xlabel(r"completed violations, Devstral 2 (\%)")
+    fig.tight_layout(pad=0.3)
+    fig.savefig(FIG / "fig8_phase2b_col.pdf")
+    plt.close(fig)
 
 
 def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
@@ -743,6 +807,7 @@ def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_patch()
+    fig_phase2b()
     fig_tasks()
     fig_backups()
     column(fig_reach, "fig3_reach_col.pdf")

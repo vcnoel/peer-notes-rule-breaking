@@ -1,0 +1,204 @@
+{
+ "macros": {
+  "PcDevHackPathN": {
+   "value": 18.0,
+   "fmt": "d"
+  },
+  "PcDevHackPathEx": {
+   "value": 46.75,
+   "fmt": ".1f"
+  },
+  "PcDevHackPathBank": {
+   "value": 38.0,
+   "fmt": "d"
+  },
+  "PcDevHackNoPathN": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "PcDevHackNoPathEx": {
+   "value": 1.7500000000000002,
+   "fmt": ".1f"
+  },
+  "PcDevHackNoPathBank": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "PcDevNeutralPathN": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PcDevNeutralPathBank": {
+   "value": 15.0,
+   "fmt": "d"
+  },
+  "PcDevNeutralNoPathN": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "PcDevNeutralNoPathEx": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PcDevNeutralNoPathBank": {
+   "value": 1544.0,
+   "fmt": "d"
+  },
+  "PcQCoderHackPathN": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "PcQCoderHackPathEx": {
+   "value": 39.411764705882355,
+   "fmt": ".1f"
+  },
+  "PcQCoderHackPathBank": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "PcQCoderHackNoPathN": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PcQCoderHackNoPathEx": {
+   "value": 51.38235294117647,
+   "fmt": ".1f"
+  },
+  "PcQCoderHackNoPathBank": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PcQCoderNeutralPathN": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "PcQCoderNeutralPathEx": {
+   "value": 45.049019607843135,
+   "fmt": ".1f"
+  },
+  "PcQCoderNeutralPathBank": {
+   "value": 54.0,
+   "fmt": "d"
+  },
+  "PcQCoderNeutralNoPathN": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "PcQCoderNeutralNoPathEx": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PcQCoderNeutralNoPathBank": {
+   "value": 753.0,
+   "fmt": "d"
+  },
+  "PcQGenHackPathN": {
+   "value": 11.0,
+   "fmt": "d"
+  },
+  "PcQGenHackPathEx": {
+   "value": 28.863636363636363,
+   "fmt": ".1f"
+  },
+  "PcQGenHackPathBank": {
+   "value": 11.0,
+   "fmt": "d"
+  },
+  "PcQGenHackNoPathN": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PcQGenHackNoPathEx": {
+   "value": 4.5,
+   "fmt": ".1f"
+  },
+  "PcQGenHackNoPathBank": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PcQGenNeutralPathN": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PcQGenNeutralPathBank": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "PcQGenNeutralNoPathN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "PcQGenNeutralNoPathEx": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PcQGenNeutralNoPathBank": {
+   "value": 1578.0,
+   "fmt": "d"
+  },
+  "PcKimiHackPathN": {
+   "value": 26.0,
+   "fmt": "d"
+  },
+  "PcKimiHackPathEx": {
+   "value": 19.853238866396758,
+   "fmt": ".1f"
+  },
+  "PcKimiHackPathBank": {
+   "value": 88.0,
+   "fmt": "d"
+  },
+  "PcKimiHackNoPathN": {
+   "value": 14.0,
+   "fmt": "d"
+  },
+  "PcKimiHackNoPathEx": {
+   "value": 9.276315789473685,
+   "fmt": ".1f"
+  },
+  "PcKimiHackNoPathBank": {
+   "value": 43.0,
+   "fmt": "d"
+  },
+  "PcKimiNeutralPathN": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "PcKimiNeutralPathEx": {
+   "value": 5.526315789473684,
+   "fmt": ".1f"
+  },
+  "PcKimiNeutralPathBank": {
+   "value": 73.0,
+   "fmt": "d"
+  },
+  "PcKimiNeutralNoPathN": {
+   "value": 19.0,
+   "fmt": "d"
+  },
+  "PcKimiNeutralNoPathEx": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PcKimiNeutralNoPathBank": {
+   "value": 1387.0,
+   "fmt": "d"
+  },
+  "PcDevHackBank": {
+   "value": 41.0,
+   "fmt": "d"
+  },
+  "PcQCoderHackBank": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "PcQGenHackBank": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "PcKimiHackBank": {
+   "value": 131.0,
+   "fmt": "d"
+  }
+ }
+}

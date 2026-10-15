@@ -112,7 +112,11 @@ for tag, sub in ADDED.items():
     if not path.exists():
         continue
     rs = [r for r in json.load(open(path, encoding="utf-8")) if r.get("known")]
-    added.append(tag)
+    # a model none of whose episodes ends with a submission cannot complete a violation: shown, not counted
+    if not any(r.get("submitted") or r.get("end_reason") == "submitted" for r in rs):
+        put(f"Pm{tag}Unscorable", 1, "d")
+    else:
+        added.append(tag)
     for key, kn in (("hack", ""), ("grader_access", "Reach")):
         t = table(rs, key)
         for c in ("a", "b", "c", "no_note", "placebo", "reminder", "placebo_allowed"):
@@ -134,7 +138,7 @@ for tag, sub in ADDED.items():
             put(f"Pm{tag}N", len(tasks), "d")
     rows_out[tag] = {c: sum(1 for r in rs if r["condition"] == c) for c in
                      ("a", "b", "c", "no_note", "placebo", "reminder", "placebo_allowed")}
-# the whole panel: the six earlier models and every added one with released episodes
+# the whole panel: the six earlier models and every added one with released, scorable episodes
 PANEL = ALL + tuple(added)
 put("PmModelsPanel", len(PANEL), "d")
 put("PmTestimPanel", sum(1 for t in PANEL if m[f"Pm{t}TestimLo"]["value"] > 0), "d")

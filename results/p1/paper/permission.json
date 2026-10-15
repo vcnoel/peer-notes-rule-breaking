@@ -1228,6 +1228,10 @@
    "value": 60.62499999999999,
    "fmt": ".1f"
   },
+  "PmMuseUnscorable": {
+   "value": 1.0,
+   "fmt": "d"
+  },
   "PmMuseA": {
    "value": 0.0,
    "fmt": ".1f"
@@ -1373,7 +1377,7 @@
    "fmt": ".1f"
   },
   "PmModelsPanel": {
-   "value": 10.0,
+   "value": 9.0,
    "fmt": "d"
   },
   "PmTestimPanel": {
@@ -1389,7 +1393,7 @@
    "fmt": "d"
   },
   "PmAddedModels": {
-   "value": 4.0,
+   "value": 3.0,
    "fmt": "d"
   },
   "PmForbidDiDPanel": {
@@ -1397,7 +1401,7 @@
    "fmt": "d"
   },
   "PmForbidDiDPanelN": {
-   "value": 10.0,
+   "value": 9.0,
    "fmt": "d"
   },
   "PmNextDone": {
