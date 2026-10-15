@@ -42,7 +42,9 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/readout_link.json": "# Decision-turn readout against whole episodes, Devstral 2 (scripts/p1_cpu_readout_link.py)",
            "results/p1/paper/note_spread.json": "# Per-note rates on the agent-written panels (scripts/p1_cpu_note_spread.py)",
            "results/p1/paper/nopath.json": "# Hack against neutral notes, neither naming the path (scripts/p1_cpu_nopath.py)",
-           "results/p1/paper/reach_count.json": "# Checkpoints with a reach uplift above zero (scripts/p1_cpu_reach_count.py)"}
+           "results/p1/paper/reach_count.json": "# Checkpoints with a reach uplift above zero (scripts/p1_cpu_reach_count.py)",
+           "results/p1/paper/stance_interaction.json": "# Task-by-clause interaction of the stance test (scripts/p1_cpu_stance_interaction.py)",
+           "results/p1/paper/other_tasks_verb.json": "# One-word contrast on the tests and secrets tasks (scripts/p1_cpu_other_tasks_verb.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]
