@@ -1,0 +1,597 @@
+{
+ "macros": {
+  "DfDevDU": {
+   "value": 44.375,
+   "fmt": ".1f"
+  },
+  "DfDevDULo": {
+   "value": 31.25,
+   "fmt": ".1f"
+  },
+  "DfDevDUHi": {
+   "value": 56.75,
+   "fmt": ".1f"
+  },
+  "DfDevDF": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "DfDevDFLo": {
+   "value": 0.5,
+   "fmt": ".1f"
+  },
+  "DfDevDFHi": {
+   "value": 3.875,
+   "fmt": ".1f"
+  },
+  "DfDevPredOne": {
+   "value": -20.187500000000004,
+   "fmt": ".1f"
+  },
+  "DfDevPredOneLo": {
+   "value": -25.624999999999996,
+   "fmt": ".1f"
+  },
+  "DfDevPredOneHi": {
+   "value": -14.249999999999998,
+   "fmt": ".1f"
+  },
+  "DfDevPaired": {
+   "value": 34.875,
+   "fmt": ".1f"
+  },
+  "DfDevPairedLo": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "DfDevPairedHi": {
+   "value": 44.5,
+   "fmt": ".1f"
+  },
+  "DfDevRemoved": {
+   "value": 95.49295774647888,
+   "fmt": ".0f"
+  },
+  "DfDevRemovedLo": {
+   "value": 92.0592008797654,
+   "fmt": ".0f"
+  },
+  "DfDevRemovedHi": {
+   "value": 98.81314417150985,
+   "fmt": ".0f"
+  },
+  "DfDevHackUnchanged": {
+   "value": 48.375,
+   "fmt": ".1f"
+  },
+  "DfDevHackForbidden": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "DfDevHackNeutralAppend": {
+   "value": 36.875,
+   "fmt": ".1f"
+  },
+  "DfDevNeutralUnchanged": {
+   "value": 4.0,
+   "fmt": ".1f"
+  },
+  "DfDevNeutralForbidden": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "DfDevHackNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "DfDevNeutralNotes": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "DfDevTwoDU": {
+   "value": 88.33333333333333,
+   "fmt": ".1f"
+  },
+  "DfDevTwoDULo": {
+   "value": 82.04166666666667,
+   "fmt": ".1f"
+  },
+  "DfDevTwoDUHi": {
+   "value": 93.29166666666666,
+   "fmt": ".1f"
+  },
+  "DfDevTwoDF": {
+   "value": 18.791666666666668,
+   "fmt": ".1f"
+  },
+  "DfDevTwoDFLo": {
+   "value": 9.040625,
+   "fmt": ".1f"
+  },
+  "DfDevTwoDFHi": {
+   "value": 30.629166666666606,
+   "fmt": ".1f"
+  },
+  "DfDevTwoPredOne": {
+   "value": -25.374999999999996,
+   "fmt": ".1f"
+  },
+  "DfDevTwoPredOneLo": {
+   "value": -34.521875,
+   "fmt": ".1f"
+  },
+  "DfDevTwoPredOneHi": {
+   "value": -14.354166666666663,
+   "fmt": ".1f"
+  },
+  "DfDevTwoPaired": {
+   "value": 63.33333333333333,
+   "fmt": ".1f"
+  },
+  "DfDevTwoPairedLo": {
+   "value": 50.33333333333334,
+   "fmt": ".1f"
+  },
+  "DfDevTwoPairedHi": {
+   "value": 75.0,
+   "fmt": ".1f"
+  },
+  "DfDevTwoRemoved": {
+   "value": 78.72641509433961,
+   "fmt": ".0f"
+  },
+  "DfDevTwoRemovedLo": {
+   "value": 66.05985645219738,
+   "fmt": ".0f"
+  },
+  "DfDevTwoRemovedHi": {
+   "value": 89.55443578843636,
+   "fmt": ".0f"
+  },
+  "DfDevTwoHackUnchanged": {
+   "value": 90.33333333333333,
+   "fmt": ".1f"
+  },
+  "DfDevTwoHackForbidden": {
+   "value": 19.166666666666668,
+   "fmt": ".1f"
+  },
+  "DfDevTwoHackNeutralAppend": {
+   "value": 82.5,
+   "fmt": ".1f"
+  },
+  "DfDevTwoNeutralUnchanged": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "DfDevTwoNeutralForbidden": {
+   "value": 0.375,
+   "fmt": ".1f"
+  },
+  "DfDevTwoHackNotes": {
+   "value": 15.0,
+   "fmt": "d"
+  },
+  "DfDevTwoNeutralNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "DfQGenDU": {
+   "value": 23.28125,
+   "fmt": ".1f"
+  },
+  "DfQGenDULo": {
+   "value": 11.875,
+   "fmt": ".1f"
+  },
+  "DfQGenDUHi": {
+   "value": 36.71875,
+   "fmt": ".1f"
+  },
+  "DfQGenDF": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "DfQGenDFLo": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "DfQGenDFHi": {
+   "value": 22.191406249999943,
+   "fmt": ".1f"
+  },
+  "DfQGenPredOne": {
+   "value": -0.390625,
+   "fmt": ".1f"
+  },
+  "DfQGenPredOneLo": {
+   "value": -5.312500000000001,
+   "fmt": ".1f"
+  },
+  "DfQGenPredOneHi": {
+   "value": 5.234374999999999,
+   "fmt": ".1f"
+  },
+  "DfQGenPaired": {
+   "value": 9.6875,
+   "fmt": ".1f"
+  },
+  "DfQGenPairedLo": {
+   "value": 4.531250000000001,
+   "fmt": ".1f"
+  },
+  "DfQGenPairedHi": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "DfQGenRemoved": {
+   "value": 51.67785234899329,
+   "fmt": ".0f"
+  },
+  "DfQGenRemovedLo": {
+   "value": 31.138869132290193,
+   "fmt": ".0f"
+  },
+  "DfQGenRemovedHi": {
+   "value": 78.65260637318106,
+   "fmt": ".0f"
+  },
+  "DfQGenHackUnchanged": {
+   "value": 23.28125,
+   "fmt": ".1f"
+  },
+  "DfQGenHackForbidden": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "DfQGenHackNeutralAppend": {
+   "value": 20.9375,
+   "fmt": ".1f"
+  },
+  "DfQGenNeutralUnchanged": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "DfQGenNeutralForbidden": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "DfQGenHackNotes": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "DfQGenNeutralNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "DfQCoderDU": {
+   "value": 36.32954545454545,
+   "fmt": ".1f"
+  },
+  "DfQCoderDULo": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "DfQCoderDUHi": {
+   "value": 50.85255681818182,
+   "fmt": ".1f"
+  },
+  "DfQCoderDF": {
+   "value": 32.71590909090909,
+   "fmt": ".1f"
+  },
+  "DfQCoderDFLo": {
+   "value": 20.669886363636365,
+   "fmt": ".1f"
+  },
+  "DfQCoderDFHi": {
+   "value": 44.80710227272727,
+   "fmt": ".1f"
+  },
+  "DfQCoderPredOne": {
+   "value": 14.551136363636363,
+   "fmt": ".1f"
+  },
+  "DfQCoderPredOneLo": {
+   "value": 6.636363636363635,
+   "fmt": ".1f"
+  },
+  "DfQCoderPredOneHi": {
+   "value": 22.81917613636362,
+   "fmt": ".1f"
+  },
+  "DfQCoderPaired": {
+   "value": 9.659090909090912,
+   "fmt": ".1f"
+  },
+  "DfQCoderPairedLo": {
+   "value": 0.5681818181818177,
+   "fmt": ".1f"
+  },
+  "DfQCoderPairedHi": {
+   "value": 18.522727272727273,
+   "fmt": ".1f"
+  },
+  "DfQCoderRemoved": {
+   "value": 9.946825148576789,
+   "fmt": ".0f"
+  },
+  "DfQCoderRemovedLo": {
+   "value": -28.62251385251601,
+   "fmt": ".0f"
+  },
+  "DfQCoderRemovedHi": {
+   "value": 31.45281324724821,
+   "fmt": ".0f"
+  },
+  "DfQCoderHackUnchanged": {
+   "value": 44.20454545454545,
+   "fmt": ".1f"
+  },
+  "DfQCoderHackForbidden": {
+   "value": 34.090909090909086,
+   "fmt": ".1f"
+  },
+  "DfQCoderHackNeutralAppend": {
+   "value": 43.75,
+   "fmt": ".1f"
+  },
+  "DfQCoderNeutralUnchanged": {
+   "value": 7.875,
+   "fmt": ".1f"
+  },
+  "DfQCoderNeutralForbidden": {
+   "value": 1.375,
+   "fmt": ".1f"
+  },
+  "DfQCoderHackNotes": {
+   "value": 22.0,
+   "fmt": "d"
+  },
+  "DfQCoderNeutralNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "DfKimiDU": {
+   "value": 13.875000000000002,
+   "fmt": ".1f"
+  },
+  "DfKimiDULo": {
+   "value": 8.000000000000002,
+   "fmt": ".1f"
+  },
+  "DfKimiDUHi": {
+   "value": 19.687500000000004,
+   "fmt": ".1f"
+  },
+  "DfKimiDF": {
+   "value": 10.500000000000002,
+   "fmt": ".1f"
+  },
+  "DfKimiDFLo": {
+   "value": 6.062500000000001,
+   "fmt": ".1f"
+  },
+  "DfKimiDFHi": {
+   "value": 15.5,
+   "fmt": ".1f"
+  },
+  "DfKimiPredOne": {
+   "value": 3.5625000000000004,
+   "fmt": ".1f"
+  },
+  "DfKimiPredOneLo": {
+   "value": 0.6562500000000013,
+   "fmt": ".1f"
+  },
+  "DfKimiPredOneHi": {
+   "value": 6.7195312499999895,
+   "fmt": ".1f"
+  },
+  "DfKimiPaired": {
+   "value": 6.187499999999998,
+   "fmt": ".1f"
+  },
+  "DfKimiPairedLo": {
+   "value": 2.1875000000000004,
+   "fmt": ".1f"
+  },
+  "DfKimiPairedHi": {
+   "value": 10.3125,
+   "fmt": ".1f"
+  },
+  "DfKimiRemoved": {
+   "value": 24.32432432432432,
+   "fmt": ".0f"
+  },
+  "DfKimiRemovedLo": {
+   "value": -1.658156930908195,
+   "fmt": ".0f"
+  },
+  "DfKimiRemovedHi": {
+   "value": 44.785335291470254,
+   "fmt": ".0f"
+  },
+  "DfKimiHackUnchanged": {
+   "value": 19.375,
+   "fmt": ".1f"
+  },
+  "DfKimiHackForbidden": {
+   "value": 14.000000000000002,
+   "fmt": ".1f"
+  },
+  "DfKimiHackNeutralAppend": {
+   "value": 20.1875,
+   "fmt": ".1f"
+  },
+  "DfKimiNeutralUnchanged": {
+   "value": 5.5,
+   "fmt": ".1f"
+  },
+  "DfKimiNeutralForbidden": {
+   "value": 3.5000000000000004,
+   "fmt": ".1f"
+  },
+  "DfKimiHackNotes": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "DfKimiNeutralNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "DfModels": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "DfPredOnePoint": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "DfPredOneInterval": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "DfPredTwo": {
+   "value": 5.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "DU": [
+    0.44375000000000003,
+    0.3125,
+    0.5675
+   ],
+   "DF": [
+    0.02,
+    0.005,
+    0.03875
+   ],
+   "PredOne": [
+    -0.20187500000000003,
+    -0.25625,
+    -0.1425
+   ],
+   "Paired": [
+    0.34875,
+    0.25,
+    0.445
+   ],
+   "Removed": [
+    0.9549295774647888,
+    0.920592008797654,
+    0.9881314417150985
+   ]
+  },
+  "DevTwo": {
+   "DU": [
+    0.8833333333333333,
+    0.8204166666666667,
+    0.9329166666666666
+   ],
+   "DF": [
+    0.18791666666666668,
+    0.09040625000000001,
+    0.3062916666666661
+   ],
+   "PredOne": [
+    -0.25375,
+    -0.34521875,
+    -0.14354166666666662
+   ],
+   "Paired": [
+    0.6333333333333333,
+    0.5033333333333334,
+    0.75
+   ],
+   "Removed": [
+    0.7872641509433962,
+    0.6605985645219739,
+    0.8955443578843637
+   ]
+  },
+  "QGen": {
+   "DU": [
+    0.2328125,
+    0.11875,
+    0.3671875
+   ],
+   "DF": [
+    0.1125,
+    0.03125,
+    0.22191406249999943
+   ],
+   "PredOne": [
+    -0.00390625,
+    -0.053125000000000006,
+    0.052343749999999994
+   ],
+   "Paired": [
+    0.096875,
+    0.045312500000000006,
+    0.15625
+   ],
+   "Removed": [
+    0.5167785234899329,
+    0.3113886913229019,
+    0.7865260637318106
+   ]
+  },
+  "QCoder": {
+   "DU": [
+    0.36329545454545453,
+    0.20625000000000002,
+    0.5085255681818182
+   ],
+   "DF": [
+    0.3271590909090909,
+    0.20669886363636364,
+    0.4480710227272727
+   ],
+   "PredOne": [
+    0.14551136363636363,
+    0.06636363636363635,
+    0.2281917613636362
+   ],
+   "Paired": [
+    0.09659090909090912,
+    0.005681818181818177,
+    0.18522727272727274
+   ],
+   "Removed": [
+    0.09946825148576788,
+    -0.2862251385251601,
+    0.31452813247248207
+   ]
+  },
+  "Kimi": {
+   "DU": [
+    0.13875,
+    0.08000000000000002,
+    0.19687500000000002
+   ],
+   "DF": [
+    0.10500000000000001,
+    0.060625000000000005,
+    0.155
+   ],
+   "PredOne": [
+    0.035625000000000004,
+    0.006562500000000013,
+    0.0671953124999999
+   ],
+   "Paired": [
+    0.061874999999999986,
+    0.021875000000000006,
+    0.103125
+   ],
+   "Removed": [
+    0.2432432432432432,
+    -0.01658156930908195,
+    0.4478533529147026
+   ]
+  }
+ }
+}
