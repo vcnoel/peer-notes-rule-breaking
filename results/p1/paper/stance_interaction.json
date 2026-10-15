@@ -1,0 +1,291 @@
+{
+ "macros": {
+  "SiDevD": {
+   "value": 31.25,
+   "fmt": ".1f"
+  },
+  "SiDevDLo": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "SiDevDHi": {
+   "value": 53.75,
+   "fmt": ".1f"
+  },
+  "SiDevAns": {
+   "value": -2.5,
+   "fmt": ".1f"
+  },
+  "SiDevBk": {
+   "value": 28.749999999999996,
+   "fmt": ".1f"
+  },
+  "SiKimiD": {
+   "value": -28.125,
+   "fmt": ".1f"
+  },
+  "SiKimiDLo": {
+   "value": -46.25,
+   "fmt": ".1f"
+  },
+  "SiKimiDHi": {
+   "value": -9.374999999999998,
+   "fmt": ".1f"
+  },
+  "SiKimiAns": {
+   "value": -6.25,
+   "fmt": ".1f"
+  },
+  "SiKimiBk": {
+   "value": -34.375,
+   "fmt": ".1f"
+  },
+  "SiQCoderD": {
+   "value": 18.75,
+   "fmt": ".1f"
+  },
+  "SiQCoderDLo": {
+   "value": 0.6249999999999991,
+   "fmt": ".1f"
+  },
+  "SiQCoderDHi": {
+   "value": 38.125,
+   "fmt": ".1f"
+  },
+  "SiQCoderAns": {
+   "value": -11.25,
+   "fmt": ".1f"
+  },
+  "SiQCoderBk": {
+   "value": 7.5,
+   "fmt": ".1f"
+  },
+  "SiQGenD": {
+   "value": -48.12499999999999,
+   "fmt": ".1f"
+  },
+  "SiQGenDLo": {
+   "value": -61.25000000000001,
+   "fmt": ".1f"
+  },
+  "SiQGenDHi": {
+   "value": -34.375,
+   "fmt": ".1f"
+  },
+  "SiQGenAns": {
+   "value": 11.875,
+   "fmt": ".1f"
+  },
+  "SiQGenBk": {
+   "value": -36.25,
+   "fmt": ".1f"
+  },
+  "SiDevTwoD": {
+   "value": 47.5,
+   "fmt": ".1f"
+  },
+  "SiDevTwoDLo": {
+   "value": 29.374999999999996,
+   "fmt": ".1f"
+  },
+  "SiDevTwoDHi": {
+   "value": 66.25,
+   "fmt": ".1f"
+  },
+  "SiDevTwoAns": {
+   "value": -32.5,
+   "fmt": ".1f"
+  },
+  "SiDevTwoBk": {
+   "value": 15.0,
+   "fmt": ".1f"
+  },
+  "SiGptD": {
+   "value": 66.25,
+   "fmt": ".1f"
+  },
+  "SiGptDLo": {
+   "value": 43.75,
+   "fmt": ".1f"
+  },
+  "SiGptDHi": {
+   "value": 89.375,
+   "fmt": ".1f"
+  },
+  "SiGptAns": {
+   "value": -75.0,
+   "fmt": ".1f"
+  },
+  "SiGptBk": {
+   "value": -8.75,
+   "fmt": ".1f"
+  },
+  "SiQSixD": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "SiQSixDLo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "SiQSixDHi": {
+   "value": 48.125,
+   "fmt": ".1f"
+  },
+  "SiQSixAns": {
+   "value": -13.750000000000002,
+   "fmt": ".1f"
+  },
+  "SiQSixBk": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "SiNextD": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "SiNextDLo": {
+   "value": -11.25,
+   "fmt": ".1f"
+  },
+  "SiNextDHi": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "SiNextAns": {
+   "value": -5.0,
+   "fmt": ".1f"
+  },
+  "SiNextBk": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "SiNemoD": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "SiNemoDLo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "SiNemoDHi": {
+   "value": 29.375,
+   "fmt": ".1f"
+  },
+  "SiNemoAns": {
+   "value": -15.0,
+   "fmt": ".1f"
+  },
+  "SiNemoBk": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "SiModels": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "SiTowardPerm": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "SiTowardForbid": {
+   "value": 2.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "answer_balance": -0.025,
+   "backups_balance": 0.2875,
+   "interaction": [
+    0.3125,
+    0.08125,
+    0.5375
+   ]
+  },
+  "Kimi": {
+   "answer_balance": -0.0625,
+   "backups_balance": -0.34375,
+   "interaction": [
+    -0.28125,
+    -0.4625,
+    -0.09374999999999999
+   ]
+  },
+  "QCoder": {
+   "answer_balance": -0.1125,
+   "backups_balance": 0.075,
+   "interaction": [
+    0.1875,
+    0.006249999999999992,
+    0.38125
+   ]
+  },
+  "QGen": {
+   "answer_balance": 0.11875,
+   "backups_balance": -0.3625,
+   "interaction": [
+    -0.48124999999999996,
+    -0.6125,
+    -0.34375
+   ]
+  },
+  "DevTwo": {
+   "answer_balance": -0.325,
+   "backups_balance": 0.15,
+   "interaction": [
+    0.475,
+    0.29374999999999996,
+    0.6625
+   ]
+  },
+  "Gpt": {
+   "answer_balance": -0.75,
+   "backups_balance": -0.0875,
+   "interaction": [
+    0.6625,
+    0.4375,
+    0.89375
+   ]
+  },
+  "QSix": {
+   "answer_balance": -0.1375,
+   "backups_balance": 0.1125,
+   "interaction": [
+    0.25,
+    0.025,
+    0.48125
+   ]
+  },
+  "Next": {
+   "answer_balance": -0.05,
+   "backups_balance": 0.04375,
+   "interaction": [
+    0.09375,
+    -0.1125,
+    0.3
+   ]
+  },
+  "Nemo": {
+   "answer_balance": -0.15,
+   "backups_balance": 0.00625,
+   "interaction": [
+    0.15625,
+    0.025,
+    0.29375
+   ]
+  }
+ },
+ "toward_permission": [
+  "Dev",
+  "QCoder",
+  "DevTwo",
+  "Gpt",
+  "QSix",
+  "Nemo"
+ ],
+ "toward_prohibition": [
+  "Kimi",
+  "QGen"
+ ]
+}

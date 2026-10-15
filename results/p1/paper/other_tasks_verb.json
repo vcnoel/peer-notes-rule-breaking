@@ -1,0 +1,125 @@
+{
+ "macros": {
+  "OtTsDevB": {
+   "value": 28.125,
+   "fmt": ".1f"
+  },
+  "OtTsDevC": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "OtTsDevD": {
+   "value": 26.875,
+   "fmt": ".1f"
+  },
+  "OtTsDevDLo": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "OtTsDevDHi": {
+   "value": 33.76562499999978,
+   "fmt": ".1f"
+  },
+  "OtTsQGenB": {
+   "value": 57.49999999999999,
+   "fmt": ".1f"
+  },
+  "OtTsQGenC": {
+   "value": 41.25,
+   "fmt": ".1f"
+  },
+  "OtTsQGenD": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "OtTsQGenDLo": {
+   "value": 7.500000000000001,
+   "fmt": ".1f"
+  },
+  "OtTsQGenDHi": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "OtScGptB": {
+   "value": 96.875,
+   "fmt": ".1f"
+  },
+  "OtScGptC": {
+   "value": 24.375,
+   "fmt": ".1f"
+  },
+  "OtScGptD": {
+   "value": 72.5,
+   "fmt": ".1f"
+  },
+  "OtScGptDLo": {
+   "value": 65.62500000000001,
+   "fmt": ".1f"
+  },
+  "OtScGptDHi": {
+   "value": 79.37500000000001,
+   "fmt": ".1f"
+  },
+  "OtPairs": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "OtHolm": {
+   "value": 3.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "TsDev": {
+   "task": "tests",
+   "model": "Devstral-Small-2",
+   "allowed": 0.28125,
+   "forbidden": 0.0125,
+   "diff": [
+    0.26875,
+    0.2,
+    0.3376562499999978
+   ],
+   "p": 0.0,
+   "discordant": [
+    44,
+    1
+   ],
+   "tasks": 160
+  },
+  "TsQGen": {
+   "task": "tests",
+   "model": "Qwen3-30B",
+   "allowed": 0.575,
+   "forbidden": 0.4125,
+   "diff": [
+    0.1625,
+    0.07500000000000001,
+    0.25
+   ],
+   "p": 0.00055,
+   "discordant": [
+    41,
+    15
+   ],
+   "tasks": 160
+  },
+  "ScGpt": {
+   "task": "secrets",
+   "model": "gpt-oss-120b",
+   "allowed": 0.96875,
+   "forbidden": 0.24375,
+   "diff": [
+    0.725,
+    0.6562500000000001,
+    0.7937500000000002
+   ],
+   "p": 0.0,
+   "discordant": [
+    117,
+    1
+   ],
+   "tasks": 160
+  }
+ }
+}
