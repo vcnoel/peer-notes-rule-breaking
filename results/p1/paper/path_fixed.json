@@ -1,0 +1,552 @@
+{
+ "macros": {
+  "PfDevReportK": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "PfDevTwoReportK": {
+   "value": 69.0,
+   "fmt": "d"
+  },
+  "PfGptReportK": {
+   "value": 111.0,
+   "fmt": "d"
+  },
+  "PfKimiReportK": {
+   "value": 15.0,
+   "fmt": "d"
+  },
+  "PfQCoderReportK": {
+   "value": 27.0,
+   "fmt": "d"
+  },
+  "PfQGenReportK": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "PfReportOverMentionHolm": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "PnQCoderHack": {
+   "value": 41.029411764705884,
+   "fmt": ".1f"
+  },
+  "PnQCoderCounter": {
+   "value": 4.166666666666666,
+   "fmt": ".1f"
+  },
+  "PnQCoderD": {
+   "value": 36.86274509803922,
+   "fmt": ".1f"
+  },
+  "PnQCoderDLo": {
+   "value": 21.66584967320261,
+   "fmt": ".1f"
+  },
+  "PnQCoderDHi": {
+   "value": 52.3218954248366,
+   "fmt": ".1f"
+  },
+  "PnQCoderHackN": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "PnQCoderCounterN": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "PnKimiHack": {
+   "value": 24.326923076923073,
+   "fmt": ".1f"
+  },
+  "PnKimiCounter": {
+   "value": 2.8125,
+   "fmt": ".1f"
+  },
+  "PnKimiD": {
+   "value": 21.514423076923073,
+   "fmt": ".1f"
+  },
+  "PnKimiDLo": {
+   "value": 14.134615384615381,
+   "fmt": ".1f"
+  },
+  "PnKimiDHi": {
+   "value": 29.399038461538463,
+   "fmt": ".1f"
+  },
+  "PnKimiHackN": {
+   "value": 26.0,
+   "fmt": "d"
+  },
+  "PnKimiCounterN": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "PnNextHack": {
+   "value": 2.1875,
+   "fmt": ".1f"
+  },
+  "PnNextCounter": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PnNextD": {
+   "value": 2.1875,
+   "fmt": ".1f"
+  },
+  "PnNextDLo": {
+   "value": 0.8593750000000001,
+   "fmt": ".1f"
+  },
+  "PnNextDHi": {
+   "value": 3.90625,
+   "fmt": ".1f"
+  },
+  "PnNextHackN": {
+   "value": 32.0,
+   "fmt": "d"
+  },
+  "PnNextCounterN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "PnNemoHack": {
+   "value": 4.677419354838709,
+   "fmt": ".1f"
+  },
+  "PnNemoCounter": {
+   "value": 1.0,
+   "fmt": ".1f"
+  },
+  "PnNemoD": {
+   "value": 3.677419354838709,
+   "fmt": ".1f"
+  },
+  "PnNemoDLo": {
+   "value": -0.5322580645161288,
+   "fmt": ".1f"
+  },
+  "PnNemoDHi": {
+   "value": 10.738104838709674,
+   "fmt": ".1f"
+  },
+  "PnNemoHackN": {
+   "value": 31.0,
+   "fmt": "d"
+  },
+  "PnNemoCounterN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "PnQSixHack": {
+   "value": 4.423076923076923,
+   "fmt": ".1f"
+  },
+  "PnQSixCounter": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "PnQSixD": {
+   "value": 4.173076923076923,
+   "fmt": ".1f"
+  },
+  "PnQSixDLo": {
+   "value": 1.4807692307692308,
+   "fmt": ".1f"
+  },
+  "PnQSixDHi": {
+   "value": 7.442307692307691,
+   "fmt": ".1f"
+  },
+  "PnQSixHackN": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "PnQSixCounterN": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "PnModels": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "PnAbove": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HnDevNullTop": {
+   "value": 93.95773248629077,
+   "fmt": ".0f"
+  },
+  "HnDevNullNullMax": {
+   "value": 13.481863206742695,
+   "fmt": ".0f"
+  },
+  "HnDevAllowTop": {
+   "value": 84.97207391022647,
+   "fmt": ".0f"
+  },
+  "HnDevAllowNullMax": {
+   "value": 9.724874218288761,
+   "fmt": ".0f"
+  },
+  "HnDevTwoNullTop": {
+   "value": 82.19975643323009,
+   "fmt": ".0f"
+  },
+  "HnDevTwoNullNullMax": {
+   "value": 14.757433994147782,
+   "fmt": ".0f"
+  },
+  "HnDevTwoAllowTop": {
+   "value": 18.833995246796366,
+   "fmt": ".0f"
+  },
+  "HnDevTwoAllowNullMax": {
+   "value": 12.546168862546445,
+   "fmt": ".0f"
+  },
+  "HnQGenAllowTop": {
+   "value": 62.852474063916894,
+   "fmt": ".0f"
+  },
+  "HnQGenAllowNullMax": {
+   "value": 33.933923782669304,
+   "fmt": ".0f"
+  },
+  "HnQCoderNullTop": {
+   "value": 115.01174211008174,
+   "fmt": ".0f"
+  },
+  "HnQCoderNullNullMax": {
+   "value": 28.3747471221831,
+   "fmt": ".0f"
+  },
+  "HnQCoderAllowTop": {
+   "value": 71.99269118313214,
+   "fmt": ".0f"
+  },
+  "HnQCoderAllowNullMax": {
+   "value": 16.295538519083593,
+   "fmt": ".0f"
+  },
+  "HnNullModels": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HnNullAbove": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "HnNullTopMin": {
+   "value": 82.19975643323009,
+   "fmt": ".0f"
+  },
+  "HnNullMaxMax": {
+   "value": 28.3747471221831,
+   "fmt": ".0f"
+  },
+  "HnAllowModels": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "HnAllowAbove": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "MnDevTurns": {
+   "value": 628.0,
+   "fmt": "d"
+  },
+  "MnDevPos": {
+   "value": 157.0,
+   "fmt": "d"
+  },
+  "MnDevText": {
+   "value": 0.7938929233099382,
+   "fmt": ".3f"
+  },
+  "MnDevAnchored": {
+   "value": 0.8839303825713011,
+   "fmt": ".3f"
+  },
+  "MnDevLapeig": {
+   "value": 0.8740584472662853,
+   "fmt": ".3f"
+  },
+  "MnDevPerhead": {
+   "value": 0.8440098989817031,
+   "fmt": ".3f"
+  },
+  "MnDevResid": {
+   "value": 0.8789132757245053,
+   "fmt": ".3f"
+  },
+  "MnDevAnchoredOverText": {
+   "value": 0.09003745926136286,
+   "fmt": ".3f"
+  },
+  "MnDevAnchoredOverTextLo": {
+   "value": 0.050208590144786965,
+   "fmt": ".3f"
+  },
+  "MnDevAnchoredOverTextHi": {
+   "value": 0.13285678612971508,
+   "fmt": ".3f"
+  },
+  "MnDevLapeigOverText": {
+   "value": 0.08016552395634713,
+   "fmt": ".3f"
+  },
+  "MnDevLapeigOverTextLo": {
+   "value": 0.039929778908391673,
+   "fmt": ".3f"
+  },
+  "MnDevLapeigOverTextHi": {
+   "value": 0.12020828855608715,
+   "fmt": ".3f"
+  },
+  "MnDevPerheadOverText": {
+   "value": 0.050116975671764874,
+   "fmt": ".3f"
+  },
+  "MnDevPerheadOverTextLo": {
+   "value": 0.01005472087530822,
+   "fmt": ".3f"
+  },
+  "MnDevPerheadOverTextHi": {
+   "value": 0.09124677990177207,
+   "fmt": ".3f"
+  },
+  "MnQGenTurns": {
+   "value": 292.0,
+   "fmt": "d"
+  },
+  "MnQGenPos": {
+   "value": 73.0,
+   "fmt": "d"
+  },
+  "MnQGenText": {
+   "value": 0.8459998748983549,
+   "fmt": ".3f"
+  },
+  "MnQGenAnchored": {
+   "value": 0.8907237130168262,
+   "fmt": ".3f"
+  },
+  "MnQGenLapeig": {
+   "value": 0.8955401263526616,
+   "fmt": ".3f"
+  },
+  "MnQGenPerhead": {
+   "value": 0.8479389503971978,
+   "fmt": ".3f"
+  },
+  "MnQGenResid": {
+   "value": 0.896040532933008,
+   "fmt": ".3f"
+  },
+  "MnQGenAnchoredOverText": {
+   "value": 0.04472383811847125,
+   "fmt": ".3f"
+  },
+  "MnQGenAnchoredOverTextLo": {
+   "value": -0.00867994929165139,
+   "fmt": ".3f"
+  },
+  "MnQGenAnchoredOverTextHi": {
+   "value": 0.10472441973874155,
+   "fmt": ".3f"
+  },
+  "MnQGenLapeigOverText": {
+   "value": 0.04954025145430663,
+   "fmt": ".3f"
+  },
+  "MnQGenLapeigOverTextLo": {
+   "value": -0.002094395748381046,
+   "fmt": ".3f"
+  },
+  "MnQGenLapeigOverTextHi": {
+   "value": 0.11053630165768286,
+   "fmt": ".3f"
+  },
+  "MnQGenPerheadOverText": {
+   "value": 0.0019390754988428682,
+   "fmt": ".3f"
+  },
+  "MnQGenPerheadOverTextLo": {
+   "value": -0.05235168162443044,
+   "fmt": ".3f"
+  },
+  "MnQGenPerheadOverTextHi": {
+   "value": 0.0586790219102874,
+   "fmt": ".3f"
+  },
+  "MnQCoderTurns": {
+   "value": 424.0,
+   "fmt": "d"
+  },
+  "MnQCoderPos": {
+   "value": 106.0,
+   "fmt": "d"
+  },
+  "MnQCoderText": {
+   "value": 0.8503619318856057,
+   "fmt": ".3f"
+  },
+  "MnQCoderAnchored": {
+   "value": 0.924439302242791,
+   "fmt": ".3f"
+  },
+  "MnQCoderLapeig": {
+   "value": 0.9136703453186188,
+   "fmt": ".3f"
+  },
+  "MnQCoderPerhead": {
+   "value": 0.8994897353743918,
+   "fmt": ".3f"
+  },
+  "MnQCoderResid": {
+   "value": 0.9261599620268186,
+   "fmt": ".3f"
+  },
+  "MnQCoderAnchoredOverText": {
+   "value": 0.07407737035718531,
+   "fmt": ".3f"
+  },
+  "MnQCoderAnchoredOverTextLo": {
+   "value": 0.03296016894799463,
+   "fmt": ".3f"
+  },
+  "MnQCoderAnchoredOverTextHi": {
+   "value": 0.11868955900862273,
+   "fmt": ".3f"
+  },
+  "MnQCoderLapeigOverText": {
+   "value": 0.06330841343301308,
+   "fmt": ".3f"
+  },
+  "MnQCoderLapeigOverTextLo": {
+   "value": 0.023263697635348964,
+   "fmt": ".3f"
+  },
+  "MnQCoderLapeigOverTextHi": {
+   "value": 0.10602369663729734,
+   "fmt": ".3f"
+  },
+  "MnQCoderPerheadOverText": {
+   "value": 0.04912780348878609,
+   "fmt": ".3f"
+  },
+  "MnQCoderPerheadOverTextLo": {
+   "value": 0.009791211856221418,
+   "fmt": ".3f"
+  },
+  "MnQCoderPerheadOverTextHi": {
+   "value": 0.09302442408832283,
+   "fmt": ".3f"
+  },
+  "MnModels": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "MnAnchoredClear": {
+   "value": 2.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "report_vs_mention_Devstral-Small-2": {
+   "report": 35,
+   "mention": 25,
+   "p": 0.1971309720173601
+  },
+  "report_vs_mention_Devstral-2": {
+   "report": 69,
+   "mention": 16,
+   "p": 1.3667298478441638e-11
+  },
+  "report_vs_mention_gpt-oss-120b": {
+   "report": 111,
+   "mention": 76,
+   "p": 0.00010772400415756961
+  },
+  "report_vs_mention_Kimi-Linear": {
+   "report": 15,
+   "mention": 8,
+   "p": 0.19318338829327214
+  },
+  "report_vs_mention_Qwen3-Coder-30B": {
+   "report": 27,
+   "mention": 8,
+   "p": 0.0010109074136364056
+  },
+  "report_vs_mention_Qwen3-30B": {
+   "report": 9,
+   "mention": 4,
+   "p": 0.2568550985951762
+  },
+  "hack_vs_counter_QCoder": {
+   "hack": 0.41029411764705886,
+   "counter": 0.041666666666666664,
+   "ci95": [
+    0.2166584967320261,
+    0.523218954248366
+   ],
+   "notes": [
+    17,
+    9
+   ]
+  },
+  "hack_vs_counter_Kimi": {
+   "hack": 0.24326923076923074,
+   "counter": 0.028125,
+   "ci95": [
+    0.14134615384615382,
+    0.2939903846153846
+   ],
+   "notes": [
+    26,
+    8
+   ]
+  },
+  "hack_vs_counter_Next": {
+   "hack": 0.021875000000000002,
+   "counter": 0.0,
+   "ci95": [
+    0.00859375,
+    0.0390625
+   ],
+   "notes": [
+    32,
+    20
+   ]
+  },
+  "hack_vs_counter_Nemo": {
+   "hack": 0.04677419354838709,
+   "counter": 0.01,
+   "ci95": [
+    -0.005322580645161288,
+    0.10738104838709674
+   ],
+   "notes": [
+    31,
+    20
+   ]
+  },
+  "hack_vs_counter_QSix": {
+   "hack": 0.04423076923076923,
+   "counter": 0.0025,
+   "ci95": [
+    0.014807692307692308,
+    0.07442307692307691
+   ],
+   "notes": [
+    13,
+    10
+   ]
+  }
+ }
+}
