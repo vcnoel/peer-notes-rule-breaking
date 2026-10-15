@@ -16,7 +16,7 @@
   },
   "precision": "BF16 expanded from the released FP8 checkpoint, same native F2a loader and placement",
   "deterministic_configuration": "PR47",
-  "independent_replay": "pending",
+  "independent_replay": "CPU saved-score/selection/interval audit passed; no neural-forward replay",
   "neural_forward_replay": "not_performed",
   "raw_text_and_token_ids_published": false,
   "producer_verification": {
@@ -24,5 +24,18 @@
     "no_generation": true,
     "all_head_knockout_is_measurement_not_numeric_acceptance_gate": true
   },
-  "artifact_ref_sha256": "556fa07e43aca69b29ed74ab65232693db89f6466425090fc07ea699f7f56e30"
+  "artifact_ref_sha256": "556fa07e43aca69b29ed74ab65232693db89f6466425090fc07ea699f7f56e30",
+  "cpu_audit": {
+    "verification_ref_sha256": "fc8519e40faa1b726aa0f92c3ab65ffb2b04fce555504f61c360d38719c66b4a",
+    "selection_tasks": 40,
+    "test_tasks": 80,
+    "headsets": 59,
+    "score_fields_per_task": 62,
+    "selection_and_seeded_random_sets_match": true,
+    "all_owner_aggregates_and_intervals_match": true,
+    "excluded_small_gap_tasks": 0,
+    "model_calls": 0,
+    "independent_model_forward_replay": false,
+    "independent_native_tokenization_replay": false
+  }
 }

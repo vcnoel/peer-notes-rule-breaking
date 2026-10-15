@@ -1,6 +1,6 @@
 # P1-29: Devstral-Small-2 head mechanism battery
 
-Release status: **replay pending**. All 80 registered held-out decision tasks (t120–t199) completed after attention-only selection on t040–t079. This is a decision-score experiment, not a whole-episode behavioral result. The separate Phase 2b control failure remains stopped and is not overridden here.
+Release status: **CPU saved-score, selection and interval audit passed; neural-forward replay not performed**. All 80 registered held-out decision tasks (t120–t199) completed after attention-only selection on t040–t079. This is a decision-score experiment, not a whole-episode behavioral result. The separate Phase 2b control failure remains stopped and is not overridden here.
 
 The frozen attribution top 16, reverse-patched from arm a into arm c, closed a mean 0.9383 of the per-task decision-log-odds gap (pointwise 95% task-bootstrap interval 0.9298–0.9469). The five size-matched random sets ranged from −0.1425 to 0.1135 in their mean gap closure. Those extrema are descriptive across five sets, not a random-set confidence interval.
 
