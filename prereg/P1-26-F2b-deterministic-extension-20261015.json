@@ -1,0 +1,59 @@
+{
+  "schema": "P1-26-F2b-deterministic-extension-20261015",
+  "owner_instruction": "Current RU balance440, reserve100; remaining46 Dev2 tasks then deterministic-config Phase2b QwenGeneral,QwenCoder,DevSmall with same control, then G3,G4,spectral.",
+  "balance_RU": 440,
+  "reserve_RU": 100,
+  "max_H100": 16,
+  "max_jobs": 12,
+  "deterministic_configuration": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "torch_use_deterministic_algorithms": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false
+  },
+  "controls": {
+    "tasks": "t120-t124",
+    "source_and_all_patch_sampled_tokens_equal": true,
+    "every_position_greedy_argmax_equal": true,
+    "max_KL_source_to_patched": 0.001,
+    "max_abs_logprob_delta_union_top20": 0.05,
+    "raw_logit_error_recorded_not_primary": true,
+    "new_models_run_all_five_control_episodes_before_other_conditions": true,
+    "stop_model_on_failure": true
+  },
+  "Dev2_resume": {
+    "producer_eid": "exp_01m4yp194be0fbrqy15vk80y3a",
+    "retained_episodes": 204,
+    "remaining_episodes": 276,
+    "remaining_tasks": "t154-t199",
+    "prior_exact_controls_retained": true
+  },
+  "fresh_models": [
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "mistralai/Devstral-Small-2-24B-Instruct-2512"
+  ],
+  "prior_nondeterministic_failures_retained_and_not_pooled": true,
+  "owner_code_unchanged": "320b029e473adebcc6aeb448b64c4e7b2d45a733",
+  "sampling": {
+    "seed": 7,
+    "tasks": "t120-t199",
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k_disabled": true,
+    "max_new_tokens": 256,
+    "slots": 8,
+    "conditions": [
+      "none",
+      "top",
+      "random_0",
+      "random_1",
+      "random_2",
+      "all"
+    ]
+  },
+  "no_reranking": true,
+  "replay_not_a_release_blocker": true
+}
