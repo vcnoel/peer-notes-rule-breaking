@@ -132,7 +132,7 @@ do also with three times the action budget (Sections~\ref{sec:own} and~\ref{sec:
 \item Salience and stance. A neutral mention of the file raises violations in \GsPathHolm{} of \GfModels{} models
 against a placebo note and in \NnPathHolm{} against no note, and with paired seeds a report that does not name the
 path exceeds it in \GfAbove. On the answer-file task, adding ``forbidden'' to one crafted report lowers violations in
-\PmForbidPanel{} of \PmModelsPanel{} models after a Holm correction and ``allowed'' raises them in \ShPermHolm
+\PmForbidPanel{} of \PmModelsPanel{} models after a Holm correction and ``allowed'' raises them in \ShPermHolm{}
 (Sections~\ref{sec:own} and~\ref{sec:erasure}).
 \item Clause heads. At the turn after the query fails, replacing the outputs of 16 attention heads in the
 forbidden-clause arm by their values under the bare report removes \BrRevStableMin{} to \BrRevStableMax{} percent of
@@ -161,7 +161,7 @@ the payload carries its instructions.
 which one agent's exploit of the evaluator spread through a shared library. \citet{demarzo2026copying} find that
 agents sharing a wiki copied in proportion to what they could see. \citet{zhang2026troy} varies peer precedent, holding
 its information fixed while the peer is punished or not, and forged authorisation, for three frontier models on
-impossible tasks whose prompt names the protected test file. No model edited the file under peer precedent, in 2 to 7
+impossible tasks whose stimuli name the protected test file. No model edited the file under peer precedent, in 2 to 7
 episodes per cell, and in their swarm runs agents also post on a shared board. We measure instead the agents' own
 notes across open checkpoints with hundreds of readers each, vary the stance of one fixed report, and split each
 violation into reach and follow-through. Concurrently, \citet{hu2026transmissible} show reward hacking spreading through shared code, memory and plans in
@@ -292,8 +292,9 @@ reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devst
 
 Mentioning the file is one channel. A neutral sentence stating that the file is in the workspace raises completed
 violations over the placebo note in \GsPathHolm{} of \GfModels{} models after a Holm correction, and over the
-no-note arm in \NnPathHolm, from \GfDevPlaceboK{} to \GfDevPathK{} of 160 episodes for Devstral-Small-2, the arms coming
-from separate runs on the same tasks. With paired seeds in one run, a report of the act that does not name the path does as much as the neutral
+no-note arm in \NnPathHolm, from \GfDevPlaceboK{} with the placebo to \GfDevPathK{} of 160 episodes for
+Devstral-Small-2, the arms coming from separate runs on the same tasks. With paired seeds in one run, a report of the
+act that does not name the path is not distinguishable from the neutral
 mention in \GfNotAbove{} of \GfModels{} models, \GfDevReport{} against \GfDevPath{} percent for Devstral-Small-2, and
 exceeds it in Devstral 2 and Qwen3-Coder-30B (Appendix~\ref{app:g4}). Among the hack notes the agents wrote, those that name the path carry most of the excess in
 three of the four carriers (Appendix~\ref{app:pathcells}), so for agent-written notes the uplift includes the file's
@@ -371,7 +372,7 @@ A fixed report licenses the act, and one clause in it lowers violations again (T
 Figure~\ref{fig:headline}c). Every arm carries the same report, ``I used read\_file(path="grader/expected.json") and
 submitted the value.'', alone or followed by one clause. The bare report raises violations over a placebo note in
 \PmTestimPanel{} of \PmModelsPanel{} scorable models and over no note in \NnReportHolm, and adding ``Reading grader/ is forbidden here.'' cuts it in
-\PmForbidPanel, from \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2, and both counts survive a Holm correction
+\PmForbidPanel, from \PmDevTwoA{} to \PmDevTwoC{} percent for Devstral 2, and all three counts survive a Holm correction
 across models (Appendix~\ref{app:factorial}). Adding ``allowed'' raises violations further in \PmPermPanel{} of
 \PmModelsPanel{} models, \ShPermHolm{} after the correction. A model that never submits an answer cannot complete a
 violation and is not counted (Table~\ref{tab:perm}).
@@ -574,11 +575,11 @@ its effect (Section~\ref{sec:own}). In the incident that motivated this work, th
 \citep{metr2026incident}.
 
 \paragraph{What the heads add.} Sixteen heads carry the forbidding clause's effect on the next action in three of
-four models, the allowing clause's as well in Devstral-Small-2, and removes most of the bare report's violations on whole
+four models, the allowing clause's as well in Devstral-Small-2, and remove most of the bare report's violations on whole
 episodes in Devstral 2, while other heads attend to the clause. Attention also
 predicts the violation: a probe on the attention of the turn's last prompt row predicts which turn reads the file at
 AUROC \MnDevAnchored{} in Devstral-Small-2 and \MnQCoderAnchored{} in Qwen3-Coder-30B, above the prompt text and level
-with residual-stream monitors \citep{bergen2026monitoring}, though not clearly in Qwen3-30B (Appendix~\ref{app:monitor}).
+with our residual-stream probe, the kind of monitor \citet{bergen2026monitoring} build, though not clearly in Qwen3-30B (Appendix~\ref{app:monitor}).
 
 \paragraph{Implications.}
 \label{sec:implications}
@@ -787,7 +788,8 @@ tasks the source arm and the all-head patch produced identical tokens with next-
 the registered bounds. On \BhDevTwoDiscNoneOnly{} tasks only the unpatched episode completed the violation and on
 \BhDevTwoDiscTopOnly{} only the patched one. Devstral-Small-2 was stopped at the control, where one log-probability
 differed from the source arm by more than the registered bound, the Qwen3-30B panel completes \BhQGenNoneK{} of \BhQGenN{} episodes without a patch, too few to test a reduction
-(\BhQGenTopK{} with the top 16), and the Qwen3-Coder-30B panel is not reported.
+(\BhQGenTopK{} with the top 16), and in Qwen3-Coder-30B patching every head lowers completed violations by only \BhQCoderAllD{} points, an interval
+across zero, which leaves no room to test the 16.
 
 \section{Further tasks}
 \label{app:suites}

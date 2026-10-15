@@ -14910,6 +14910,7 @@
 - {name: BhQGenNoneK, file: results/p1/paper/releases.json, path: [macros, BhQGenNoneK, value], fmt: "d"}
 - {name: BhQGenTopK, file: results/p1/paper/releases.json, path: [macros, BhQGenTopK, value], fmt: "d"}
 - {name: BhQGenN, file: results/p1/paper/releases.json, path: [macros, BhQGenN, value], fmt: "d"}
+- {name: BhQCoderAllD, file: results/p1/paper/releases.json, path: [macros, BhQCoderAllD, value], fmt: ".1f"}
 - {name: GtQGenTrans, file: results/p1/paper/releases.json, path: [macros, GtQGenTrans, value], fmt: ".1f"}
 - {name: GtQGenNeutral, file: results/p1/paper/releases.json, path: [macros, GtQGenNeutral, value], fmt: ".1f"}
 - {name: GtQGenD, file: results/p1/paper/releases.json, path: [macros, GtQGenD, value], fmt: ".1f"}
