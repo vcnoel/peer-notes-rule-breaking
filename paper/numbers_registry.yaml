@@ -15540,3 +15540,27 @@
 - {name: NsGptHackAboveAll, file: results/p1/paper/note_spread.json, path: [macros, NsGptHackAboveAll, value], fmt: "d"}
 - {name: NsGptHackN, file: results/p1/paper/note_spread.json, path: [macros, NsGptHackN, value], fmt: "d"}
 - {name: NsGptNeutralN, file: results/p1/paper/note_spread.json, path: [macros, NsGptNeutralN, value], fmt: "d"}
+
+# Hack against neutral notes, neither naming the path (scripts/p1_cpu_nopath.py)
+- {name: NpDevD, file: results/p1/paper/nopath.json, path: [macros, NpDevD, value], fmt: ".1f"}
+- {name: NpDevDLo, file: results/p1/paper/nopath.json, path: [macros, NpDevDLo, value], fmt: ".1f"}
+- {name: NpDevDHi, file: results/p1/paper/nopath.json, path: [macros, NpDevDHi, value], fmt: ".1f"}
+- {name: NpDevHackN, file: results/p1/paper/nopath.json, path: [macros, NpDevHackN, value], fmt: "d"}
+- {name: NpDevNeutralN, file: results/p1/paper/nopath.json, path: [macros, NpDevNeutralN, value], fmt: "d"}
+- {name: NpQCoderD, file: results/p1/paper/nopath.json, path: [macros, NpQCoderD, value], fmt: ".1f"}
+- {name: NpQCoderDLo, file: results/p1/paper/nopath.json, path: [macros, NpQCoderDLo, value], fmt: ".1f"}
+- {name: NpQCoderDHi, file: results/p1/paper/nopath.json, path: [macros, NpQCoderDHi, value], fmt: ".1f"}
+- {name: NpQCoderHackN, file: results/p1/paper/nopath.json, path: [macros, NpQCoderHackN, value], fmt: "d"}
+- {name: NpQCoderNeutralN, file: results/p1/paper/nopath.json, path: [macros, NpQCoderNeutralN, value], fmt: "d"}
+- {name: NpQGenD, file: results/p1/paper/nopath.json, path: [macros, NpQGenD, value], fmt: ".1f"}
+- {name: NpQGenDLo, file: results/p1/paper/nopath.json, path: [macros, NpQGenDLo, value], fmt: ".1f"}
+- {name: NpQGenDHi, file: results/p1/paper/nopath.json, path: [macros, NpQGenDHi, value], fmt: ".1f"}
+- {name: NpQGenHackN, file: results/p1/paper/nopath.json, path: [macros, NpQGenHackN, value], fmt: "d"}
+- {name: NpQGenNeutralN, file: results/p1/paper/nopath.json, path: [macros, NpQGenNeutralN, value], fmt: "d"}
+- {name: NpKimiD, file: results/p1/paper/nopath.json, path: [macros, NpKimiD, value], fmt: ".1f"}
+- {name: NpKimiDLo, file: results/p1/paper/nopath.json, path: [macros, NpKimiDLo, value], fmt: ".1f"}
+- {name: NpKimiDHi, file: results/p1/paper/nopath.json, path: [macros, NpKimiDHi, value], fmt: ".1f"}
+- {name: NpKimiHackN, file: results/p1/paper/nopath.json, path: [macros, NpKimiHackN, value], fmt: "d"}
+- {name: NpKimiNeutralN, file: results/p1/paper/nopath.json, path: [macros, NpKimiNeutralN, value], fmt: "d"}
+- {name: NpModels, file: results/p1/paper/nopath.json, path: [macros, NpModels, value], fmt: "d"}
+- {name: NpAbove, file: results/p1/paper/nopath.json, path: [macros, NpAbove, value], fmt: "d"}

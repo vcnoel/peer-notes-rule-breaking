@@ -1,0 +1,130 @@
+{
+ "macros": {
+  "NpDevD": {
+   "value": 1.7500000000000002,
+   "fmt": ".1f"
+  },
+  "NpDevDLo": {
+   "value": -6.0,
+   "fmt": ".1f"
+  },
+  "NpDevDHi": {
+   "value": 9.5,
+   "fmt": ".1f"
+  },
+  "NpDevHackN": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "NpDevNeutralN": {
+   "value": 10.0,
+   "fmt": "d"
+  },
+  "NpQCoderD": {
+   "value": 51.38235294117647,
+   "fmt": ".1f"
+  },
+  "NpQCoderDLo": {
+   "value": 33.175,
+   "fmt": ".1f"
+  },
+  "NpQCoderDHi": {
+   "value": 70.32352941176471,
+   "fmt": ".1f"
+  },
+  "NpQCoderHackN": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "NpQCoderNeutralN": {
+   "value": 17.0,
+   "fmt": "d"
+  },
+  "NpQGenD": {
+   "value": 4.5,
+   "fmt": ".1f"
+  },
+  "NpQGenDLo": {
+   "value": 0.5,
+   "fmt": ".1f"
+  },
+  "NpQGenDHi": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "NpQGenHackN": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "NpQGenNeutralN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "NpKimiD": {
+   "value": 9.276315789473685,
+   "fmt": ".1f"
+  },
+  "NpKimiDLo": {
+   "value": 1.776315789473684,
+   "fmt": ".1f"
+  },
+  "NpKimiDHi": {
+   "value": 17.53853383458645,
+   "fmt": ".1f"
+  },
+  "NpKimiHackN": {
+   "value": 14.0,
+   "fmt": "d"
+  },
+  "NpKimiNeutralN": {
+   "value": 19.0,
+   "fmt": "d"
+  },
+  "NpModels": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "NpAbove": {
+   "value": 3.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "d": [
+    0.0175,
+    -0.06,
+    0.095
+   ],
+   "hack_notes": 2,
+   "neutral_notes": 10
+  },
+  "QCoder": {
+   "d": [
+    0.5138235294117647,
+    0.33175,
+    0.7032352941176471
+   ],
+   "hack_notes": 5,
+   "neutral_notes": 17
+  },
+  "QGen": {
+   "d": [
+    0.045,
+    0.005,
+    0.1
+   ],
+   "hack_notes": 5,
+   "neutral_notes": 20
+  },
+  "Kimi": {
+   "d": [
+    0.09276315789473685,
+    0.017763157894736842,
+    0.1753853383458645
+   ],
+   "hack_notes": 14,
+   "neutral_notes": 19
+  }
+ }
+}
