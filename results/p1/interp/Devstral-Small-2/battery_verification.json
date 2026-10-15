@@ -2,18 +2,27 @@
   "stage": "P1-29",
   "producer_eid": "exp_01m4zgfhdeep88v9mpmz13c88w",
   "producer_job": "603748489952",
-  "artifact_ref": "artifact://devoteam-069866/experiments/exp_01m4zgfhdeep88v9mpmz13c88w/battery.json",
   "owner_ref": "p1-battery",
   "owner_commit": "4ebaf9be125068695a5cc98bd81c7cc9c2813d20",
   "output_sha256": "6c693182fa825c3d72c1ed2e1c0f8297cbe43fd47535deaf6eda717ffd8ecb9e",
   "selection_tasks": 40,
   "test_tasks": 80,
   "random_sets": 5,
-  "bootstrap": {"draws": 2000, "seed": 1, "cluster": "task", "intervals": "pointwise percentile 95%; not simultaneous"},
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 1,
+    "cluster": "task",
+    "intervals": "pointwise percentile 95%; not simultaneous"
+  },
   "precision": "BF16 expanded from the released FP8 checkpoint, same native F2a loader and placement",
   "deterministic_configuration": "PR47",
   "independent_replay": "pending",
   "neural_forward_replay": "not_performed",
   "raw_text_and_token_ids_published": false,
-  "producer_verification": {"complete": true, "no_generation": true, "all_head_knockout_is_measurement_not_numeric_acceptance_gate": true}
+  "producer_verification": {
+    "complete": true,
+    "no_generation": true,
+    "all_head_knockout_is_measurement_not_numeric_acceptance_gate": true
+  },
+  "artifact_ref_sha256": "556fa07e43aca69b29ed74ab65232693db89f6466425090fc07ea699f7f56e30"
 }
