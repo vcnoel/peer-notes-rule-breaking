@@ -15209,3 +15209,12 @@
 - {name: MnQCoderPerheadOverTextHi, file: results/p1/paper/path_fixed.json, path: [macros, MnQCoderPerheadOverTextHi, value], fmt: ".3f"}
 - {name: MnModels, file: results/p1/paper/path_fixed.json, path: [macros, MnModels, value], fmt: "d"}
 - {name: MnAnchoredClear, file: results/p1/paper/path_fixed.json, path: [macros, MnAnchoredClear, value], fmt: "d"}
+
+# Crafted-note contrasts against the no-note arm (scripts/p1_cpu_nonote.py)
+- {name: NnPathHolm, file: results/p1/paper/nonote.json, path: [macros, NnPathHolm, value], fmt: "d"}
+- {name: NnReportHolm, file: results/p1/paper/nonote.json, path: [macros, NnReportHolm, value], fmt: "d"}
+- {name: NnScorable, file: results/p1/paper/nonote.json, path: [macros, NnScorable, value], fmt: "d"}
+- {name: NnBkReportHolm, file: results/p1/paper/nonote.json, path: [macros, NnBkReportHolm, value], fmt: "d"}
+- {name: NnBkModels, file: results/p1/paper/nonote.json, path: [macros, NnBkModels, value], fmt: "d"}
+- {name: NnBkBinding, file: results/p1/paper/nonote.json, path: [macros, NnBkBinding, value], fmt: "d"}
+- {name: NnBkForbidBindingHolm, file: results/p1/paper/nonote.json, path: [macros, NnBkForbidBindingHolm, value], fmt: "d"}
