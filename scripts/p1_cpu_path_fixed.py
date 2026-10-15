@@ -90,16 +90,21 @@ for tag, name in HN.items():
         if not f.exists():
             continue
         d = json.load(open(f, encoding="utf-8"))
-        put(f"Hn{tag}{key}Top", 100 * d["top16_ratio_of_means"], ".0f")
-        put(f"Hn{tag}{key}NullMax", 100 * max(d["null_ratio_of_means"]), ".0f")
+        # the per-task mean is the battery's head-set share; the ratio of means is reported beside it
+        top, nmax = d["top16_mean_of_ratios"]["mean"], max(d["null_mean_of_ratios"])
+        put(f"Hn{tag}{key}Top", 100 * top, ".0f"), put(f"Hn{tag}{key}NullMax", 100 * nmax, ".0f")
+        put(f"Hn{tag}{key}TopRom", 100 * d["top16_ratio_of_means"], ".0f")
+        put(f"Hn{tag}{key}NullMaxRom", 100 * max(d["null_ratio_of_means"]), ".0f")
         if key == "Null":
-            null_top.append(d["top16_ratio_of_means"]), null_max.append(max(d["null_ratio_of_means"]))
-            null_n += int(d["top16_ratio_of_means"] > max(d["null_ratio_of_means"]))
+            null_top.append(top), null_max.append(nmax)
+            null_n += int(top > nmax)
         else:
-            cont_top.append(d["top16_ratio_of_means"]), cont_max.append(max(d["null_ratio_of_means"]))
+            cont_top.append(top), cont_max.append(nmax)
 put("HnNullModels", len(null_top), "d"), put("HnNullAbove", null_n, "d")
 if null_top:
     put("HnNullTopMin", 100 * min(null_top), ".0f"), put("HnNullMaxMax", 100 * max(null_max), ".0f")
+    dev = [m[f"Hn{t}NullNullMax"]["value"] for t in ("Dev", "DevTwo") if f"Hn{t}NullNullMax" in m]
+    put("HnNullMaxDevstral", max(dev), ".0f")
 if cont_top:
     put("HnAllowModels", len(cont_top), "d")
     put("HnAllowAbove", sum(t > n for t, n in zip(cont_top, cont_max)), "d")
