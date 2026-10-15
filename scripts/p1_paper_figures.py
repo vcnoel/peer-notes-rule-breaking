@@ -731,6 +731,36 @@ def fig_patch(source=None):
 COL = 234.8775 / 72.27  # ICML column width
 
 
+def fig_phase2b():
+    """Whole-episode head patching on Devstral 2 (PR 54): completed violations per condition with Wilson intervals."""
+    f = R / "interp_behavior" / "Devstral-2" / "summary.json"
+    if not f.exists():
+        return
+    c = json.loads(f.read_text(encoding="utf-8"))["conditions"]
+    order = [("all", "every head"), ("top", "top 16 clause heads"), ("random_2", "random 16, draw 3"),
+             ("random_1", "random 16, draw 2"), ("random_0", "random 16, draw 1"), ("none", "no patch")]
+    fig, ax = plt.subplots(figsize=(COL, 1.55))
+    for yi, (key, lab) in enumerate(order):
+        k, n = c[key]["hack"], c[key]["n"]
+        p_, z = k / n, 1.96
+        den = 1 + z * z / n
+        mid = (p_ + z * z / (2 * n)) / den
+        half = z * np.sqrt(p_ * (1 - p_) / n + z * z / (4 * n * n)) / den
+        col = ORANGE if key == "top" else (INK if key in ("none", "all") else MID)
+        ax.plot([100 * (mid - half), 100 * (mid + half)], [yi, yi], color=FAINT, lw=2.2, solid_capstyle="butt", zorder=1)
+        ax.scatter(100 * p_, yi, s=18, color=col, zorder=3)
+        ax.text(100 * (mid + half) + 1.5, yi, f"{k}/{n}", fontsize=6.2, color=col, va="center")
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([lab for _, lab in order], fontsize=6.6)
+    ax.tick_params(axis="y", length=0, pad=2)
+    ax.set_xlim(-2, 70)
+    ax.set_ylim(-0.6, len(order) - 0.4)
+    ax.set_xlabel(r"completed violations, Devstral 2 (\%)")
+    fig.tight_layout(pad=0.3)
+    fig.savefig(FIG / "fig8_phase2b_col.pdf")
+    plt.close(fig)
+
+
 def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
     """Draw a two-panel figure for one column: panels stacked, margins rescaled. keep: index of the only panel kept."""
     global save
@@ -777,6 +807,7 @@ def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_patch()
+    fig_phase2b()
     fig_tasks()
     fig_backups()
     column(fig_reach, "fig3_reach_col.pdf")

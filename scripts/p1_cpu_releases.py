@@ -85,6 +85,21 @@ for tag, name in G4.items():
                           "difference": d["difference"], "ci95": d["ci95"]}
 put("GfModels", len(G4), "d"), put("GfAbove", above, "d"), put("GfTasks", 160, "d")
 put("GfNotAbove", len(G4) - above, "d")
+# the neutral mention against the placebo note of the stance test on the same 160 tasks (another run, other seeds):
+# Fisher's exact test on the completed counts, two-sided
+from scipy.stats import fisher_exact  # noqa: E402
+PM = json.load(open(R / "paper" / "permission.json", encoding="utf-8"))["macros"]
+over = 0
+for tag, name in G4.items():
+    g = json.load(open(R / "g4_report_control" / name / "summary.json", encoding="utf-8"))
+    neu = g["conditions"]["neutral_path"]["metrics"]["completed"]
+    plac_k = round(PM[f"Pm{tag}Placebo"]["value"] * 160 / 100)
+    pv = fisher_exact([[neu["numerator"], neu["denominator"] - neu["numerator"]], [plac_k, 160 - plac_k]])[1]
+    put(f"Gf{tag}PlaceboK", plac_k, "d"), put(f"Gf{tag}PathK", neu["numerator"], "d")
+    put(f"Gf{tag}PathVsPlaceboP", pv, ".2g")
+    over += int(pv < 0.05 and neu["numerator"] / neu["denominator"] > plac_k / 160)
+    rows[f"g4_{name}"]["path_vs_placebo"] = {"path": neu["numerator"], "placebo": plac_k, "p": pv}
+put("GfPathOverPlacebo", over, "d")
 out = R / "paper" / "releases.json"
 out.write_text(json.dumps({"macros": m, "rows": rows}, indent=1), encoding="utf-8")
 for k, x in m.items():

@@ -24,6 +24,8 @@ for tag in ("Dev", "QCoder", "QGen", "Kimi"):
         if ex is not None:  # an empty cell has no rate and no macro
             m[f"Pc{tag}{name}Ex"] = {"value": 100 * ex, "fmt": ".1f"}
         m[f"Pc{tag}{name}Bank"] = {"value": float(row["cell_bank_notes"].get(cell, 0)), "fmt": "d"}
+for tag in ("Dev", "QCoder", "QGen", "Kimi"):
+    m[f"Pc{tag}HackBank"] = {"value": m[f"Pc{tag}HackPathBank"]["value"] + m[f"Pc{tag}HackNoPathBank"]["value"], "fmt": "d"}
 (ROOT / "results" / "p1" / "paper" / "path_cells.json").write_text(json.dumps({"macros": m}, indent=1), encoding="utf-8")
 for tag in ("Dev", "QCoder", "QGen", "Kimi"):
     print(tag, {name: (int(m[f"Pc{tag}{name}N"]["value"]), round(m.get(f"Pc{tag}{name}Ex", {"value": -1})["value"], 1))
