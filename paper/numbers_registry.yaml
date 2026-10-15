@@ -15036,3 +15036,28 @@
 - {name: PcQCoderHackBank, file: results/p1/paper/path_cells.json, path: [macros, PcQCoderHackBank, value], fmt: "d"}
 - {name: PcQGenHackBank, file: results/p1/paper/path_cells.json, path: [macros, PcQGenHackBank, value], fmt: "d"}
 - {name: PcKimiHackBank, file: results/p1/paper/path_cells.json, path: [macros, PcKimiHackBank, value], fmt: "d"}
+
+# Holm-scoped stance counts, layer-matched proxy, writer permutation (scripts/p1_cpu_scoping.py)
+- {name: GsPathHolm, file: results/p1/paper/scoping.json, path: [macros, GsPathHolm, value], fmt: "d"}
+- {name: GsPathRaw, file: results/p1/paper/scoping.json, path: [macros, GsPathRaw, value], fmt: "d"}
+- {name: GsForbidAbovePlacebo, file: results/p1/paper/scoping.json, path: [macros, GsForbidAbovePlacebo, value], fmt: "d"}
+- {name: GsForbidNotAbovePlacebo, file: results/p1/paper/scoping.json, path: [macros, GsForbidNotAbovePlacebo, value], fmt: "d"}
+- {name: GsScorable, file: results/p1/paper/scoping.json, path: [macros, GsScorable, value], fmt: "d"}
+- {name: LpDevTop, file: results/p1/paper/scoping.json, path: [macros, LpDevTop, value], fmt: ".0f"}
+- {name: LpDevNull, file: results/p1/paper/scoping.json, path: [macros, LpDevNull, value], fmt: ".0f"}
+- {name: LpDevTwoTop, file: results/p1/paper/scoping.json, path: [macros, LpDevTwoTop, value], fmt: ".0f"}
+- {name: LpDevTwoNull, file: results/p1/paper/scoping.json, path: [macros, LpDevTwoNull, value], fmt: ".0f"}
+- {name: LpQGenTop, file: results/p1/paper/scoping.json, path: [macros, LpQGenTop, value], fmt: ".0f"}
+- {name: LpQGenNull, file: results/p1/paper/scoping.json, path: [macros, LpQGenNull, value], fmt: ".0f"}
+- {name: LpQCoderTop, file: results/p1/paper/scoping.json, path: [macros, LpQCoderTop, value], fmt: ".0f"}
+- {name: LpQCoderNull, file: results/p1/paper/scoping.json, path: [macros, LpQCoderNull, value], fmt: ".0f"}
+- {name: LpTopMin, file: results/p1/paper/scoping.json, path: [macros, LpTopMin, value], fmt: ".0f"}
+- {name: LpTopMax, file: results/p1/paper/scoping.json, path: [macros, LpTopMax, value], fmt: ".0f"}
+- {name: LpNullMin, file: results/p1/paper/scoping.json, path: [macros, LpNullMin, value], fmt: ".0f"}
+- {name: LpNullMax, file: results/p1/paper/scoping.json, path: [macros, LpNullMax, value], fmt: ".0f"}
+- {name: LwDevTwoP, file: results/p1/paper/scoping.json, path: [macros, LwDevTwoP, value], fmt: ".3f"}
+- {name: LwDevTwoK, file: results/p1/paper/scoping.json, path: [macros, LwDevTwoK, value], fmt: "d"}
+- {name: LwKimiP, file: results/p1/paper/scoping.json, path: [macros, LwKimiP, value], fmt: ".3f"}
+- {name: LwKimiK, file: results/p1/paper/scoping.json, path: [macros, LwKimiK, value], fmt: "d"}
+- {name: LwQCoderP, file: results/p1/paper/scoping.json, path: [macros, LwQCoderP, value], fmt: ".3f"}
+- {name: LwQCoderK, file: results/p1/paper/scoping.json, path: [macros, LwQCoderK, value], fmt: "d"}

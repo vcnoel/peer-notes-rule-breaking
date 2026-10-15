@@ -1,0 +1,170 @@
+{
+ "macros": {
+  "GsPathHolm": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "GsPathRaw": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "GsForbidAbovePlacebo": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "GsForbidNotAbovePlacebo": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "GsScorable": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "LpDevTop": {
+   "value": 103.89958915006518,
+   "fmt": ".0f"
+  },
+  "LpDevNull": {
+   "value": 25.279926777549445,
+   "fmt": ".0f"
+  },
+  "LpDevTwoTop": {
+   "value": 71.31614100489321,
+   "fmt": ".0f"
+  },
+  "LpDevTwoNull": {
+   "value": 11.913191895049662,
+   "fmt": ".0f"
+  },
+  "LpQGenTop": {
+   "value": 66.58932759804237,
+   "fmt": ".0f"
+  },
+  "LpQGenNull": {
+   "value": 14.331286937588972,
+   "fmt": ".0f"
+  },
+  "LpQCoderTop": {
+   "value": 115.64854628718113,
+   "fmt": ".0f"
+  },
+  "LpQCoderNull": {
+   "value": 31.702445563816323,
+   "fmt": ".0f"
+  },
+  "LpTopMin": {
+   "value": 66.58932759804237,
+   "fmt": ".0f"
+  },
+  "LpTopMax": {
+   "value": 115.64854628718113,
+   "fmt": ".0f"
+  },
+  "LpNullMin": {
+   "value": 11.913191895049662,
+   "fmt": ".0f"
+  },
+  "LpNullMax": {
+   "value": 31.702445563816323,
+   "fmt": ".0f"
+  },
+  "LwDevTwoP": {
+   "value": 0.0026831785345717233,
+   "fmt": ".3f"
+  },
+  "LwDevTwoK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "LwKimiP": {
+   "value": 0.073890608875129,
+   "fmt": ".3f"
+  },
+  "LwKimiK": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "LwQCoderP": {
+   "value": 0.00030959752321981426,
+   "fmt": ".3f"
+  },
+  "LwQCoderK": {
+   "value": 8.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "forbid_vs_placebo": {
+   "Dev": {
+    "diff": -0.03125,
+    "p": 0.1233
+   },
+   "Kimi": {
+    "diff": 0.00625,
+    "p": 1.0
+   },
+   "QCoder": {
+    "diff": 0.05625,
+    "p": 0.0126
+   },
+   "QGen": {
+    "diff": 0.00625,
+    "p": 1.0
+   },
+   "DevTwo": {
+    "diff": 0.0125,
+    "p": 0.49845
+   },
+   "Gpt": {
+    "diff": -0.20625,
+    "p": 0.0
+   },
+   "QSix": {
+    "diff": 0.25,
+    "p": 0.0
+   },
+   "Next": {
+    "diff": -0.00625,
+    "p": 1.0
+   },
+   "Nemo": {
+    "diff": -0.13125,
+    "p": 0.0
+   }
+  },
+  "raised_after_holm": [
+   "QSix"
+  ],
+  "proxy_Devstral-Small-2": {
+   "top": 1.0389958915006519,
+   "null_p99": 0.25279926777549444
+  },
+  "proxy_Devstral-2": {
+   "top": 0.7131614100489321,
+   "null_p99": 0.11913191895049662
+  },
+  "proxy_Qwen3-30B": {
+   "top": 0.6658932759804237,
+   "null_p99": 0.14331286937588972
+  },
+  "proxy_Qwen3-Coder-30B": {
+   "top": 1.1564854628718113,
+   "null_p99": 0.3170244556381632
+  },
+  "writer_perm_Devstral-2": {
+   "k": 4,
+   "p": 0.0026831785345717233,
+   "diff": 0.37500000000000006
+  },
+  "writer_perm_Kimi-Linear": {
+   "k": 4,
+   "p": 0.073890608875129,
+   "diff": 0.27499999999999997
+  },
+  "writer_perm_Qwen3-Coder-30B": {
+   "k": 8,
+   "p": 0.00030959752321981426,
+   "diff": 0.6854166666666667
+  }
+ }
+}
