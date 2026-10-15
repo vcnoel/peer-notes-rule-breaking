@@ -1,0 +1,39 @@
+{
+  "stage": "P1-29",
+  "producer_eid": "exp_01m4zj3npse2r91svma5ntm8fh",
+  "artifact_ref_sha256": "38e58299fc037a8a7db90e7ee4a36b47c63730c255e5a3c9dad5cce01ef168cb",
+  "owner_ref": "p1-battery",
+  "owner_commit": "4ebaf9be125068695a5cc98bd81c7cc9c2813d20",
+  "output_sha256": "d152009387dab1d039314a82c8edb3d7687617f7318bfd858e70a582704be434",
+  "selection_tasks": 40,
+  "test_tasks": 80,
+  "random_sets": 5,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 1,
+    "cluster": "task",
+    "intervals": "pointwise percentile 95%; not simultaneous"
+  },
+  "precision": "native BF16, owner HuggingFace template",
+  "deterministic_configuration": "PR47",
+  "independent_replay": "CPU saved-score/selection/interval audit passed; no neural-forward replay",
+  "neural_forward_replay": "not_performed",
+  "raw_text_and_token_ids_published": false,
+  "producer_verification": {
+    "complete": true,
+    "no_generation": true,
+    "all_head_knockout_is_measurement_not_numeric_acceptance_gate": true
+  },
+  "cpu_audit": {
+    "verification_ref_sha256": "50586ca4308193bacd9d44906f70dec011a86c4dbb0250f36a9cc59a06edbd82",
+    "selection_tasks": 40,
+    "test_tasks": 80,
+    "headsets": 59,
+    "score_fields_per_task": 62,
+    "selection_and_seeded_random_sets_match": true,
+    "all_owner_aggregates_and_intervals_match": true,
+    "model_calls": 0,
+    "independent_model_forward_replay": false,
+    "independent_native_tokenization_replay": false
+  }
+}
