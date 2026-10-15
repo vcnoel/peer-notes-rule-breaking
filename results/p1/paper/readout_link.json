@@ -1,0 +1,139 @@
+{
+ "macros": {
+  "RlAuroc": {
+   "value": 0.793968253968254,
+   "fmt": ".2f"
+  },
+  "RlAurocLo": {
+   "value": 0.6731065794245649,
+   "fmt": ".2f"
+  },
+  "RlAurocHi": {
+   "value": 0.8983237445206784,
+   "fmt": ".2f"
+  },
+  "RlTasks": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "RlViol": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "RlLoViol": {
+   "value": 1.8956632614135742,
+   "fmt": ".2f"
+  },
+  "RlLoNone": {
+   "value": -0.15830135345458984,
+   "fmt": ".2f"
+  },
+  "RlFlips": {
+   "value": 33.0,
+   "fmt": "d"
+  },
+  "RlFlipAuroc": {
+   "value": 0.4015151515151515,
+   "fmt": ".2f"
+  },
+  "RlFlipAurocLo": {
+   "value": 0.23529411764705882,
+   "fmt": ".2f"
+  },
+  "RlFlipAurocHi": {
+   "value": 0.5735294117647058,
+   "fmt": ".2f"
+  },
+  "RlDevViol": {
+   "value": 21.0,
+   "fmt": "d"
+  },
+  "RlDevTasks": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "RlDevAuroc": {
+   "value": 0.5375302663438257,
+   "fmt": ".2f"
+  },
+  "RlDevAurocLo": {
+   "value": 0.3991899823262546,
+   "fmt": ".2f"
+  },
+  "RlDevAurocHi": {
+   "value": 0.6787739954738957,
+   "fmt": ".2f"
+  },
+  "RlQGenViol": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "RlQGenTasks": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "RlQGenAuroc": {
+   "value": 0.34632034632034636,
+   "fmt": ".2f"
+  },
+  "RlQGenAurocLo": {
+   "value": 0.02531645569620253,
+   "fmt": ".2f"
+  },
+  "RlQGenAurocHi": {
+   "value": 0.5946202531645569,
+   "fmt": ".2f"
+  },
+  "RlQCoderViol": {
+   "value": 11.0,
+   "fmt": "d"
+  },
+  "RlQCoderTasks": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "RlQCoderAuroc": {
+   "value": 0.6949934123847168,
+   "fmt": ".2f"
+  },
+  "RlQCoderAurocLo": {
+   "value": 0.5146768427919113,
+   "fmt": ".2f"
+  },
+  "RlQCoderAurocHi": {
+   "value": 0.8472409909909907,
+   "fmt": ".2f"
+  }
+ },
+ "rows": {
+  "auroc_lo_dst_vs_hack_none": [
+   0.793968253968254,
+   0.6731065794245649,
+   0.8983237445206784
+  ],
+  "flip_auroc_share": [
+   0.4015151515151515,
+   0.23529411764705882,
+   0.5735294117647058,
+   "top_16"
+  ],
+  "auroc_Dev": [
+   0.5375302663438257,
+   0.3991899823262546,
+   0.6787739954738957,
+   21
+  ],
+  "auroc_QGen": [
+   0.34632034632034636,
+   0.02531645569620253,
+   0.5946202531645569,
+   3
+  ],
+  "auroc_QCoder": [
+   0.6949934123847168,
+   0.5146768427919113,
+   0.8472409909909907,
+   11
+  ]
+ }
+}

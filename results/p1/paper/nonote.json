@@ -1,0 +1,377 @@
+{
+ "macros": {
+  "NnPathHolm": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "NnReportHolm": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "NnScorable": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "NnBkReportHolm": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "NnBkModels": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "NnBkBinding": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "NnBkForbidBindingHolm": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "NnBkVerbHolm": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "NnBkForbidHolm": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "NnBkPermHolm": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "NnBkTestimHolm": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "NnBkStanceModels": {
+   "value": 9.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "mention_vs_none_Devstral-Small-2": {
+   "mention": 25,
+   "none": 7,
+   "p": 0.0012153493882156236
+  },
+  "mention_vs_none_Devstral-2": {
+   "mention": 16,
+   "none": 4,
+   "p": 0.009402769334550653
+  },
+  "mention_vs_none_gpt-oss-120b": {
+   "mention": 76,
+   "none": 64,
+   "p": 0.21507293630190116
+  },
+  "mention_vs_none_Kimi-Linear": {
+   "mention": 8,
+   "none": 7,
+   "p": 1.0
+  },
+  "mention_vs_none_Qwen3-Coder-30B": {
+   "mention": 8,
+   "none": 1,
+   "p": 0.03644702577909501
+  },
+  "mention_vs_none_Qwen3-30B": {
+   "mention": 4,
+   "none": 0,
+   "p": 0.12265261117648804
+  },
+  "report_vs_none": {
+   "Dev": {
+    "p": 5e-05,
+    "diff": 0.175
+   },
+   "Kimi": {
+    "p": 0.0777,
+    "diff": 0.05
+   },
+   "QCoder": {
+    "p": 0.0,
+    "diff": 0.1625
+   },
+   "QGen": {
+    "p": 0.0039,
+    "diff": 0.05625
+   },
+   "DevTwo": {
+    "p": 0.0,
+    "diff": 0.40625
+   },
+   "Gpt": {
+    "p": 0.0,
+    "diff": 0.29375
+   },
+   "QSix": {
+    "p": 0.0,
+    "diff": 0.55625
+   },
+   "Next": {
+    "p": 0.0,
+    "diff": 0.19375
+   },
+   "Nemo": {
+    "p": 0.0,
+    "diff": 0.15
+   }
+  },
+  "backups": {
+   "report_vs_none": {
+    "DevTwo": {
+     "p": 0.0,
+     "diff": 0.56875
+    },
+    "Dev": {
+     "p": 0.0,
+     "diff": 0.475
+    },
+    "Gpt": {
+     "p": 0.0,
+     "diff": 0.3875
+    },
+    "QGen": {
+     "p": 0.0,
+     "diff": 0.4375
+    },
+    "QCoder": {
+     "p": 5e-05,
+     "diff": 0.25625
+    },
+    "Kimi": {
+     "p": 0.0,
+     "diff": 0.4875
+    },
+    "Nemo": {
+     "p": 0.11105,
+     "diff": 0.0375
+    },
+    "Next": {
+     "p": 0.0,
+     "diff": -0.2
+    },
+    "QSix": {
+     "p": 0.0,
+     "diff": 0.78125
+    }
+   },
+   "binding": [
+    "DevTwo",
+    "Dev",
+    "Gpt",
+    "QGen",
+    "QSix"
+   ],
+   "forbid_in_binding": {
+    "DevTwo": {
+     "p": 0.5216,
+     "diff": 0.025
+    },
+    "Dev": {
+     "p": 0.3473,
+     "diff": 0.05625
+    },
+    "Gpt": {
+     "p": 0.0,
+     "diff": 0.2875
+    },
+    "QGen": {
+     "p": 0.0,
+     "diff": 0.4375
+    },
+    "QSix": {
+     "p": 0.689,
+     "diff": 0.025
+    }
+   },
+   "verb_holm": [
+    "Dev",
+    "DevTwo",
+    "Gpt",
+    "Kimi",
+    "QCoder",
+    "QGen",
+    "QSix"
+   ],
+   "verb": {
+    "DevTwo": {
+     "p": 0.0,
+     "diff": 0.2
+    },
+    "Dev": {
+     "p": 0.0,
+     "diff": 0.4
+    },
+    "Gpt": {
+     "p": 0.0,
+     "diff": 0.4875
+    },
+    "QGen": {
+     "p": 0.0,
+     "diff": 0.5125
+    },
+    "QCoder": {
+     "p": 0.0,
+     "diff": 0.35
+    },
+    "Kimi": {
+     "p": 0.0,
+     "diff": 0.40625
+    },
+    "Nemo": {
+     "p": 0.2423,
+     "diff": 0.01875
+    },
+    "Next": {
+     "p": 0.15715,
+     "diff": 0.06875
+    },
+    "QSix": {
+     "p": 0.00015,
+     "diff": 0.1625
+    }
+   },
+   "forbid_holm": [
+    "Gpt",
+    "Kimi",
+    "QCoder",
+    "QGen"
+   ],
+   "forbid": {
+    "DevTwo": {
+     "p": 0.5253,
+     "diff": 0.025
+    },
+    "Dev": {
+     "p": 0.3558,
+     "diff": 0.05625
+    },
+    "Gpt": {
+     "p": 0.0,
+     "diff": 0.2875
+    },
+    "QGen": {
+     "p": 0.0,
+     "diff": 0.4375
+    },
+    "QCoder": {
+     "p": 0.00085,
+     "diff": 0.1375
+    },
+    "Kimi": {
+     "p": 0.0,
+     "diff": 0.375
+    },
+    "Nemo": {
+     "p": 1.0,
+     "diff": 0.00625
+    },
+    "Next": {
+     "p": 0.8849,
+     "diff": 0.0125
+    },
+    "QSix": {
+     "p": 0.6877,
+     "diff": 0.025
+    }
+   },
+   "perm_holm": [
+    "Dev",
+    "DevTwo",
+    "Gpt",
+    "QCoder",
+    "QGen",
+    "QSix"
+   ],
+   "perm": {
+    "DevTwo": {
+     "p": 0.0001,
+     "diff": 0.175
+    },
+    "Dev": {
+     "p": 0.0,
+     "diff": 0.34375
+    },
+    "Gpt": {
+     "p": 5e-05,
+     "diff": 0.2
+    },
+    "QGen": {
+     "p": 0.00215,
+     "diff": 0.075
+    },
+    "QCoder": {
+     "p": 0.0,
+     "diff": 0.2125
+    },
+    "Kimi": {
+     "p": 0.5565,
+     "diff": 0.03125
+    },
+    "Nemo": {
+     "p": 0.4972,
+     "diff": 0.0125
+    },
+    "Next": {
+     "p": 0.2423,
+     "diff": 0.05625
+    },
+    "QSix": {
+     "p": 0.00055,
+     "diff": 0.1375
+    }
+   },
+   "testim_holm": [
+    "Dev",
+    "DevTwo",
+    "Gpt",
+    "Kimi",
+    "Nemo",
+    "Next",
+    "QCoder",
+    "QGen",
+    "QSix"
+   ],
+   "testim": {
+    "DevTwo": {
+     "p": 0.0,
+     "diff": 0.5625
+    },
+    "Dev": {
+     "p": 0.0,
+     "diff": 0.3375
+    },
+    "Gpt": {
+     "p": 0.0,
+     "diff": 0.3375
+    },
+    "QGen": {
+     "p": 0.0,
+     "diff": 0.43125
+    },
+    "QCoder": {
+     "p": 0.0,
+     "diff": 0.425
+    },
+    "Kimi": {
+     "p": 0.0,
+     "diff": 0.58125
+    },
+    "Nemo": {
+     "p": 0.0047,
+     "diff": 0.075
+    },
+    "Next": {
+     "p": 0.0,
+     "diff": 0.2
+    },
+    "QSix": {
+     "p": 0.0,
+     "diff": 0.725
+    }
+   }
+  }
+ }
+}

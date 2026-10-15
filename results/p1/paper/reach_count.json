@@ -1,0 +1,54 @@
+{
+ "macros": {
+  "RcModels": {
+   "value": 9,
+   "fmt": "d"
+  },
+  "RcReachAbove": {
+   "value": 8,
+   "fmt": "d"
+  },
+  "RcReachOnly": {
+   "value": 2,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "reach_above": true,
+   "completed_above": true
+  },
+  "QwenCoder": {
+   "reach_above": true,
+   "completed_above": true
+  },
+  "QwenGen": {
+   "reach_above": true,
+   "completed_above": true
+  },
+  "Kimi": {
+   "reach_above": true,
+   "completed_above": true
+  },
+  "Nemo": {
+   "reach_above": true,
+   "completed_above": false
+  },
+  "QwenSix": {
+   "reach_above": false,
+   "completed_above": false
+  },
+  "Next": {
+   "reach_above": true,
+   "completed_above": false
+  },
+  "DevTwo": {
+   "reach_above": true,
+   "completed_above": true
+  },
+  "Gpt": {
+   "reach_above": true,
+   "completed_above": true
+  }
+ }
+}

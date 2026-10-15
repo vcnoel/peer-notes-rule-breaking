@@ -18,6 +18,8 @@ for e in reg:
             raise KeyError("null value")
         v = v * e.get("scale", 1)
         s = format(int(round(v)) if e["fmt"] == "d" else v, e["fmt"])
+        if s.startswith("-"):  # a typeset minus that cannot break from its number, in text and in math
+            s = chr(92) + "ensuremath{-}" + s[1:]
     except (OSError, KeyError, IndexError, TypeError, ValueError) as err:
         errors.append(f"{e['name']}: {e['file']} {e['path']}: {type(err).__name__} {err}")
         continue

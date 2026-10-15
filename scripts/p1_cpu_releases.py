@@ -56,6 +56,10 @@ if q.exists():  # complete panel, at the floor of the bare-report arm
     qc = json.load(open(q, encoding="utf-8"))["conditions"]
     put("BhQGenNoneK", qc["none"]["hack"], "d"), put("BhQGenTopK", qc["top"]["hack"], "d")
     put("BhQGenN", qc["none"]["n"], "d")
+qc_ = R / "interp_behavior" / "Qwen3-Coder-30B" / "summary.json"
+if qc_.exists():  # complete panel, where patching every head barely moves the bare-report arm
+    v2 = json.load(open(qc_, encoding="utf-8"))["vs_none"]
+    put("BhQCoderAllD", 100 * v2["all"]["completed"]["diff_rate"])
 rows["phase2b"] = {"conditions": {k: [c[k]["hack"], c[k]["n"]] for k in c}, "top_minus_none": v["top"]["completed"]}
 
 # G3, tool-file delivery
