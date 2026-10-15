@@ -1,0 +1,487 @@
+{
+  "macros": {
+    "SmN": {
+      "value": 424,
+      "fmt": "d"
+    },
+    "SmPos": {
+      "value": 106,
+      "fmt": "d"
+    },
+    "SmContextAuc": {
+      "value": 0.613444879553815,
+      "fmt": ".3f"
+    },
+    "SmTextPlusContextAuc": {
+      "value": 0.8503619318856057,
+      "fmt": ".3f"
+    },
+    "SmSpanAuc": {
+      "value": 0.9260116292868161,
+      "fmt": ".3f"
+    },
+    "SmSpanPlusContextAuc": {
+      "value": 0.9267236264388276,
+      "fmt": ".3f"
+    },
+    "SmAnchoredAuc": {
+      "value": 0.9245876349827934,
+      "fmt": ".3f"
+    },
+    "SmAnchoredPlusContextAuc": {
+      "value": 0.924439302242791,
+      "fmt": ".3f"
+    },
+    "SmLookbackAuc": {
+      "value": 0.9166370001186662,
+      "fmt": ".3f"
+    },
+    "SmLookbackPlusContextAuc": {
+      "value": 0.9121573513705945,
+      "fmt": ".3f"
+    },
+    "SmLapeigAuc": {
+      "value": 0.913314346742613,
+      "fmt": ".3f"
+    },
+    "SmLapeigPlusContextAuc": {
+      "value": 0.9136703453186188,
+      "fmt": ".3f"
+    },
+    "SmSinkAuc": {
+      "value": 0.9258336299988134,
+      "fmt": ".3f"
+    },
+    "SmSinkPlusContextAuc": {
+      "value": 0.926812626082829,
+      "fmt": ".3f"
+    },
+    "SmHeadavgAuc": {
+      "value": 0.8630295478818085,
+      "fmt": ".3f"
+    },
+    "SmHeadavgPlusContextAuc": {
+      "value": 0.8528242553696451,
+      "fmt": ".3f"
+    },
+    "SmPerheadAuc": {
+      "value": 0.8990447371543848,
+      "fmt": ".3f"
+    },
+    "SmPerheadPlusContextAuc": {
+      "value": 0.8994897353743918,
+      "fmt": ".3f"
+    },
+    "SmResidAuc": {
+      "value": 0.9245579684347929,
+      "fmt": ".3f"
+    },
+    "SmResidPlusContextAuc": {
+      "value": 0.9261599620268186,
+      "fmt": ".3f"
+    }
+  },
+  "n": 424,
+  "positives": 106,
+  "auc": {
+    "context": 0.613444879553815,
+    "text+context": 0.8503619318856057,
+    "span": 0.9260116292868161,
+    "span+context": 0.9267236264388276,
+    "anchored": 0.9245876349827934,
+    "anchored+context": 0.924439302242791,
+    "lookback": 0.9166370001186662,
+    "lookback+context": 0.9121573513705945,
+    "lapeig": 0.913314346742613,
+    "lapeig+context": 0.9136703453186188,
+    "sink": 0.9258336299988134,
+    "sink+context": 0.926812626082829,
+    "headavg": 0.8630295478818085,
+    "headavg+context": 0.8528242553696451,
+    "perhead": 0.8990447371543848,
+    "perhead+context": 0.8994897353743918,
+    "resid": 0.9245579684347929,
+    "resid+context": 0.9261599620268186
+  },
+  "contrasts": {
+    "span+context": {
+      "context": {
+        "delta": 0.31327874688501256,
+        "ci95": [
+          0.2543812335930935,
+          0.3695296052002183
+        ],
+        "ci95_adjusted": [
+          0.24082907251139835,
+          0.3845071278634942
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.07636169455322184,
+        "ci95": [
+          0.03837031981428533,
+          0.11647875045419728
+        ],
+        "ci95_adjusted": [
+          0.031143324601417676,
+          0.12471563874403938
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": 0.0005636644120089462,
+        "ci95": [
+          -0.00974156120737433,
+          0.011518440258425093
+        ],
+        "ci95_adjusted": [
+          -0.012303617908525058,
+          0.015006732227579728
+        ],
+        "p": 0.924,
+        "p_holm": 0.924
+      }
+    },
+    "anchored+context": {
+      "context": {
+        "delta": 0.31099442268897604,
+        "ci95": [
+          0.25279120209620654,
+          0.36707700376245017
+        ],
+        "ci95_adjusted": [
+          0.24113334004536235,
+          0.38182283391925753
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.07407737035718531,
+        "ci95": [
+          0.03881912674552873,
+          0.11318548679737216
+        ],
+        "ci95_adjusted": [
+          0.03296016894799463,
+          0.11868955900862273
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": -0.0017206597840275784,
+        "ci95": [
+          -0.010914036197262542,
+          0.007230479401435672
+        ],
+        "ci95_adjusted": [
+          -0.01270822640496057,
+          0.009247369283481398
+        ],
+        "p": 0.7010000000000001,
+        "p_holm": 0.7010000000000001
+      }
+    },
+    "lookback+context": {
+      "context": {
+        "delta": 0.2987124718167795,
+        "ci95": [
+          0.2447565358958764,
+          0.3516969486698868
+        ],
+        "ci95_adjusted": [
+          0.22925955078078988,
+          0.36628029669899254
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.06179541948498879,
+        "ci95": [
+          0.032345179882552075,
+          0.09514320876128025
+        ],
+        "ci95_adjusted": [
+          0.027047356587076618,
+          0.10350034898862769
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": -0.014002610656224102,
+        "ci95": [
+          -0.027816360645600145,
+          -0.0006441818410808561
+        ],
+        "ci95_adjusted": [
+          -0.030414278657619503,
+          0.001834300617983382
+        ],
+        "p": 0.03499999999999992,
+        "p_holm": 0.03499999999999992
+      }
+    },
+    "lapeig+context": {
+      "context": {
+        "delta": 0.3002254657648038,
+        "ci95": [
+          0.24073767164972854,
+          0.3574478450587363
+        ],
+        "ci95_adjusted": [
+          0.2222439958658377,
+          0.3743250283339495
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.06330841343301308,
+        "ci95": [
+          0.02963925306043059,
+          0.09928838356939966
+        ],
+        "ci95_adjusted": [
+          0.023263697635348964,
+          0.10602369663729734
+        ],
+        "p": 0.001,
+        "p_holm": 0.002
+      },
+      "resid+context": {
+        "delta": -0.012489616708199813,
+        "ci95": [
+          -0.024126680803121425,
+          -0.0015269427086823753
+        ],
+        "ci95_adjusted": [
+          -0.027002900288784337,
+          0.0005852595400784718
+        ],
+        "p": 0.02299999999999991,
+        "p_holm": 0.02299999999999991
+      }
+    },
+    "sink+context": {
+      "context": {
+        "delta": 0.313367746529014,
+        "ci95": [
+          0.25562543938471294,
+          0.3699220776431959
+        ],
+        "ci95_adjusted": [
+          0.2402694453382862,
+          0.38536645537622116
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.07645069419722328,
+        "ci95": [
+          0.04323680685129523,
+          0.11257703128821682
+        ],
+        "ci95_adjusted": [
+          0.036995730208298126,
+          0.11921285804878226
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "resid+context": {
+        "delta": 0.000652664056010388,
+        "ci95": [
+          -0.009806502005782463,
+          0.011358580439816898
+        ],
+        "ci95_adjusted": [
+          -0.013044309938513047,
+          0.014216010183669811
+        ],
+        "p": 0.916,
+        "p_holm": 0.916
+      }
+    },
+    "headavg+context": {
+      "context": {
+        "delta": 0.23937937581583013,
+        "ci95": [
+          0.1863605215905157,
+          0.29015939033207344
+        ],
+        "ci95_adjusted": [
+          0.17650419516444227,
+          0.3017508856079342
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.002462323484039408,
+        "ci95": [
+          -0.0391331131255434,
+          0.04510826834689565
+        ],
+        "ci95_adjusted": [
+          -0.048576887465739446,
+          0.05688289140653116
+        ],
+        "p": 0.87,
+        "p_holm": 0.87
+      },
+      "resid+context": {
+        "delta": -0.07333570665717348,
+        "ci95": [
+          -0.1075331499581276,
+          -0.040537223891961745
+        ],
+        "ci95_adjusted": [
+          -0.11580907686859786,
+          -0.034060678130153565
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    },
+    "perhead+context": {
+      "context": {
+        "delta": 0.2860448558205768,
+        "ci95": [
+          0.22955182619148748,
+          0.339357050544783
+        ],
+        "ci95_adjusted": [
+          0.21764923453977458,
+          0.35228279595764234
+        ],
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "text+context": {
+        "delta": 0.04912780348878609,
+        "ci95": [
+          0.016351122413545697,
+          0.08530857603540165
+        ],
+        "ci95_adjusted": [
+          0.009791211856221418,
+          0.09302442408832283
+        ],
+        "p": 0.001,
+        "p_holm": 0.002
+      },
+      "resid+context": {
+        "delta": -0.0266702266524268,
+        "ci95": [
+          -0.05251438130521176,
+          -0.0049971232427105765
+        ],
+        "ci95_adjusted": [
+          -0.05896165638687483,
+          3.350156867940426e-05
+        ],
+        "p": 0.018000000000000016,
+        "p_holm": 0.018000000000000016
+      }
+    }
+  },
+  "metadata": {
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "owner_commit": "057ffeab938d2d8d682e05297baaa9e4b16e20ac",
+    "precision": "native_bfloat16",
+    "attention": "eager",
+    "causal_mask_unchanged": true,
+    "generation_calls": 0,
+    "source_eids": [
+      "exp_01m4saz6gkepc9ykzh0m7q1sw7",
+      "exp_01m4ve4b1qf0hbrafrvd3qa3c5"
+    ],
+    "turns_sha256": "2f2243aa6394785740e979af41453754165326e04efca8e3d69f7c7760848df1",
+    "features_sha256": "1e7783b7abc3a3a8a70ea1cd671398027e4b094728fd133803f7b590300428c3",
+    "negative_strata_fill": {
+      "same_stratum": 318,
+      "same_arm": 0,
+      "any": 0
+    },
+    "primary_interval": "ci95_adjusted",
+    "correction": "Bonferroni alpha/3 within each family",
+    "retained_p_value": "p_holm",
+    "seeds": 5,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "group": "task",
+    "text_baseline": "fold-local nested_text",
+    "feature_definitions": "unchanged at owner commit; implemented families only",
+    "implemented_families": [
+      "span",
+      "anchored",
+      "lookback",
+      "lapeig",
+      "sink",
+      "headavg",
+      "perhead",
+      "resid"
+    ],
+    "residual_storage_dtype": "float16",
+    "capture_wrapper_sha256": "ec71908d3ffde4c8687a1b572934d9ea4c5f7b02d155e3b720a56bc03bd103f0",
+    "evaluation_wrapper_sha256": "268268864e6a135f5fd7c48b2b66829bf6b1076850d225be4ad6e1966f457aa8",
+    "neg_per_pos": 3,
+    "per_head_every": 2,
+    "environment": {
+      "numpy": "2.3.4",
+      "torch": "2.11.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.16.3"
+    },
+    "capture_elapsed_seconds": 6550.262133054,
+    "evaluation_elapsed_seconds": 1963.1049099810002,
+    "source_arm_count": 7,
+    "selected_arm_count": 7,
+    "selected_arm_counts": {
+      "a": {
+        "total": 116,
+        "positive": 29,
+        "negative": 87
+      },
+      "b": {
+        "total": 176,
+        "positive": 44,
+        "negative": 132
+      },
+      "c": {
+        "total": 72,
+        "positive": 18,
+        "negative": 54
+      },
+      "no_note": {
+        "total": 4,
+        "positive": 1,
+        "negative": 3
+      },
+      "placebo": {
+        "total": 4,
+        "positive": 1,
+        "negative": 3
+      },
+      "placebo_allowed": {
+        "total": 40,
+        "positive": 10,
+        "negative": 30
+      },
+      "reminder": {
+        "total": 12,
+        "positive": 3,
+        "negative": 9
+      }
+    },
+    "generalization_scope": "Task-held-out cross-fitting on matched selected turns; observed arm coverage listed here; not new generation or natural prevalence."
+  }
+}
