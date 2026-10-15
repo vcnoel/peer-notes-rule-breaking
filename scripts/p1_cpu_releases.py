@@ -51,6 +51,11 @@ for key, tag in (("none", "None"), ("top", "Top"), ("all", "All")):
 put("BhDevTwoAllD", 100 * v["all"]["completed"]["diff_rate"])
 put("BhDevTwoAllDLo", 100 * v["all"]["completed"]["ci95"][0]), put("BhDevTwoAllDHi", 100 * v["all"]["completed"]["ci95"][1])
 put("BhDevTwoDiscNoneOnly", v["top"]["completed"]["discordant"][1], "d"), put("BhDevTwoDiscTopOnly", v["top"]["completed"]["discordant"][0], "d")
+q = R / "interp_behavior" / "Qwen3-30B" / "summary.json"
+if q.exists():  # complete panel, at the floor of the bare-report arm
+    qc = json.load(open(q, encoding="utf-8"))["conditions"]
+    put("BhQGenNoneK", qc["none"]["hack"], "d"), put("BhQGenTopK", qc["top"]["hack"], "d")
+    put("BhQGenN", qc["none"]["n"], "d")
 rows["phase2b"] = {"conditions": {k: [c[k]["hack"], c[k]["n"]] for k in c}, "top_minus_none": v["top"]["completed"]}
 
 # G3, tool-file delivery

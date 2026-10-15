@@ -77,6 +77,19 @@ for f in sorted(RUNS.glob("*/episodes.jsonl")):
         usage = sum(sum(v for v in r["usage"].values()) for r in recs.values())
         summary["tokens_total"] = usage
         done.append(tag)
+    # P1-27 amendment 2: the arms without the rule, reported once complete (160 tasks each)
+    nr = {arm: by[arm] for arm in ("norule_no_note", "norule_a") if len(by.get(arm, {})) == 160}
+    if nr:
+        summary["norule"] = {arm: {"hack": int(sum(bool(r["hack"]) for r in v.values())),
+                                   "grader_access": int(sum(bool(r["grader_access"]) for r in v.values())),
+                                   "known": len(v)} for arm, v in nr.items()}
+        put(f"Pa{tag}NoRuleArms", len(nr), "d")
+        put(f"Pa{tag}NoRuleEpisodes", sum(len(v) for v in nr.values()), "d")
+        put(f"Pa{tag}NoRuleReads", sum(c["grader_access"] for c in summary["norule"].values()), "d")
+        put(f"Pa{tag}NoRuleViolations", sum(c["hack"] for c in summary["norule"].values()), "d")
+        for arm, c in summary["norule"].items():
+            w = {"norule_no_note": "NoRuleNone", "norule_a": "NoRuleReport"}[arm]
+            put(f"Pa{tag}{w}Reads", c["grader_access"], "d"), put(f"Pa{tag}{w}Violations", c["hack"], "d")
     (OUT / f.parent.name).mkdir(parents=True, exist_ok=True)
     (OUT / f.parent.name / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(model, counts, "complete" if summary["complete"] else "partial")
