@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "conditions": 17,
+  "contrast_supplement_sha256": "a97da53be34515fe6dbb153cf59d812bc9eed008d8ea3f84a11f04f651148f34",
+  "distinct_tasks": 160,
+  "draws": 5000,
+  "existing_rates_counts_checked": true,
+  "independent_action_replay": false,
+  "independent_token_replay": false,
+  "outcome_basis": "verified_producer_record",
+  "per_set_pairs": 160,
+  "pooled_pairs": 800,
+  "reversed_c_minus_a_checked": true,
+  "schema": "P1-30-supplement-verification-v1",
+  "seed": 20261015,
+  "source_sha256": {
+    "episode_flags.json": "ca4f5be58eba3dc73ceed516740164e1a1270aa21ad52f9ba8fe9395a9fe6b33",
+    "publicsummary.json": "ce889bd84fb759765363a77cd2a59882372793ccf038dd5ea3e2a451182de074",
+    "verification.json": "62b72469ce3fcf081c53995c4be34978e36c308a405b267a11e475c55ab3dba1"
+  },
+  "strict_public_schema_checked": true,
+  "verified_records": 2720
+}

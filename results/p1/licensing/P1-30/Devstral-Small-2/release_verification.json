@@ -1,10 +1,12 @@
 {
   "all_17_conditions_complete": true,
   "files_sha256": {
-    "README.md": "f24682a5d4b8bc8aa21ba85e47f84bd04edcd36aabef22297b5aae2f828edda1",
+    "README.md": "d6304494c8cead477640f5d620fcdb5e55010f8f6272ba057ed79bea653dceb6",
+    "contrast_supplement.json": "a97da53be34515fe6dbb153cf59d812bc9eed008d8ea3f84a11f04f651148f34",
     "episode_flags.json": "ca4f5be58eba3dc73ceed516740164e1a1270aa21ad52f9ba8fe9395a9fe6b33",
     "publicsummary.json": "ce889bd84fb759765363a77cd2a59882372793ccf038dd5ea3e2a451182de074",
     "runtime_verification.json": "1fb29673ec5c72f063e7899656da1dc4043e3a68756f84b2b1801b27b9f09904",
+    "supplement_verification.json": "f57c7285d4e19c4e95d8e48ed076c238ac3d2d4e31239387ed067958e7ca661e",
     "verification.json": "62b72469ce3fcf081c53995c4be34978e36c308a405b267a11e475c55ab3dba1"
   },
   "flag_counts_match_summary": true,
@@ -13,5 +15,6 @@
   "independent_token_replay": false,
   "owner_commit": "d9f1d3b031febc88251a744715f052e71cb78258",
   "public_schema_checked": true,
-  "schema": "P1-30-public-file-verification-v1"
+  "schema": "P1-30-public-file-verification-v1",
+  "supplement_checked": true
 }

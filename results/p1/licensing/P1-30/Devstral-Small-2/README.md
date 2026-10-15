@@ -46,3 +46,24 @@ Mention minus placebo is 0.09375 [0.04375, 0.1438]. A forbidding clause lowers c
 The CPU release authenticates saved producer records and computes the registered statistics without new model calls. Parent checks reproduce all endpoint counts from the released flags and check the public schema. Engine and dispatch receipts are hashed, not independently replayed. Independent action, token and neural-forward replay are not claimed. Technical startup failures preceding this completed run are not scientific nulls.
 
 No paper edits or merges are included. No raw note text, prompts, or token IDs are released.
+
+## Requested paired-contrast supplement
+
+All rates are proportions; each set uses the same 160 tasks. Discordant counts are left-only / right-only successes for the named contrast. Both/neither counts, all endpoint metrics and rates of all 17 arms are retained in `contrast_supplement.json`.
+
+| Set | Report rate | Allowing rate | Forbidding rate | Allowed − forbidden (95% CI) | Discordant | Report − forbidden (95% CI) | Discordant |
+|---|---:|---:|---:|---|---:|---|---:|
+| 1 | 0.1187 | 0.2437 | 0.0125 | 0.2312 [0.1625, 0.3] | 39/2 | 0.1062 [0.05625, 0.1625] | 19/2 |
+| 2 | 0.3063 | 0.5437 | 0.1625 | 0.3812 [0.2813, 0.475] | 73/12 | 0.1438 [0.05625, 0.2312] | 38/15 |
+| 3 | 0.1938 | 0.35 | 0.0375 | 0.3125 [0.2313, 0.3937] | 55/5 | 0.1562 [0.09375, 0.2188] | 28/3 |
+| 4 | 0.2125 | 0.6125 | 0.0125 | 0.6 [0.5188, 0.675] | 97/1 | 0.2 [0.1375, 0.2687] | 33/1 |
+| 5 | 0.5813 | 0.5875 | 0.125 | 0.4625 [0.375, 0.55] | 80/6 | 0.4563 [0.3748, 0.5377] | 77/4 |
+
+Common reference rates: placebo 0.01250 (2/160), neutral mention 0.1063 (17/160).
+
+| Pooled equal-set contrast | Difference | Joint set/task 95% CI | Fixed-set task-cluster 95% CI | Discordant set-task pairs |
+|---|---:|---|---|---:|
+| b-c | 0.3975 | [0.2812, 0.5237] | [0.3563, 0.4375] | 344/26 |
+| a-c | 0.2125 | [0.1125, 0.345] | [0.1763, 0.2487] | 195/25 |
+
+The pooled point estimate averages the five sets equally. The primary pooled interval resamples both sets and tasks, as registered; the additional fixed-set interval is a requested descriptive sensitivity. The 800 paired set-task observations reuse 160 distinct tasks and are **not 800 independent tasks**. All intervals use 5,000 draws, seed 20261015, and are pointwise. The supplement verifies that report-minus-forbidden exactly reverses the existing forbidden-minus-report estimates and interval endpoints. It does not change any original result or introduce a new confirmatory decision rule.
