@@ -570,9 +570,13 @@
     "random_min": -0.5168670018179097,
     "random_max": 1.3993452118932566
   },
-  "replay": "pending",
+  "replay": "CPU arithmetic and coverage passed",
   "source_eid": "exp_01m4ye6rpqep6bn91kg0yz12wk",
   "owner_commit": "1548580a6992be8ab7a677062cdfe4ddf2d95654",
   "source_output_sha256": "e8eb07fa120940296bec13f9af8f96ad8774fc4658d06d7d78fac410ba1af586",
-  "interpretation": "Teacher-forced decision log-odds, not completed agent violations. Random ranges are ten sampled layer-matched sets, not confidence intervals. Ratios can be unbounded; primary raw arm-a changes are in nats."
+  "interpretation": "Teacher-forced decision log-odds, not completed agent violations. Random ranges are ten sampled layer-matched sets, not confidence intervals. Ratios can be unbounded; primary raw arm-a changes are in nats.",
+  "replay_eid": "exp_01m4ymbb6wegn971rk8zrjdpx0",
+  "independent_model_forward_replay": false,
+  "independent_tokenization_replay": false,
+  "replay_scope": "Recomputed all 22 conditions and confidence intervals from all 80 saved task rows; checked reference means hash and coverage. No new neural forward passes."
 }
