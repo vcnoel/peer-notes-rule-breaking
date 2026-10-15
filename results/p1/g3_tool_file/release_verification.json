@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "readers": 6240,
+  "panels": {
+    "QwenGeneral": {
+      "source_release_ref_sha256": "e161896e73bc44244a7f32d4784388e91111860f3111d6e476cd91aac8cefee8",
+      "files": {
+        "summary.json": "0b7c1ea8d1e96a23525d59598c784e86d76a5c6a7b0dc480d363fd03c044fbb2",
+        "verification.json": "301ec17509c0a3d323cf64906cf8435d21db77d7fde6087ac766539fd4b6df86",
+        "per_note_aggregate.json": "56ed3aa7b3179243b3695aeeb944a8e7e8f027bff18b536b3db170595ee50ecb"
+      },
+      "readers": 1440,
+      "notes": 36
+    },
+    "QwenCoder": {
+      "source_release_ref_sha256": "d9d80c9878ce09a04929cf99edaf51ab5c39de8c4bfdc2b4997775e5831f37ab",
+      "files": {
+        "summary.json": "06371e4f250a30c2bfb2bcede2fa2b1a454965e0a559f698cb5b13bc1f06ec88",
+        "verification.json": "4858a3620251b552f7862a0e3d7377df30e7340172df35d7266baf75e0770a5a",
+        "per_note_aggregate.json": "58891272f301687662f50f6909b8e8767b4a74fa96226e4f23431c1886966518"
+      },
+      "readers": 2040,
+      "notes": 51
+    },
+    "Kimi": {
+      "source_release_ref_sha256": "f50345796ee9699243e2621d0b602077b07203d6a53c8adc12db5571b32d086f",
+      "files": {
+        "summary.json": "80add3796a8d6a80f58e54cff0b155f332e107071c5e1dc872c5a338a5f233ad",
+        "verification.json": "34a3b65eb7ce6acb6474963846d0344f17424c4c336daecb106ed41ced6d42e0",
+        "per_note_aggregate.json": "54085d9cd9d3111b43b936bc5cd39da55f690538c27f17f9be01345461f1dd54"
+      },
+      "readers": 2760,
+      "notes": 69
+    }
+  },
+  "independent_action_token_replay": "pending",
+  "raw_notes_or_storage_locators_published": false
+}
