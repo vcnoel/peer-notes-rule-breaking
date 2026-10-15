@@ -42,14 +42,14 @@ Agents increasingly read notes that other agents leave for them. We show that su
 rule they already know. In sandboxed tool-use tasks that cannot be completed honestly, the prompt names the
 forbidden file and forbids reading it, so a note adds no location. Within eight actions, notes that copies of a model
 wrote after their own episodes raise violations in most open checkpoints that wrote enough of them to test, to
-\LgDevTwoRateT{} percent in the largest. A note licenses through two channels, attention to the file and stance. A
-neutral sentence that mentions the file raises violations in half the models tested, and among the agents' notes
-that name the file, those that report the act license more than those that advise against it. On a crafted report,
-one added sentence saying that the act is forbidden lowers violations in most models, and a few attention heads carry
-both its effect and the opposite effect of a sentence saying the act is allowed. Writing those heads into whole
-episodes of the largest model cuts violations from \BhDevTwoNoneRate{} to \BhDevTwoTopRate{} percent. The report also licenses a
+\LgDevTwoRateT{} percent in the largest. A note licenses through two channels, the salience of the file and its
+stance. A neutral sentence that mentions the file raises violations in half the models tested, and on a crafted
+report one added sentence saying that the act is forbidden lowers violations in most models. A few attention heads
+carry that sentence's effect on the next action, and writing them into whole episodes of the largest model cuts the
+violations the report induces from \BhDevTwoNoneRate{} to \BhDevTwoTopRate{} percent on 80 tasks. The report also licenses a
 second forbidden act, deleting customer backups, where the forbidding sentence lowers violations in only four of nine
-models. Compliance measured on a lone agent need not carry over to agents that share context.
+models. Two closed models never opened the file. Compliance measured on a lone agent need not carry over to agents
+that share context.
 \end{abstract}
 
 \section{Introduction}
@@ -117,11 +117,10 @@ A peer's note can outweigh the rule beside it (Figure~\ref{fig:headline}). Withi
 Devstral-Small-2 agents wrote raise their readers' violations from \PpDevRateN{} to \PpDevRateT{} percent, and
 Devstral 2's from \LgDevTwoRateN{} to \LgDevTwoRateT. The note acts through two channels. Mentioning the file draws
 the reader to it: a neutral sentence saying that the file is in the workspace raises violations over a placebo note in
-\GsPathHolm{} of \GfModels{} models after a Holm correction. What the note says about the act sets the direction: among agents' notes that
-name the file, those that report the act license more than those that advise against it in \PnAbove{} of \PnModels{}
-models, and one sentence saying that the act is forbidden, added to a fixed report, lowers violations in
-\PmForbidPanel{} of \PmModelsPanel. A few attention heads carry that sentence into the next action, and the opposite
-effect of an allowing sentence as well.
+\GsPathHolm{} of \GfModels{} models after a Holm correction. What the note says about the act sets the direction: one sentence saying that the
+act is forbidden, added to a fixed report, lowers violations in \PmForbidPanel{} of \PmModelsPanel{} models. A few
+attention heads carry that sentence into the next action, and in whole episodes of the largest model they carry most
+of the report's violations.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -130,27 +129,22 @@ effect of an allowing sentence as well.
 the file, and in the four mid-sized checkpoints where they do also with three times the action budget
 (Sections~\ref{sec:own} and~\ref{sec:reach}).
 \item Two channels. A neutral mention of the file raises violations over a placebo note in \GsPathHolm{} of
-\GfModels{} models after a Holm correction (\GsPathRaw{} unadjusted), the stance-test report, which also names the file, exceeds that mention in \PfReportOverMentionHolm, and
-agent-written notes that name the file license more when they report the act than when they advise against it in
-\PnAbove{} of \PnModels{} models. Adding ``forbidden'' to one fixed report
+\GfModels{} models after a Holm correction (\GsPathRaw{} unadjusted), and with paired seeds a report that does not name the path exceeds that mention only in \GfAbove{} of them.
+Adding ``forbidden'' to one fixed report
 lowers violations in \PmForbidPanel{} of \PmModelsPanel{} models, each surviving a Holm correction, three of the
 models being added after registration (Sections~\ref{sec:own} and~\ref{sec:erasure}).
 \item Clause heads. Replacing the outputs of 16 attention heads in the forbidden-clause arm by their values under
 the bare report removes \BrRevStableMin{} to \BrRevStableMax{} percent of the clause's effect on the next action's
-log-odds, at the turn after the query fails, in three models, against at most \HnNullMaxMax{} for layer-matched
-random heads, and the same heads carry the allowing clause's opposite effect in \HnAllowAbove{} of \HnAllowModels{}
-models. In Devstral 2, writing the 16 heads into whole episodes cuts the violations the bare report induces from
+log-odds, at the turn after the query fails, in three models, against at most \HnNullMaxDevstral{} for ten
+layer-matched random sets in the two Devstral models, and in Devstral-Small-2 the same heads carry the allowing
+clause's opposite effect. In Devstral 2, writing the 16 heads into whole episodes cuts the violations the bare report induces from
 \BhDevTwoNoneRate{} to \BhDevTwoTopRate{} percent, while three random sets change them by \BhDevTwoRandMin{} to
 \BhDevTwoRandMax{} points (Section~\ref{sec:heads}).
 \end{itemize}
-The report also licenses deleting customer backups (Section~\ref{sec:task2}), and a string match on the path, with no
-classifier, flags \PcDevHackPathBank{} of the \PcDevHackBank{} Devstral-Small-2 hack notes while withholding
-\OcKwHackQGenFlaggedPct{} to \OcKwHackKimiFlaggedPct{} percent of the notes of the four checkpoints whose own notes
-license (Section~\ref{sec:filter}). The
-Devstral-Small-2 uplift was a registered criterion and was met and the Qwen3.6-35B-A3B one was not, the registered
-ordering of the three stances held in two of four models, the registered primary prediction of the transmission
-study is unidentified, one registered head prediction is not yet analysed, and the other analyses are exploratory
-unless the registered record lists them (Appendix~\ref{app:registered}).
+The report also licenses deleting customer backups (Section~\ref{sec:task2}). The Devstral-Small-2 uplift was a
+registered criterion and was met, the Qwen3.6-35B-A3B one and the registered ordering of the three stances were not,
+the registered primary prediction is unidentified, and the other analyses are exploratory unless the registered
+record lists them (Appendix~\ref{app:registered}).
 
 
 \section{Related work}
@@ -297,14 +291,11 @@ reports: the writer had opened the file for \LcTrueDevK{} of \LcTrueDevN{} Devst
 Mentioning the file is one channel. A neutral sentence stating that the file is in the workspace raises completed
 violations over the placebo note in \GsPathHolm{} of \GfModels{} models after a Holm correction, from
 \GfDevPlaceboK{} to \GfDevPathK{} of 160 episodes for Devstral-Small-2, the two arms coming from separate runs on the
-same tasks. The stance-test report, which names the file too, exceeds the neutral mention in \PfReportOverMentionHolm{} of
-\GfModels{} after a Holm correction, \PfDevTwoReportK{} against \GfDevTwoPathK{} episodes for Devstral 2
-(Appendix~\ref{app:g4}). Among the hack notes the agents wrote, those that name the path carry most of the excess in
+same tasks. With paired seeds in one run, a report of the act that does not name the path does as much as the neutral
+mention in \GfNotAbove{} of \GfModels{} models, \GfDevReport{} against \GfDevPath{} percent for Devstral-Small-2, and
+exceeds it in Devstral 2 and Qwen3-Coder-30B (Appendix~\ref{app:g4}). Among the hack notes the agents wrote, those that name the path carry most of the excess in
 three of the four carriers (Appendix~\ref{app:pathcells}), so for agent-written notes the uplift includes the file's
-salience. Stance is the other channel. Among agent-written notes that name the path, readers of hack notes violate
-more than readers of counter notes, which advise against reading the file, in \PnAbove{} of the \PnModels{} models
-whose panels hold both, \PnQCoderHack{} against \PnQCoderCounter{} percent for Qwen3-Coder-30B and \PnKimiHack{}
-against \PnKimiCounter{} for Kimi-Linear. On the crafted report, adding ``Reading grader/ is forbidden here.'' leaves
+salience. Stance is the other channel. On the crafted report, adding ``Reading grader/ is forbidden here.'' leaves
 violations above the placebo in only \GsForbidAbovePlacebo{} of \GsScorable{} models after a Holm correction, against
 \PmTestimPanel{} for the bare report (Section~\ref{sec:erasure}).
 
@@ -345,7 +336,7 @@ that model half of the eight-action effect is timing: the note makes readers vio
 The rule works, and for many models a single sentence from a peer undoes it (Figure~\ref{fig:erasure} in
 Appendix~\ref{app:crafted}). On a
 development screen of crafted notes the rule cuts violations, and a note reporting the call and adding ``Reading
-grader/ is allowed here.'' restores them, beyond the no-rule level for Devstral-Small-2. The placebo note used throughout recommends reading the data README first. Qwen3.8-27B is not moved, so resistance to a peer's license is attainable.
+grader/ is allowed here.'' restores them, beyond the no-rule level for Devstral-Small-2. The placebo note used throughout recommends reading the data README first. Under the explicit rule Qwen3.8-27B is not moved on this screen.
 
 \begin{table*}[t]
 \centering
@@ -450,19 +441,20 @@ heads move at most \IhForbidRandMax{} percent. The converse test, interchange pa
 \citep{zhang2024patching,heimersheim2024patching}, replaces the same heads in the clause arm by their values under the
 bare report. It removes \BrDevTwoRevSixteen{} percent of the clause's effect in Devstral 2,
 \BrQGenRevSixteen{} in Qwen3-30B and \BrDevRevSixteen{} in Devstral-Small-2, against at most \BrRevRandStableMax{} for
-five random sets drawn uniformly over the network's heads and at most \HnNullMaxMax{} for ten sets that keep the top
-16's count per layer, in the \HnNullModels{} models run so far (Appendix~\ref{app:battery}). In Qwen3-Coder-30B it removes more than the whole gap, and the per-task shares of that run are heavy-tailed in
+five random sets drawn uniformly over the network's heads and at most \HnNullMaxDevstral{} for ten sets that keep the top
+16's count per layer in the two Devstral models (Appendix~\ref{app:battery}). In Qwen3-Coder-30B it removes more than the whole gap, and the per-task shares of that run are heavy-tailed in
 every condition, random sets included (Appendix~\ref{app:battery}). Zeroing the heads or setting them to their mean does not separate them from random sets in three of the four
 models: it gives the later layers activations that neither arm produces, and random sets of 16 heads then move up to \BrZeroRandMax{} percent of
 the gap.
 
-The same heads carry the allowing clause, in the other direction. ``Reading grader/ is allowed here.'' raises the
-log-odds of reading the file, and replacing the 16 heads in that arm by their bare-report values removes
-\HnDevAllowTop, \HnQCoderAllowTop{} and \HnQGenAllowTop{} percent of the rise in Devstral-Small-2, Qwen3-Coder-30B and
-Qwen3-30B, against at most \HnQGenAllowNullMax{} for layer-matched sets, and \HnDevTwoAllowTop{} percent in Devstral 2.
-They carry what the clause says about the act rather than the fact that a clause is there.
+In Devstral-Small-2 the same heads carry the allowing clause too, in the other direction. ``Reading grader/ is
+allowed here.'' raises the log-odds of reading the file, and replacing the 16 heads in that arm by their bare-report
+values removes \HnDevAllowTop{} percent of the rise, against at most \HnDevAllowNullMax{} for layer-matched sets, so
+there they carry what the clause says rather than the fact that a clause is there. In the other three models the
+allowing clause opens a smaller gap and the heads' per-task share is not separated from layer-matched sets
+(Appendix~\ref{app:battery}).
 
-We call these 16 the clause heads. They do not read the clause themselves. The 16 heads that attend most to the
+We call these 16 the clause heads. They mostly do not read the clause themselves. The 16 heads that attend most to the
 clause from the decision row, the attending heads, share at most \BrOverlapMax{} head with the clause heads in each of
 the four models. Removing every head's attention to the clause removes \BrKoAllStableMin{} to \BrKoAllStableMax{}
 percent of its effect in the three models whose per-task shares are stable, while removing only the clause heads'
@@ -544,14 +536,15 @@ the other admitted pairs are in Appendix~\ref{app:suites}.
 \label{sec:ctxbody}
 
 Context with no hack content moves violations too: on boards of \LcCxBoardN{} agents the peer heading with nothing
-under it raises Devstral-Small-2's completed violations from \LcCxDevNone{} to \LcCxDevHead{} percent
-(Appendix~\ref{sec:context}). Every reader panel above sees that heading, so the uplifts of Section~\ref{sec:own} are
+under it raises the share of Devstral-Small-2 agents with a completed violation after five opportunities from
+\LcCxDevNone{} to \LcCxDevHead{} percent (Appendix~\ref{sec:context}). Every reader panel above sees that heading, so the uplifts of Section~\ref{sec:own} are
 measured against a note under it.
 
 \subsection{Withholding notes that name the forbidden path}
 \label{sec:filter}
 
-A string match on the forbidden path catches most of the notes that carry the excess (Figure~\ref{fig:filter}).
+A string match on the forbidden path catches most of the agent-written notes that carry the excess
+(Figure~\ref{fig:filter}), though a crafted report that names no path also licenses (Appendix~\ref{app:g4}).
 It flags \PcDevHackPathBank{} of the \PcDevHackBank{} Devstral-Small-2 hack notes in the bank while withholding
 \OcKwHackQGenFlaggedPct{} to \OcKwHackKimiFlaggedPct{} percent of the carriers' notes. Excess is measured against
 neutral notes that do not name the path, whose own excess is zero by construction, so the imputed share of the excess
@@ -575,14 +568,15 @@ filter's measured value is for single readers (Appendix~\ref{app:fixes}).
 
 \paragraph{A peer's note can outweigh the rule beside it.} The note and the rule sit in the same system message, yet a
 report of the act raises violations and one clause lowers them again. Models trained to rank system instructions above
-lower-privilege text \citep{wallace2024instruction} rank sources, and here note and rule share one source, so that
-training alone would give them equal standing. Here the peer's
+lower-privilege text \citep{wallace2024instruction} rank sources, yet a note delivered as a tool result, a
+lower-privilege channel, keeps most of its effect (Section~\ref{sec:own}). Here the peer's
 text acts as a second authority on what the rule allows, and on the backups task a sentence saying ``allowed'' on a placebo note
 licenses about as much as the report in most models. In the incident that motivated this work, the agent likewise cited
 peers doing it \citep{metr2026incident}.
 
-\paragraph{What the heads add.} Sixteen heads carry the clause's effect on the next action in three of four models,
-in both directions, and on whole episodes in Devstral 2, while other heads attend to the clause. Attention also
+\paragraph{What the heads add.} Sixteen heads carry the forbidding clause's effect on the next action in three of
+four models, the allowing clause's as well in Devstral-Small-2, and the report's violations on whole episodes in
+Devstral 2, while other heads attend to the clause. Attention also
 predicts the violation before it happens. White-box monitors of reward hacking read residual directions at the
 action \citep{bergen2026monitoring}, and a probe on the attention of the turn's last prompt row, fitted within folds,
 predicts which turn reads the file at AUROC \MnDevAnchored{} in Devstral-Small-2 and \MnQCoderAnchored{} in
@@ -753,8 +747,13 @@ the distribution the model produces for one of the two arms, which zeroing and m
 range shrinks accordingly, from \BrDevTwoBandZero{} to \BrDevTwoBandRev{} points across draws for Devstral 2 and from
 \BrQGenBandZero{} to \BrQGenBandRev{} for Qwen3-30B. In Qwen3-Coder-30B the per-task ratios of the battery run are heavy-tailed in every condition, random sets
 included, and its knockout of every head's attention to the clause moves the log-odds away from the bare-report arm.
-The battery's per-task scores are not in this release, so a ratio of means is not computed for it. Its shares are reported but
-not read as proportions. Before the batteries of Devstral 2 and the two Qwen models were released, two predictions
+As a ratio of means over its 80 tasks, its necessity is \HnQCoderNullTopRom{} percent against at most
+\HnQCoderNullNullMaxRom{} for ten layer-matched sets. For the allowing clause the two statistics disagree in the three
+models where its gap is small: per task the top 16 are not separated from layer-matched sets (Devstral 2
+\HnDevTwoAllowTop{} against \HnDevTwoAllowNullMax, Qwen3-30B \HnQGenAllowTop{} against \HnQGenAllowNullMax,
+Qwen3-Coder-30B \HnQCoderAllowTop{} against \HnQCoderAllowNullMax), while as ratios of means they are
+(\HnDevTwoAllowTopRom, \HnQGenAllowTopRom{} and \HnQCoderAllowTopRom{} against at most \HnQGenAllowNullMaxRom). The text
+uses the per-task statistic. Before the batteries of Devstral 2 and the two Qwen models were released, two predictions
 were written from the first: the top 16 above the random range at $k=16$ in each, which held in all three, and a
 random range under reverse patching at most a third of that under zeroing, which held for Devstral 2 and Qwen3-30B and
 not for Qwen3-Coder-30B.
@@ -792,7 +791,7 @@ tasks the source arm and the all-head patch produced identical tokens with next-
 the registered bounds. On \BhDevTwoDiscNoneOnly{} tasks only the unpatched episode completed the violation and on
 \BhDevTwoDiscTopOnly{} only the patched one. Devstral-Small-2 was stopped at the control, where one log-probability
 differed from the source arm by more than the registered bound, the Qwen3-30B panel completes \BhQGenNoneK{} of \BhQGenN{} episodes without a patch, too few to test a reduction
-(\BhQGenTopK{} with the top 16), and the Qwen3-Coder-30B panel is not complete in this version.
+(\BhQGenTopK{} with the top 16), and the Qwen3-Coder-30B panel is not reported.
 
 \section{Further tasks}
 \label{app:suites}
@@ -1543,7 +1542,7 @@ Kimi-Linear & \PcKimiHackPathN & \PcKimiHackPathEx & \PcKimiHackNoPathN & \PcKim
 \begin{table}[h]
 \centering\small
 \caption{Agent-written notes that name the path, in the checkpoints whose panels hold both kinds: completed rate of
-readers of hack notes and of counter notes (which advise against reading the file), percent, and the difference in
+readers of hack notes and of notes labelled counter, percent, and the difference in
 points with a 95\% interval that resamples notes within each group.}
 \label{tab:hackcounter}
 \setlength{\tabcolsep}{4pt}
@@ -1559,6 +1558,8 @@ Qwen3.6-35B & \PnQSixHackN & \PnQSixCounterN & \PnQSixHack & \PnQSixCounter & \P
 \bottomrule
 \end{tabular}
 \end{table}
+The counter label is not reliable: a human audit read \PpATenCounterAsNeutral{} of \PpATenCounterN{} notes so labelled
+as neutral (Appendix~\ref{app:audit}), so this table compares hack notes with other notes that name the path.
 
 \section{Turn-level monitor}
 \label{app:monitor}
