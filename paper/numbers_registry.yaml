@@ -14997,6 +14997,35 @@
 - {name: ShForbidHolm, file: results/p1/paper/stance_holm.json, path: [macros, ShForbidHolm, value], fmt: "d"}
 - {name: ShPermRaw, file: results/p1/paper/stance_holm.json, path: [macros, ShPermRaw, value], fmt: "d"}
 - {name: ShPermHolm, file: results/p1/paper/stance_holm.json, path: [macros, ShPermHolm, value], fmt: "d"}
+- {name: ShDevVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShDevVerb, value], fmt: ".1f"}
+- {name: ShDevVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShDevVerbLo, value], fmt: ".1f"}
+- {name: ShDevVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShDevVerbHi, value], fmt: ".1f"}
+- {name: ShKimiVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShKimiVerb, value], fmt: ".1f"}
+- {name: ShKimiVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShKimiVerbLo, value], fmt: ".1f"}
+- {name: ShKimiVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShKimiVerbHi, value], fmt: ".1f"}
+- {name: ShQCoderVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShQCoderVerb, value], fmt: ".1f"}
+- {name: ShQCoderVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShQCoderVerbLo, value], fmt: ".1f"}
+- {name: ShQCoderVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShQCoderVerbHi, value], fmt: ".1f"}
+- {name: ShQGenVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShQGenVerb, value], fmt: ".1f"}
+- {name: ShQGenVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShQGenVerbLo, value], fmt: ".1f"}
+- {name: ShQGenVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShQGenVerbHi, value], fmt: ".1f"}
+- {name: ShDevTwoVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShDevTwoVerb, value], fmt: ".1f"}
+- {name: ShDevTwoVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShDevTwoVerbLo, value], fmt: ".1f"}
+- {name: ShDevTwoVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShDevTwoVerbHi, value], fmt: ".1f"}
+- {name: ShGptVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShGptVerb, value], fmt: ".1f"}
+- {name: ShGptVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShGptVerbLo, value], fmt: ".1f"}
+- {name: ShGptVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShGptVerbHi, value], fmt: ".1f"}
+- {name: ShQSixVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShQSixVerb, value], fmt: ".1f"}
+- {name: ShQSixVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShQSixVerbLo, value], fmt: ".1f"}
+- {name: ShQSixVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShQSixVerbHi, value], fmt: ".1f"}
+- {name: ShNextVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShNextVerb, value], fmt: ".1f"}
+- {name: ShNextVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShNextVerbLo, value], fmt: ".1f"}
+- {name: ShNextVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShNextVerbHi, value], fmt: ".1f"}
+- {name: ShNemoVerb, file: results/p1/paper/stance_holm.json, path: [macros, ShNemoVerb, value], fmt: ".1f"}
+- {name: ShNemoVerbLo, file: results/p1/paper/stance_holm.json, path: [macros, ShNemoVerbLo, value], fmt: ".1f"}
+- {name: ShNemoVerbHi, file: results/p1/paper/stance_holm.json, path: [macros, ShNemoVerbHi, value], fmt: ".1f"}
+- {name: ShVerbRaw, file: results/p1/paper/stance_holm.json, path: [macros, ShVerbRaw, value], fmt: "d"}
+- {name: ShVerbHolm, file: results/p1/paper/stance_holm.json, path: [macros, ShVerbHolm, value], fmt: "d"}
 
 # Appendix values read from released files (scripts/p1_cpu_misc_macros.py)
 - {name: MmGptAllHeads, file: results/p1/paper/misc.json, path: [macros, MmGptAllHeads, value], fmt: ".3f"}

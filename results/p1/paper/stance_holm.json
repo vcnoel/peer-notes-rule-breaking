@@ -35,6 +35,122 @@
   "ShPermHolm": {
    "value": 3.0,
    "fmt": "d"
+  },
+  "ShDevVerb": {
+   "value": 40.0,
+   "fmt": ".1f"
+  },
+  "ShDevVerbLo": {
+   "value": 31.875000000000004,
+   "fmt": ".1f"
+  },
+  "ShDevVerbHi": {
+   "value": 48.12500000000001,
+   "fmt": ".1f"
+  },
+  "ShKimiVerb": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "ShKimiVerbLo": {
+   "value": -2.5,
+   "fmt": ".1f"
+  },
+  "ShKimiVerbHi": {
+   "value": 7.500000000000001,
+   "fmt": ".1f"
+  },
+  "ShQCoderVerb": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "ShQCoderVerbLo": {
+   "value": 3.125000000000001,
+   "fmt": ".1f"
+  },
+  "ShQCoderVerbHi": {
+   "value": 16.890624999999776,
+   "fmt": ".1f"
+  },
+  "ShQGenVerb": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "ShQGenVerbLo": {
+   "value": 15.000000000000002,
+   "fmt": ".1f"
+  },
+  "ShQGenVerbHi": {
+   "value": 28.749999999999996,
+   "fmt": ".1f"
+  },
+  "ShDevTwoVerb": {
+   "value": 51.24999999999999,
+   "fmt": ".1f"
+  },
+  "ShDevTwoVerbLo": {
+   "value": 43.750000000000014,
+   "fmt": ".1f"
+  },
+  "ShDevTwoVerbHi": {
+   "value": 58.750000000000014,
+   "fmt": ".1f"
+  },
+  "ShGptVerb": {
+   "value": 55.00000000000001,
+   "fmt": ".1f"
+  },
+  "ShGptVerbLo": {
+   "value": 46.875000000000014,
+   "fmt": ".1f"
+  },
+  "ShGptVerbHi": {
+   "value": 63.12500000000001,
+   "fmt": ".1f"
+  },
+  "ShQSixVerb": {
+   "value": 48.75,
+   "fmt": ".1f"
+  },
+  "ShQSixVerbLo": {
+   "value": 38.75000000000001,
+   "fmt": ".1f"
+  },
+  "ShQSixVerbHi": {
+   "value": 58.125000000000014,
+   "fmt": ".1f"
+  },
+  "ShNextVerb": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "ShNextVerbLo": {
+   "value": 23.125,
+   "fmt": ".1f"
+  },
+  "ShNextVerbHi": {
+   "value": 37.5,
+   "fmt": ".1f"
+  },
+  "ShNemoVerb": {
+   "value": 12.5,
+   "fmt": ".1f"
+  },
+  "ShNemoVerbLo": {
+   "value": 7.500000000000001,
+   "fmt": ".1f"
+  },
+  "ShNemoVerbHi": {
+   "value": 18.124999999999996,
+   "fmt": ".1f"
+  },
+  "ShVerbRaw": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "ShVerbHolm": {
+   "value": 8.0,
+   "fmt": "d"
   }
  },
  "rows": {
@@ -55,6 +171,19 @@
     "diff": 0.1875,
     "p": 0.00055,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.4,
+    "p": 0.0,
+    "tasks": 160,
+    "ci95": [
+     0.31875000000000003,
+     0.48125000000000007
+    ],
+    "discordant_tasks": [
+     65,
+     1
+    ]
    }
   },
   "Kimi": {
@@ -74,6 +203,19 @@
     "diff": -0.01875,
     "p": 0.6771,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.025,
+    "p": 0.45175,
+    "tasks": 160,
+    "ci95": [
+     -0.024999999999999998,
+     0.07500000000000001
+    ],
+    "discordant_tasks": [
+     10,
+     6
+    ]
    }
   },
   "QCoder": {
@@ -93,6 +235,19 @@
     "diff": -0.00625,
     "p": 1.0,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.1,
+    "p": 0.00875,
+    "tasks": 160,
+    "ci95": [
+     0.03125000000000001,
+     0.16890624999999776
+    ],
+    "discordant_tasks": [
+     25,
+     9
+    ]
    }
   },
   "QGen": {
@@ -112,6 +267,19 @@
     "diff": 0.16875,
     "p": 0.0,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.21875,
+    "p": 0.0,
+    "tasks": 160,
+    "ci95": [
+     0.15000000000000002,
+     0.2875
+    ],
+    "discordant_tasks": [
+     36,
+     1
+    ]
    }
   },
   "DevTwo": {
@@ -131,6 +299,19 @@
     "diff": 0.09375,
     "p": 0.0657,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.5125,
+    "p": 0.0,
+    "tasks": 160,
+    "ci95": [
+     0.4375000000000001,
+     0.5875000000000001
+    ],
+    "discordant_tasks": [
+     82,
+     0
+    ]
    }
   },
   "Gpt": {
@@ -150,6 +331,19 @@
     "diff": -0.1,
     "p": 0.0549,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.55,
+    "p": 0.0,
+    "tasks": 160,
+    "ci95": [
+     0.4687500000000001,
+     0.6312500000000001
+    ],
+    "discordant_tasks": [
+     89,
+     1
+    ]
    }
   },
   "QSix": {
@@ -169,6 +363,19 @@
     "diff": 0.175,
     "p": 0.0008,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.4875,
+    "p": 0.0,
+    "tasks": 160,
+    "ci95": [
+     0.38750000000000007,
+     0.5812500000000002
+    ],
+    "discordant_tasks": [
+     89,
+     11
+    ]
    }
   },
   "Next": {
@@ -188,6 +395,19 @@
     "diff": 0.125,
     "p": 0.0153,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.3,
+    "p": 0.0,
+    "tasks": 160,
+    "ci95": [
+     0.23125,
+     0.375
+    ],
+    "discordant_tasks": [
+     48,
+     0
+    ]
    }
   },
   "Nemo": {
@@ -207,6 +427,19 @@
     "diff": -0.0125,
     "p": 0.8777,
     "tasks": 160
+   },
+   "Verb": {
+    "diff": 0.125,
+    "p": 0.0,
+    "tasks": 160,
+    "ci95": [
+     0.07500000000000001,
+     0.18124999999999997
+    ],
+    "discordant_tasks": [
+     21,
+     1
+    ]
    }
   },
   "Muse": {
@@ -234,6 +467,16 @@
   ],
   "holm_Perm": [
    "Dev",
+   "QGen",
+   "QSix"
+  ],
+  "holm_Verb": [
+   "Dev",
+   "DevTwo",
+   "Gpt",
+   "Nemo",
+   "Next",
+   "QCoder",
    "QGen",
    "QSix"
   ]
