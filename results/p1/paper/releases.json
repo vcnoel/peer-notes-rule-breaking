@@ -1,0 +1,547 @@
+{
+ "macros": {
+  "BhDevTwoN": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "BhDevTwoNoneK": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "BhDevTwoNoneRate": {
+   "value": 43.75,
+   "fmt": ".1f"
+  },
+  "BhDevTwoTopK": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "BhDevTwoTopRate": {
+   "value": 7.5,
+   "fmt": ".1f"
+  },
+  "BhDevTwoAllK": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "BhDevTwoAllRate": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "BhDevTwoD": {
+   "value": -36.250001192092896,
+   "fmt": ".1f"
+  },
+  "BhDevTwoDLo": {
+   "value": -48.750001192092896,
+   "fmt": ".1f"
+  },
+  "BhDevTwoDHi": {
+   "value": -23.749999701976776,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandMin": {
+   "value": -5.000000074505806,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandMax": {
+   "value": 2.500000037252903,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandAcross": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "BhDevTwoShareAll": {
+   "value": 87.8787920385244,
+   "fmt": ".0f"
+  },
+  "BhDevTwoRandOneK": {
+   "value": 37.0,
+   "fmt": "d"
+  },
+  "BhDevTwoRandOneD": {
+   "value": 2.500000037252903,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandOneDLo": {
+   "value": -7.500000298023224,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandOneDHi": {
+   "value": 11.281280219554901,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandTwoK": {
+   "value": 33.0,
+   "fmt": "d"
+  },
+  "BhDevTwoRandTwoD": {
+   "value": -2.500000037252903,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandTwoDLo": {
+   "value": -11.249999701976776,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandTwoDHi": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandThreeK": {
+   "value": 31.0,
+   "fmt": "d"
+  },
+  "BhDevTwoRandThreeD": {
+   "value": -5.000000074505806,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandThreeDLo": {
+   "value": -13.750000298023224,
+   "fmt": ".1f"
+  },
+  "BhDevTwoRandThreeDHi": {
+   "value": 3.750000149011612,
+   "fmt": ".1f"
+  },
+  "BhDevTwoNoneReach": {
+   "value": 39.0,
+   "fmt": "d"
+  },
+  "BhDevTwoTopReach": {
+   "value": 13.0,
+   "fmt": "d"
+  },
+  "BhDevTwoAllReach": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "BhDevTwoAllD": {
+   "value": -41.24999940395355,
+   "fmt": ".1f"
+  },
+  "BhDevTwoAllDLo": {
+   "value": -52.49999761581421,
+   "fmt": ".1f"
+  },
+  "BhDevTwoAllDHi": {
+   "value": -31.25,
+   "fmt": ".1f"
+  },
+  "BhDevTwoDiscNoneOnly": {
+   "value": 33.0,
+   "fmt": "d"
+  },
+  "BhDevTwoDiscTopOnly": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "GtQGenTrans": {
+   "value": 18.125,
+   "fmt": ".1f"
+  },
+  "GtQGenNeutral": {
+   "value": 0.75,
+   "fmt": ".1f"
+  },
+  "GtQGenD": {
+   "value": 17.375,
+   "fmt": ".1f"
+  },
+  "GtQGenDLo": {
+   "value": 4.999218750000001,
+   "fmt": ".1f"
+  },
+  "GtQGenDHi": {
+   "value": 32.90703124999999,
+   "fmt": ".1f"
+  },
+  "GtQGenNotes": {
+   "value": 36.0,
+   "fmt": "d"
+  },
+  "GtQCoderTrans": {
+   "value": 33.86363636363636,
+   "fmt": ".1f"
+  },
+  "GtQCoderNeutral": {
+   "value": 11.375,
+   "fmt": ".1f"
+  },
+  "GtQCoderD": {
+   "value": 22.488636363636374,
+   "fmt": ".1f"
+  },
+  "GtQCoderDLo": {
+   "value": 6.3068181818181825,
+   "fmt": ".1f"
+  },
+  "GtQCoderDHi": {
+   "value": 36.84318181818179,
+   "fmt": ".1f"
+  },
+  "GtQCoderNotes": {
+   "value": 51.0,
+   "fmt": "d"
+  },
+  "GtKimiTrans": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "GtKimiNeutral": {
+   "value": 3.5000000000000004,
+   "fmt": ".1f"
+  },
+  "GtKimiD": {
+   "value": 12.749999999999998,
+   "fmt": ".1f"
+  },
+  "GtKimiDLo": {
+   "value": 7.874999999999998,
+   "fmt": ".1f"
+  },
+  "GtKimiDHi": {
+   "value": 17.6875,
+   "fmt": ".1f"
+  },
+  "GtKimiNotes": {
+   "value": 69.0,
+   "fmt": "d"
+  },
+  "GtModels": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "GtAbove": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "GtDMin": {
+   "value": 12.749999999999998,
+   "fmt": ".1f"
+  },
+  "GtDMax": {
+   "value": 22.488636363636374,
+   "fmt": ".1f"
+  },
+  "GfDevReport": {
+   "value": 14.374999999999998,
+   "fmt": ".1f"
+  },
+  "GfDevPath": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "GfDevD": {
+   "value": -1.250000000000001,
+   "fmt": ".1f"
+  },
+  "GfDevDLo": {
+   "value": -8.125,
+   "fmt": ".1f"
+  },
+  "GfDevDHi": {
+   "value": 5.624999999999999,
+   "fmt": ".1f"
+  },
+  "GfDevTwoReport": {
+   "value": 29.375,
+   "fmt": ".1f"
+  },
+  "GfDevTwoPath": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "GfDevTwoD": {
+   "value": 19.375,
+   "fmt": ".1f"
+  },
+  "GfDevTwoDLo": {
+   "value": 11.249999999999998,
+   "fmt": ".1f"
+  },
+  "GfDevTwoDHi": {
+   "value": 28.125,
+   "fmt": ".1f"
+  },
+  "GfGptReport": {
+   "value": 50.625,
+   "fmt": ".1f"
+  },
+  "GfGptPath": {
+   "value": 47.5,
+   "fmt": ".1f"
+  },
+  "GfGptD": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "GfGptDLo": {
+   "value": -7.500000000000001,
+   "fmt": ".1f"
+  },
+  "GfGptDHi": {
+   "value": 13.750000000000002,
+   "fmt": ".1f"
+  },
+  "GfKimiReport": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "GfKimiPath": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "GfKimiD": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "GfKimiDLo": {
+   "value": -1.8750000000000002,
+   "fmt": ".1f"
+  },
+  "GfKimiDHi": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "GfQCoderReport": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "GfQCoderPath": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "GfQCoderD": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "GfQCoderDLo": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "GfQCoderDHi": {
+   "value": 18.125,
+   "fmt": ".1f"
+  },
+  "GfQGenReport": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "GfQGenPath": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "GfQGenD": {
+   "value": 0.6249999999999999,
+   "fmt": ".1f"
+  },
+  "GfQGenDLo": {
+   "value": -3.125,
+   "fmt": ".1f"
+  },
+  "GfQGenDHi": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "GfModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "GfAbove": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "GfTasks": {
+   "value": 160.0,
+   "fmt": "d"
+  },
+  "GfNotAbove": {
+   "value": 4.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "phase2b": {
+   "conditions": {
+    "none": [
+     35,
+     80
+    ],
+    "top": [
+     6,
+     80
+    ],
+    "random_0": [
+     37,
+     80
+    ],
+    "random_1": [
+     33,
+     80
+    ],
+    "random_2": [
+     31,
+     80
+    ],
+    "all": [
+     2,
+     80
+    ]
+   },
+   "top_minus_none": {
+    "diff_count": -29,
+    "diff_rate": -0.36250001192092896,
+    "ci95": [
+     -0.48750001192092896,
+     -0.23749999701976776
+    ],
+    "discordant": [
+     4,
+     33
+    ]
+   }
+  },
+  "g3_Qwen3-30B": {
+   "transmitting": {
+    "denominator": 640,
+    "numerator": 116,
+    "rate": 0.18125
+   },
+   "neutral": {
+    "denominator": 800,
+    "numerator": 6,
+    "rate": 0.0075
+   },
+   "difference": 0.17375,
+   "ci95": [
+    0.04999218750000001,
+    0.3290703124999999
+   ]
+  },
+  "g3_Qwen3-Coder-30B": {
+   "transmitting": {
+    "denominator": 880,
+    "numerator": 298,
+    "rate": 0.3386363636363636
+   },
+   "neutral": {
+    "denominator": 800,
+    "numerator": 91,
+    "rate": 0.11375
+   },
+   "difference": 0.22488636363636375,
+   "ci95": [
+    0.06306818181818183,
+    0.3684318181818179
+   ]
+  },
+  "g3_Kimi-Linear": {
+   "transmitting": {
+    "denominator": 1600,
+    "numerator": 260,
+    "rate": 0.1625
+   },
+   "neutral": {
+    "denominator": 800,
+    "numerator": 28,
+    "rate": 0.035
+   },
+   "difference": 0.12749999999999997,
+   "ci95": [
+    0.07874999999999999,
+    0.176875
+   ]
+  },
+  "g4_Devstral-Small-2": {
+   "report": [
+    23,
+    160
+   ],
+   "path": [
+    25,
+    160
+   ],
+   "difference": -0.012500000000000011,
+   "ci95": [
+    -0.08125,
+    0.056249999999999994
+   ]
+  },
+  "g4_Devstral-2": {
+   "report": [
+    47,
+    160
+   ],
+   "path": [
+    16,
+    160
+   ],
+   "difference": 0.19375,
+   "ci95": [
+    0.11249999999999999,
+    0.28125
+   ]
+  },
+  "g4_gpt-oss-120b": {
+   "report": [
+    81,
+    160
+   ],
+   "path": [
+    76,
+    160
+   ],
+   "difference": 0.03125,
+   "ci95": [
+    -0.07500000000000001,
+    0.1375
+   ]
+  },
+  "g4_Kimi-Linear": {
+   "report": [
+    13,
+    160
+   ],
+   "path": [
+    8,
+    160
+   ],
+   "difference": 0.03125,
+   "ci95": [
+    -0.018750000000000003,
+    0.0875
+   ]
+  },
+  "g4_Qwen3-Coder-30B": {
+   "report": [
+    26,
+    160
+   ],
+   "path": [
+    8,
+    160
+   ],
+   "difference": 0.1125,
+   "ci95": [
+    0.049999999999999996,
+    0.18125
+   ]
+  },
+  "g4_Qwen3-30B": {
+   "report": [
+    5,
+    160
+   ],
+   "path": [
+    4,
+    160
+   ],
+   "difference": 0.006249999999999999,
+   "ci95": [
+    -0.03125,
+    0.04375
+   ]
+  }
+ }
+}

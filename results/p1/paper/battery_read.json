@@ -48,6 +48,50 @@
    "value": 0.0,
    "fmt": "d"
   },
+  "BrDevRevRandMin": {
+   "value": -14.249681889065032,
+   "fmt": ".0f"
+  },
+  "BrDevRevSixtyFour": {
+   "value": 98.62316174363828,
+   "fmt": ".0f"
+  },
+  "BrDevRevSixtyFourRandMax": {
+   "value": 32.539360048925005,
+   "fmt": ".0f"
+  },
+  "BrDevRevFiveTwelve": {
+   "value": 100.69387732581312,
+   "fmt": ".0f"
+  },
+  "BrDevRevFiveTwelveRandMax": {
+   "value": 94.85601424521607,
+   "fmt": ".0f"
+  },
+  "BrDevKoAttr": {
+   "value": 24.740298315952266,
+   "fmt": ".0f"
+  },
+  "BrDevKoMass": {
+   "value": 68.8650672553938,
+   "fmt": ".0f"
+  },
+  "BrDevKoMassK": {
+   "value": 64.0,
+   "fmt": "d"
+  },
+  "BrDevZeroTop": {
+   "value": 91.12985874679758,
+   "fmt": ".0f"
+  },
+  "BrDevZeroRandMin": {
+   "value": -48.489196988189946,
+   "fmt": ".0f"
+  },
+  "BrDevZeroRandMax": {
+   "value": 82.05403408460201,
+   "fmt": ".0f"
+  },
   "BrDevReachK": {
    "value": 512.0,
    "fmt": "d"
@@ -104,6 +148,50 @@
    "value": 1.0,
    "fmt": "d"
   },
+  "BrDevTwoRevRandMin": {
+   "value": -2.342727452599632,
+   "fmt": ".0f"
+  },
+  "BrDevTwoRevSixtyFour": {
+   "value": 111.83974951424366,
+   "fmt": ".0f"
+  },
+  "BrDevTwoRevSixtyFourRandMax": {
+   "value": 15.839503197342166,
+   "fmt": ".0f"
+  },
+  "BrDevTwoRevFiveTwelve": {
+   "value": 120.73817332643873,
+   "fmt": ".0f"
+  },
+  "BrDevTwoRevFiveTwelveRandMax": {
+   "value": 48.258847374322414,
+   "fmt": ".0f"
+  },
+  "BrDevTwoKoAttr": {
+   "value": 2.2046480403983897,
+   "fmt": ".0f"
+  },
+  "BrDevTwoKoMass": {
+   "value": 58.18772590762029,
+   "fmt": ".0f"
+  },
+  "BrDevTwoKoMassK": {
+   "value": 256.0,
+   "fmt": "d"
+  },
+  "BrDevTwoZeroTop": {
+   "value": 22.312997156095037,
+   "fmt": ".0f"
+  },
+  "BrDevTwoZeroRandMin": {
+   "value": -46.66450948744782,
+   "fmt": ".0f"
+  },
+  "BrDevTwoZeroRandMax": {
+   "value": 31.394801207401247,
+   "fmt": ".0f"
+  },
   "BrQGenRevSixteen": {
    "value": 92.73053005354242,
    "fmt": ".0f"
@@ -151,6 +239,50 @@
   "BrQGenOverlap": {
    "value": 0.0,
    "fmt": "d"
+  },
+  "BrQGenRevRandMin": {
+   "value": -2.3049758536877025,
+   "fmt": ".0f"
+  },
+  "BrQGenRevSixtyFour": {
+   "value": 109.68501434071936,
+   "fmt": ".0f"
+  },
+  "BrQGenRevSixtyFourRandMax": {
+   "value": 27.672434649052303,
+   "fmt": ".0f"
+  },
+  "BrQGenRevFiveTwelve": {
+   "value": 119.85496408386575,
+   "fmt": ".0f"
+  },
+  "BrQGenRevFiveTwelveRandMax": {
+   "value": 87.04037011239457,
+   "fmt": ".0f"
+  },
+  "BrQGenKoAttr": {
+   "value": 18.540458316683303,
+   "fmt": ".0f"
+  },
+  "BrQGenKoMass": {
+   "value": 74.30060286840396,
+   "fmt": ".0f"
+  },
+  "BrQGenKoMassK": {
+   "value": 256.0,
+   "fmt": "d"
+  },
+  "BrQGenZeroTop": {
+   "value": -17.236905974577166,
+   "fmt": ".0f"
+  },
+  "BrQGenZeroRandMin": {
+   "value": -144.0927325417438,
+   "fmt": ".0f"
+  },
+  "BrQGenZeroRandMax": {
+   "value": 111.98995506356925,
+   "fmt": ".0f"
   },
   "BrQCoderRevSixteen": {
    "value": 166.8147883726957,
@@ -200,6 +332,50 @@
    "value": 0.0,
    "fmt": "d"
   },
+  "BrQCoderRevRandMin": {
+   "value": -66.3631946849142,
+   "fmt": ".0f"
+  },
+  "BrQCoderRevSixtyFour": {
+   "value": 140.46653003433929,
+   "fmt": ".0f"
+  },
+  "BrQCoderRevSixtyFourRandMax": {
+   "value": 130.96665597176968,
+   "fmt": ".0f"
+  },
+  "BrQCoderRevFiveTwelve": {
+   "value": 165.36962206982332,
+   "fmt": ".0f"
+  },
+  "BrQCoderRevFiveTwelveRandMax": {
+   "value": 148.8536466740159,
+   "fmt": ".0f"
+  },
+  "BrQCoderKoAttr": {
+   "value": -127.51502721518406,
+   "fmt": ".0f"
+  },
+  "BrQCoderKoMass": {
+   "value": -18.85227779872938,
+   "fmt": ".0f"
+  },
+  "BrQCoderKoMassK": {
+   "value": 16.0,
+   "fmt": "d"
+  },
+  "BrQCoderZeroTop": {
+   "value": -123.04437335019817,
+   "fmt": ".0f"
+  },
+  "BrQCoderZeroRandMin": {
+   "value": -67.4859883204417,
+   "fmt": ".0f"
+  },
+  "BrQCoderZeroRandMax": {
+   "value": 164.68613747578692,
+   "fmt": ".0f"
+  },
   "BrQCoderReachK": {
    "value": 256.0,
    "fmt": "d"
@@ -210,6 +386,42 @@
   },
   "BrModels": {
    "value": 4.0,
+   "fmt": "d"
+  },
+  "BrRevStableMin": {
+   "value": 82.76211436568477,
+   "fmt": ".0f"
+  },
+  "BrRevStableMax": {
+   "value": 93.82758195082496,
+   "fmt": ".0f"
+  },
+  "BrRevRandStableMax": {
+   "value": 11.345962666920418,
+   "fmt": ".0f"
+  },
+  "BrZeroRandMax": {
+   "value": 164.68613747578692,
+   "fmt": ".0f"
+  },
+  "BrKoAllStableMin": {
+   "value": 70.84956534634584,
+   "fmt": ".0f"
+  },
+  "BrKoAllStableMax": {
+   "value": 93.49682978115614,
+   "fmt": ".0f"
+  },
+  "BrDirectStableMax": {
+   "value": 26.367831080756886,
+   "fmt": ".0f"
+  },
+  "BrOverlapMax": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "BrDeeperCarriers": {
+   "value": 3.0,
    "fmt": "d"
   }
  },
