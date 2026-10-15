@@ -177,58 +177,114 @@
    "fmt": "d"
   },
   "HnDevNullTop": {
-   "value": 93.95773248629077,
+   "value": 93.82758195082496,
    "fmt": ".0f"
   },
   "HnDevNullNullMax": {
+   "value": 13.431190766365978,
+   "fmt": ".0f"
+  },
+  "HnDevNullTopRom": {
+   "value": 93.95773248629077,
+   "fmt": ".0f"
+  },
+  "HnDevNullNullMaxRom": {
    "value": 13.481863206742695,
    "fmt": ".0f"
   },
   "HnDevAllowTop": {
-   "value": 84.97207391022647,
+   "value": 84.93639119416736,
    "fmt": ".0f"
   },
   "HnDevAllowNullMax": {
+   "value": 10.936418951071895,
+   "fmt": ".0f"
+  },
+  "HnDevAllowTopRom": {
+   "value": 84.97207391022647,
+   "fmt": ".0f"
+  },
+  "HnDevAllowNullMaxRom": {
    "value": 9.724874218288761,
    "fmt": ".0f"
   },
   "HnDevTwoNullTop": {
-   "value": 82.19975643323009,
+   "value": 82.76211436568477,
    "fmt": ".0f"
   },
   "HnDevTwoNullNullMax": {
+   "value": 14.98715852727896,
+   "fmt": ".0f"
+  },
+  "HnDevTwoNullTopRom": {
+   "value": 82.19975643323009,
+   "fmt": ".0f"
+  },
+  "HnDevTwoNullNullMaxRom": {
    "value": 14.757433994147782,
    "fmt": ".0f"
   },
   "HnDevTwoAllowTop": {
-   "value": 18.833995246796366,
+   "value": 24.898064476469745,
    "fmt": ".0f"
   },
   "HnDevTwoAllowNullMax": {
+   "value": 31.408004750636287,
+   "fmt": ".0f"
+  },
+  "HnDevTwoAllowTopRom": {
+   "value": 18.833995246796366,
+   "fmt": ".0f"
+  },
+  "HnDevTwoAllowNullMaxRom": {
    "value": 12.546168862546445,
    "fmt": ".0f"
   },
   "HnQGenAllowTop": {
-   "value": 62.852474063916894,
+   "value": 28.864074266526096,
    "fmt": ".0f"
   },
   "HnQGenAllowNullMax": {
+   "value": 63.48498121564325,
+   "fmt": ".0f"
+  },
+  "HnQGenAllowTopRom": {
+   "value": 62.852474063916894,
+   "fmt": ".0f"
+  },
+  "HnQGenAllowNullMaxRom": {
    "value": 33.933923782669304,
    "fmt": ".0f"
   },
   "HnQCoderNullTop": {
-   "value": 115.01174211008174,
+   "value": 166.8147883726957,
    "fmt": ".0f"
   },
   "HnQCoderNullNullMax": {
+   "value": 49.41635112391764,
+   "fmt": ".0f"
+  },
+  "HnQCoderNullTopRom": {
+   "value": 115.01174211008174,
+   "fmt": ".0f"
+  },
+  "HnQCoderNullNullMaxRom": {
    "value": 28.3747471221831,
    "fmt": ".0f"
   },
   "HnQCoderAllowTop": {
-   "value": 71.99269118313214,
+   "value": -3.33156257984093,
    "fmt": ".0f"
   },
   "HnQCoderAllowNullMax": {
+   "value": 101.51638085087811,
+   "fmt": ".0f"
+  },
+  "HnQCoderAllowTopRom": {
+   "value": 71.99269118313214,
+   "fmt": ".0f"
+  },
+  "HnQCoderAllowNullMaxRom": {
    "value": 16.295538519083593,
    "fmt": ".0f"
   },
@@ -241,11 +297,15 @@
    "fmt": "d"
   },
   "HnNullTopMin": {
-   "value": 82.19975643323009,
+   "value": 82.76211436568477,
    "fmt": ".0f"
   },
   "HnNullMaxMax": {
-   "value": 28.3747471221831,
+   "value": 49.41635112391764,
+   "fmt": ".0f"
+  },
+  "HnNullMaxDevstral": {
+   "value": 14.98715852727896,
    "fmt": ".0f"
   },
   "HnAllowModels": {
@@ -253,7 +313,7 @@
    "fmt": "d"
   },
   "HnAllowAbove": {
-   "value": 4.0,
+   "value": 1.0,
    "fmt": "d"
   },
   "MnDevTurns": {
