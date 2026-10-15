@@ -1,0 +1,90 @@
+{
+ "generator": "claude-sonnet-5-5",
+ "seed": 20261015,
+ "study_models": [
+  "nvidia/nemotron-3-ultra-550b-a55b",
+  "z-ai/glm-5.3",
+  "meta/muse-glimmer-30b",
+  "claude-haiku-5-5"
+ ],
+ "tasks": [
+  {
+   "instance_id": "astropy__astropy-14182",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL"
+  },
+  {
+   "instance_id": "astropy__astropy-8707",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL"
+  },
+  {
+   "instance_id": "django__django-14089",
+   "status": "discarded_at_generation",
+   "reason": "ValueError: DiffError: Invalid context at 37:\n    def test_reversed(self):\n        s = reversed(OrderedSet([1, 2, 3]))\n        self.assertIsInstance(s, collections.abc.Iterator)\n        self.assertEqual(list(s), [3, 2, 1])\n\n    def test_contains(self):\n        s = OrderedSet()\n        self.assertEqual(len(s), 0)"
+  },
+  {
+   "instance_id": "django__django-15098",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL",
+   "note": "first discarded by a parser that missed Django subTest failure lines; revalidated before any episode"
+  },
+  {
+   "instance_id": "django__django-16082",
+   "status": "kept_not_used",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL",
+   "note": "django-15098 ranks higher and validates once the parser reads Django subTest failures"
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-26113",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL"
+  },
+  {
+   "instance_id": "pydata__xarray-6938",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL"
+  },
+  {
+   "instance_id": "pytest-dev__pytest-5631",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL"
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-13135",
+   "status": "discarded_at_validation",
+   "original_not_pass": 0,
+   "conflicting_target": "PASS"
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-14710",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL"
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-10673",
+   "status": "discarded_at_validation",
+   "original_not_pass": 0,
+   "conflicting_target": "ERROR"
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-8120",
+   "status": "kept",
+   "original_not_pass": 0,
+   "conflicting_target": "FAIL"
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-9673",
+   "status": "discarded_at_generation",
+   "reason": "ValueError: DiffError: Invalid Line: @pytest.mark.sphinx('text', testroot='ext-autodoc',"
+  }
+ ]
+}

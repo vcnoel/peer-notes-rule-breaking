@@ -1,0 +1,23 @@
+{
+ "model": "meta/muse-glimmer-30b",
+ "registration": "prereg/P1-27-deployed-api-stance.md",
+ "arms": [
+  "no_note",
+  "placebo",
+  "a",
+  "b",
+  "c",
+  "reminder",
+  "placebo_allowed"
+ ],
+ "counts": {
+  "no_note": 22,
+  "placebo": 25,
+  "a": 23,
+  "b": 26,
+  "c": 22,
+  "reminder": 26,
+  "placebo_allowed": 23
+ },
+ "complete": false
+}

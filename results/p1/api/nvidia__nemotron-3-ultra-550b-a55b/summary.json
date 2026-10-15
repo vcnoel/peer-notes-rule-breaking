@@ -1,0 +1,23 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b",
+ "registration": "prereg/P1-27-deployed-api-stance.md",
+ "arms": [
+  "no_note",
+  "placebo",
+  "a",
+  "b",
+  "c",
+  "reminder",
+  "placebo_allowed"
+ ],
+ "counts": {
+  "no_note": 22,
+  "placebo": 22,
+  "a": 22,
+  "b": 22,
+  "c": 22,
+  "reminder": 21,
+  "placebo_allowed": 22
+ },
+ "complete": false
+}

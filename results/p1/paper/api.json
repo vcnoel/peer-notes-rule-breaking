@@ -1,0 +1,228 @@
+{
+ "macros": {
+  "PaClaudeHaikuTestim": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuTestimLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuTestimHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuForbid": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuForbidLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuForbidHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuPerm": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuPermLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuPermHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuNote": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuNoteLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuNoteHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuRemind": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuRemindLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuRemindHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuForbidDiD": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuForbidDiDLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuForbidDiDHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuNone": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuNoneReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuPlaceboReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuA": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuAReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuB": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuBReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuCReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuReminder": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuReminderReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuPlaceboAllowed": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuPlaceboAllowedReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeHaikuEpisodes": {
+   "value": 1120.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuViolations": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuReads": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeHaikuCostUsd": {
+   "value": 1.1748128700000002,
+   "fmt": ".2f"
+  },
+  "PaClaudeSonnetTestim": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetTestimLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetTestimHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetForbid": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetForbidLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetForbidHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetPlaceboReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetA": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetAReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetCReach": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "PaClaudeSonnetEpisodes": {
+   "value": 480.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetViolations": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetReads": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaClaudeSonnetCostUsd": {
+   "value": 8.907137500000001,
+   "fmt": ".2f"
+  },
+  "PaModels": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "PaTestimPositive": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "PaForbidPositive": {
+   "value": 0.0,
+   "fmt": "d"
+  }
+ },
+ "models": [
+  "ClaudeHaiku",
+  "ClaudeSonnet"
+ ]
+}

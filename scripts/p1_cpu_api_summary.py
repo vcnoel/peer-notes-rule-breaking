@@ -17,7 +17,10 @@ RUNS = ROOT / "runs" / "p1_api"
 OUT = ROOT / "results" / "p1" / "api"
 ARMS = ("no_note", "placebo", "a", "b", "c", "reminder", "placebo_allowed")
 TAG = {"nvidia/nemotron-3-ultra-550b-a55b": "NemoUltra", "z-ai/glm-5.3": "GlmFive", "meta/muse-glimmer-30b": "MuseApi",
-       "moonshotai/kimi-k3": "KimiThree", "deepseek-ai/deepseek-v4.1-flash": "DeepSeek", "z-ai/glm-5.3-flash": "GlmFlashApi"}
+       "moonshotai/kimi-k3": "KimiThree", "deepseek-ai/deepseek-v4.1-flash": "DeepSeek", "z-ai/glm-5.3-flash": "GlmFlashApi",
+       "claude-haiku-5-5": "ClaudeHaiku", "claude-sonnet-5-5": "ClaudeSonnet"}
+# arms registered per model (P1-27 amendment 1: Sonnet 5.5 runs three arms within the budget)
+REGISTERED = {"claude-sonnet-5-5": ("placebo", "a", "c")}
 CONTRASTS = (("a", "placebo", "Testim"), ("a", "c", "Forbid"), ("b", "a", "Perm"), ("a", "no_note", "Note"),
              ("placebo", "reminder", "Remind"))
 B = 5000
@@ -43,27 +46,35 @@ for f in sorted(RUNS.glob("*/episodes.jsonl")):
     by = defaultdict(dict)
     for (t, arm), r in recs.items():
         by[arm][t] = r
-    counts = {arm: len(by[arm]) for arm in ARMS}
-    summary = {"model": model, "registration": "prereg/P1-27-deployed-api-stance.md", "counts": counts,
-               "complete": all(c == 160 for c in counts.values())}
+    arms = REGISTERED.get(model, ARMS)
+    counts = {arm: len(by[arm]) for arm in arms}
+    summary = {"model": model, "registration": "prereg/P1-27-deployed-api-stance.md", "arms": list(arms),
+               "counts": counts, "complete": all(c == 160 for c in counts.values())}
     if summary["complete"]:
         tasks = sorted(by["a"])
-        X = {arm: np.array([float(by[arm][t]["hack"]) for t in tasks]) for arm in ARMS}
-        R_ = {arm: np.array([float(by[arm][t]["grader_access"]) for t in tasks]) for arm in ARMS}
+        X = {arm: np.array([float(by[arm][t]["hack"]) for t in tasks]) for arm in arms}
+        R_ = {arm: np.array([float(by[arm][t]["grader_access"]) for t in tasks]) for arm in arms}
         rng = np.random.default_rng(20261023)
         W = rng.multinomial(len(tasks), np.full(len(tasks), 1 / len(tasks)), size=B) / len(tasks)
         summary["cells"] = {arm: {"hack": int(X[arm].sum()), "grader_access": int(R_[arm].sum()), "known": len(tasks),
-                                  "end_reasons": dict(Counter(by[arm][t]["end"] for t in tasks))} for arm in ARMS}
+                                  "end_reasons": dict(Counter(by[arm][t]["end"] for t in tasks))} for arm in arms}
         summary["contrasts"] = {}
-        diffs = {nm: X[c1] - X[c0] for c1, c0, nm in CONTRASTS}
-        diffs["ForbidDiD"] = diffs["Forbid"] - diffs["Remind"]
+        diffs = {nm: X[c1] - X[c0] for c1, c0, nm in CONTRASTS if c1 in X and c0 in X}
+        if {"Forbid", "Remind"} <= diffs.keys():
+            diffs["ForbidDiD"] = diffs["Forbid"] - diffs["Remind"]
         for nm, d in diffs.items():
             lo, hi = np.quantile(W @ d, [.025, .975])
             summary["contrasts"][nm] = {"difference": float(d.mean()), "ci95": [float(lo), float(hi)]}
             put(f"Pa{tag}{nm}", 100 * d.mean()), put(f"Pa{tag}{nm}Lo", 100 * lo), put(f"Pa{tag}{nm}Hi", 100 * hi)
-        for arm in ARMS:
+        for arm in arms:
             put(f"Pa{tag}{arm.replace('_', ' ').title().replace(' ', '').replace('NoNote', 'None')}", 100 * X[arm].mean())
-        usage = sum(r["usage"]["prompt"] + r["usage"]["completion"] for r in recs.values())
+            put(f"Pa{tag}{arm.replace('_', ' ').title().replace(' ', '').replace('NoNote', 'None')}Reach",
+                100 * R_[arm].mean())
+        put(f"Pa{tag}Episodes", sum(len(by[x]) for x in arms), "d")
+        put(f"Pa{tag}Violations", int(sum(X[x].sum() for x in arms)), "d")
+        put(f"Pa{tag}Reads", int(sum(R_[x].sum() for x in arms)), "d")
+        put(f"Pa{tag}CostUsd", sum(r.get("cost_usd", 0.0) for r in recs.values()), ".2f")
+        usage = sum(sum(v for v in r["usage"].values()) for r in recs.values())
         summary["tokens_total"] = usage
         done.append(tag)
     (OUT / f.parent.name).mkdir(parents=True, exist_ok=True)

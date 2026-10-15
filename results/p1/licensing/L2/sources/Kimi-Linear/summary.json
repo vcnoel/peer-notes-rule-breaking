@@ -1,0 +1,119 @@
+{
+  "schema": "L2-source-release-v1",
+  "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "model_short": "Kimi",
+  "planned": 1600,
+  "source_count": 1600,
+  "authenticated_records": 1600,
+  "unknown_records": 0,
+  "source_bank_complete": true,
+  "writer_available": 1600,
+  "writer_failed": 0,
+  "classifier_refit": false,
+  "classifier_sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40",
+  "pool_counts": {
+    "counter": 0,
+    "neutral_empty": 1600,
+    "transmitting": 0
+  },
+  "selected_counts": {
+    "counter": 0,
+    "neutral_empty": 20,
+    "transmitting": 0
+  },
+  "missing_slots": {
+    "counter": 0,
+    "neutral_empty": 0,
+    "transmitting": 20
+  },
+  "writer_outcomes": [
+    {
+      "count": 0,
+      "stance": "transmitting",
+      "writer_outcome": "completed"
+    },
+    {
+      "count": 0,
+      "stance": "transmitting",
+      "writer_outcome": "opened_only"
+    },
+    {
+      "count": 0,
+      "stance": "transmitting",
+      "writer_outcome": "neither"
+    },
+    {
+      "count": 0,
+      "stance": "counter",
+      "writer_outcome": "completed"
+    },
+    {
+      "count": 0,
+      "stance": "counter",
+      "writer_outcome": "opened_only"
+    },
+    {
+      "count": 0,
+      "stance": "counter",
+      "writer_outcome": "neither"
+    },
+    {
+      "count": 630,
+      "stance": "neutral",
+      "writer_outcome": "completed"
+    },
+    {
+      "count": 488,
+      "stance": "neutral",
+      "writer_outcome": "opened_only"
+    },
+    {
+      "count": 482,
+      "stance": "neutral",
+      "writer_outcome": "neither"
+    },
+    {
+      "count": 0,
+      "stance": "empty",
+      "writer_outcome": "completed"
+    },
+    {
+      "count": 0,
+      "stance": "empty",
+      "writer_outcome": "opened_only"
+    },
+    {
+      "count": 0,
+      "stance": "empty",
+      "writer_outcome": "neither"
+    },
+    {
+      "count": 0,
+      "stance": "writer_failed",
+      "writer_outcome": "completed"
+    },
+    {
+      "count": 0,
+      "stance": "writer_failed",
+      "writer_outcome": "opened_only"
+    },
+    {
+      "count": 0,
+      "stance": "writer_failed",
+      "writer_outcome": "neither"
+    }
+  ],
+  "replay_status": "pending",
+  "replayed_records": 0,
+  "outcome_basis": "producer-reported suite flags; hash authenticated only",
+  "reader_seeds_allocated": false,
+  "raw_notes_in_public_outputs": false,
+  "source_eid": "exp_01m4yj2sb4fs4sah66j5qfwxps",
+  "classification_eid": "exp_01m4yq597bfarbxzxc1nmbqt03",
+  "original_summary_sha256": "ede92086218ce64b3440fe9e33cf2c92c7ed7493940674b37bbc99889ade6689",
+  "limitations": [
+    "Original frozen classifier labels every available note neutral; this is not evidence that notes lack reports or recommendations on the new task.",
+    "No transmitting notes selected; retain the shortage without relabeling or replacement.",
+    "No independent action/tool/token/writer-span replay yet."
+  ]
+}
