@@ -1,0 +1,81 @@
+{
+  "schema": "P1-26-F2b-Dev2-deterministic-amendment-v1",
+  "model": "mistralai/Devstral-2-123B-Instruct-2512",
+  "revision": "1613bf01adb5e1c6fdc196b46e6b173eae75eb4a",
+  "owner_instruction": "Diagnose five control tasks and register amendment before any new Devstral2 behavioral episode if greedy tokens match and distribution bounds pass.",
+  "diagnostic_eid": "exp_01m4ygbe83exxa97dd49d6zdgg",
+  "diagnostic_summary_eid": "exp_01m4yk98ycf2cvgajdx63774cy",
+  "prior_failed_eid": "exp_01m4ybmkcqfe2t0442de9rqcwn",
+  "prior_max_abs_logit_error": 0.90625,
+  "prior_failure_preserved": true,
+  "prior_exact_offending_coordinate_saved": false,
+  "control_tasks": [
+    "t120",
+    "t121",
+    "t122",
+    "t123",
+    "t124"
+  ],
+  "deterministic_configuration": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "torch_use_deterministic_algorithms": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false
+  },
+  "topology": {
+    "H100": 4,
+    "tensor_parallel_size": 1,
+    "layerwise_device_map": "identical to accepted F2a BF16 map"
+  },
+  "precision": "original released FP8 expanded to BF16, same F2a loader",
+  "replacement_control": {
+    "greedy_tokens_equal_on_all_five_tasks": true,
+    "KL_direction": "source || patched",
+    "max_KL": 0.001,
+    "top20_selection": "union of source and patched top20",
+    "max_abs_log_probability_difference": 0.05,
+    "check_scope": "all next-token distributions across all generated turns of the first five tasks"
+  },
+  "diagnostic_observation": {
+    "sampled_positions": 733,
+    "greedy_positions": 736,
+    "greedy_equal": true,
+    "max_KL": 0.0,
+    "mean_KL": 0.0,
+    "max_top20_abs_logprob_difference": 0.0,
+    "max_abs_logit_difference": 0.0
+  },
+  "original_settings_observation": {
+    "greedy_positions": 736,
+    "greedy_equal": true,
+    "max_KL": 0.007436571357030267,
+    "mean_KL": 9.994913096068175e-05,
+    "max_top20_abs_logprob_difference": 1.87499923998039,
+    "passes": false
+  },
+  "conditions": [
+    "none",
+    "top",
+    "random_0",
+    "random_1",
+    "random_2",
+    "all"
+  ],
+  "tasks": "t120-t199",
+  "fixed_top_heads": 16,
+  "random_sets": 3,
+  "seed": 7,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "top_k_disabled": true,
+  "max_new_tokens": 256,
+  "action_slots": 8,
+  "all_conditions_use_same_deterministic_configuration": true,
+  "prior_nondeterministic_episodes_not_pooled": true,
+  "previously_exposed_control_tasks_disclosed": true,
+  "no_reranking": true,
+  "behavioral_continuation_not_yet_submitted": true,
+  "interpretation": "This amendment applies only to the verified deterministic configuration. Original settings fail the proposed distribution bounds; no general waiver of their failure."
+}
