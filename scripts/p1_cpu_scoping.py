@@ -114,7 +114,7 @@ for tag, name in (("DevTwo", "Devstral-2"), ("Kimi", "Kimi-Linear"), ("QCoder", 
         diff = s / k - (tot - s) / (len(rate) - k)
         count += abs(diff) >= abs(obs) - 1e-12
         n += 1
-    put(f"Lw{tag}P", count / n, ".3f"), put(f"Lw{tag}K", k, "d")
+    put(f"Lw{tag}P", count / n, ".1g"), put(f"Lw{tag}K", k, "d")
     rows[f"writer_perm_{name}"] = {"k": k, "p": count / n, "diff": float(obs)}
 (R / "paper" / "scoping.json").write_text(json.dumps({"macros": m, "rows": rows}, indent=1), encoding="utf-8")
 for k, v in m.items():
