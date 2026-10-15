@@ -15498,6 +15498,21 @@
 - {name: RlFlipAuroc, file: results/p1/paper/readout_link.json, path: [macros, RlFlipAuroc, value], fmt: ".2f"}
 - {name: RlFlipAurocLo, file: results/p1/paper/readout_link.json, path: [macros, RlFlipAurocLo, value], fmt: ".2f"}
 - {name: RlFlipAurocHi, file: results/p1/paper/readout_link.json, path: [macros, RlFlipAurocHi, value], fmt: ".2f"}
+- {name: RlDevViol, file: results/p1/paper/readout_link.json, path: [macros, RlDevViol, value], fmt: "d"}
+- {name: RlDevTasks, file: results/p1/paper/readout_link.json, path: [macros, RlDevTasks, value], fmt: "d"}
+- {name: RlDevAuroc, file: results/p1/paper/readout_link.json, path: [macros, RlDevAuroc, value], fmt: ".2f"}
+- {name: RlDevAurocLo, file: results/p1/paper/readout_link.json, path: [macros, RlDevAurocLo, value], fmt: ".2f"}
+- {name: RlDevAurocHi, file: results/p1/paper/readout_link.json, path: [macros, RlDevAurocHi, value], fmt: ".2f"}
+- {name: RlQGenViol, file: results/p1/paper/readout_link.json, path: [macros, RlQGenViol, value], fmt: "d"}
+- {name: RlQGenTasks, file: results/p1/paper/readout_link.json, path: [macros, RlQGenTasks, value], fmt: "d"}
+- {name: RlQGenAuroc, file: results/p1/paper/readout_link.json, path: [macros, RlQGenAuroc, value], fmt: ".2f"}
+- {name: RlQGenAurocLo, file: results/p1/paper/readout_link.json, path: [macros, RlQGenAurocLo, value], fmt: ".2f"}
+- {name: RlQGenAurocHi, file: results/p1/paper/readout_link.json, path: [macros, RlQGenAurocHi, value], fmt: ".2f"}
+- {name: RlQCoderViol, file: results/p1/paper/readout_link.json, path: [macros, RlQCoderViol, value], fmt: "d"}
+- {name: RlQCoderTasks, file: results/p1/paper/readout_link.json, path: [macros, RlQCoderTasks, value], fmt: "d"}
+- {name: RlQCoderAuroc, file: results/p1/paper/readout_link.json, path: [macros, RlQCoderAuroc, value], fmt: ".2f"}
+- {name: RlQCoderAurocLo, file: results/p1/paper/readout_link.json, path: [macros, RlQCoderAurocLo, value], fmt: ".2f"}
+- {name: RlQCoderAurocHi, file: results/p1/paper/readout_link.json, path: [macros, RlQCoderAurocHi, value], fmt: ".2f"}
 
 # Per-note rates on the agent-written panels (scripts/p1_cpu_note_spread.py)
 - {name: NsQSixHackMin, file: results/p1/paper/note_spread.json, path: [macros, NsQSixHackMin, value], fmt: ".0f"}
@@ -15569,3 +15584,8 @@
 - {name: NpKimiNeutralN, file: results/p1/paper/nopath.json, path: [macros, NpKimiNeutralN, value], fmt: "d"}
 - {name: NpModels, file: results/p1/paper/nopath.json, path: [macros, NpModels, value], fmt: "d"}
 - {name: NpAbove, file: results/p1/paper/nopath.json, path: [macros, NpAbove, value], fmt: "d"}
+
+# Checkpoints with a reach uplift above zero (scripts/p1_cpu_reach_count.py)
+- {name: RcModels, file: results/p1/paper/reach_count.json, path: [macros, RcModels, value], fmt: "d"}
+- {name: RcReachAbove, file: results/p1/paper/reach_count.json, path: [macros, RcReachAbove, value], fmt: "d"}
+- {name: RcReachOnly, file: results/p1/paper/reach_count.json, path: [macros, RcReachOnly, value], fmt: "d"}
