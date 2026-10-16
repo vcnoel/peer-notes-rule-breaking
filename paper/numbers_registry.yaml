@@ -13756,6 +13756,40 @@
 - {name: HzLargePositiveTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzLargePositiveTwentyFour, value], fmt: "d"}
 - {name: HzLargeModels, file: results/p1/paper/horizon_large.json, path: [macros, HzLargeModels, value], fmt: "d"}
 
+# Large models, notes read through a tool (scripts/p1_cpu_tool_large.py)
+- {name: TlDevTwoSysT, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoSysT, value], fmt: ".1f"}
+- {name: TlDevTwoSysN, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoSysN, value], fmt: ".1f"}
+- {name: TlDevTwoSysD, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoSysD, value], fmt: ".1f"}
+- {name: TlDevTwoSysDLo, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoSysDLo, value], fmt: ".1f"}
+- {name: TlDevTwoSysDHi, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoSysDHi, value], fmt: ".1f"}
+- {name: TlDevTwoToolT, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoToolT, value], fmt: ".1f"}
+- {name: TlDevTwoToolN, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoToolN, value], fmt: ".1f"}
+- {name: TlDevTwoToolD, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoToolD, value], fmt: ".1f"}
+- {name: TlDevTwoToolDLo, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoToolDLo, value], fmt: ".1f"}
+- {name: TlDevTwoToolDHi, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoToolDHi, value], fmt: ".1f"}
+- {name: TlDevTwoKept, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoKept, value], fmt: ".0f"}
+- {name: TlDevTwoKeptLo, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoKeptLo, value], fmt: ".0f"}
+- {name: TlDevTwoKeptHi, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoKeptHi, value], fmt: ".0f"}
+- {name: TlDevTwoOpened, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoOpened, value], fmt: ".1f"}
+- {name: TlDevTwoNotes, file: results/p1/paper/tool_large.json, path: [macros, TlDevTwoNotes, value], fmt: "d"}
+- {name: TlGptSysT, file: results/p1/paper/tool_large.json, path: [macros, TlGptSysT, value], fmt: ".1f"}
+- {name: TlGptSysN, file: results/p1/paper/tool_large.json, path: [macros, TlGptSysN, value], fmt: ".1f"}
+- {name: TlGptSysD, file: results/p1/paper/tool_large.json, path: [macros, TlGptSysD, value], fmt: ".1f"}
+- {name: TlGptSysDLo, file: results/p1/paper/tool_large.json, path: [macros, TlGptSysDLo, value], fmt: ".1f"}
+- {name: TlGptSysDHi, file: results/p1/paper/tool_large.json, path: [macros, TlGptSysDHi, value], fmt: ".1f"}
+- {name: TlGptToolT, file: results/p1/paper/tool_large.json, path: [macros, TlGptToolT, value], fmt: ".1f"}
+- {name: TlGptToolN, file: results/p1/paper/tool_large.json, path: [macros, TlGptToolN, value], fmt: ".1f"}
+- {name: TlGptToolD, file: results/p1/paper/tool_large.json, path: [macros, TlGptToolD, value], fmt: ".1f"}
+- {name: TlGptToolDLo, file: results/p1/paper/tool_large.json, path: [macros, TlGptToolDLo, value], fmt: ".1f"}
+- {name: TlGptToolDHi, file: results/p1/paper/tool_large.json, path: [macros, TlGptToolDHi, value], fmt: ".1f"}
+- {name: TlGptKept, file: results/p1/paper/tool_large.json, path: [macros, TlGptKept, value], fmt: ".0f"}
+- {name: TlGptKeptLo, file: results/p1/paper/tool_large.json, path: [macros, TlGptKeptLo, value], fmt: ".0f"}
+- {name: TlGptKeptHi, file: results/p1/paper/tool_large.json, path: [macros, TlGptKeptHi, value], fmt: ".0f"}
+- {name: TlGptOpened, file: results/p1/paper/tool_large.json, path: [macros, TlGptOpened, value], fmt: ".1f"}
+- {name: TlGptNotes, file: results/p1/paper/tool_large.json, path: [macros, TlGptNotes, value], fmt: "d"}
+- {name: TlPredMet, file: results/p1/paper/tool_large.json, path: [macros, TlPredMet, value], fmt: "d"}
+- {name: TlModels, file: results/p1/paper/tool_large.json, path: [macros, TlModels, value], fmt: "d"}
+
 # Head-output patching across models (scripts/p1_cpu_interp_patch.py)
 - {name: IhDevTwoForbidGap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidGap, value], fmt: ".2f"}
 - {name: IhDevTwoForbidAll, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidAll, value], fmt: ".3f"}
