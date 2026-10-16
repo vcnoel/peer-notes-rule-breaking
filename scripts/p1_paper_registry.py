@@ -25,6 +25,7 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/outcome.json": "# Classifier-free uplift and the filter on hack notes (scripts/p1_cpu_outcome.py)",
            "results/p1/paper/horizon.json": "# Uplift at 8 and 24 action slots (scripts/p1_cpu_horizon.py)",
            "results/p1/paper/horizon_large.json": "# Large models at 24 action slots (scripts/p1_cpu_horizon_large.py)",
+           "results/p1/paper/tool_large.json": "# Large models, notes read through a tool (scripts/p1_cpu_tool_large.py)",
            "results/p1/paper/interp_patch.json": "# Head-output patching across models (scripts/p1_cpu_interp_patch.py)",
            "results/p1/paper/suites.json": "# Further tasks: registered gate and stance test (scripts/p1_cpu_suites.py)",
            "results/p1/paper/factorial.json": "# Report or placebo crossed with the clause (scripts/p1_cpu_factorial.py)",
