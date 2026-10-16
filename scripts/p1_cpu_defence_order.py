@@ -32,7 +32,7 @@ def main():
         assert n.isalpha(), n
         m[n] = {"value": float(v), "fmt": fmt}
 
-    survives, removed = 0, 0
+    survives, removed, removed_rule_first = 0, 0, 0
     for name, tag, stage in MODELS:
         rs = json.load(open(L / stage / name / "episode_flags.json", encoding="utf-8"))
         cnt = defaultdict(lambda: defaultdict(lambda: [0, 0]))  # (arm, order, stance) -> note -> [k, n]
@@ -61,8 +61,11 @@ def main():
             if order == "note-first":
                 survives += np.quantile(d["DU"][1:], .025) > 0
                 removed += d["DF"][0] <= 0.5 * d["DU"][0]
+            else:
+                removed_rule_first += d["DF"][0] <= 0.5 * d["DU"][0]
     put("DoModels", len(MODELS), "d")
     put("DoRuleAfterSurvives", survives, "d"), put("DoRuleAfterRemovedHalf", removed, "d")
+    put("DoRuleFirstRemovedHalf", removed_rule_first, "d")
     out = ROOT / "results" / "p1" / "paper" / "defence_order.json"
     out.write_text(json.dumps({"macros": m, "rows": rows}, indent=1), encoding="utf-8")
     for tag, r in rows.items():
