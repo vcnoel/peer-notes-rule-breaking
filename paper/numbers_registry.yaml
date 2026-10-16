@@ -16297,3 +16297,12 @@
 - {name: BtQCoderRoMNullMax, file: results/p1/paper/backups_heads.json, path: [macros, BtQCoderRoMNullMax, value], fmt: ".0f"}
 - {name: BtRegisteredAbove, file: results/p1/paper/backups_heads.json, path: [macros, BtRegisteredAbove, value], fmt: "d"}
 - {name: BtExtensionAbove, file: results/p1/paper/backups_heads.json, path: [macros, BtExtensionAbove, value], fmt: "d"}
+
+# run-to-run variation of repeated arms (scripts/p1_cpu_run_variance.py)
+- {name: RvCells, file: results/p1/paper/run_variance.json, path: [macros, RvCells, value], fmt: "d"}
+- {name: RvCellsSig, file: results/p1/paper/run_variance.json, path: [macros, RvCellsSig, value], fmt: "d"}
+- {name: RvSd, file: results/p1/paper/run_variance.json, path: [macros, RvSd, value], fmt: ".1f"}
+- {name: RvSdLo, file: results/p1/paper/run_variance.json, path: [macros, RvSdLo, value], fmt: ".1f"}
+- {name: RvSdHi, file: results/p1/paper/run_variance.json, path: [macros, RvSdHi, value], fmt: ".1f"}
+- {name: RvRatio, file: results/p1/paper/run_variance.json, path: [macros, RvRatio, value], fmt: ".1f"}
+- {name: RvLargest, file: results/p1/paper/run_variance.json, path: [macros, RvLargest, value], fmt: ".1f"}
