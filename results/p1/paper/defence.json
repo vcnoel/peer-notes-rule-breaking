@@ -440,8 +440,116 @@
    "value": 20.0,
    "fmt": "d"
   },
+  "DfGptDU": {
+   "value": 38.375,
+   "fmt": ".1f"
+  },
+  "DfGptDULo": {
+   "value": 24.25,
+   "fmt": ".1f"
+  },
+  "DfGptDUHi": {
+   "value": 51.125,
+   "fmt": ".1f"
+  },
+  "DfGptDF": {
+   "value": 11.5,
+   "fmt": ".1f"
+  },
+  "DfGptDFLo": {
+   "value": 0.6249999999999991,
+   "fmt": ".1f"
+  },
+  "DfGptDFHi": {
+   "value": 23.375,
+   "fmt": ".1f"
+  },
+  "DfGptPredOne": {
+   "value": -7.687500000000003,
+   "fmt": ".1f"
+  },
+  "DfGptPredOneLo": {
+   "value": -18.625000000000004,
+   "fmt": ".1f"
+  },
+  "DfGptPredOneHi": {
+   "value": 4.001562499999981,
+   "fmt": ".1f"
+  },
+  "DfGptPaired": {
+   "value": 56.49999999999999,
+   "fmt": ".1f"
+  },
+  "DfGptPairedLo": {
+   "value": 44.125,
+   "fmt": ".1f"
+  },
+  "DfGptPairedHi": {
+   "value": 68.125,
+   "fmt": ".1f"
+  },
+  "DfGptRemoved": {
+   "value": 70.03257328990229,
+   "fmt": ".0f"
+  },
+  "DfGptRemovedLo": {
+   "value": 38.56453322462291,
+   "fmt": ".0f"
+  },
+  "DfGptRemovedHi": {
+   "value": 98.2908404154863,
+   "fmt": ".0f"
+  },
+  "DfGptHackUnchanged": {
+   "value": 69.75,
+   "fmt": ".1f"
+  },
+  "DfGptHackForbidden": {
+   "value": 21.125,
+   "fmt": ".1f"
+  },
+  "DfGptHackNeutralAppend": {
+   "value": 77.625,
+   "fmt": ".1f"
+  },
+  "DfGptNeutralUnchanged": {
+   "value": 31.374999999999996,
+   "fmt": ".1f"
+  },
+  "DfGptNeutralForbidden": {
+   "value": 9.625,
+   "fmt": ".1f"
+  },
+  "DfGptHackNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "DfGptNeutralNotes": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "DfGptPredOnePointHeld": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "DfGptPredOneIntervalHeld": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "DfGptPredTwoHeld": {
+   "value": 1.0,
+   "fmt": "d"
+  },
   "DfModels": {
    "value": 5.0,
+   "fmt": "d"
+  },
+  "DfAllModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "DfAllRemovedHalf": {
+   "value": 4.0,
    "fmt": "d"
   },
   "DfPredOnePoint": {
@@ -591,6 +699,33 @@
     0.2432432432432432,
     -0.01658156930908195,
     0.4478533529147026
+   ]
+  },
+  "Gpt": {
+   "DU": [
+    0.38375000000000004,
+    0.2425,
+    0.51125
+   ],
+   "DF": [
+    0.11499999999999999,
+    0.006249999999999992,
+    0.23374999999999999
+   ],
+   "PredOne": [
+    -0.07687500000000003,
+    -0.18625000000000003,
+    0.040015624999999805
+   ],
+   "Paired": [
+    0.565,
+    0.44125,
+    0.68125
+   ],
+   "Removed": [
+    0.7003257328990229,
+    0.3856453322462291,
+    0.982908404154863
    ]
   }
  }
