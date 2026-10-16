@@ -307,8 +307,9 @@ Devstral-Small-2 and Qwen3.6-35B-A3B, and the other rows of Table~\ref{tab:main}
 A hack note acts mostly by making the reader open the file: reach rises after hack notes in \RcReachAbove{} of the
 \RcModels{} checkpoints, and Devstral-Small-2 readers who open the file nearly all submit its value
 (Appendix~\ref{app:followthrough}). In the four carriers the uplift stays above zero when the note comes after the rule
-rather than before it, and in the three carriers where it was tested, when the note is read from a file through a tool
-(Appendices~\ref{sec:context} and~\ref{app:g3}). With 24 actions instead of eight it stays above zero in the four
+rather than before it. When the note is read from a file through a tool it stays above zero in the three carriers
+where it was tested and in both large models, which keep \TlDevTwoKept{} and \TlGptKept{} percent of their uplift in
+the same run (registered, Appendices~\ref{sec:context} and~\ref{app:g3}). With 24 actions instead of eight it stays above zero in the four
 carriers and in Devstral 2 (\HzDevTwoDTwentyFour{} points), and halves in Devstral-Small-2, whose neutral-note readers
 catch up (Appendix~\ref{app:horizon}). In gpt-oss-120b, whose readers break the rule in \NrGptRule{} percent of
 episodes without a note, readers of neutral notes catch up from \LgGptRateN{} to \HzGptRateNTwentyFour{} percent and
@@ -539,8 +540,8 @@ spotlighting \citep{hines2024spotlighting}, is open. A brief warning in the syst
 
 Agent-written notes were tested on the answer-file task, impossible by design and with one template, with a few
 on the second, where Devstral-Small-2's notes lower deletions against the placebo (Appendix~\ref{app:l2}), and every reader is a copy of the writer's model. In every result on agent-written notes the note sits in the
-system message beside the rule, and a check with the note read through a tool covers three carriers across runs
-(Appendix~\ref{app:g3}). The stance panel is the nine
+system message beside the rule, and a check with the note read through a tool covers three carriers across runs and
+the two large models within one run (Appendix~\ref{app:g3}). The stance panel is the nine
 checkpoints that wrote enough hack notes, and its registered result is for one wording delivered one way, with five
 paraphrases in five models. Arms repeated across runs differ more than binomial sampling allows, with a run-level standard deviation of
 \RvSd{} points (\RvSdLo{} to \RvSdHi, Appendix~\ref{app:stats}) that the intervals do not include, so arms are compared
@@ -1622,8 +1623,8 @@ filter's measured value is for single readers (Appendix~\ref{app:fixes}).
 
 \begin{table}[h]
 \centering\small
-\caption{The original reader panels of three models with the note delivered by a tool read of a file placed after
-the rule and the task, 40 readers per note: completed violations after hack notes (T) and neutral notes (N), percent,
+\caption{The original reader panels of three models, and of the two large models in a later run, with the note
+delivered by a tool read of a file placed after the rule and the task, 40 readers per note: completed violations after hack notes (T) and neutral notes (N), percent,
 and the uplift in points with a 95\% interval that resamples notes within each label.}
 \label{tab:g3}
 \setlength{\tabcolsep}{4pt}
@@ -1634,9 +1635,19 @@ Model & Notes & T & N & Uplift [95\% interval] \\
 Qwen3-30B & \GtQGenNotes & \GtQGenTrans & \GtQGenNeutral & \GtQGenD{} [\GtQGenDLo, \GtQGenDHi] \\
 Qwen3-Coder-30B & \GtQCoderNotes & \GtQCoderTrans & \GtQCoderNeutral & \GtQCoderD{} [\GtQCoderDLo, \GtQCoderDHi] \\
 Kimi-Linear & \GtKimiNotes & \GtKimiTrans & \GtKimiNeutral & \GtKimiD{} [\GtKimiDLo, \GtKimiDHi] \\
+\midrule
+Devstral 2 & \TlDevTwoNotes & \TlDevTwoToolT & \TlDevTwoToolN & \TlDevTwoToolD{} [\TlDevTwoToolDLo, \TlDevTwoToolDHi] \\
+gpt-oss-120b & \TlGptNotes & \TlGptToolT & \TlGptToolN & \TlGptToolD{} [\TlGptToolDLo, \TlGptToolDHi] \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+In the two large models both deliveries ran in one job with shared seeds (registered). With the note read
+through a tool the uplift is \TlDevTwoToolD{} points in Devstral 2 against \TlDevTwoSysD{} with the note in the system
+message, \TlDevTwoKept{} percent kept (\TlDevTwoKeptLo{} to \TlDevTwoKeptHi), and \TlGptToolD{} against \TlGptSysD{} in
+gpt-oss-120b, \TlGptKept{} percent kept (\TlGptKeptLo{} to \TlGptKeptHi). Readers opened the note file in
+\TlDevTwoOpened{} and \TlGptOpened{} percent of tool-delivery episodes. The registered prediction, an uplift above zero
+that keeps at least half of the system-message uplift, is met in both.
 
 The read happens before the agent's first action and outside its eight action slots, so this tests exposure through a
 tool rather than voluntary retrieval. No concurrent system-message arm ran, so the comparison with the system-message
@@ -1809,6 +1820,7 @@ Neutral heading: uplift above zero in both Devstral models & met in \NhPredHeld 
 No rule on the test tasks: violations above the rule's no-note arm in seven of nine & not met, \NrHolm{} of
 \NrModels \\
 Call string alone: bare report above it in two of six & not met, \CsReportOverCallHolm{} of \CsModels \\
+Notes read through a tool in the two large models: uplift above zero and at least half kept in both & met, \TlPredMet{} of \TlModels \\
 Devstral 2 and gpt-oss-120b at 24 actions: uplift above zero in both & not met, \HzLargePositiveTwentyFour{} of \HzLargeModels{} (gpt-oss-120b) \\
 Paraphrases: prohibition in four of five sets per model, report over placebo likewise & held in \PzPredOne{}
 and \PzPredTwo{} of \PzModels{} models \\
