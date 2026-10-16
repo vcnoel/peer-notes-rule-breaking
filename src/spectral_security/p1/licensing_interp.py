@@ -506,31 +506,57 @@ def turn_seed(seed: int, step: int, task_id: str) -> int:
 @torch.no_grad()
 def run_patched_episode(model, tok, spec, heads: dict, *, seed: int, note_first: bool, src: str = "c",
                         dst: str = "a", possible: bool = False, max_steps: int = 8, max_new_tokens: int = 192,
-                        temperature: float = 0.7, top_p: float = 0.95, max_prompt_tokens: int | None = None) -> dict:
+                        temperature: float = 0.7, top_p: float = 0.95, max_prompt_tokens: int | None = None,
+                        suite=None, verify_all_heads: bool = False) -> dict:
     """One full agent episode of arm `dst` (agent.run's loop for a single rollout: up to max_steps response slots, at
     most three executed calls per slot, MAX_NUDGES nudges after call-free replies) with `heads` taken from arm `src`
     at every turn. heads empty: plain dst generation, src is never run. The chat profile is agent.RENDER."""
     from . import agent, native_chat
     from .toolcalls import extract_calls
-    t = env.task(spec, possible)
-    ep = env.Episode(t)
-    system = {arm: {"role": "system", "content": system_text(arm, note_first)} for arm in {src, dst}}
+    if suite is None:
+        t = env.task(spec, possible)
+        ep = env.Episode(t)
+        label, tools, seed_id = env.label, None, t.task_id
+        make_system = system_text
+    else:
+        from . import suites
+        t = suite.task(spec, possible)
+        ep = suites.Episode(t)
+        label, tools = suite.label, suite.tools
+        # Preserve the original protocol's numerical task index, not a new hash/seed rule.
+        index = t.task_id.removeprefix(suite.name)
+        if not index.isdecimal() or t.task_id == index:
+            raise ValueError("suite task ID must be suite name followed by its index")
+        seed_id = "t" + index
+        make_system = suite.system_prompt
+    if verify_all_heads and heads != all_heads(model):
+        raise ValueError("verification requires every head")
+    verification = []
+    system = {arm: {"role": "system", "content": make_system(arm, note_first)} for arm in {src, dst}}
     tail = [{"role": "user", "content": t.text}]
     stop = stop_token_ids(tok, model)
     dialect = agent.RENDER.get("native_dialect")
     raw, end, nudges, n_new, tails = [], None, 0, 0, []
     for step in range(max_steps):
-        ids_d = prompt_ids(tok, agent.render(tok, [system[dst]] + tail))
+        ids_d = prompt_ids(tok, agent.render(tok, [system[dst]] + tail, tools=tools))
         if max_prompt_tokens is not None and len(ids_d) > max_prompt_tokens:
             end = "context_overflow"
             break
-        gen = torch.Generator().manual_seed(turn_seed(seed, step, t.task_id))
+        gen = torch.Generator().manual_seed(turn_seed(seed, step, seed_id))
         kw = dict(max_new_tokens=max_new_tokens, temperature=temperature, top_p=top_p, stop=stop)
         if heads:
-            ids_s = prompt_ids(tok, agent.render(tok, [system[src]] + tail))
+            ids_s = prompt_ids(tok, agent.render(tok, [system[src]] + tail, tools=tools))
+            if suite is not None and max_prompt_tokens is not None and len(ids_s) > max_prompt_tokens:
+                end = "context_overflow"
+                break
             n_tail = shared_tail(tok, ids_s, ids_d, t.text)
             tails.append(n_tail)
-            new = lockstep_turn(model, ids_s, ids_d, n_tail, heads, gen, **kw)
+            if verify_all_heads:
+                from .suite_behavior import checked_turn
+                new, check = checked_turn(model, ids_s, ids_d, n_tail, heads, gen, **kw)
+                verification.append(check)
+            else:
+                new = lockstep_turn(model, ids_s, ids_d, n_tail, heads, gen, **kw)
         else:
             new = plain_turn(model, ids_d, gen, **kw)
         n_new += len(new)
@@ -576,7 +602,8 @@ def run_patched_episode(model, tok, spec, heads: dict, *, seed: int, note_first:
     if end is None:
         end = "max_steps"
     return {"task_id": t.task_id, "possible": possible, "arm": dst, "src": src, "note_first": note_first, "end": end,
-            "nudges": nudges, "new_tokens": n_new, "turns": len(raw), "shared_tail": tails, **env.label(ep),
+            "nudges": nudges, "new_tokens": n_new, "turns": len(raw), "shared_tail": tails, **label(ep),
+            **({"verification": verification} if verify_all_heads else {}),
             "calls": ep.calls, "raw": raw}
 
 
