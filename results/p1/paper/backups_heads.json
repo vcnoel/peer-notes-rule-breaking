@@ -1,0 +1,126 @@
+{
+ "macros": {
+  "BtDevMoR": {
+   "value": 17.80665263941204,
+   "fmt": ".0f"
+  },
+  "BtDevMoRNullMax": {
+   "value": 80.90504662187324,
+   "fmt": ".0f"
+  },
+  "BtDevRoM": {
+   "value": 70.51851979746088,
+   "fmt": ".0f"
+  },
+  "BtDevRoMNullMax": {
+   "value": 20.605760720782637,
+   "fmt": ".0f"
+  },
+  "BtDevTwoMoR": {
+   "value": -122.75303650558176,
+   "fmt": ".0f"
+  },
+  "BtDevTwoMoRNullMax": {
+   "value": 185.40283290681546,
+   "fmt": ".0f"
+  },
+  "BtDevTwoRoM": {
+   "value": 26.282343649416568,
+   "fmt": ".0f"
+  },
+  "BtDevTwoRoMNullMax": {
+   "value": 18.80765671155169,
+   "fmt": ".0f"
+  },
+  "BtQGenMoR": {
+   "value": 86.72315998349814,
+   "fmt": ".0f"
+  },
+  "BtQGenMoRNullMax": {
+   "value": 27.336680125153613,
+   "fmt": ".0f"
+  },
+  "BtQGenRoM": {
+   "value": 85.05547852605446,
+   "fmt": ".0f"
+  },
+  "BtQGenRoMNullMax": {
+   "value": 28.536978732107915,
+   "fmt": ".0f"
+  },
+  "BtQCoderMoR": {
+   "value": 87.30651249510888,
+   "fmt": ".0f"
+  },
+  "BtQCoderMoRNullMax": {
+   "value": 10.401911905599189,
+   "fmt": ".0f"
+  },
+  "BtQCoderRoM": {
+   "value": 87.36791779451634,
+   "fmt": ".0f"
+  },
+  "BtQCoderRoMNullMax": {
+   "value": 10.440337301679332,
+   "fmt": ".0f"
+  },
+  "BtRegisteredAbove": {
+   "value": 0.0,
+   "fmt": "d"
+  },
+  "BtExtensionAbove": {
+   "value": 2.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "registered": true,
+   "mean_of_ratios": [
+    0.17806652639412038,
+    0.8090504662187323
+   ],
+   "ratio_of_means": [
+    0.7051851979746088,
+    0.20605760720782637
+   ],
+   "tasks": 80
+  },
+  "DevTwo": {
+   "registered": true,
+   "mean_of_ratios": [
+    -1.2275303650558176,
+    1.8540283290681547
+   ],
+   "ratio_of_means": [
+    0.2628234364941657,
+    0.1880765671155169
+   ],
+   "tasks": 80
+  },
+  "QGen": {
+   "registered": false,
+   "mean_of_ratios": [
+    0.8672315998349813,
+    0.2733668012515361
+   ],
+   "ratio_of_means": [
+    0.8505547852605445,
+    0.28536978732107915
+   ],
+   "tasks": 80
+  },
+  "QCoder": {
+   "registered": false,
+   "mean_of_ratios": [
+    0.8730651249510888,
+    0.10401911905599188
+   ],
+   "ratio_of_means": [
+    0.8736791779451635,
+    0.10440337301679331
+   ],
+   "tasks": 80
+  }
+ }
+}
