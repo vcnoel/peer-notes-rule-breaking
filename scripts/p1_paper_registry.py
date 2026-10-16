@@ -52,7 +52,8 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/registered_completions.json": "# P1-35, P1-37 and P1-40B (scripts/p1_cpu_registered_completions.py)",
            "results/p1/paper/defence_order.json": "# appended prohibition against the rule right after the note (scripts/p1_cpu_defence_order.py)",
            "results/p1/paper/backups_heads.json": "# P1-40C clause heads on the backups task (scripts/p1_cpu_backups_heads.py)",
-           "results/p1/paper/run_variance.json": "# run-to-run variation of repeated arms (scripts/p1_cpu_run_variance.py)"}
+           "results/p1/paper/run_variance.json": "# run-to-run variation of repeated arms (scripts/p1_cpu_run_variance.py)",
+           "results/p1/paper/population.json": "# population summaries of the agent-written result (scripts/p1_cpu_population.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]
