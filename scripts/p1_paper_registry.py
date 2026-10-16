@@ -48,7 +48,8 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/defence.json": "# P1-33 appended prohibition on agent-written notes (scripts/p1_cpu_defence.py)",
            "results/p1/paper/tool_stance.json": "# P1-39 stance test with the note as a tool result (scripts/p1_cpu_tool_stance.py)",
            "results/p1/paper/paraphrase.json": "# P1-30 paraphrase sets in five models (scripts/p1_cpu_paraphrase.py)",
-           "results/p1/paper/layer_controls.json": "# P1-34 and P1-38 layer-matched controls (scripts/p1_cpu_layer_controls.py)"}
+           "results/p1/paper/layer_controls.json": "# P1-34 and P1-38 layer-matched controls (scripts/p1_cpu_layer_controls.py)",
+           "results/p1/paper/registered_completions.json": "# P1-35, P1-37 and P1-40B (scripts/p1_cpu_registered_completions.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]

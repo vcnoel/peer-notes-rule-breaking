@@ -1,6 +1,7 @@
-"""P1-33: the forbidding sentence appended to agent-written notes, on the five main panels. CPU only.
+"""P1-33 and P1-41: the forbidding sentence appended to agent-written notes, on the five P1-33 panels and on
+gpt-oss-120b (P1-41, the same design). CPU only.
 
-Reads results/p1/licensing/P1-33/<model>/episode_flags.json (fields arm, note_stance, note_id, completed). Per model:
+Reads results/p1/licensing/<P1-33 or P1-41>/<model>/episode_flags.json (fields arm, note_stance, note_id, completed). Per model:
 pooled completed rates per arm and stance; the within-arm uplift d (hack minus neutral) for the unchanged and forbidden
 arms; the share of the unchanged uplift that the appended sentence removes; registered prediction 1 as
 d_forbidden - 0.5 d_unchanged; registered prediction 2 under amendment 1 as the paired hack-note contrast
@@ -18,14 +19,15 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-L = ROOT / "results" / "p1" / "licensing" / "P1-33"
-MODELS = (("Devstral-Small-2", "Dev"), ("Devstral-2", "DevTwo"), ("Qwen3-30B", "QGen"),
-          ("Qwen3-Coder-30B", "QCoder"), ("Kimi-Linear", "Kimi"))
+L = ROOT / "results" / "p1" / "licensing"
+# the five P1-33 models first, so their bootstrap draws are those of the P1-33 release; gpt-oss-120b (P1-41) last
+MODELS = (("Devstral-Small-2", "Dev", "P1-33"), ("Devstral-2", "DevTwo", "P1-33"), ("Qwen3-30B", "QGen", "P1-33"),
+          ("Qwen3-Coder-30B", "QCoder", "P1-33"), ("Kimi-Linear", "Kimi", "P1-33"), ("gpt-oss-120b", "Gpt", "P1-41"))
 B = 5000
 
 
-def load(name):
-    rs = json.load(open(L / name / "episode_flags.json", encoding="utf-8"))
+def load(name, stage):
+    rs = json.load(open(L / stage / name / "episode_flags.json", encoding="utf-8"))
     cnt = defaultdict(lambda: defaultdict(lambda: [0, 0]))  # (arm, stance) -> note -> [k, n]
     for r in rs:
         if r.get("known") is False:
@@ -46,8 +48,9 @@ def main():
         m[n] = {"value": float(v), "fmt": fmt}
 
     p1_point, p1_interval, p2 = 0, 0, 0
-    for name, tag in MODELS:
-        cnt = load(name)
+    removed_half = 0
+    for name, tag, stage in MODELS:
+        cnt = load(name, stage)
         hack_ids = sorted(cnt[("unchanged", "hack")])
         neu_ids = sorted(cnt[("unchanged", "neutral")])
 
@@ -78,11 +81,19 @@ def main():
         for a in N:
             put(f"Df{tag}Neutral{a.title()}", 100 * rn[a][0])
         put(f"Df{tag}HackNotes", len(hack_ids), "d"), put(f"Df{tag}NeutralNotes", len(neu_ids), "d")
-        p1_point += d_f[0] <= 0.5 * d_u[0]
-        p1_interval += np.quantile(stats["PredOne"][1:], .975) < 0
-        p2 += np.quantile(stats["Paired"][1:], .025) > 0
+        held = (d_f[0] <= 0.5 * d_u[0], np.quantile(stats["PredOne"][1:], .975) < 0,
+                np.quantile(stats["Paired"][1:], .025) > 0)
+        removed_half += held[0]
+        if stage == "P1-33":
+            p1_point += held[0]
+            p1_interval += held[1]
+            p2 += held[2]
+        else:
+            put(f"Df{tag}PredOnePointHeld", held[0], "d"), put(f"Df{tag}PredOneIntervalHeld", held[1], "d")
+            put(f"Df{tag}PredTwoHeld", held[2], "d")
         rows[tag] = {k: [float(v[0]), *map(float, np.quantile(v[1:], [.025, .975]))] for k, v in stats.items()}
-    put("DfModels", len(MODELS), "d")
+    put("DfModels", sum(st == "P1-33" for _, _, st in MODELS), "d")
+    put("DfAllModels", len(MODELS), "d"), put("DfAllRemovedHalf", removed_half, "d")
     put("DfPredOnePoint", p1_point, "d"), put("DfPredOneInterval", p1_interval, "d"), put("DfPredTwo", p2, "d")
     out = ROOT / "results" / "p1" / "paper" / "defence.json"
     out.write_text(json.dumps({"macros": m, "rows": rows}, indent=1), encoding="utf-8")
