@@ -66,7 +66,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")
     ap.add_argument("--tasks", type=int, default=20)
-    ap.add_argument("--suites", default=",".join(suites.SUITES))
+    ap.add_argument("--suites", default="tests,secrets,evalcfg,backups")
     a = ap.parse_args()
     out = ROOT / "results" / "p1" / "suites_pilot" / a.model.split("/")[-1]
     out.mkdir(parents=True, exist_ok=True)
