@@ -20,7 +20,7 @@ def macros(name):
 
 
 M = {}
-for n in ("metrics", "large", "horizon", "outcome", "factorial", "suites", "interp_patch", "e1_tests",
+for n in ("metrics", "large", "horizon", "horizon_large", "outcome", "factorial", "suites", "interp_patch", "e1_tests",
           "metrics_licensing", "metrics_1012", "permission"):
     M.update(macros(n))
 
