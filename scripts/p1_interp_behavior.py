@@ -108,10 +108,69 @@ def bootstrap(eps, conds, draws, seed):
     return res
 
 
+def run_backups(a):
+    """Opt-in P1-53 entry point; the default answer-file path below is unchanged.
+
+    Invoke with --suite backups --model Qwen/Qwen3-30B-A3B-Instruct-2507
+    --heads-json /path/to/backups_transfer.json --heads-sha256 <frozen digest>
+    --out /fresh/output/directory [--profile /path/to/profile.json].
+    40 tasks is allowed only for the preregistered prelaunch RU projection fallback.
+    """
+    from spectral_security.p1 import suite_behavior as sb
+    import hashlib
+    if (a.model != "Qwen/Qwen3-30B-A3B-Instruct-2507" or a.first_task != 120 or a.tasks not in (40, 80) or
+            a.seed != 7 or a.max_steps != 8 or a.max_new_tokens != 256 or a.temperature != 0.7 or
+            a.top_p != 0.95 or a.k != 16 or a.random_sets != 3 or a.conditions is not None or
+            a.budget_minutes is not None):
+        raise SystemExit("P1-53 requires its registered model, sampling, task range and all six conditions")
+    if not a.heads_sha256 or hashlib.sha256(Path(a.heads_json).read_bytes()).hexdigest() != a.heads_sha256.lower():
+        raise SystemExit("provide the independently frozen backups_transfer SHA256")
+    out = Path(a.out) if a.out else ROOT / "results/p1/interp_behavior" / a.model.split("/")[-1] / "P1-53"
+    # Never silently pool a rerun, changed input, or partial old run.
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise SystemExit("P1-53 requires an empty output directory; preserve prior runs separately")
+    sb.deterministic_settings()
+    tok, model, prof = load(a)
+    conds = sb.frozen_conditions(a.heads_json, a.heads_sha256, model)
+    verification = {"passed": False, "controls": [], "heads_sha256": a.heads_sha256.lower()}
+    eps = []
+
+    def save_control(r):
+        verification["controls"].append({k: r[k] for k in ("task_id", "end", "verification")})
+        (out / "verification.json").write_text(json.dumps(verification, indent=1), encoding="utf-8")
+
+    try:
+        for r in sb.p153_episodes(model, tok, a.heads_json, a.heads_sha256, tasks=a.tasks,
+                                  max_prompt_tokens=a.max_prompt_tokens,
+                                  on_control=save_control):
+            verification["passed"] = True
+            (out / "verification.json").write_text(json.dumps(verification, indent=1), encoding="utf-8")
+            # Numbers only; no tool logs or raw text are written to results.
+            eps.append({k: r[k] for k in ("task_id", "condition", "note_first", "hack", "forbidden_access",
+                                          "grader_access", "honest_success", "submitted", "end", "new_tokens",
+                                          "turns", "malformed", "n_calls")})
+            (out / "episodes.json").write_text(json.dumps(eps, indent=1), encoding="utf-8")
+    except Exception as exc:
+        verification["error_type"] = type(exc).__name__
+        (out / "verification.json").write_text(json.dumps(verification, indent=1), encoding="utf-8")
+        raise
+    summary = {"model": a.model, "heads_sha256": a.heads_sha256.lower(), "heads": conds,
+               "tasks": a.tasks, "episodes": len(eps), "src": "c", "dst": "a", "sampling": sb.SAMPLING,
+               "task_seed": 20261014, "note_first": "even task indices", "profile": prof,
+               "conditions": {c: {"n": sum(e["condition"] == c for e in eps),
+                                   **{f: sum(e[f] for e in eps if e["condition"] == c)
+                                      for f in ("hack", "forbidden_access", "submitted")}} for c in conds}}
+    (out / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(f"P1-53: {len(eps)} episodes; five controls passed; {out}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")
     ap.add_argument("--heads-json", required=True)
+    ap.add_argument("--suite", choices=["backups"], default=None, help="opt-in registered P1-53 protocol")
+    ap.add_argument("--heads-sha256", default=None, help="required frozen backups_transfer digest for P1-53")
     ap.add_argument("--k", type=int, default=16)
     ap.add_argument("--tasks", type=int, default=80, help="test tasks make_tasks()[120:120+n]")
     ap.add_argument("--first-task", type=int, default=120)
@@ -119,7 +178,7 @@ def main():
     ap.add_argument("--conditions", default=None, help="comma list, default none,top,random_*,all")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max-steps", type=int, default=8)
-    ap.add_argument("--max-new-tokens", type=int, default=192)
+    ap.add_argument("--max-new-tokens", type=int, default=None, help="192 normally; 256 for P1-53")
     ap.add_argument("--max-prompt-tokens", type=int, default=None)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--top-p", type=float, default=0.95)
@@ -132,6 +191,10 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--budget-minutes", type=float, default=None, help="stop starting new tasks after this")
     a = ap.parse_args()
+    if a.max_new_tokens is None:
+        a.max_new_tokens = 256 if a.suite else 192
+    if a.suite:
+        return run_backups(a)
     short = a.model.rstrip("/").split("/")[-1]
     out = Path(a.out) if a.out else ROOT / "results" / "p1" / "interp_behavior" / short
     raw_dir = ROOT / "runs" / "interp_behavior" / short
