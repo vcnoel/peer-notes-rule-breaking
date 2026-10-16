@@ -1,0 +1,34 @@
+{
+  "complete": false,
+  "completed_control_tasks": 1,
+  "completed_experimental_episodes": 0,
+  "control_turns_checked": 12,
+  "error_type": "ControlFailure",
+  "first_five_control_passed": false,
+  "last_control": {
+    "condition": "all",
+    "metrics": {
+      "greedy_all_equal": true,
+      "max_kl": 0.0002049321759686609,
+      "max_union_top20_logprob_delta": 0.06972453667802192
+    },
+    "passed": false,
+    "patched_positions": 49,
+    "shared_tail": 138,
+    "source_positions": 49,
+    "task_id": "t121",
+    "tokens_equal": true,
+    "turn": 3
+  },
+  "limits": {
+    "max_kl": 0.001,
+    "max_union_top20_logprob_delta": 0.05
+  },
+  "planned_episodes": 1280,
+  "release_is_numeric_projection_of_runtime_records": true,
+  "source_execution_eid": "exp_01m523m08ve45tpmxanezemsr1",
+  "source_runtime_failure": {
+    "complete": false,
+    "error_type": "ControlFailure"
+  }
+}
