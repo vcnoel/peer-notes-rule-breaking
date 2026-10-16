@@ -1,0 +1,51 @@
+{
+  "schema": "P136-GPT120B-completed-publication-v1",
+  "status": "PASS",
+  "source_eid": "exp_01m532qxwffearhwz882v9ak97",
+  "job_id": "468656430070",
+  "prior_eid": "exp_01m5227tpqfqtt0fm0vp2bkwqt",
+  "episodes": 3200,
+  "preserved_episode_rows": 3136,
+  "newly_completed_episode_rows": 64,
+  "unknown": 0,
+  "notes": 40,
+  "arms": {
+    "system_message": 1600,
+    "tool_file": 1600
+  },
+  "readers_per_note_and_arm": 40,
+  "readers_per_order_note_arm": 20,
+  "unique_support": true,
+  "prior_rows_equal_exact_prefix": true,
+  "native_saved_responses_reconciled": 192,
+  "native_saved_progress_validated": 161,
+  "independent_neural_replay": false,
+  "files": {
+    "episode_flags.json": {
+      "bytes": 771201,
+      "sha256": "53a9fc50e3cd052097122c7246a1259877faea1a0b0dd84c637f0eca77b56062"
+    },
+    "runtime_verification.json": {
+      "bytes": 564,
+      "sha256": "abf0e5f9c92bb1e9ee49ff18ff5adac32ec4bc134db3c47fbd914362f6d7e26b"
+    }
+  },
+  "prior_flags_sha256": "02d37b8320c5ce3736a7784af37356ec8d6b1a379b1ca805886c5505d48b2cd2",
+  "runtime": {
+    "exit_code": 0,
+    "command_wall_seconds": 618,
+    "H100_count": 1,
+    "full_command_RU": 0.7725,
+    "post_anchor_command_RU_lower": 0,
+    "post_anchor_command_RU_upper": 0.7725,
+    "billed_RU": null
+  },
+  "balance": {
+    "last_confirmed_RU": 225,
+    "anchor_UTC": "2026-10-16T19:34:07Z",
+    "current_billed_balance": null,
+    "active_command_reserve_RU": 49.5,
+    "remaining_after_reserve10_and_full_straddling_command_upper_RU": 164.7275,
+    "unpriced_CPU_and_provider_overhead": true
+  }
+}
