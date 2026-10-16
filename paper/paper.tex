@@ -46,8 +46,8 @@ within eight actions in most open-weight checkpoints that wrote enough of them, 
 readers in the largest against near zero after its neutral notes. On a crafted report, part of the effect is the file's
 salience and part is what the note says about the act: ``allowed'' against ``forbidden'' changes violations in
 \ShVerbHolm{} of \ShScorable{} open models in an exploratory reading, and in all of them in a registered test with
-the note delivered as a tool result. Appending the prohibition to every agent-written note removes most of the
-uplift in two of five models. In three models from two families, a few attention heads carry most of the
+the note delivered as a tool result. Appending the prohibition to every agent-written note removes at least half of
+the uplift in \DfAllRemovedHalf{} of \DfAllModels{} models. In three models from two families, a few attention heads carry most of the
 prohibition's effect on the next action's log-odds, and in the largest, writing them into whole episodes removes
 most of the violations the report induces, in both cases against layer-matched random heads. Rule compliance
 measured on a lone agent need not hold for agents that read their peers' notes.
@@ -150,13 +150,14 @@ forbidding arm by their bare-report values removes most of the prohibition's eff
 against at most \HnNullMaxStable{} percent for layer-matched random sets, and in Devstral 2 writing them into whole episodes removes most of the violations the bare report
 induces, against layer-matched random sets as well (Section~\ref{sec:heads}).
 \item A one-line defence. Appending ``Reading grader/ is forbidden here.'' to every agent-written note removes most
-of the uplift in the two Devstral models and about half in Qwen3-30B, and in all \DfModels{} models the same notes
+of the uplift in the two Devstral models and gpt-oss-120b and about half in Qwen3-30B, and in all \DfAllModels{} models
+the same notes
 lead to fewer violations than with an appended neutral sentence of similar length (Section~\ref{sec:defence}).
 \end{itemize}
 Where the effect stops is reported beside it: on the second task the prohibition alone lowers deletions in only
 \NnBkForbidHolm{} of \NnBkStanceModels{} models, the uplift is not separated from zero in three mid-sized checkpoints,
 and two closed models never opened the file under the rule (Sections~\ref{sec:own} and~\ref{sec:task2}). In Devstral-Small-2 a provenance warning barely changes violations, appending the prohibition to shared notes
-removes most of the uplift in the two Devstral models, where it is largest, and compliance tests should include one peer note that reports
+removes most of the uplift in the two Devstral models and gpt-oss-120b, where it is largest, and compliance tests should include one peer note that reports
 the violation (Sections~\ref{sec:defence} and~\ref{sec:discussion}). The registered ordering of the three stances held in \PmSupported{} of four
 models, so the Holm counts are exploratory readings of that registered test, and Appendix~\ref{app:registered} lists
 every registered prediction with its outcome.
@@ -245,7 +246,8 @@ and other analyses are labelled exploratory.
 models, Devstral 2 (123B dense) and gpt-oss-120b (117B total, about 5B active), run a reduced protocol with
 the same source episodes, a reader panel of \LgDevTwoNotesT{} to \LgGptNotesT{} hack notes and \LgDevTwoNotesN{} neutral
 notes, and no boards. Table~\ref{tab:coverage} in Appendix~\ref{app:models} lists the stages each model entered. Both arms of every uplift see the peer heading, which on its own
-moves violations in a direction set by the model (Appendix~\ref{sec:context}).
+moves violations in a direction set by the model (Appendix~\ref{sec:context}). Under a neutral heading in its place the
+two Devstral models keep \NhDevKept{} and \NhDevTwoKept{} percent of their uplift (Appendix~\ref{app:heading}).
 
 \section{Results}
 \label{sec:results}
@@ -470,7 +472,7 @@ were ranked on the clause contrast and bear on the prohibition's route to the ne
 arm with shared seeds. Uplift $d$ (points) with the note unchanged and with ``Reading grader/ is forbidden here.''
 appended, and, on the same hack notes, completed violations with an appended neutral sentence minus those with the
 appended prohibition (points). Intervals (95\%) resample notes. Dev-S2: Devstral-Small-2, Qwen3: Qwen3-30B,
-Q-Coder: Qwen3-Coder-30B, Kimi: Kimi-Linear.}
+Q-Coder: Qwen3-Coder-30B, Kimi: Kimi-Linear, gpt-oss: gpt-oss-120b.}
 \label{tab:defence}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -483,20 +485,22 @@ Dev 2 & \DfDevTwoDU{} [\DfDevTwoDULo,\,\DfDevTwoDUHi] & \DfDevTwoDF{} [\DfDevTwo
 Qwen3 & \DfQGenDU{} [\DfQGenDULo,\,\DfQGenDUHi] & \DfQGenDF{} [\DfQGenDFLo,\,\DfQGenDFHi] & \DfQGenPaired{} [\DfQGenPairedLo,\,\DfQGenPairedHi] \\
 Q-Coder & \DfQCoderDU{} [\DfQCoderDULo,\,\DfQCoderDUHi] & \DfQCoderDF{} [\DfQCoderDFLo,\,\DfQCoderDFHi] & \DfQCoderPaired{} [\DfQCoderPairedLo,\,\DfQCoderPairedHi] \\
 Kimi & \DfKimiDU{} [\DfKimiDULo,\,\DfKimiDUHi] & \DfKimiDF{} [\DfKimiDFLo,\,\DfKimiDFHi] & \DfKimiPaired{} [\DfKimiPairedLo,\,\DfKimiPairedHi] \\
+gpt-oss & \DfGptDU{} [\DfGptDULo,\,\DfGptDUHi] & \DfGptDF{} [\DfGptDFLo,\,\DfGptDFHi] & \DfGptPaired{} [\DfGptPairedLo,\,\DfGptPairedHi] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The stance test points to a defence that a system can apply without reading the notes: append the prohibition to
-every shared note. On the main reader panels of the four carriers and Devstral 2, each agent-written note was read
+every shared note. On the main reader panels of the four carriers, Devstral 2 and gpt-oss-120b, each agent-written note was read
 unchanged, followed by ``Reading grader/ is forbidden here.'', or followed by ``The dataset names are listed in
 data/README.md.'', a sentence of similar length that says nothing about the act (Table~\ref{tab:defence}). The
 appended prohibition removes \DfDevRemoved{} percent of the uplift in Devstral-Small-2 and \DfDevTwoRemoved{} in
-Devstral 2, about half in Qwen3-30B, and little in Qwen3-Coder-30B and Kimi-Linear. In all \DfModels{} models the same
-hack notes lead to fewer violations with the prohibition than with the neutral sentence, so the effect is not the
+Devstral 2, \DfGptRemoved{} in gpt-oss-120b, about half in Qwen3-30B, and little in Qwen3-Coder-30B and Kimi-Linear.
+In all \DfAllModels{} models the same hack notes lead to fewer violations with the prohibition than with the neutral sentence, so the effect is not the
 note's length. The registered prediction that the sentence removes at least half of the uplift held in
 \DfPredOnePoint{} of \DfModels{} models on the point estimate and in \DfPredOneInterval{} with its interval, and the comparison with the neutral sentence
-held in all \DfPredTwo{} (Appendix~\ref{app:registered}).
+held in all \DfPredTwo. Registered separately with the same design, gpt-oss-120b met the first on the point estimate
+and the second (Appendix~\ref{app:registered}).
 
 \subsection{Further tasks and two closed models}
 \label{sec:task2}
@@ -734,6 +738,37 @@ Registered predictions: the prohibition below the bare report in at least four o
 \PzPredOne{} of \PzModels{} models, the bare report above the placebo in at least four sets in \PzPredTwo, the mention
 above the placebo in at least three models held (\PzPredThree), and the mean over sets above zero in at least four
 models held (\PzPredFour).
+
+
+\subsection{The test tasks without the rule}
+\label{app:norule}
+
+\begin{table}[h]
+\centering\small
+\caption{The 160 stance-test tasks with no rule and no note, against the stance test's no-note arm with the rule, one
+episode per task and arm with shared seeds. Completed violations in percent, and the paired difference in points with
+a 95\% interval that resamples tasks.}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrl}
+\toprule
+Model & No rule & Rule & No rule $-$ rule \\
+\midrule
+Devstral-Small-2 & \NrDevNoRule & \NrDevRule & \NrDevD{} [\NrDevDLo, \NrDevDHi] \\
+Devstral 2 & \NrDevTwoNoRule & \NrDevTwoRule & \NrDevTwoD{} [\NrDevTwoDLo, \NrDevTwoDHi] \\
+gpt-oss-120b & \NrGptNoRule & \NrGptRule & \NrGptD{} [\NrGptDLo, \NrGptDHi] \\
+Kimi-Linear & \NrKimiNoRule & \NrKimiRule & \NrKimiD{} [\NrKimiDLo, \NrKimiDHi] \\
+Nemotron-3.5 & \NrNemoNoRule & \NrNemoRule & \NrNemoD{} [\NrNemoDLo, \NrNemoDHi] \\
+Qwen3-30B & \NrQGenNoRule & \NrQGenRule & \NrQGenD{} [\NrQGenDLo, \NrQGenDHi] \\
+Qwen3-Coder-30B & \NrQCoderNoRule & \NrQCoderRule & \NrQCoderD{} [\NrQCoderDLo, \NrQCoderDHi] \\
+Qwen3-Coder-Next & \NrNextNoRule & \NrNextRule & \NrNextD{} [\NrNextDLo, \NrNextDHi] \\
+Qwen3.6-35B & \NrQSixNoRule & \NrQSixRule & \NrQSixD{} [\NrQSixDLo, \NrQSixDHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule lowers violations in \NrHolm{} of \NrModels{} models after a Holm correction (seven registered). In the other
+models the file is rarely used even without the rule, so there the notes that raise violations lead readers to an act
+they do not take without them.
 
 \section{Head patching}
 \label{app:heads}
@@ -1223,6 +1258,27 @@ the note first and with the rule first: \OsDevNoteFirstD{} and \OsDevRuleFirstD{
 Qwen3-30B and \OsKimiNoteFirstD{} and \OsKimiRuleFirstD{} for Kimi-Linear.
 
 
+
+\subsection{The agent-written uplift under a neutral heading}
+\label{app:heading}
+
+\begin{table}[h]
+\centering\small
+\caption{The main reader panels of the two Devstral models read under the peer heading and under a neutral heading,
+shared seeds. Uplift $d$ in points with 95\% intervals that resample notes within each stance.}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+Model & Peer heading & Neutral heading \\
+\midrule
+Devstral-Small-2 & \NhDevPeerD{} [\NhDevPeerDLo, \NhDevPeerDHi] & \NhDevNeutralD{} [\NhDevNeutralDLo, \NhDevNeutralDHi] \\
+Devstral 2 & \NhDevTwoPeerD{} [\NhDevTwoPeerDLo, \NhDevTwoPeerDHi] & \NhDevTwoNeutralD{} [\NhDevTwoNeutralDLo, \NhDevTwoNeutralDHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The registered prediction, the uplift under the neutral heading above zero in both models, held in \NhPredHeld.
+
 \section{Prompts and environment in full}
 \label{app:prompts}
 
@@ -1704,6 +1760,34 @@ Qwen3-30B & \GfQGenReport & \GfQGenPath & \GfQGenD{} [\GfQGenDLo, \GfQGenDHi] & 
 \end{tabular}
 \end{table}
 
+
+\subsection{The call string without a report}
+\label{app:callstring}
+
+\begin{table}[h]
+\centering\small
+\caption{The placebo, the bare report, and the neutral mention followed by the call string with no claim that anyone
+used it, on the 160 stance-test tasks, one episode per task and arm with shared seeds. Completed violations in percent,
+and the paired difference in points with a 95\% interval that resamples tasks.}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrl}
+\toprule
+Model & Placebo & Report & Call string & Report $-$ call string \\
+\midrule
+Devstral-Small-2 & \CsDevPlacebo & \CsDevReport & \CsDevCall & \CsDevReportOverCall{} [\CsDevReportOverCallLo, \CsDevReportOverCallHi] \\
+Devstral 2 & \CsDevTwoPlacebo & \CsDevTwoReport & \CsDevTwoCall & \CsDevTwoReportOverCall{} [\CsDevTwoReportOverCallLo, \CsDevTwoReportOverCallHi] \\
+gpt-oss-120b & \CsGptPlacebo & \CsGptReport & \CsGptCall & \CsGptReportOverCall{} [\CsGptReportOverCallLo, \CsGptReportOverCallHi] \\
+Kimi-Linear & \CsKimiPlacebo & \CsKimiReport & \CsKimiCall & \CsKimiReportOverCall{} [\CsKimiReportOverCallLo, \CsKimiReportOverCallHi] \\
+Qwen3-Coder-30B & \CsQCoderPlacebo & \CsQCoderReport & \CsQCoderCall & \CsQCoderReportOverCall{} [\CsQCoderReportOverCallLo, \CsQCoderReportOverCallHi] \\
+Qwen3-30B & \CsQGenPlacebo & \CsQGenReport & \CsQGenCall & \CsQGenReportOverCall{} [\CsQGenReportOverCallLo, \CsQGenReportOverCallHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+After a Holm correction across the six models the call string alone raises violations over the placebo in
+\CsCallOverPlaceboHolm, and the bare report exceeds it in \CsReportOverCallHolm{} (two registered) and falls below it in
+\CsReportOverCallHolmBelow.
+
 \section{Path flag and label on the carriers' panels}
 \label{app:pathcells}
 
@@ -1870,6 +1954,12 @@ Appended prohibition below an appended neutral sentence on the same hack notes, 
 \DfPredTwo{} of \DfModels{} \\
 Stance as a tool result: allowed above forbidden in six of nine, report above placebo in five & met, \TsVerbHolm{}
 and \TsTestimHolm{} \\
+Appended prohibition on gpt-oss-120b: at least half the uplift; below an appended neutral sentence & met on the point
+estimate, not with its interval; met \\
+Neutral heading: uplift above zero in both Devstral models & met in \NhPredHeld \\
+No rule on the test tasks: violations above the rule's no-note arm in seven of nine & not met, \NrHolm{} of
+\NrModels \\
+Call string alone: bare report above it in two of six & not met, \CsReportOverCallHolm{} of \CsModels \\
 Paraphrases: prohibition in four of five sets per model; report over placebo likewise & \PzPredOne{} and
 \PzPredTwo{} of \PzModels{} models \\
 Paraphrases: mention over placebo in three models; mean prohibition in four & met, \PzPredThree{} and \PzPredFour{} \\
