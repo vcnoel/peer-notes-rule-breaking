@@ -45,7 +45,10 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/reach_count.json": "# Checkpoints with a reach uplift above zero (scripts/p1_cpu_reach_count.py)",
            "results/p1/paper/stance_interaction.json": "# Task-by-clause interaction of the stance test (scripts/p1_cpu_stance_interaction.py)",
            "results/p1/paper/other_tasks_verb.json": "# One-word contrast on the tests and secrets tasks (scripts/p1_cpu_other_tasks_verb.py)",
-           "results/p1/paper/defence.json": "# P1-33 appended prohibition on agent-written notes (scripts/p1_cpu_defence.py)"}
+           "results/p1/paper/defence.json": "# P1-33 appended prohibition on agent-written notes (scripts/p1_cpu_defence.py)",
+           "results/p1/paper/tool_stance.json": "# P1-39 stance test with the note as a tool result (scripts/p1_cpu_tool_stance.py)",
+           "results/p1/paper/paraphrase.json": "# P1-30 paraphrase sets in five models (scripts/p1_cpu_paraphrase.py)",
+           "results/p1/paper/layer_controls.json": "# P1-34 and P1-38 layer-matched controls (scripts/p1_cpu_layer_controls.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]
