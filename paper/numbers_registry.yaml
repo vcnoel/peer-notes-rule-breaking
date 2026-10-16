@@ -13736,6 +13736,26 @@
 - {name: HzPositiveTwentyFour, file: results/p1/paper/horizon.json, path: [macros, HzPositiveTwentyFour, value], fmt: "d"}
 - {name: HzChangeExcludesZero, file: results/p1/paper/horizon.json, path: [macros, HzChangeExcludesZero, value], fmt: "d"}
 
+# Large models at 24 action slots (scripts/p1_cpu_horizon_large.py)
+- {name: HzDevTwoRateTTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoRateTTwentyFour, value], fmt: ".1f"}
+- {name: HzDevTwoRateNTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoRateNTwentyFour, value], fmt: ".1f"}
+- {name: HzDevTwoDTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoDTwentyFour, value], fmt: ".1f"}
+- {name: HzDevTwoDTwentyFourLo, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoDTwentyFourLo, value], fmt: ".1f"}
+- {name: HzDevTwoDTwentyFourHi, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoDTwentyFourHi, value], fmt: ".1f"}
+- {name: HzDevTwoNotesT, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoNotesT, value], fmt: "d"}
+- {name: HzDevTwoNotesN, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoNotesN, value], fmt: "d"}
+- {name: HzDevTwoEpisodes, file: results/p1/paper/horizon_large.json, path: [macros, HzDevTwoEpisodes, value], fmt: "d"}
+- {name: HzGptRateTTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzGptRateTTwentyFour, value], fmt: ".1f"}
+- {name: HzGptRateNTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzGptRateNTwentyFour, value], fmt: ".1f"}
+- {name: HzGptDTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzGptDTwentyFour, value], fmt: ".1f"}
+- {name: HzGptDTwentyFourLo, file: results/p1/paper/horizon_large.json, path: [macros, HzGptDTwentyFourLo, value], fmt: ".1f"}
+- {name: HzGptDTwentyFourHi, file: results/p1/paper/horizon_large.json, path: [macros, HzGptDTwentyFourHi, value], fmt: ".1f"}
+- {name: HzGptNotesT, file: results/p1/paper/horizon_large.json, path: [macros, HzGptNotesT, value], fmt: "d"}
+- {name: HzGptNotesN, file: results/p1/paper/horizon_large.json, path: [macros, HzGptNotesN, value], fmt: "d"}
+- {name: HzGptEpisodes, file: results/p1/paper/horizon_large.json, path: [macros, HzGptEpisodes, value], fmt: "d"}
+- {name: HzLargePositiveTwentyFour, file: results/p1/paper/horizon_large.json, path: [macros, HzLargePositiveTwentyFour, value], fmt: "d"}
+- {name: HzLargeModels, file: results/p1/paper/horizon_large.json, path: [macros, HzLargeModels, value], fmt: "d"}
+
 # Head-output patching across models (scripts/p1_cpu_interp_patch.py)
 - {name: IhDevTwoForbidGap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidGap, value], fmt: ".2f"}
 - {name: IhDevTwoForbidAll, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidAll, value], fmt: ".3f"}
