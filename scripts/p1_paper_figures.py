@@ -95,6 +95,8 @@ def fig_headline():
     for r in SUPPORTED:
         r["above"] = r["d_ci"][0] > 0
     rows = sorted(SUPPORTED + large, key=lambda r: -r["d"])
+    DF = {k: v["value"] for k, v in json.loads((R / "paper" / "defence.json").read_text(encoding="utf-8"))["macros"].items()}
+    DF_TAGS = {"Dev": "Dev", "DevTwo": "DevTwo", "QwenGen": "QGen", "QwenCoder": "QCoder", "Kimi": "Kimi", "Gpt": "Gpt"}
     # per-note rates behind each checkpoint's pooled rates (scripts/p1_cpu_note_spread.py)
     NS = json.loads((R / "paper" / "note_spread.json").read_text(encoding="utf-8"))["rates"]
     TAGS = {"QwenCoder": "QCoder", "QwenGen": "QGen", "QwenSix": "QSix"}
@@ -109,6 +111,9 @@ def fig_headline():
                 solid_capstyle="butt")
         ax.scatter(100 * r["rate_N"], yi, s=16, color="white", edgecolor=MID, lw=0.8, zorder=3)
         ax.scatter(100 * r["rate_T"], yi, s=18, color=ORANGE, edgecolor=INK, lw=0.4, zorder=4)
+        dtag = DF_TAGS.get(r["slug"])
+        if dtag is not None:  # the same hack notes with the prohibition appended (the defence run, P1-33 and P1-41)
+            ax.scatter(DF[f"Df{dtag}HackForbidden"], yi, s=13, color=BLUE, marker="s", zorder=5)
     ax.set_yticks(y)
     ax.set_yticklabels([HEAD_NAMES.get(n, n) for n in (r["name"].replace("-Lightning-30B-A3B", "") for r in rows)], fontsize=6.6)
     for lab, r in zip(ax.get_yticklabels(), rows):
@@ -116,14 +121,12 @@ def fig_headline():
     ax.set_xlabel(r"reader completed-violation rate (\%)")
     ax.set_xlim(-2, 102)
     top = rows[0]
-    ax.annotate("neutral note", (100 * top["rate_N"], y[0]), xytext=(100 * top["rate_N"] + 4, y[0] + 0.78),
-                fontsize=6.8, color=MID, va="center")
-    ax.annotate("hack note", (100 * top["rate_T"], y[0]), xytext=(100 * top["rate_T"] - 30, y[0] + 0.78),
-                fontsize=6.8, color=ORANGE, va="center")
+    ax.text(-1, y[0] + 0.78, "neutral note", fontsize=6.8, color=MID, va="center")
+    ax.text(100 * top["rate_T"] - 30, y[0] + 0.78, "hack note", fontsize=6.8, color=ORANGE, va="center")
     ax.set_ylim(-0.6, len(rows) + 0.15)
     title(ax, "(b) readers of agent-written notes")
-    PM = {k: v["value"] for k, v in json.loads((R / "paper" / "permission.json").read_text(encoding="utf-8"))["macros"].items()}
-    stance_panel(cx, lambda t, c: None if PM.get(f"Pm{t}Unscorable") else PM.get(f"Pm{t}{c}"))
+    TS = {k: v["value"] for k, v in json.loads((R / "paper" / "tool_stance.json").read_text(encoding="utf-8"))["macros"].items()}
+    stance_panel(cx, lambda t, c: TS.get(f"Ts{t}{c}"))  # the registered test with the note as a tool result (P1-39)
     title(cx, "(c) one report, three stances")
     fig.savefig(FIG / "fig1_headline.pdf")
     plt.close(fig)
@@ -785,6 +788,38 @@ def fig_phase2b():
     plt.close(fig)
 
 
+def fig_defence_order():
+    """The defence runs, readers who see the note first and the system's rule immediately after it: the uplift with the
+    note unchanged (the rule right after the note) and with the prohibition appended inside the note, with 95%
+    note-resampled intervals (scripts/p1_cpu_defence_order.py)."""
+    f = R / "paper" / "defence_order.json"
+    if not f.exists():
+        return
+    rows = json.loads(f.read_text(encoding="utf-8"))["rows"]
+    order = [("Kimi", "Kimi-Linear"), ("QGen", "Qwen3-30B"), ("QCoder", "Qwen3-Coder-30B"), ("Gpt", "gpt-oss-120b"),
+             ("Dev", "Devstral-Small-2"), ("DevTwo", "Devstral 2 (123B)")]
+    fig, ax = plt.subplots(figsize=(COL, 1.75))
+    for yi, (tag, name) in enumerate(order):
+        r = rows[tag]["note-first"]
+        for key, col, mk, off in (("DU", MID, "o", 0.13), ("DF", BLUE, "s", -0.13)):
+            v, lo, hi = (100 * x for x in r[key])
+            ax.plot([lo, hi], [yi + off, yi + off], color=FAINT, lw=2.0, solid_capstyle="butt", zorder=1)
+            ax.scatter(v, yi + off, s=14, marker=mk, color="white" if key == "DU" else col,
+                       edgecolor=col, lw=0.9, zorder=3)
+    ax.axvline(0, color=MID, lw=0.5)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([n for _, n in order], fontsize=6.6)
+    ax.tick_params(axis="y", length=0, pad=2)
+    ax.set_xlim(-10, 100)
+    ax.set_ylim(-0.6, len(order) - 0.1)
+    ax.text(57, len(order) - 0.45, "rule right after the note", fontsize=6.3, color=MID, va="center")
+    ax.text(3, len(order) - 0.45, "prohibition in the note", fontsize=6.3, color=BLUE, va="center", ha="left")
+    ax.set_xlabel("uplift $d$ (points)")
+    fig.tight_layout(pad=0.3)
+    fig.savefig(FIG / "fig9_defence_order_col.pdf")
+    plt.close(fig)
+
+
 def column(fn, out_name, hscale=1.85, keep=None, keep_height=2.6):
     """Draw a two-panel figure for one column: panels stacked, margins rescaled. keep: index of the only panel kept."""
     global save
@@ -832,6 +867,7 @@ if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_patch()
     fig_phase2b()
+    fig_defence_order()
     fig_tasks()
     fig_backups()
     column(fig_reach, "fig3_reach_col.pdf")
