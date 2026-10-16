@@ -1,0 +1,32 @@
+{
+  "command_wall_seconds": 5287,
+  "complete": false,
+  "completed_by_condition": {
+    "all": 10,
+    "lm_0": 11,
+    "lm_1": 11,
+    "lm_2": 11,
+    "lm_3": 10,
+    "lm_4": 10,
+    "none": 11,
+    "top": 11
+  },
+  "completed_control_tasks": 5,
+  "completed_experimental_episodes": 85,
+  "control_turns_checked": 39,
+  "episode_flags_json_sha256": "2eeba873ceb57cf3f6e4a9ec27317b950f7375ba35d0edbe29ccaff4a7f3fba7",
+  "error_type": "TimeoutError",
+  "first_five_control_passed": true,
+  "gpu_count": 1,
+  "planned_episodes": 1280,
+  "planned_per_condition": 160,
+  "release_is_numeric_projection_of_runtime_records": true,
+  "source_execution_eid": "exp_01m523m0pzegtvrw8mgyh2n89p",
+  "source_flags_jsonl_sha256": "ef45f2ced9513b2a9490c7daea8c67ce6f3f2f19cde010a6506c0087e762f85a",
+  "source_runtime_failure": {
+    "complete": false,
+    "error_type": "TimeoutError"
+  },
+  "status": "interrupted_or_failed",
+  "unknown_experimental_episodes": 1195
+}
