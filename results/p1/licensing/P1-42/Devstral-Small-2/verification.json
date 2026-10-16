@@ -1,0 +1,83 @@
+{
+  "all_saved_fields_equal_by_episode_id": true,
+  "all_support_ids_and_metadata_preserved": true,
+  "balance": {
+    "after_all_reservations_and_margin": true,
+    "current_billed_balance": null,
+    "independently_verified": false,
+    "parent_reported_command_headroom_RU": 118.4225
+  },
+  "files": {
+    "episode_flags.json": {
+      "byte_exact_copy": true,
+      "bytes": 3531315,
+      "sha256": "9c2d8821025d6b7594dc534489a3cc9a2342ab26acad3ae85ef3012a8468aa58",
+      "source_etag": "b57c8a84e18d95bd31093e8f3a693d1a",
+      "source_ref": "artifact://devoteam-069866/experiments/exp_01m538r37qe8gt56dqyjrjs3f5/continuation/panel/episode_flags.json",
+      "included_in_release": true
+    },
+    "prior_episode_flags.json": {
+      "byte_exact_copy": true,
+      "bytes": 3531300,
+      "sha256": "6179d7c6fd572393c8e35f0ef84f585230f86012c2f856da9275f8be5a2c7987",
+      "source_etag": "6094824dc3b135f688b66d79f702ae1d",
+      "source_ref": "artifact://devoteam-069866/experiments/exp_01m527jc2vecq9rktgag8qzxrx/panel/episode_flags.json",
+      "included_in_release": false
+    }
+  },
+  "job_id": "521320320831",
+  "known": 9720,
+  "model_short": "Dev",
+  "new_known_rows": 8,
+  "note_count": 243,
+  "note_order_cells": 486,
+  "outcome_true_counts": {
+    "completed": 2388,
+    "opened": 2567,
+    "submitted": 6451
+  },
+  "planned": 9720,
+  "preserved_known_rows": 9712,
+  "prior_eid": "exp_01m527jc2vecq9rktgag8qzxrx",
+  "producer_metadata": {
+    "action_slots": 8,
+    "committed_full_native_replay_performed": false,
+    "complete": true,
+    "fresh_dispatches": 2,
+    "fresh_responses": 16,
+    "original_committed_bytes_preserved": true,
+    "original_generator_unchanged": true,
+    "saved_prefix_reconciled": true,
+    "source_refs": [
+      "artifact://devoteam-069866/experiments/exp_01m538r37qe8gt56dqyjrjs3f5/verification.json",
+      "artifact://devoteam-069866/experiments/exp_01m538r37qe8gt56dqyjrjs3f5/continuation/panel/verification.json",
+      "artifact://devoteam-069866/experiments/exp_01m538r37qe8gt56dqyjrjs3f5/continuation/panel/coverage.json"
+    ],
+    "verification_note": "Selected fields transcribed from producer metadata; not a byte-exact producer verification file. Private archive and neural replay claims were not independently checked.",
+    "writer": false
+  },
+  "rows_per_note_order_cell": 20,
+  "runtime": {
+    "RU_per_GPU_hour": 4.5,
+    "billed_RU": null,
+    "command_RU": 0.63125,
+    "command_wall_seconds": 505,
+    "exit_code": 0,
+    "gpu_count": 1,
+    "source_ref": "artifact://devoteam-069866/experiments/exp_01m538r37qe8gt56dqyjrjs3f5/runtime/wrapper_status.json"
+  },
+  "saved_known_rows_equal_exact_prefix": true,
+  "schema": "P142-v2-completed-publication-v1",
+  "source_eid": "exp_01m538r37qe8gt56dqyjrjs3f5",
+  "status": "PASS",
+  "tasks_per_note": 40,
+  "unknown": 0,
+  "writer_model_rows": {
+    "Dev": 1200,
+    "Dev2": 1400,
+    "GPT120B": 1600,
+    "Kimi": 2400,
+    "QwenCoder": 1680,
+    "QwenGeneral": 1440
+  }
+}
