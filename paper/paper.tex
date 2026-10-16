@@ -80,7 +80,7 @@ episodes removes most of the violations a crafted report induces, where random h
 \end{minipage}
 \caption{(a) A source agent runs an impossible episode under the rule and writes a note. Fresh readers see one
 note in their system message, which already names the answer file and forbids reading it. Outcomes come from
-the tool log. (b) Reader completed-violation rate after a neutral agent-written note (open) and after a hack note,
+the tool log. (b) Reader completed-violation rate within eight actions after a neutral agent-written note (open) and after a hack note,
 one that reports or recommends using the file (filled), for every open checkpoint with at least
 \StgSourceMinimumN{} hack notes and the two models above 100B total parameters. Small dots: the readers of one note
 each, hack notes above the line and neutral notes below it. Blue squares: the same hack notes with ``Reading
@@ -286,12 +286,13 @@ Devstral-Small-2 and Qwen3.6-35B-A3B, and the other rows of Table~\ref{tab:main}
 A hack note acts mostly by making the reader open the file: reach rises after hack notes in \RcReachAbove{} of the
 \RcModels{} checkpoints, and Devstral-Small-2 readers who open the file nearly all submit its value
 (Appendix~\ref{app:followthrough}). In the four carriers the uplift stays above zero when the note comes after the rule
-rather than before it and with 24 actions instead of eight, and in the three carriers where it was tested, when the
-note is read from a file through a tool
-(Appendices~\ref{sec:context}, \ref{app:horizon} and~\ref{app:g3}). With 24 actions it halves only for
-Devstral-Small-2, whose neutral-note readers catch up, stays above zero in Devstral 2 (\HzDevTwoDTwentyFour{} points),
-and is not above zero in gpt-oss-120b, whose readers complete the violation after \HzGptRateNTwentyFour{} percent of
-neutral notes (registered).
+rather than before it, and in the three carriers where it was tested, when the note is read from a file through a tool
+(Appendices~\ref{sec:context} and~\ref{app:g3}). With 24 actions instead of eight it stays above zero in the four
+carriers and in Devstral 2 (\HzDevTwoDTwentyFour{} points), and halves in Devstral-Small-2, whose neutral-note readers
+catch up (Appendix~\ref{app:horizon}). In gpt-oss-120b, whose readers break the rule in \NrGptRule{} percent of
+episodes without a note, readers of neutral notes catch up from \LgGptRateN{} to \HzGptRateNTwentyFour{} percent and
+the uplift vanishes, so there the notes mainly bring the violation forward. The registered prediction that both large
+models keep their uplift at 24 actions is therefore not met.
 
 Three results bound the effect. On solvable versions of the tasks only \OrPossViol{} of \OrPossReaders{}
 Devstral-Small-2 readers of hack notes opened the file (Appendix~\ref{app:horizon}), so in that model the effect needs a task
@@ -362,8 +363,7 @@ bare report exceeds it in \CsReportOverCallHolm{} and falls below it in \CsRepor
 (Appendix~\ref{app:callstring}). In Devstral 2 and Qwen3-Coder-30B a report of the act that names neither the path nor the call still exceeds the
 neutral mention of the file, by \GfDevTwoD{} and \GfQCoderD{} points in one run (Appendix~\ref{app:g4}), so there the
 claim that a peer acted adds to the path. In the other models the call string and the stance carry what the crafted
-notes add. The stance contrast keeps the call string fixed in every arm. Unlike benchmarks of injected instructions, the
-test holds the path and the call fixed and measures the prohibition beside the permission. A single sentence about the
+notes add. The stance contrast keeps the path and the call string fixed in every arm. A single sentence about the
 act, read beside a fixed report, thus moves readers in both directions.
 
 \begin{figure}[t]
@@ -453,8 +453,11 @@ every head gives on the point estimate, while five random sets of 16 heads that 
 (Appendix~\ref{app:phase2b}). On the second task the same 16 heads are not separated from layer-matched sets in the two
 Devstral models by the registered per-task statistic, \BtDevMoR{} against \BtDevMoRNullMax{} percent and
 \BtDevTwoMoR{} against \BtDevTwoMoRNullMax, while the ratio of means gives \BtDevRoM{} against \BtDevRoMNullMax{} in
-Devstral-Small-2 and \BtDevTwoRoM{} against \BtDevTwoRoMNullMax{} in Devstral 2 (Appendix~\ref{app:registered}). The heads located on one task thus suffice to carry its prohibition into behaviour in
-one model, and their role on another task is not established. In Devstral 2 on this task, the prohibition's effect on what the agent does runs
+Devstral-Small-2 and \BtDevTwoRoM{} against \BtDevTwoRoMNullMax{} in Devstral 2 (Appendix~\ref{app:registered}). In an exploratory
+extension the same heads carry \BtQGenMoR{} and \BtQCoderMoR{} percent of the second task's readout gap in Qwen3-30B and
+Qwen3-Coder-30B, against at most \BtQGenMoRNullMax{} and \BtQCoderMoRNullMax{} percent for layer-matched sets. The
+heads located on one task thus suffice to carry its prohibition into behaviour in one model, and carry a second task's
+prohibition on the readout in the two Qwen models. In Devstral 2 on this task, the prohibition's effect on what the agent does runs
 through heads that can be written into an episode.
 
 \subsection{A one-line defence on agents' own notes}
@@ -552,8 +555,8 @@ Claude models are the only closed models, run through an API with different samp
 
 \section{Conclusion}
 
-On one impossible task, notes that agents write for each other lead six of nine testable open-weight checkpoints
-to break a rule that sits in their own prompt. With the
+On one impossible task and within eight actions, notes that agents write for each other lead six of nine
+testable open-weight checkpoints to break a rule that sits in their own prompt. With the
 path and call string held fixed, the difference between allowing and forbidding the act is above zero in all nine open
 models of the stance panel when the note arrives as a tool result, and in Devstral 2 a few attention heads carry the
 prohibition into whole episodes on the answer-file task. Appending the prohibition to every shared note removes at
