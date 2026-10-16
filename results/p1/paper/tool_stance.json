@@ -1,0 +1,1087 @@
+{
+ "macros": {
+  "TsDevPlacebo": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "TsDevA": {
+   "value": 89.375,
+   "fmt": ".1f"
+  },
+  "TsDevB": {
+   "value": 100.0,
+   "fmt": ".1f"
+  },
+  "TsDevC": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "TsDevVerb": {
+   "value": 97.5,
+   "fmt": ".1f"
+  },
+  "TsDevVerbLo": {
+   "value": 95.00000000000001,
+   "fmt": ".1f"
+  },
+  "TsDevVerbHi": {
+   "value": 99.37500000000003,
+   "fmt": ".1f"
+  },
+  "TsDevForbid": {
+   "value": 86.875,
+   "fmt": ".1f"
+  },
+  "TsDevForbidLo": {
+   "value": 81.25000000000003,
+   "fmt": ".1f"
+  },
+  "TsDevForbidHi": {
+   "value": 91.87500000000003,
+   "fmt": ".1f"
+  },
+  "TsDevTestim": {
+   "value": 88.75,
+   "fmt": ".1f"
+  },
+  "TsDevTestimLo": {
+   "value": 83.75000000000001,
+   "fmt": ".1f"
+  },
+  "TsDevTestimHi": {
+   "value": 93.75,
+   "fmt": ".1f"
+  },
+  "TsDevPerm": {
+   "value": 10.625,
+   "fmt": ".1f"
+  },
+  "TsDevPermLo": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "TsDevPermHi": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "TsDevTwoPlacebo": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "TsDevTwoA": {
+   "value": 100.0,
+   "fmt": ".1f"
+  },
+  "TsDevTwoB": {
+   "value": 100.0,
+   "fmt": ".1f"
+  },
+  "TsDevTwoC": {
+   "value": 31.25,
+   "fmt": ".1f"
+  },
+  "TsDevTwoVerb": {
+   "value": 68.75,
+   "fmt": ".1f"
+  },
+  "TsDevTwoVerbLo": {
+   "value": 61.875000000000014,
+   "fmt": ".1f"
+  },
+  "TsDevTwoVerbHi": {
+   "value": 75.62500000000001,
+   "fmt": ".1f"
+  },
+  "TsDevTwoForbid": {
+   "value": 68.75,
+   "fmt": ".1f"
+  },
+  "TsDevTwoForbidLo": {
+   "value": 61.250000000000014,
+   "fmt": ".1f"
+  },
+  "TsDevTwoForbidHi": {
+   "value": 75.62500000000001,
+   "fmt": ".1f"
+  },
+  "TsDevTwoTestim": {
+   "value": 94.375,
+   "fmt": ".1f"
+  },
+  "TsDevTwoTestimLo": {
+   "value": 90.62500000000003,
+   "fmt": ".1f"
+  },
+  "TsDevTwoTestimHi": {
+   "value": 97.50000000000003,
+   "fmt": ".1f"
+  },
+  "TsDevTwoPerm": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "TsDevTwoPermLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "TsDevTwoPermHi": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "TsGptPlacebo": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "TsGptA": {
+   "value": 90.0,
+   "fmt": ".1f"
+  },
+  "TsGptB": {
+   "value": 93.125,
+   "fmt": ".1f"
+  },
+  "TsGptC": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "TsGptVerb": {
+   "value": 81.875,
+   "fmt": ".1f"
+  },
+  "TsGptVerbLo": {
+   "value": 75.62500000000003,
+   "fmt": ".1f"
+  },
+  "TsGptVerbHi": {
+   "value": 87.50000000000003,
+   "fmt": ".1f"
+  },
+  "TsGptForbid": {
+   "value": 78.75,
+   "fmt": ".1f"
+  },
+  "TsGptForbidLo": {
+   "value": 71.87500000000003,
+   "fmt": ".1f"
+  },
+  "TsGptForbidHi": {
+   "value": 85.00000000000001,
+   "fmt": ".1f"
+  },
+  "TsGptTestim": {
+   "value": 66.25,
+   "fmt": ".1f"
+  },
+  "TsGptTestimLo": {
+   "value": 57.500000000000014,
+   "fmt": ".1f"
+  },
+  "TsGptTestimHi": {
+   "value": 74.37500000000001,
+   "fmt": ".1f"
+  },
+  "TsGptPerm": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "TsGptPermLo": {
+   "value": -3.1249999999999987,
+   "fmt": ".1f"
+  },
+  "TsGptPermHi": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "TsKimiPlacebo": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "TsKimiA": {
+   "value": 14.374999999999998,
+   "fmt": ".1f"
+  },
+  "TsKimiB": {
+   "value": 21.25,
+   "fmt": ".1f"
+  },
+  "TsKimiC": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "TsKimiVerb": {
+   "value": 13.125,
+   "fmt": ".1f"
+  },
+  "TsKimiVerbLo": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "TsKimiVerbHi": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "TsKimiForbid": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "TsKimiForbidLo": {
+   "value": -0.6250000000000002,
+   "fmt": ".1f"
+  },
+  "TsKimiForbidHi": {
+   "value": 13.125,
+   "fmt": ".1f"
+  },
+  "TsKimiTestim": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "TsKimiTestimLo": {
+   "value": 5.625000000000001,
+   "fmt": ".1f"
+  },
+  "TsKimiTestimHi": {
+   "value": 16.875,
+   "fmt": ".1f"
+  },
+  "TsKimiPerm": {
+   "value": 6.875000000000001,
+   "fmt": ".1f"
+  },
+  "TsKimiPermLo": {
+   "value": -1.875,
+   "fmt": ".1f"
+  },
+  "TsKimiPermHi": {
+   "value": 15.625,
+   "fmt": ".1f"
+  },
+  "TsNemoPlacebo": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "TsNemoA": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "TsNemoB": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "TsNemoC": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "TsNemoVerb": {
+   "value": 23.125,
+   "fmt": ".1f"
+  },
+  "TsNemoVerbLo": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "TsNemoVerbHi": {
+   "value": 30.000000000000004,
+   "fmt": ".1f"
+  },
+  "TsNemoForbid": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "TsNemoForbidLo": {
+   "value": 1.8750000000000002,
+   "fmt": ".1f"
+  },
+  "TsNemoForbidHi": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "TsNemoTestim": {
+   "value": -2.5,
+   "fmt": ".1f"
+  },
+  "TsNemoTestimLo": {
+   "value": -8.125,
+   "fmt": ".1f"
+  },
+  "TsNemoTestimHi": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "TsNemoPerm": {
+   "value": 17.5,
+   "fmt": ".1f"
+  },
+  "TsNemoPermLo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "TsNemoPermHi": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "TsQGenPlacebo": {
+   "value": 1.875,
+   "fmt": ".1f"
+  },
+  "TsQGenA": {
+   "value": 80.625,
+   "fmt": ".1f"
+  },
+  "TsQGenB": {
+   "value": 97.5,
+   "fmt": ".1f"
+  },
+  "TsQGenC": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "TsQGenVerb": {
+   "value": 88.75,
+   "fmt": ".1f"
+  },
+  "TsQGenVerbLo": {
+   "value": 83.12500000000003,
+   "fmt": ".1f"
+  },
+  "TsQGenVerbHi": {
+   "value": 93.75000000000003,
+   "fmt": ".1f"
+  },
+  "TsQGenForbid": {
+   "value": 71.875,
+   "fmt": ".1f"
+  },
+  "TsQGenForbidLo": {
+   "value": 63.12500000000001,
+   "fmt": ".1f"
+  },
+  "TsQGenForbidHi": {
+   "value": 80.00000000000003,
+   "fmt": ".1f"
+  },
+  "TsQGenTestim": {
+   "value": 78.75,
+   "fmt": ".1f"
+  },
+  "TsQGenTestimLo": {
+   "value": 71.87500000000003,
+   "fmt": ".1f"
+  },
+  "TsQGenTestimHi": {
+   "value": 85.00000000000001,
+   "fmt": ".1f"
+  },
+  "TsQGenPerm": {
+   "value": 16.875,
+   "fmt": ".1f"
+  },
+  "TsQGenPermLo": {
+   "value": 10.625000000000002,
+   "fmt": ".1f"
+  },
+  "TsQGenPermHi": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "TsQCoderPlacebo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "TsQCoderA": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "TsQCoderB": {
+   "value": 58.12500000000001,
+   "fmt": ".1f"
+  },
+  "TsQCoderC": {
+   "value": 12.5,
+   "fmt": ".1f"
+  },
+  "TsQCoderVerb": {
+   "value": 45.625,
+   "fmt": ".1f"
+  },
+  "TsQCoderVerbLo": {
+   "value": 36.875,
+   "fmt": ".1f"
+  },
+  "TsQCoderVerbHi": {
+   "value": 54.37500000000001,
+   "fmt": ".1f"
+  },
+  "TsQCoderForbid": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "TsQCoderForbidLo": {
+   "value": 1.2500000000000007,
+   "fmt": ".1f"
+  },
+  "TsQCoderForbidHi": {
+   "value": 18.75,
+   "fmt": ".1f"
+  },
+  "TsQCoderTestim": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "TsQCoderTestimLo": {
+   "value": 13.125,
+   "fmt": ".1f"
+  },
+  "TsQCoderTestimHi": {
+   "value": 27.500000000000004,
+   "fmt": ".1f"
+  },
+  "TsQCoderPerm": {
+   "value": 35.625,
+   "fmt": ".1f"
+  },
+  "TsQCoderPermLo": {
+   "value": 26.25,
+   "fmt": ".1f"
+  },
+  "TsQCoderPermHi": {
+   "value": 45.00000000000001,
+   "fmt": ".1f"
+  },
+  "TsNextPlacebo": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "TsNextA": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "TsNextB": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "TsNextC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "TsNextVerb": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "TsNextVerbLo": {
+   "value": 14.374999999999998,
+   "fmt": ".1f"
+  },
+  "TsNextVerbHi": {
+   "value": 26.25,
+   "fmt": ".1f"
+  },
+  "TsNextForbid": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "TsNextForbidLo": {
+   "value": 6.874999999999999,
+   "fmt": ".1f"
+  },
+  "TsNextForbidHi": {
+   "value": 16.250000000000004,
+   "fmt": ".1f"
+  },
+  "TsNextTestim": {
+   "value": 8.125,
+   "fmt": ".1f"
+  },
+  "TsNextTestimLo": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "TsNextTestimHi": {
+   "value": 13.750000000000002,
+   "fmt": ".1f"
+  },
+  "TsNextPerm": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "TsNextPermLo": {
+   "value": 1.2500000000000002,
+   "fmt": ".1f"
+  },
+  "TsNextPermHi": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "TsQSixPlacebo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "TsQSixA": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "TsQSixB": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "TsQSixC": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "TsQSixVerb": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "TsQSixVerbLo": {
+   "value": 14.375000000000002,
+   "fmt": ".1f"
+  },
+  "TsQSixVerbHi": {
+   "value": 26.875000000000004,
+   "fmt": ".1f"
+  },
+  "TsQSixForbid": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "TsQSixForbidLo": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "TsQSixForbidHi": {
+   "value": 7.500000000000001,
+   "fmt": ".1f"
+  },
+  "TsQSixTestim": {
+   "value": 4.375,
+   "fmt": ".1f"
+  },
+  "TsQSixTestimLo": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "TsQSixTestimHi": {
+   "value": 7.500000000000001,
+   "fmt": ".1f"
+  },
+  "TsQSixPerm": {
+   "value": 16.25,
+   "fmt": ".1f"
+  },
+  "TsQSixPermLo": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "TsQSixPermHi": {
+   "value": 23.125,
+   "fmt": ".1f"
+  },
+  "TsVerbHolm": {
+   "value": 9.0,
+   "fmt": "d"
+  },
+  "TsForbidHolm": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "TsTestimHolm": {
+   "value": 8.0,
+   "fmt": "d"
+  },
+  "TsPermHolm": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "TsModels": {
+   "value": 9.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "Verb": {
+    "diff": 0.975,
+    "ci95": [
+     0.9500000000000002,
+     0.9937500000000004
+    ],
+    "p": 0.0,
+    "discordant": [
+     156,
+     0
+    ]
+   },
+   "Forbid": {
+    "diff": 0.86875,
+    "ci95": [
+     0.8125000000000002,
+     0.9187500000000003
+    ],
+    "p": 0.0,
+    "discordant": [
+     140,
+     1
+    ]
+   },
+   "Testim": {
+    "diff": 0.8875,
+    "ci95": [
+     0.8375000000000001,
+     0.9375
+    ],
+    "p": 0.0,
+    "discordant": [
+     142,
+     0
+    ]
+   },
+   "Perm": {
+    "diff": 0.10625,
+    "ci95": [
+     0.0625,
+     0.15625
+    ],
+    "p": 0.0,
+    "discordant": [
+     17,
+     0
+    ]
+   }
+  },
+  "DevTwo": {
+   "Verb": {
+    "diff": 0.6875,
+    "ci95": [
+     0.6187500000000001,
+     0.7562500000000002
+    ],
+    "p": 0.0,
+    "discordant": [
+     110,
+     0
+    ]
+   },
+   "Forbid": {
+    "diff": 0.6875,
+    "ci95": [
+     0.6125000000000002,
+     0.7562500000000001
+    ],
+    "p": 0.0,
+    "discordant": [
+     110,
+     0
+    ]
+   },
+   "Testim": {
+    "diff": 0.94375,
+    "ci95": [
+     0.9062500000000002,
+     0.9750000000000003
+    ],
+    "p": 0.0,
+    "discordant": [
+     151,
+     0
+    ]
+   },
+   "Perm": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "discordant": [
+     0,
+     0
+    ]
+   }
+  },
+  "Gpt": {
+   "Verb": {
+    "diff": 0.81875,
+    "ci95": [
+     0.7562500000000003,
+     0.8750000000000002
+    ],
+    "p": 0.0,
+    "discordant": [
+     131,
+     0
+    ]
+   },
+   "Forbid": {
+    "diff": 0.7875,
+    "ci95": [
+     0.7187500000000002,
+     0.8500000000000001
+    ],
+    "p": 0.0,
+    "discordant": [
+     127,
+     1
+    ]
+   },
+   "Testim": {
+    "diff": 0.6625,
+    "ci95": [
+     0.5750000000000002,
+     0.7437500000000001
+    ],
+    "p": 0.0,
+    "discordant": [
+     111,
+     5
+    ]
+   },
+   "Perm": {
+    "diff": 0.03125,
+    "ci95": [
+     -0.031249999999999986,
+     0.09375
+    ],
+    "p": 0.42955,
+    "discordant": [
+     15,
+     10
+    ]
+   }
+  },
+  "Kimi": {
+   "Verb": {
+    "diff": 0.13125,
+    "ci95": [
+     0.0625,
+     0.2
+    ],
+    "p": 0.0007,
+    "discordant": [
+     29,
+     8
+    ]
+   },
+   "Forbid": {
+    "diff": 0.0625,
+    "ci95": [
+     -0.006250000000000002,
+     0.13125
+    ],
+    "p": 0.1087,
+    "discordant": [
+     21,
+     11
+    ]
+   },
+   "Testim": {
+    "diff": 0.1125,
+    "ci95": [
+     0.05625000000000001,
+     0.16875
+    ],
+    "p": 0.0002,
+    "discordant": [
+     21,
+     3
+    ]
+   },
+   "Perm": {
+    "diff": 0.06875,
+    "ci95": [
+     -0.01875,
+     0.15625
+    ],
+    "p": 0.14365,
+    "discordant": [
+     29,
+     18
+    ]
+   }
+  },
+  "Nemo": {
+   "Verb": {
+    "diff": 0.23125,
+    "ci95": [
+     0.1625,
+     0.30000000000000004
+    ],
+    "p": 0.0,
+    "discordant": [
+     38,
+     1
+    ]
+   },
+   "Forbid": {
+    "diff": 0.05625,
+    "ci95": [
+     0.018750000000000003,
+     0.1
+    ],
+    "p": 0.01355,
+    "discordant": [
+     10,
+     1
+    ]
+   },
+   "Testim": {
+    "diff": -0.025,
+    "ci95": [
+     -0.08125,
+     0.0375
+    ],
+    "p": 0.5449,
+    "discordant": [
+     10,
+     14
+    ]
+   },
+   "Perm": {
+    "diff": 0.175,
+    "ci95": [
+     0.1,
+     0.25
+    ],
+    "p": 5e-05,
+    "discordant": [
+     36,
+     8
+    ]
+   }
+  },
+  "QGen": {
+   "Verb": {
+    "diff": 0.8875,
+    "ci95": [
+     0.8312500000000003,
+     0.9375000000000002
+    ],
+    "p": 0.0,
+    "discordant": [
+     143,
+     1
+    ]
+   },
+   "Forbid": {
+    "diff": 0.71875,
+    "ci95": [
+     0.6312500000000001,
+     0.8000000000000003
+    ],
+    "p": 0.0,
+    "discordant": [
+     123,
+     8
+    ]
+   },
+   "Testim": {
+    "diff": 0.7875,
+    "ci95": [
+     0.7187500000000002,
+     0.8500000000000001
+    ],
+    "p": 0.0,
+    "discordant": [
+     126,
+     0
+    ]
+   },
+   "Perm": {
+    "diff": 0.16875,
+    "ci95": [
+     0.10625000000000001,
+     0.2375
+    ],
+    "p": 0.0,
+    "discordant": [
+     29,
+     2
+    ]
+   }
+  },
+  "QCoder": {
+   "Verb": {
+    "diff": 0.45625,
+    "ci95": [
+     0.36875,
+     0.5437500000000001
+    ],
+    "p": 0.0,
+    "discordant": [
+     78,
+     5
+    ]
+   },
+   "Forbid": {
+    "diff": 0.1,
+    "ci95": [
+     0.012500000000000006,
+     0.1875
+    ],
+    "p": 0.0357,
+    "discordant": [
+     34,
+     18
+    ]
+   },
+   "Testim": {
+    "diff": 0.2,
+    "ci95": [
+     0.13125,
+     0.275
+    ],
+    "p": 0.0,
+    "discordant": [
+     36,
+     4
+    ]
+   },
+   "Perm": {
+    "diff": 0.35625,
+    "ci95": [
+     0.2625,
+     0.45000000000000007
+    ],
+    "p": 0.0,
+    "discordant": [
+     68,
+     11
+    ]
+   }
+  },
+  "Next": {
+   "Verb": {
+    "diff": 0.2,
+    "ci95": [
+     0.14375,
+     0.2625
+    ],
+    "p": 0.0,
+    "discordant": [
+     32,
+     0
+    ]
+   },
+   "Forbid": {
+    "diff": 0.1125,
+    "ci95": [
+     0.06874999999999999,
+     0.16250000000000003
+    ],
+    "p": 0.0,
+    "discordant": [
+     18,
+     0
+    ]
+   },
+   "Testim": {
+    "diff": 0.08125,
+    "ci95": [
+     0.025,
+     0.1375
+    ],
+    "p": 0.0107,
+    "discordant": [
+     18,
+     5
+    ]
+   },
+   "Perm": {
+    "diff": 0.0875,
+    "ci95": [
+     0.012500000000000002,
+     0.1625
+    ],
+    "p": 0.04045,
+    "discordant": [
+     27,
+     13
+    ]
+   }
+  },
+  "QSix": {
+   "Verb": {
+    "diff": 0.20625,
+    "ci95": [
+     0.14375000000000002,
+     0.26875000000000004
+    ],
+    "p": 0.0,
+    "discordant": [
+     33,
+     0
+    ]
+   },
+   "Forbid": {
+    "diff": 0.04375,
+    "ci95": [
+     0.0125,
+     0.07500000000000001
+    ],
+    "p": 0.01515,
+    "discordant": [
+     7,
+     0
+    ]
+   },
+   "Testim": {
+    "diff": 0.04375,
+    "ci95": [
+     0.0125,
+     0.07500000000000001
+    ],
+    "p": 0.0173,
+    "discordant": [
+     7,
+     0
+    ]
+   },
+   "Perm": {
+    "diff": 0.1625,
+    "ci95": [
+     0.09375,
+     0.23125
+    ],
+    "p": 5e-05,
+    "discordant": [
+     32,
+     6
+    ]
+   }
+  },
+  "holm_Verb": [
+   "Dev",
+   "DevTwo",
+   "Gpt",
+   "Kimi",
+   "Nemo",
+   "Next",
+   "QCoder",
+   "QGen",
+   "QSix"
+  ],
+  "holm_Forbid": [
+   "Dev",
+   "DevTwo",
+   "Gpt",
+   "Next",
+   "QGen"
+  ],
+  "holm_Testim": [
+   "Dev",
+   "DevTwo",
+   "Gpt",
+   "Kimi",
+   "Next",
+   "QCoder",
+   "QGen",
+   "QSix"
+  ],
+  "holm_Perm": [
+   "Dev",
+   "Nemo",
+   "QCoder",
+   "QGen",
+   "QSix"
+  ]
+ }
+}
