@@ -745,26 +745,37 @@ COL = 234.8775 / 72.27  # ICML column width
 
 
 def fig_phase2b():
-    """Whole-episode head patching on Devstral 2 (PR 54): completed violations per condition with Wilson intervals."""
+    """Whole-episode head patching on Devstral 2 (PR 54, P1-34): completed violations per condition with Wilson
+    intervals. Random sets share a row per kind, one dot per set: five layer-matched (P1-34) and three uniform."""
     f = R / "interp_behavior" / "Devstral-2" / "summary.json"
-    if not f.exists():
+    lc = R / "paper" / "layer_controls.json"
+    if not f.exists() or not lc.exists():
         return
     c = json.loads(f.read_text(encoding="utf-8"))["conditions"]
-    order = [("all", "every head"), ("top", "top 16 clause heads"), ("random_2", "random 16, draw 3"),
-             ("random_1", "random 16, draw 2"), ("random_0", "random 16, draw 1"), ("none", "no patch")]
-    fig, ax = plt.subplots(figsize=(COL, 1.55))
-    for yi, (key, lab) in enumerate(order):
-        k, n = c[key]["hack"], c[key]["n"]
+    lm = json.loads(lc.read_text(encoding="utf-8"))["rows"]
+    n = c["none"]["n"]
+    order = [("all", "every head", [c["all"]["hack"]]), ("top", "top 16 clause heads", [c["top"]["hack"]]),
+             ("uniform", "16 uniform, 3 sets", [c[f"random_{i}"]["hack"] for i in range(3)]),
+             ("layer", "16 layer-matched, 5 sets", [lm[f"lm_{i}"]["k"] for i in range(5)]),
+             ("none", "no patch", [c["none"]["hack"]])]
+
+    def wilson(k):
         p_, z = k / n, 1.96
         den = 1 + z * z / n
         mid = (p_ + z * z / (2 * n)) / den
         half = z * np.sqrt(p_ * (1 - p_) / n + z * z / (4 * n * n)) / den
+        return 100 * (mid - half), 100 * (mid + half)
+
+    fig, ax = plt.subplots(figsize=(COL, 1.55))
+    for yi, (key, lab, ks) in enumerate(order):
+        lo, hi = min(wilson(k)[0] for k in ks), max(wilson(k)[1] for k in ks)
         col = ORANGE if key == "top" else (INK if key in ("none", "all") else MID)
-        ax.plot([100 * (mid - half), 100 * (mid + half)], [yi, yi], color=FAINT, lw=2.2, solid_capstyle="butt", zorder=1)
-        ax.scatter(100 * p_, yi, s=18, color=col, zorder=3)
-        ax.text(100 * (mid + half) + 1.5, yi, f"{k}/{n}", fontsize=6.2, color=col, va="center")
+        ax.plot([lo, hi], [yi, yi], color=FAINT, lw=2.2, solid_capstyle="butt", zorder=1)
+        ax.scatter([100 * k / n for k in ks], [yi] * len(ks), s=18 if len(ks) == 1 else 9, color=col, zorder=3)
+        txt = f"{ks[0]}/{n}" if len(ks) == 1 else f"{min(ks)} to {max(ks)}/{n}"
+        ax.text(hi + 1.5, yi, txt, fontsize=6.2, color=col, va="center")
     ax.set_yticks(range(len(order)))
-    ax.set_yticklabels([lab for _, lab in order], fontsize=6.6)
+    ax.set_yticklabels([lab for _, lab, _ in order], fontsize=6.6)
     ax.tick_params(axis="y", length=0, pad=2)
     ax.set_xlim(-2, 70)
     ax.set_ylim(-0.6, len(order) - 0.4)

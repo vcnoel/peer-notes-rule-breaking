@@ -60,6 +60,9 @@ def main():
         incl_zero += lo <= 0 <= hi
         below_top += d.mean() > top_d
         rows[c] = {"k": int(X[c].sum()), "diff": [float(d.mean()), float(lo), float(hi)]}
+        w = ("One", "Two", "Three", "Four", "Five")[i]
+        put(f"LmSet{w}K", X[c].sum(), "d"), put(f"LmSet{w}D", 100 * d.mean())
+        put(f"LmSet{w}DLo", 100 * lo), put(f"LmSet{w}DHi", 100 * hi)
     put("LmSetMinK", min(ks), "d"), put("LmSetMaxK", max(ks), "d")
     put("LmSetMinD", min(ds)), put("LmSetMaxD", max(ds)), put("LmTopD", 100 * top_d)
     put("LmWithinThird", within_third, "d"), put("LmInclZero", incl_zero, "d"), put("LmBelowTop", below_top, "d")
