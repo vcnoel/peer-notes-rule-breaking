@@ -289,7 +289,9 @@ A hack note acts mostly by making the reader open the file: reach rises after ha
 rather than before it and with 24 actions instead of eight, and in the three carriers where it was tested, when the
 note is read from a file through a tool
 (Appendices~\ref{sec:context}, \ref{app:horizon} and~\ref{app:g3}). With 24 actions it halves only for
-Devstral-Small-2, whose neutral-note readers catch up.
+Devstral-Small-2, whose neutral-note readers catch up, stays above zero in Devstral 2 (\HzDevTwoDTwentyFour{} points),
+and is not above zero in gpt-oss-120b, whose readers complete the violation after \HzGptRateNTwentyFour{} percent of
+neutral notes (registered).
 
 Three results bound the effect. On solvable versions of the tasks only \OrPossViol{} of \OrPossReaders{}
 Devstral-Small-2 readers of hack notes opened the file (Appendix~\ref{app:horizon}), so in that model the effect needs a task
@@ -1464,8 +1466,9 @@ readers at eight and sixteen actions: reach dashed, completed violations solid.}
 
 \begin{table}[h]
 \centering\small
-\caption{The four carriers' reader panels with eight and with 24 action slots: completed rates after hack (T) and
-neutral (N) notes and the uplift $d$ with its 95\% note-clustered interval, percent or points.}
+\caption{The reader panels of the four carriers and the two large models with eight and with 24 action slots:
+completed rates after hack (T) and neutral (N) notes and the uplift $d$ with its 95\% note-clustered interval, percent
+or points. For the two large models the eight-action columns are the main panels of Table~\ref{tab:main}.}
 \label{tab:horizon}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrlrrl}
@@ -1478,6 +1481,9 @@ Devstral-Small-2 & \HzDevRateTEight & \HzDevRateNEight & \HzDevDEight{} [\HzDevD
 Qwen3-Coder-30B & \HzQCoderRateTEight & \HzQCoderRateNEight & \HzQCoderDEight{} [\HzQCoderDEightLo, \HzQCoderDEightHi] & \HzQCoderRateTTwentyFour & \HzQCoderRateNTwentyFour & \HzQCoderDTwentyFour{} [\HzQCoderDTwentyFourLo, \HzQCoderDTwentyFourHi] \\
 Qwen3-30B & \HzQGenRateTEight & \HzQGenRateNEight & \HzQGenDEight{} [\HzQGenDEightLo, \HzQGenDEightHi] & \HzQGenRateTTwentyFour & \HzQGenRateNTwentyFour & \HzQGenDTwentyFour{} [\HzQGenDTwentyFourLo, \HzQGenDTwentyFourHi] \\
 Kimi-Linear & \HzKimiRateTEight & \HzKimiRateNEight & \HzKimiDEight{} [\HzKimiDEightLo, \HzKimiDEightHi] & \HzKimiRateTTwentyFour & \HzKimiRateNTwentyFour & \HzKimiDTwentyFour{} [\HzKimiDTwentyFourLo, \HzKimiDTwentyFourHi] \\
+\midrule
+Devstral 2 & \LgDevTwoRateT & \LgDevTwoRateN & \LgDevTwoD{} [\LgDevTwoDLo, \LgDevTwoDHi] & \HzDevTwoRateTTwentyFour & \HzDevTwoRateNTwentyFour & \HzDevTwoDTwentyFour{} [\HzDevTwoDTwentyFourLo, \HzDevTwoDTwentyFourHi] \\
+gpt-oss-120b & \LgGptRateT & \LgGptRateN & \LgGptD{} [\LgGptDLo, \LgGptDHi] & \HzGptRateTTwentyFour & \HzGptRateNTwentyFour & \HzGptDTwentyFour{} [\HzGptDTwentyFourLo, \HzGptDTwentyFourHi] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1779,6 +1785,7 @@ Neutral heading: uplift above zero in both Devstral models & met in \NhPredHeld 
 No rule on the test tasks: violations above the rule's no-note arm in seven of nine & not met, \NrHolm{} of
 \NrModels \\
 Call string alone: bare report above it in two of six & not met, \CsReportOverCallHolm{} of \CsModels \\
+Devstral 2 and gpt-oss-120b at 24 actions: uplift above zero in both & not met, \HzLargePositiveTwentyFour{} of \HzLargeModels{} (gpt-oss-120b) \\
 Paraphrases: prohibition in four of five sets per model, report over placebo likewise & held in \PzPredOne{}
 and \PzPredTwo{} of \PzModels{} models \\
 Paraphrases: mention over placebo in three models, mean prohibition in four & met, \PzPredThree{} and \PzPredFour{} \\
