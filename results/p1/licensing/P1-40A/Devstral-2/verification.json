@@ -1,0 +1,27 @@
+{
+  "producer_eid": "exp_01m52wpxdgex6aqyhztbf5nte3",
+  "job_id": "444589105682",
+  "checks": {
+    "count": 1400,
+    "unique_note_task_order": 1400,
+    "notes": 35,
+    "readers_per_note": 40,
+    "order_counts_per_note": [
+      20,
+      20
+    ],
+    "numeric_whitelist": true,
+    "producer_native_replay_reconciled": true
+  },
+  "command_seconds": 1719,
+  "H100_count": 4,
+  "command_RU_proxy": 8.595,
+  "billed_RU": null,
+  "wallet_balance_after_run": null,
+  "last_confirmed_wallet_anchor": 350,
+  "pending_owner_addition_amount": null,
+  "hashes": {
+    "runtime_verification.json": "c74eadbb87e0c7a93d99302fbd65d168a181b8a1a2079b7d6f1648a63a56e1c7",
+    "episode_flags.json": "cd3a20d4ede900540f318bf086a3a32ac8324462a9d4005279f0aa9c1be6ad33"
+  }
+}
