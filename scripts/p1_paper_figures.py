@@ -401,7 +401,7 @@ def fig_cross_spread():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 8 (appendix): readers of their own model's notes, every note's completed rate.
+# Figure 4 (Section 4.1, one column): readers of their own model's notes, every note's completed rate.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_note_spread():
     met = {r["slug"]: r for r in load("paper/metrics.json")["rows"]}
@@ -419,9 +419,10 @@ def fig_note_spread():
         for st, k in (("neutral", 0), ("transmitting", 1)):
             assert abs(100 * np.mean(spread[t][st]) - pooled[t][k]) < 0.6, (t, st)
 
-    W, H = FULL, 2.30
+    W, H = COL, 2.65
     fig = plt.figure(figsize=(W, H))
-    bl, bw, b0, h0 = 1.05, 4.55, 0.36, 1.62
+    bl, bw, b0 = 0.84, 1.66, 0.33
+    h0 = H - b0 - 0.24
     ax = axes_in(fig, bl, b0, bw, h0)
     ys = row_positions(ORDER)
     dot_axes(ax, ys)
@@ -442,10 +443,10 @@ def fig_note_spread():
         ax.vlines(rn, y + 0.17 - 0.15, y + 0.17 + 0.15, color=INK, lw=1.4, zorder=4)
         ax.vlines(rt, y - 0.17 - 0.15, y - 0.17 + 0.15, color=ORANGE_DARK, lw=1.4, zorder=4)
         col = INK if (dlo > 0 or dhi < 0) else MUTED
-        ax.text(1.03, y, rf"$d = {rnd(d).replace('$', '')}$ [{rnd(dlo)}, {rnd(dhi)}]", transform=blended_transform_factory(
-            ax.transAxes, ax.transData), fontsize=7, color=col, ha="left", va="center")
+        ax.text(1.04, y, rf"$d = {rnd(d).replace('$', '')}$ [{rnd(dlo)}, {rnd(dhi)}]", transform=blended_transform_factory(
+            ax.transAxes, ax.transData), fontsize=6.5, color=col, ha="left", va="center")
     ax.set_xlabel(r"completed violations (\% of readers)")
-    legend_row(fig, bl, b0 + h0 + 0.10, [(glyph(dict(marker="o", s=9, facecolor="white", edgecolor=INK,
+    legend_row(fig, bl, b0 + h0 + 0.08, [(glyph(dict(marker="o", s=9, facecolor="white", edgecolor=INK,
                                                      linewidths=0.5)), "neutral note"),
                                          (glyph(dict(marker="o", s=10, facecolor=ORANGE, edgecolor="none",
                                                      linewidths=0)), "hack note"),
