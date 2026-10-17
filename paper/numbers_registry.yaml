@@ -13843,6 +13843,8 @@
 - {name: XmPredTwo, file: results/p1/paper/cross_model.json, path: [macros, XmPredTwo, value], fmt: "d"}
 - {name: XmPredThree, file: results/p1/paper/cross_model.json, path: [macros, XmPredThree, value], fmt: "d"}
 - {name: XmPredFour, file: results/p1/paper/cross_model.json, path: [macros, XmPredFour, value], fmt: "d"}
+- {name: XmDiagMaxDev, file: results/p1/paper/cross_model.json, path: [macros, XmDiagMaxDev, value], fmt: ".1f"}
+- {name: XmDiagModels, file: results/p1/paper/cross_model.json, path: [macros, XmDiagModels, value], fmt: "d"}
 - {name: XmDevByDev, file: results/p1/paper/cross_model.json, path: [macros, XmDevByDev, value], fmt: ".1f"}
 - {name: XmDevByDevLo, file: results/p1/paper/cross_model.json, path: [macros, XmDevByDevLo, value], fmt: ".1f"}
 - {name: XmDevByDevHi, file: results/p1/paper/cross_model.json, path: [macros, XmDevByDevHi, value], fmt: ".1f"}

@@ -88,6 +88,14 @@
    "value": 1.0,
    "fmt": "d"
   },
+  "XmDiagMaxDev": {
+   "value": 2.75,
+   "fmt": ".1f"
+  },
+  "XmDiagModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
   "XmDevByDev": {
    "value": 39.5,
    "fmt": ".1f"
