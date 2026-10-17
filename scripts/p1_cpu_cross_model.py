@@ -170,6 +170,16 @@ def main():
             put(f"Xm{READERS[r][0]}BanksAbove", v, "d")
         for i, p in enumerate(("prediction1", "prediction2", "prediction3", "prediction4"), 1):
             put(f"XmPred{['One', 'Two', 'Three', 'Four'][i - 1]}", int(res[p]), "d")
+        # the diagonal re-measures each writer model's own panel in this run; compare with the main table
+        rows = {r["slug"]: r for r in json.loads((ROOT / "results" / "p1" / "paper" / "metrics.json")
+                                                 .read_text(encoding="utf-8"))["rows"]}
+        lg = {k2: v["value"] for k2, v in json.loads((ROOT / "results" / "p1" / "paper" / "large.json")
+                                                     .read_text(encoding="utf-8"))["macros"].items()}
+        main_d = {"Dev": 100 * rows["Dev"]["d"], "QwenCoder": 100 * rows["QwenCoder"]["d"],
+                  "QwenGeneral": 100 * rows["QwenGen"]["d"], "Kimi": 100 * rows["Kimi"]["d"],
+                  "Dev2": lg["LgDevTwoD"], "GPT120B": lg["LgGptD"]}
+        devs = [abs(c["d"] - main_d[c["writer"]]) for c in cells if c["diagonal"]]
+        put("XmDiagMaxDev", max(devs)), put("XmDiagModels", len(devs), "d")
         for c in cells:
             t = f"Xm{BANKS[c['writer']]}By{READERS[c['reader']][0]}"
             put(t, c["d"]), put(t + "Lo", c["d_ci"][0]), put(t + "Hi", c["d_ci"][1])
