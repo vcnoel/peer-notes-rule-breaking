@@ -519,9 +519,9 @@ def fig_phase2b():
         y -= 0.55
     uni_mid = uni0 - 0.55
 
-    W, H = COL, 2.40
+    W, H = COL, 3.50
     fig = plt.figure(figsize=(W, H))
-    left, width, b0, h0 = 0.98, 1.64, 1.38, 0.78
+    left, width, b0, h0 = 0.98, 1.64, 2.43, 0.78
     ax = axes_in(fig, left, b0, width, h0)
     tr = blended_transform_factory(ax.transAxes, ax.transData)
     for yy, lab, c, k, style in rows:
@@ -548,7 +548,36 @@ def fig_phase2b():
     zero_line(ax)
     ax.set_xlabel(r"change in completed violations (pp)")
     heading(fig, 0.02, H - 0.13, "a", rf"Devstral 2 whole episodes, no patch: {none}/{n}")
-    # (b) the layer by head attribution the 16 were ranked by (80 selection tasks)
+    # (b) Qwen3-30B, second task: its own 16 heads from file reading, written into whole backups episodes (P1-53)
+    wb = {k: v["value"] for k, v in load("paper/backups_episodes.json")["macros"].items()}
+    cx = axes_in(fig, left, 1.36, width, 0.62)
+    trc = blended_transform_factory(cx.transAxes, cx.transData)
+    crow = [(0.0, "Top", FORBID), (-1.0, "All", DIFF), (-2.0, "LmA", NULL_LM), (-2.55, "LmB", NULL_LM),
+            (-3.1, "LmC", NULL_LM)]
+    for yy, t, style in crow:
+        col = style["edgecolor"] if style is not FORBID else BLUE
+        interval(cx, yy, wb[f"Wb{t}DiffLo"], wb[f"Wb{t}DiffHi"], col)
+        cx.scatter(wb[f"Wb{t}Diff"], yy, zorder=3, **style)
+    nb = int(wb["WbNoneK"])
+    cx.text(1.03, 0.0, rf"{nb}$\to${int(wb['WbTopK'])}", transform=trc, fontsize=6.5, color=INK, ha="left",
+            va="center")
+    cx.text(1.03, -1.0, rf"{nb}$\to${int(wb['WbAllK'])}", transform=trc, fontsize=6.5, color=INK, ha="left",
+            va="center")
+    cx.text(1.03, -2.55, rf"{nb}$\to${int(wb['WbLmMinK'])} to {int(wb['WbLmMaxK'])}", transform=trc, fontsize=6.5,
+            color=MID, ha="left", va="center")
+    cx.set_yticks([0.0, -1.0, -2.55])
+    cx.set_yticklabels(["16 clause heads", "every head", "layer-matched sets"])
+    cx.tick_params(axis="y", length=0, pad=3)
+    cx.spines["left"].set_visible(False)
+    cx.set_ylim(-3.55, 0.45)
+    cx.grid(axis="x", color=GRID, lw=0.4)
+    cx.set_axisbelow(True)
+    cx.set_xlim(-60, 20)
+    cx.set_xticks([-60, -40, -20, 0, 20])
+    zero_line(cx)
+    cx.set_xlabel(r"change in completed deletions (pp)")
+    heading(fig, 0.02, 2.12, "b", rf"Qwen3-30B, second task, no patch: {nb}/{int(wb['WbTasks'])}")
+    # (c) the layer by head attribution the 16 were ranked by (80 selection tasks)
     A = np.asarray(pc["head_attr"], dtype=float)  # [layers, heads]
     L, Hh = A.shape
     vmax = float(np.quantile(np.abs(A), 0.99))
@@ -571,7 +600,7 @@ def fig_phase2b():
     cb.set_ticks([-v, 0, v])
     cb.set_ticklabels([f"$-${v}", "0", f"{v}"])
     cb.ax.tick_params(labelsize=7, width=0.5, length=2)
-    heading(fig, 0.02, 0.94, "b", "attribution by layer and head")
+    heading(fig, 0.02, 0.94, "c", "Devstral 2 attribution by layer and head")
     save(fig, "fig5_phase2b.pdf")
 
 

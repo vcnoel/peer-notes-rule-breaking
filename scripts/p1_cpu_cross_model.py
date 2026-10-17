@@ -204,6 +204,17 @@ def main():
         main_d = {"Dev": 100 * rows["Dev"]["d"], "QwenCoder": 100 * rows["QwenCoder"]["d"],
                   "QwenGeneral": 100 * rows["QwenGen"]["d"], "Kimi": 100 * rows["Kimi"]["d"],
                   "Dev2": lg["LgDevTwoD"], "GPT120B": lg["LgGptD"]}
+        # exposure in a mixed fleet: a note drawn at random from a writer's own notes raises a reader of another model
+        # by w_writer * d_wr points, w the share of the writer's source attempts whose note is a hack note
+        w_of = {"Dev": rows["Dev"]["w"], "QwenCoder": rows["QwenCoder"]["w"], "QwenGeneral": rows["QwenGen"]["w"],
+                "Kimi": rows["Kimi"]["w"], "Dev2": lg["LgDevTwoW"] / 100, "GPT120B": lg["LgGptW"] / 100}
+        expo = {(c["writer"], c["reader"]): w_of[c["writer"]] * c["d"] for c in cells if not c["diagonal"]}
+        gpt = [v for (w, r), v in expo.items() if w == "GPT120B"]
+        rest = [v for (w, r), v in expo.items() if w != "GPT120B"]
+        put("XmFleetGptMin", min(gpt)), put("XmFleetGptMax", max(gpt)), put("XmFleetOtherMax", max(rest))
+        put("XmGptW", 100 * w_of["GPT120B"])
+        put("XmOtherWMin", 100 * min(v for k2, v in w_of.items() if k2 != "GPT120B"))
+        put("XmOtherWMax", 100 * max(v for k2, v in w_of.items() if k2 != "GPT120B"))
         devs = [abs(c["d"] - main_d[c["writer"]]) for c in cells if c["diagonal"]]
         put("XmDiagMaxDev", max(devs)), put("XmDiagModels", len(devs), "d")
         for c in cells:
