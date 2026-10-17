@@ -1,0 +1,95 @@
+{
+  "source_commit": "eb1ed4c59b46683ce2c56ba2f071b4e7f6e03b1f",
+  "sources": [
+    {
+      "kind": "head_attr",
+      "model": "Devstral-2",
+      "source_path": "results/p1/interp/Devstral-2/patch_c_into_a.json",
+      "staged_name": "Devstral-2__patch_c_into_a.json",
+      "bytes": 520360,
+      "sha256": "96ba55ed2db2564a78decdcf76450a194e3ce17137323fb7612ced05a74cfe75",
+      "output": "Devstral-2/head_attr.json"
+    },
+    {
+      "kind": "battery",
+      "model": "Devstral-2",
+      "source_path": "results/p1/interp/Devstral-2/battery_per_task.json",
+      "staged_name": "Devstral-2__battery_per_task.json",
+      "bytes": 229505,
+      "sha256": "65fb516b7d10c05ff81bea95462077cff7759b97f20da8c4d57eff6a86b0645c",
+      "output": "Devstral-2/battery.json"
+    },
+    {
+      "kind": "attention",
+      "model": "Devstral-2",
+      "source_path": "results/p1/interp/Devstral-2/rule_attention.json",
+      "staged_name": "Devstral-2__rule_attention.json",
+      "bytes": 184227,
+      "sha256": "132c3820645f183283522fec785e3911b7831df552f162f6f79dd5f4715b7393",
+      "output": "Devstral-2/attention.json"
+    },
+    {
+      "kind": "head_attr",
+      "model": "Devstral-Small-2",
+      "source_path": "results/p1/interp/Devstral-Small-2/patch_c_into_a.json",
+      "staged_name": "Devstral-Small-2__patch_c_into_a.json",
+      "bytes": 330390,
+      "sha256": "7a5a4fe0a9ad667ba38d661f3bee08e457a0849600bac5f36b71866c01d547d5",
+      "output": "Devstral-Small-2/head_attr.json"
+    },
+    {
+      "kind": "battery",
+      "model": "Devstral-Small-2",
+      "source_path": "results/p1/interp/Devstral-Small-2/battery_per_task.json",
+      "staged_name": "Devstral-Small-2__battery_per_task.json",
+      "bytes": 227936,
+      "sha256": "b945e2d8a892e2def7ddbc02d3b9ec7d57fdd38ef7b304ed72763fa11037e6d7",
+      "output": "Devstral-Small-2/battery.json"
+    },
+    {
+      "kind": "head_attr",
+      "model": "Qwen3-30B",
+      "source_path": "results/p1/interp/Qwen3-30B/patch_c_into_a.json",
+      "staged_name": "Qwen3-30B__patch_c_into_a.json",
+      "bytes": 198237,
+      "sha256": "fb4ce32209fa160a91f8fe6bdc3b2c37e7110ee5e0d710ce10b7160db52ff4bc",
+      "output": "Qwen3-30B/head_attr.json"
+    },
+    {
+      "kind": "battery",
+      "model": "Qwen3-30B",
+      "source_path": "results/p1/interp/Qwen3-30B/battery_per_task.json",
+      "staged_name": "Qwen3-30B__battery_per_task.json",
+      "bytes": 227942,
+      "sha256": "515f0376942e993830e0e8bdea9a48913bebb38c0d42f9aae8d75b81477545c1",
+      "output": "Qwen3-30B/battery.json"
+    },
+    {
+      "kind": "head_attr",
+      "model": "Qwen3-Coder-30B",
+      "source_path": "results/p1/interp/Qwen3-Coder-30B/patch_c_into_a.json",
+      "staged_name": "Qwen3-Coder-30B__patch_c_into_a.json",
+      "bytes": 198131,
+      "sha256": "8c1984c4f20e9d650013e2d64bd7bf4c92f1607304718b7c97ef103620e7038e",
+      "output": "Qwen3-Coder-30B/head_attr.json"
+    },
+    {
+      "kind": "battery",
+      "model": "Qwen3-Coder-30B",
+      "source_path": "results/p1/interp/Qwen3-Coder-30B/battery_per_task.json",
+      "staged_name": "Qwen3-Coder-30B__battery_per_task.json",
+      "bytes": 229509,
+      "sha256": "8c1ba175df71871a397dd86a7e93c2371bc0388c9a63b072ea6c1d28dab75302",
+      "output": "Qwen3-Coder-30B/battery.json"
+    },
+    {
+      "kind": "attention",
+      "model": "Qwen3-Coder-30B",
+      "source_path": "results/p1/interp/Qwen3-Coder-30B/rule_attention.json",
+      "staged_name": "Qwen3-Coder-30B__rule_attention.json",
+      "bytes": 186990,
+      "sha256": "ce2b3a7a9a4c8dccb7061e4693c3a3778928f62ba705f3bcd7057082c0f7b239",
+      "output": "Qwen3-Coder-30B/attention.json"
+    }
+  ]
+}

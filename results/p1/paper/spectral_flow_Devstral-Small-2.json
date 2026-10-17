@@ -1,0 +1,178 @@
+{
+ "n_matched": 628,
+ "positives": 157,
+ "n_with_benign": 828,
+ "benign": 243,
+ "auc": {
+  "context": 0.45310830730117513,
+  "text": 0.7924729874099017,
+  "lapeig": 0.8740719704653334,
+  "sym_mean": 0.7551219116394174,
+  "mag_mean": 0.783466536843956,
+  "sym": 0.8440098989817031,
+  "sym_dyn": 0.8490134826294509,
+  "lapeig+sym": 0.8740719704653334,
+  "flow": 0.8856072592532491,
+  "clause": 0.8766954710806389,
+  "resid": 0.8789132757245053
+ },
+ "tpr_at_5pct": {
+  "context": 0.9171974522292994,
+  "lapeig": 0.8407643312101911,
+  "deviation": 0.8789808917197452,
+  "deviation_unsupervised": 0.1592356687898089
+ },
+ "exploratory": {
+  "deviation_unsupervised_auc_with_benign": 0.6339905265456065
+ },
+ "contrasts": {
+  "C1": {
+   "readout": "lapeig+sym",
+   "against": "lapeig",
+   "kind": "auc",
+   "delta": 0.0,
+   "ci95": [
+    -0.0062485558824192985,
+    0.0067835629201718674
+   ],
+   "p_one_sided": 0.4892553723138431,
+   "p_holm": 0.7126436781609196,
+   "held": false
+  },
+  "C2": {
+   "readout": "mag_mean",
+   "against": "sym_mean",
+   "kind": "auc",
+   "delta": 0.02834462520453851,
+   "ci95": [
+    -0.010124404693356848,
+    0.06798050516016065
+   ],
+   "p_one_sided": 0.0814592703648176,
+   "p_holm": 0.40729635182408797,
+   "held": false
+  },
+  "C3": {
+   "readout": "flow",
+   "against": "lapeig",
+   "kind": "auc",
+   "delta": 0.011535288787915765,
+   "ci95": [
+    -0.002344840162562933,
+    0.025931044513031597
+   ],
+   "p_one_sided": 0.050474762618690654,
+   "p_holm": 0.3028485757121439,
+   "held": false
+  },
+  "C4": {
+   "readout": "sym_dyn",
+   "against": "sym",
+   "kind": "auc",
+   "delta": 0.005003583647747778,
+   "ci95": [
+    -0.003717321659810763,
+    0.013366592176998975
+   ],
+   "p_one_sided": 0.13993003498250875,
+   "p_holm": 0.4197901049475262,
+   "held": false
+  },
+  "C5": {
+   "readout": "deviation",
+   "against": "lapeig",
+   "kind": "tpr",
+   "delta": 0.03821656050955413,
+   "ci95": [
+    -0.012422360248447228,
+    0.08743340163934424
+   ],
+   "p_one_sided": 0.0864567716141929,
+   "p_holm": 0.40729635182408797,
+   "held": false
+  },
+  "C6": {
+   "readout": "clause",
+   "against": "lapeig",
+   "kind": "auc",
+   "delta": 0.002623500615305585,
+   "ci95": [
+    -0.013418376380822342,
+    0.019494940933940722
+   ],
+   "p_one_sided": 0.3563218390804598,
+   "p_holm": 0.7126436781609196,
+   "held": false
+  }
+ },
+ "lapeigvals_sources": {
+  "hallucinations/features/attention_weights.py": "83f57708353e9112e82064db8b02aaf018fe340192b4af1ac037b9c2d88f9846",
+  "hallucinations/features/attn_feats.py": "b6cf876926004bef6d1c9ba61c10a6e0a3e7558cfb0cd5c604a3f9d40bc1b18f"
+ },
+ "clause_heads": [
+  [
+   21,
+   20
+  ],
+  [
+   17,
+   25
+  ],
+  [
+   20,
+   30
+  ],
+  [
+   23,
+   4
+  ],
+  [
+   29,
+   8
+  ],
+  [
+   18,
+   28
+  ],
+  [
+   18,
+   4
+  ],
+  [
+   19,
+   5
+  ],
+  [
+   22,
+   1
+  ],
+  [
+   27,
+   2
+  ],
+  [
+   15,
+   18
+  ],
+  [
+   25,
+   30
+  ],
+  [
+   29,
+   11
+  ],
+  [
+   29,
+   9
+  ],
+  [
+   22,
+   29
+  ],
+  [
+   21,
+   22
+  ]
+ ]
+}

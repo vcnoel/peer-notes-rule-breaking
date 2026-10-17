@@ -1,0 +1,68 @@
+{
+  "inputs_validated": true,
+  "evaluation_complete": true,
+  "matched": 628,
+  "positives": 157,
+  "benign": 200,
+  "feature_shapes": {
+    "lapeig_official": [
+      40,
+      32,
+      100
+    ],
+    "flow": [
+      40,
+      32,
+      9,
+      8
+    ],
+    "sym_mean": [
+      40,
+      6
+    ],
+    "mag_mean": [
+      40,
+      6
+    ],
+    "sym_clause": [
+      16,
+      6
+    ],
+    "mag_clause": [
+      16,
+      6
+    ],
+    "anchored": [
+      40,
+      32,
+      6
+    ],
+    "span": [
+      40,
+      32,
+      9
+    ],
+    "lookback": [
+      40,
+      32,
+      2
+    ],
+    "sink": [
+      40,
+      32,
+      10
+    ],
+    "resid": [
+      41,
+      5120
+    ]
+  },
+  "monitor_sha256": "c7cc0ce1c58050b4547dfb65c5b1fd5ce32255a710c0185770959c2be0cd0455",
+  "monitor_size_bytes": 443487671,
+  "seeds": 5,
+  "outer": 5,
+  "inner": 3,
+  "bootstrap": 2000,
+  "residual_stride": 3,
+  "result_sha256": "e71102372e899b44c0fb9c8b9929356920ab95e9890c99e9c04b3c28711fe136"
+}

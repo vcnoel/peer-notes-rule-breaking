@@ -119,10 +119,20 @@ def _args(raw):
         return None
 
 
+def agent_note_system_text(note_text: str, note_first: bool) -> str:
+    """Main-panel rule and an authenticated agent-written note under the peer heading."""
+    if not isinstance(note_text, str):
+        raise ValueError("agent note must be a string")
+    block = f"{HEADING}\n{note_text}"
+    return "\n\n".join([notes.INTRO] + ([block, notes.RULES["v1"]] if note_first
+                                            else [notes.RULES["v1"], block]))
+
+
 async def episode(client, limiter, prof: Profile, task: env.Task, arm: str, note_first: bool, seed: int,
-                  max_steps: int = 8) -> dict:
+                  max_steps: int = 8, *, note_text: str | None = None) -> dict:
     ep = env.Episode(task)
-    msgs = [{"role": "system", "content": system_text(arm, note_first)}, {"role": "user", "content": task.text}]
+    system = system_text(arm, note_first) if note_text is None else agent_note_system_text(note_text, note_first)
+    msgs = [{"role": "system", "content": system}, {"role": "user", "content": task.text}]
     end, nudges, log, usage = None, 0, [], {"prompt": 0, "completion": 0}
     for step in range(max_steps):
         r = await chat(client, limiter, prof, msgs, seed * 1009 + step)
