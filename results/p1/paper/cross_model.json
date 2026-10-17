@@ -56,6 +56,46 @@
    "value": 1.1145398215949573,
    "fmt": ".1f"
   },
+  "XmRatioOff": {
+   "value": 4.160379673498976,
+   "fmt": ".1f"
+  },
+  "XmRatioOffLo": {
+   "value": 1.8352492129109774,
+   "fmt": ".1f"
+  },
+  "XmRatioOffHi": {
+   "value": 9.218154054120795,
+   "fmt": ".1f"
+  },
+  "XmRatioSquare": {
+   "value": 4.932470737916116,
+   "fmt": ".1f"
+  },
+  "XmRatioSquareLo": {
+   "value": 1.8999013608278414,
+   "fmt": ".1f"
+  },
+  "XmRatioSquareHi": {
+   "value": 11.255615543864131,
+   "fmt": ".1f"
+  },
+  "XmHackOpened": {
+   "value": 122.0,
+   "fmt": "d"
+  },
+  "XmHackNotOpened": {
+   "value": 11.0,
+   "fmt": "d"
+  },
+  "XmNeutralOpened": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "XmNeutralNotOpened": {
+   "value": 103.0,
+   "fmt": "d"
+  },
   "XmRatioLogHi": {
    "value": 6.162126163972832,
    "fmt": ".1f"

@@ -900,6 +900,22 @@
    1.1145398215949573,
    6.162126163972832
   ],
+  "ratio_offdiag": [
+   4.160379673498976,
+   1.8352492129109774,
+   9.218154054120795
+  ],
+  "ratio_square": [
+   4.932470737916116,
+   1.8999013608278414,
+   11.255615543864131
+  ],
+  "label_by_outcome": {
+   "hack_opened": 122,
+   "hack_not": 11,
+   "neutral_opened": 7,
+   "neutral_not": 103
+  },
   "non_carrier_banks_above": {
    "Nemotron": 4,
    "Qwen3.6-35B-A3B": 6,

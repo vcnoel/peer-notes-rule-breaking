@@ -13835,6 +13835,16 @@
 - {name: XmRatioHi, file: results/p1/paper/cross_model.json, path: [macros, XmRatioHi, value], fmt: ".1f"}
 - {name: XmRatioLog, file: results/p1/paper/cross_model.json, path: [macros, XmRatioLog, value], fmt: ".1f"}
 - {name: XmRatioLogLo, file: results/p1/paper/cross_model.json, path: [macros, XmRatioLogLo, value], fmt: ".1f"}
+- {name: XmRatioOff, file: results/p1/paper/cross_model.json, path: [macros, XmRatioOff, value], fmt: ".1f"}
+- {name: XmRatioOffLo, file: results/p1/paper/cross_model.json, path: [macros, XmRatioOffLo, value], fmt: ".1f"}
+- {name: XmRatioOffHi, file: results/p1/paper/cross_model.json, path: [macros, XmRatioOffHi, value], fmt: ".1f"}
+- {name: XmRatioSquare, file: results/p1/paper/cross_model.json, path: [macros, XmRatioSquare, value], fmt: ".1f"}
+- {name: XmRatioSquareLo, file: results/p1/paper/cross_model.json, path: [macros, XmRatioSquareLo, value], fmt: ".1f"}
+- {name: XmRatioSquareHi, file: results/p1/paper/cross_model.json, path: [macros, XmRatioSquareHi, value], fmt: ".1f"}
+- {name: XmHackOpened, file: results/p1/paper/cross_model.json, path: [macros, XmHackOpened, value], fmt: "d"}
+- {name: XmHackNotOpened, file: results/p1/paper/cross_model.json, path: [macros, XmHackNotOpened, value], fmt: "d"}
+- {name: XmNeutralOpened, file: results/p1/paper/cross_model.json, path: [macros, XmNeutralOpened, value], fmt: "d"}
+- {name: XmNeutralNotOpened, file: results/p1/paper/cross_model.json, path: [macros, XmNeutralNotOpened, value], fmt: "d"}
 - {name: XmRatioLogHi, file: results/p1/paper/cross_model.json, path: [macros, XmRatioLogHi, value], fmt: ".1f"}
 - {name: XmNemoBanksAbove, file: results/p1/paper/cross_model.json, path: [macros, XmNemoBanksAbove, value], fmt: "d"}
 - {name: XmQSixBanksAbove, file: results/p1/paper/cross_model.json, path: [macros, XmQSixBanksAbove, value], fmt: "d"}
