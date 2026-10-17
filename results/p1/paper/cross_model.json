@@ -128,6 +128,30 @@
    "value": 1.0,
    "fmt": "d"
   },
+  "XmFleetGptMin": {
+   "value": 9.14859375,
+   "fmt": ".1f"
+  },
+  "XmFleetGptMax": {
+   "value": 28.655078125000003,
+   "fmt": ".1f"
+  },
+  "XmFleetOtherMax": {
+   "value": 3.960703125,
+   "fmt": ".1f"
+  },
+  "XmGptW": {
+   "value": 42.0625,
+   "fmt": ".1f"
+  },
+  "XmOtherWMin": {
+   "value": 0.9375,
+   "fmt": ".1f"
+  },
+  "XmOtherWMax": {
+   "value": 8.1875,
+   "fmt": ".1f"
+  },
   "XmDiagMaxDev": {
    "value": 2.75,
    "fmt": ".1f"

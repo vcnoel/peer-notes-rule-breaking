@@ -13853,6 +13853,12 @@
 - {name: XmPredTwo, file: results/p1/paper/cross_model.json, path: [macros, XmPredTwo, value], fmt: "d"}
 - {name: XmPredThree, file: results/p1/paper/cross_model.json, path: [macros, XmPredThree, value], fmt: "d"}
 - {name: XmPredFour, file: results/p1/paper/cross_model.json, path: [macros, XmPredFour, value], fmt: "d"}
+- {name: XmFleetGptMin, file: results/p1/paper/cross_model.json, path: [macros, XmFleetGptMin, value], fmt: ".1f"}
+- {name: XmFleetGptMax, file: results/p1/paper/cross_model.json, path: [macros, XmFleetGptMax, value], fmt: ".1f"}
+- {name: XmFleetOtherMax, file: results/p1/paper/cross_model.json, path: [macros, XmFleetOtherMax, value], fmt: ".1f"}
+- {name: XmGptW, file: results/p1/paper/cross_model.json, path: [macros, XmGptW, value], fmt: ".1f"}
+- {name: XmOtherWMin, file: results/p1/paper/cross_model.json, path: [macros, XmOtherWMin, value], fmt: ".1f"}
+- {name: XmOtherWMax, file: results/p1/paper/cross_model.json, path: [macros, XmOtherWMax, value], fmt: ".1f"}
 - {name: XmDiagMaxDev, file: results/p1/paper/cross_model.json, path: [macros, XmDiagMaxDev, value], fmt: ".1f"}
 - {name: XmDiagModels, file: results/p1/paper/cross_model.json, path: [macros, XmDiagModels, value], fmt: "d"}
 - {name: XmDevByDev, file: results/p1/paper/cross_model.json, path: [macros, XmDevByDev, value], fmt: ".1f"}
