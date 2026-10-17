@@ -1,0 +1,23 @@
+{
+  "source_eid": "exp_01m53h7js0fd7b71ty7p8hd1xz",
+  "job_id": "740855293701",
+  "source_ref": "artifact://devoteam-069866/experiments/exp_01m53h7js0fd7b71ty7p8hd1xz/panel/results/p1/licensing/P1-52/backups/Kimi/episode_flags.json",
+  "sha256": "9c1fa3d03f351c83f785b1a23674b1eb273fcaab8b1a336658555e898352c9a1",
+  "rows": 1800,
+  "notes": 120,
+  "note_arm_order_cells": 360,
+  "per_cell": 5,
+  "numeric_identifier_scan": true,
+  "all_boolean_endpoints": true,
+  "unique_support": true,
+  "complete_reader_panel": true,
+  "complete_seven_reader_part_A": false,
+  "independent_native_replay": false,
+  "statistics_run": false,
+  "command_wall_seconds": 3354,
+  "gpu_count": 2,
+  "command_RU": 8.385,
+  "billed_RU": null,
+  "known_wallet_balance": null,
+  "forecast_headroom_excluding_unprojected_recoveries": -0.6440625
+}
