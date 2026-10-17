@@ -2,7 +2,7 @@
 
     python scripts/p1_paper_figures.py
 
-Writes paper/figures/fig<N>_<name>.pdf, numbered in order of appearance, each exactly one column (3.25 in) or the
+Writes paper/figures/fig<N>_<name>.pdf, numbered in order of appearance (Figure 1 is TikZ around the strip), each exactly one column (3.25 in) or the
 full text width (6.75 in) wide.
 
 House style. Colour and shape together, so every figure reads in greyscale: permission and hack notes are orange
@@ -174,8 +174,9 @@ def swarm_offsets(x, ppx, ppy, amp, diam):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 1: (b) the uplift for every writer bank and reader model, (c) the stance contrasts with the note as a tool
-# result, on the same rows. Panel (a), the protocol, is TikZ in paper.tex.
+# Figure 1 is an overview drawn in TikZ in paper.tex; its panel (c) holds the strip of cross-model uplifts below.
+# Figure 2: (a) the uplift for every writer bank and reader model, (b) the stance contrasts with the note as a tool
+# result, on the same rows.
 # --------------------------------------------------------------------------------------------------------------------
 BANKS = ["Dev", "QCoder", "QGen", "Kimi", "DevTwo", "Gpt"]  # writer banks, in the model order
 CELL_WRITER = {"Dev": "Dev", "QwenCoder": "QCoder", "QwenGeneral": "QGen", "Kimi": "Kimi", "Dev2": "DevTwo",
@@ -215,7 +216,55 @@ def cross_cells():
     return out
 
 
-def fig_headline():
+def strip_offsets(x, ppx, diam, step):
+    """Vertical offsets (points) for a one-row beeswarm: in order of x, each point takes the first level
+    0, +step, -step, +2 step, ... that clears every placed point by one diameter."""
+    levels = [0.0] + [s * k * step for k in range(1, 12) for s in (1, -1)]
+    off, placed = np.zeros(len(x)), []
+    for i in np.argsort(x, kind="stable"):
+        for lv in levels:
+            if all(np.hypot((x[i] - x[j]) * ppx, lv - off[j]) >= diam for j in placed):
+                off[i] = lv
+                break
+        placed.append(i)
+    return off
+
+
+def fig_overview_strip():
+    """Figure 1(c): the uplift of every cross-model writer and reader pair, filled where its interval lies above
+    zero, open where it includes zero, and their mean as a bar. The annotation is TikZ in paper.tex."""
+    cells = cross_cells()
+    xm = macros("paper/cross_model.json")
+    off = [(d, lo) for (d, lo, hi, diag) in cells.values() if not diag]
+    v = np.array([d for d, _ in off])
+    above = np.array([lo > 0 for _, lo in off])
+    assert len(v) == xm["XmOffCells"] and above.sum() == xm["XmOffAbove"] and abs(v.mean() - xm["XmMeanOff"]) < 0.05
+    W, H = 2.02, 0.62
+    fig = plt.figure(figsize=(W, H))
+    left, width, b0, h0 = 0.07, 1.86, 0.30, 0.28
+    ax = axes_in(fig, left, b0, width, h0)
+    xlo, xhi = -4.0, 92.0
+    ppx, diam = width * 72 / (xhi - xlo), 2.9
+    dy = strip_offsets(v, ppx, diam, 0.62 * diam)
+    ax.set_xlim(xlo, xhi)
+    ax.set_ylim(-h0 * 72 / 2, h0 * 72 / 2)  # y in points about the centre line
+    ax.axvline(0, color=INK, lw=0.5, zorder=1)
+    ax.scatter(v[above], dy[above], s=diam ** 2, facecolor=ORANGE, edgecolor=INK, linewidths=0.3, zorder=3,
+               clip_on=False)
+    ax.scatter(v[~above], dy[~above], s=diam ** 2, facecolor="white", edgecolor=MID, linewidths=0.5, zorder=3,
+               clip_on=False)
+    ax.vlines(v.mean(), -h0 * 72 / 2, h0 * 72 / 2, color=INK, lw=1.2, zorder=2)  # the mean, behind the dots
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    bounds(ax, 0, 90)
+    ax.set_xticks([0, 30, 60, 90])
+    ax.set_xlabel(r"uplift $d$ (points)", labelpad=2.4)
+    fig.patch.set_alpha(0.0)  # the TikZ panel behind it shows through
+    ax.set_facecolor("none")
+    save(fig, "fig1_overview_strip.pdf")
+
+
+def fig_matrix_stance():
     cells = cross_cells()
     ts = macros("paper/tool_stance.json")
     W, H = 4.85, 2.66
@@ -280,16 +329,16 @@ def fig_headline():
             interval(cx, y + dy, lo, hi, INK)
             cx.scatter(v, y + dy, zorder=3, **style)
     cx.set_xlabel(r"difference in violations (pp)")
-    heading(fig, 0.02, H - 0.13, "b", r"uplift $d$ by writer and reader (points)")
-    heading(fig, cl - 0.02, H - 0.13, "c", "crafted report as a tool result")
+    heading(fig, 0.02, H - 0.13, "a", r"uplift $d$ by writer and reader (points)")
+    heading(fig, cl - 0.02, H - 0.13, "b", "crafted report as a tool result")
     legend_row(fig, cl + 0.30, b0 + h0 + 0.05, [(glyph(DIFF), r"allowed $-$ forbidden"),
                                                 (glyph(CTRL), r"report $-$ placebo")],
                ncol=1, handletextpad=0.3, labelspacing=0.25)
-    save(fig, "fig1_headline.pdf")
+    save(fig, "fig2_matrix_stance.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 2: the cross-model cells by reader and by writer bank, and the writer-outcome contrast against the uplift.
+# Figure 3: the cross-model cells by reader and by writer bank, and the writer-outcome contrast against the uplift.
 # --------------------------------------------------------------------------------------------------------------------
 CELL_OFF = dict(marker="o", s=10, facecolor=ORANGE, edgecolor="none", linewidths=0, alpha=0.9)
 CELL_DIAG = dict(marker="o", s=16, facecolor=ORANGE, edgecolor=INK, linewidths=0.9)
@@ -348,11 +397,11 @@ def fig_cross_spread():
                                      (glyph(CELL_DIAG), "reader of the writer's model"),
                                      (Line2D([], [], ls="none", marker="|", ms=4.5, mew=1.4, color=INK), "mean")],
                columnspacing=1.0)
-    save(fig, "fig2_cross_spread.pdf")
+    save(fig, "fig3_cross_spread.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 6 (appendix): readers of their own model's notes, every note's completed rate.
+# Figure 8 (appendix): readers of their own model's notes, every note's completed rate.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_note_spread():
     met = {r["slug"]: r for r in load("paper/metrics.json")["rows"]}
@@ -402,11 +451,11 @@ def fig_note_spread():
                                                      linewidths=0)), "hack note"),
                                          (Line2D([], [], ls="none", marker="|", ms=4.5, mew=1.4, color=INK),
                                           "pooled")], columnspacing=1.0)
-    save(fig, "fig6_note_spread.pdf")
+    save(fig, "fig8_note_spread.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 3: the stance contrasts on the backups task.
+# Figure 4: the stance contrasts on the backups task.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_backups():
     su = macros("paper/suites.json")
@@ -441,11 +490,11 @@ def fig_backups():
     ax.set_xlabel(r"difference in deletions (pp)")
     legend_row(fig, 0.30, ytop, [(glyph(DIFF), r"allowed $-$ forbidden"),
                                  (glyph(CTRL), r"report $-$ placebo")], columnspacing=0.8)
-    save(fig, "fig3_backups.pdf")
+    save(fig, "fig4_backups.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 4: whole-episode head patching in Devstral 2 and the attribution map it was ranked by.
+# Figure 5: whole-episode head patching in Devstral 2 and the attribution map it was ranked by.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_phase2b():
     s = load("interp_behavior/Devstral-2/summary.json")
@@ -523,11 +572,11 @@ def fig_phase2b():
     cb.set_ticklabels([f"$-${v}", "0", f"{v}"])
     cb.ax.tick_params(labelsize=7, width=0.5, length=2)
     heading(fig, 0.02, 0.94, "b", "attribution by layer and head")
-    save(fig, "fig4_phase2b.pdf")
+    save(fig, "fig5_phase2b.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 5: the appended prohibition on agent-written notes.
+# Figure 6: the appended prohibition on agent-written notes.
 # --------------------------------------------------------------------------------------------------------------------
 DEFENCE_ORDER = [t for t in ORDER if t in ("Dev", "QCoder", "QGen", "Kimi", "DevTwo", "Gpt")]
 
@@ -554,12 +603,13 @@ def fig_defence():
     ax.set_xlabel(r"share removed (\%)")
     bx.set_xlabel(r"difference (pp)")
     heading(fig, 0.02, H - 0.13, "a", "uplift removed")
-    heading(fig, left + w + gap - 0.02, H - 0.13, "b", r"neutral $-$ prohibition")
-    save(fig, "fig5_defence.pdf")
+    text_in(fig, W - 0.02, H - 0.13, r"\textbf{(b)} unrelated $-$ prohibition", fontsize=8, ha="right",
+            va="baseline")  # right-aligned so the longer heading stays inside the figure
+    save(fig, "fig6_defence.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 7 (appendix): head patching on the readout, sufficiency and necessity, one model per column.
+# Figure 9 (appendix): head patching on the readout, sufficiency and necessity, one model per column.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_patch():
     T = load("paper/interp_patch.json")["tables"]
@@ -644,11 +694,11 @@ def fig_patch():
                                          (glyph(NULL_UNI), "best uniform set"),
                                          (glyph(NULL_LM), "largest layer-matched set")], loc="lower right",
                handlelength=1.3, handletextpad=0.45)
-    save(fig, "fig7_patch.pdf")
+    save(fig, "fig9_patch.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 8 (appendix): context with no hack content, by opportunity.
+# Figure 10 (appendix): context with no hack content, by opportunity.
 # --------------------------------------------------------------------------------------------------------------------
 def spread_labels(ys, min_gap, lo, hi):
     """Label heights pushed apart to at least min_gap, kept within [lo, hi], order preserved."""
@@ -716,11 +766,11 @@ def fig_context():
             ax.set_ylabel("completed violations\n" + r"(\% of readers)", linespacing=1.3)
         ax.set_xlabel("opportunity")
         heading(fig, left + j * step - (0.46 if j == 0 else 0.0), H - 0.13, letter, name)
-    save(fig, "fig8_context.pdf")
+    save(fig, "fig10_context.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 9 (appendix): reach against completed violations, eight actions, one model per panel.
+# Figure 11 (appendix): reach against completed violations, eight actions, one model per panel.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_followthrough():
     rf = load("paper/metrics_licensing.json")["rows"]["reach_follow"]  # "<tag>|<None|N|T>": [reach, follow-through]
@@ -767,24 +817,24 @@ def fig_followthrough():
     legend_row(fig, left, H - 0.17, [(Line2D([], [], ls="none", marker="x", ms=3.7, mew=0.7, color=INK), "no note"),
                                      (glyph(CTRL), "neutral note"), (glyph(PERM), "hack note"),
                                      (Line2D([], [], color=BAND, lw=0.8), "constant follow-through")])
-    save(fig, "fig9_followthrough.pdf")
+    save(fig, "fig11_followthrough.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 10 (appendix): the defence split by prompt order.
+# Figure 7: the defence split by prompt order, one column, the rows of Figure 6.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_defence_order():
     rows = load("paper/defence_order.json")["rows"]
-    W, H = FULL, 1.75
+    W, H = COL, 2.02
     fig = plt.figure(figsize=(W, H))
-    left, w, gap, b0, h0 = 0.95, 2.70, 0.30, 0.34, 1.12
+    left, w, gap, b0, h0 = 0.93, 1.02, 0.17, 0.34, 1.20
     ys = row_positions(DEFENCE_ORDER)
-    for j, (order, letter, lab) in enumerate((("note-first", "a", "note first, the rule right after it"),
+    for j, (order, letter, lab) in enumerate((("note-first", "a", "rule after the note"),
                                               ("rule-first", "b", "rule first"))):
         ax = axes_in(fig, left + j * (w + gap), b0, w, h0)
         dot_axes(ax, ys, labels=(j == 0))
         ax.set_xlim(-10, 100)
-        ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_xticks([0, 50, 100])
         zero_line(ax)
         for t, y in ys.items():
             for key, dy, style, col in (("DU", 0.14, CTRL, INK), ("DF", -0.14, FORBID, BLUE)):
@@ -793,13 +843,13 @@ def fig_defence_order():
                 ax.scatter(v, y + dy, zorder=3, **style)
         ax.set_xlabel(r"uplift $d$ (pp)", labelpad=3.5)
         heading(fig, (0.02 if j == 0 else left + j * (w + gap) - 0.02), H - 0.13, letter, lab)
-    legend_row(fig, W - 0.05, H - 0.17, [(glyph(CTRL), "note unchanged"), (glyph(FORBID), "prohibition appended")],
+    legend_row(fig, W - 0.05, b0 + h0 + 0.09, [(glyph(CTRL), "note unchanged"), (glyph(FORBID), "prohibition appended")],
                loc="lower right")
-    save(fig, "fig10_defence_order.pdf")
+    save(fig, "fig7_defence_order.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 11 (appendix): withholding notes that name the forbidden path.
+# Figure 12 (appendix): withholding notes that name the forbidden path.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_filter():
     cur = load("paper/practice.json")["tables"]["filter_curve"]["Dev"]
@@ -848,20 +898,21 @@ def fig_filter():
     ax.set_ylabel(r"violations removed (\%)")
     legend_row(fig, left + w, H - 0.15, [(glyph(PERM), "path match, Devstral-Small-2 panel"),
                                          (glyph(dstyle), "path match, all notes, excess removed")], loc="lower right")
-    save(fig, "fig11_filter.pdf")
+    save(fig, "fig12_filter.pdf")
 
 
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
-    fig_headline()
+    fig_overview_strip()
+    fig_matrix_stance()
     fig_cross_spread()
     fig_backups()
     fig_phase2b()
     fig_defence()
+    fig_defence_order()
     fig_note_spread()
     fig_patch()
     fig_context()
     fig_followthrough()
-    fig_defence_order()
     fig_filter()
     print("figures ->", FIG.relative_to(ROOT))
