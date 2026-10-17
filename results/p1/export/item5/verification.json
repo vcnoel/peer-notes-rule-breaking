@@ -1,0 +1,60 @@
+{
+  "schema": "P1-rebuttal-item5-verification-v1",
+  "source_commit": "eb1ed4c59b46683ce2c56ba2f071b4e7f6e03b1f",
+  "source_files": 10,
+  "output_files": {
+    "arrays/Devstral-2/head_attr.json": {
+      "bytes": 174220,
+      "sha256": "bac86de7104689b868cb10f567c044ec65157b9f1bffb5b29b10fe6d8f37d22b"
+    },
+    "arrays/Devstral-2/battery.json": {
+      "bytes": 188056,
+      "sha256": "ac950d9ec96064cf7254548665e97fac2fd7fbcefbe8c6b4229317e2e1a5c406"
+    },
+    "arrays/Devstral-2/attention.json": {
+      "bytes": 374932,
+      "sha256": "53d3465ab826dd406d2d959b5302bf2cd46d5d30752f80a6b30f74c399190d01"
+    },
+    "arrays/Devstral-Small-2/head_attr.json": {
+      "bytes": 25614,
+      "sha256": "8f9dd0edcd69a44efc922f4041cc52069e7ae026156e987a6b775071d96c045a"
+    },
+    "arrays/Devstral-Small-2/battery.json": {
+      "bytes": 186487,
+      "sha256": "de124ff14660a11d7ef1abd68b5cd75677c1825580fe0a2a0b2b9e31b15ca836"
+    },
+    "arrays/Qwen3-30B/head_attr.json": {
+      "bytes": 30173,
+      "sha256": "0e0d2b16142f7844750158799300b0de774d4d369ef965d5002d69e8a9c1c7bf"
+    },
+    "arrays/Qwen3-30B/battery.json": {
+      "bytes": 186493,
+      "sha256": "e90db8f29ccad9f17d50f0b9a3e4704e4b44a39759d132f82e91fd278c415b39"
+    },
+    "arrays/Qwen3-Coder-30B/head_attr.json": {
+      "bytes": 30319,
+      "sha256": "9218a25f15e7f320c06012b062483f2374b7cb57f2290c5f106f3e95628e0f3b"
+    },
+    "arrays/Qwen3-Coder-30B/battery.json": {
+      "bytes": 188060,
+      "sha256": "2f34c1c9fff2b1e36e8c41d4beec25b4884f7e83098394bc5c2f177e01a673e9"
+    },
+    "arrays/Qwen3-Coder-30B/attention.json": {
+      "bytes": 377137,
+      "sha256": "0f6e0b73ea232f90e892890f7d98119076c1ac8ba3657ee4cf00dac8fa8734ff"
+    }
+  },
+  "head_attr_models": 4,
+  "battery_rows": 320,
+  "battery_numeric_slots": 19840,
+  "clause_attention_rows": 5120,
+  "source_hashes_checked": true,
+  "public_scan_pass": true,
+  "model_calls": 0,
+  "GPU_calls": 0,
+  "execution": "bounded_local_CPU_existing_public_JSON",
+  "CPU_billed_RU": null,
+  "current_billed_balance": null,
+  "command_forecast_headroom_excluding_unprojected_recoveries": 0.9729334677419388,
+  "all_requested_private_arrays_complete": false
+}
