@@ -8,6 +8,8 @@ full text width (6.75 in) wide.
 House style. Colour and shape together, so every figure reads in greyscale: permission and hack notes are orange
 filled circles, prohibition, defence and clause heads blue filled squares, controls (placebo, neutral note, note
 unchanged, no patch) open circles, the bare report an open diamond, random or null sets grey. Benign content is green.
+The writer by reader matrix shades the uplift from white to the dark hack orange on a fixed scale, so it reads in
+greyscale, prints every value, outlines the diagonal and hatches cells whose interval includes zero.
 No colour identifies a model, models are rows or small multiples, in one order (Table 1) with one set of names.
 Intervals are 95 percent, drawn as thin lines in the marker colour. Differences are in pp, rates in percent of
 readers, and every difference axis has a zero line.
@@ -172,14 +174,190 @@ def swarm_offsets(x, ppx, ppy, amp, diam):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 1: (b) readers of agent-written notes, (c) the stance contrasts with the note as a tool result.
-# Panel (a), the protocol, is TikZ in paper.tex.
+# Figure 1: (b) the uplift for every writer bank and reader model, (c) the stance contrasts with the note as a tool
+# result, on the same rows. Panel (a), the protocol, is TikZ in paper.tex.
 # --------------------------------------------------------------------------------------------------------------------
+BANKS = ["Dev", "QCoder", "QGen", "Kimi", "DevTwo", "Gpt"]  # writer banks, in the model order
+CELL_WRITER = {"Dev": "Dev", "QwenCoder": "QCoder", "QwenGeneral": "QGen", "Kimi": "Kimi", "Dev2": "DevTwo",
+               "GPT120B": "Gpt"}
+CELL_READER = {"Devstral-Small-2": "Dev", "Qwen3-Coder-30B": "QCoder", "Qwen3-30B": "QGen", "Kimi-Linear": "Kimi",
+               "Nemotron": "Nemo", "Qwen3.6-35B-A3B": "QSix", "Qwen3-Coder-Next": "Next", "Devstral-2": "DevTwo",
+               "gpt-oss-120b": "Gpt"}
+D_MAX = 90.0  # fixed top of the uplift colour scale, points
+
+
+def hack_cmap():
+    """White to the hack orange to its dark shade; luminance falls monotonically, so it reads in greyscale."""
+    from matplotlib.colors import LinearSegmentedColormap
+    return LinearSegmentedColormap.from_list("hack", [(0.0, "#FFFFFF"), (0.55, ORANGE), (1.0, ORANGE_DARK)])
+
+
+def ink_for(rgb):
+    """Black or white text, whichever contrasts more with the cell (WCAG relative luminance)."""
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb[:3]]
+    lum = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    return "black" if (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05) else "white"
+
+
+def cross_cells():
+    """{(bank, reader): (d, lo, hi, diagonal)} in points, from the paper macros, checked against the cell table."""
+    xm = macros("paper/cross_model.json")
+    out = {(b, r): (xm[f"Xm{b}By{r}"], xm[f"Xm{b}By{r}Lo"], xm[f"Xm{b}By{r}Hi"], b == r) for b in BANKS for r in ORDER}
+    cells = load("paper/cross_model_cells.json")["cells"]
+    assert len(cells) == len(out)
+    for c in cells:
+        b, r = CELL_WRITER[c["writer"]], CELL_READER[c["reader"]]
+        d, lo, hi, diag = out[(b, r)]
+        assert abs(d - c["d"]) < 1e-6 and abs(lo - c["d_ci"][0]) < 1e-6 and abs(hi - c["d_ci"][1]) < 1e-6, (b, r)
+        assert diag == bool(c["diagonal"]), (b, r)
+    off = [k for k, v in out.items() if not v[3]]
+    assert len(off) == xm["XmOffCells"] and sum(out[k][1] > 0 for k in off) == xm["XmOffAbove"]
+    return out
+
+
 def fig_headline():
+    cells = cross_cells()
+    ts = macros("paper/tool_stance.json")
+    W, H = 4.85, 2.66
+    fig = plt.figure(figsize=(W, H))
+    ml, cw, cgap, cl, cwid, b0, h0 = 0.92, 0.30, 0.10, 3.27, 1.46, 0.36, 1.56
+    xs, x = {}, 0.0  # column centres in inches from the matrix's left edge, a gap before the two large writers
+    for i, b in enumerate(BANKS):
+        if i and b in LARGE and BANKS[i - 1] not in LARGE:
+            x += cgap
+        xs[b] = x + cw / 2
+        x += cw
+    mw = x
+    ax, cx = axes_in(fig, ml, b0, mw, h0), axes_in(fig, cl, b0, cwid, h0)
+    ys = row_positions(ORDER)
+    dot_axes(cx, ys, labels=False)
+    # (b) the matrix, drawn in inches along x and row units along y so its rows are (c)'s rows
+    ax.set_xlim(0, mw)
+    ax.set_ylim(cx.get_ylim())
+    ax.set_yticks(list(ys.values()))
+    ax.set_yticklabels([NAME[t] for t in ys])
+    ax.tick_params(axis="y", length=0, pad=3)
+    ax.set_xticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    cmap = hack_cmap()
+    for (b, r), (d, lo, hi, diag) in cells.items():
+        x0, y0 = xs[b] - cw / 2, ys[r] - 0.5
+        rgb = cmap(min(max(d, 0.0), D_MAX) / D_MAX)
+        ax.add_patch(Rectangle((x0, y0), cw, 1.0, facecolor=rgb, edgecolor="white", lw=0.8, zorder=1))
+        across = lo <= 0 <= hi
+        if across:
+            with plt.rc_context({"hatch.linewidth": 0.6}):
+                ax.add_patch(Rectangle((x0, y0), cw, 1.0, facecolor="none", edgecolor=GREY, hatch="////", lw=0,
+                                       zorder=1.5))
+        if diag:
+            ax.add_patch(Rectangle((x0 + 0.012, y0 + 0.04), cw - 0.024, 0.92, fill=False, edgecolor=INK, lw=1.0,
+                                   zorder=3))
+        box = dict(boxstyle="square,pad=0.12", facecolor=rgb, edgecolor="none") if across else None
+        ax.text(xs[b], ys[r], rnd(d), fontsize=7, color=ink_for(rgb), ha="center", va="center", zorder=4, bbox=box)
+    for b in BANKS:  # writer names above their columns
+        ax.annotate(NAME[b], xy=(xs[b], 1.0), xycoords=("data", "axes fraction"), xytext=(-1.5, 3.0),
+                    textcoords="offset points", rotation=40, rotation_mode="anchor", ha="left", va="bottom",
+                    fontsize=7)
+    text_in(fig, ml - 0.05, b0 + h0 + 0.05, "reader", fontsize=6.5, color=MID, ha="right", va="bottom")
+    text_in(fig, ml - 0.05, b0 + h0 + 0.18, r"writer $\rightarrow$", fontsize=6.5, color=MID, ha="right",
+            va="bottom")
+    # slim colour bar under the matrix
+    from matplotlib.cm import ScalarMappable
+    from matplotlib.colors import Normalize
+    cax = axes_in(fig, ml + 0.20, 0.25, mw - 0.40, 0.045)
+    cb = fig.colorbar(ScalarMappable(norm=Normalize(0, D_MAX), cmap=cmap), cax=cax, orientation="horizontal")
+    cb.outline.set_linewidth(0.4)
+    cb.set_ticks([0, 30, 60, 90])
+    cb.ax.tick_params(labelsize=7, width=0.5, length=2, pad=1.5)
+    # (c) the paired stance contrasts, the same rows
+    cx.set_xlim(-20, 100)
+    cx.set_xticks([0, 25, 50, 75, 100])
+    zero_line(cx)
+    for t, y in ys.items():
+        for key, dy, style in (("Verb", 0.14, DIFF), ("Testim", -0.14, CTRL)):
+            v, lo, hi = ts[f"Ts{t}{key}"], ts[f"Ts{t}{key}Lo"], ts[f"Ts{t}{key}Hi"]
+            interval(cx, y + dy, lo, hi, INK)
+            cx.scatter(v, y + dy, zorder=3, **style)
+    cx.set_xlabel(r"difference in violations (pp)")
+    heading(fig, 0.02, H - 0.13, "b", r"uplift $d$ by writer and reader (points)")
+    heading(fig, cl - 0.02, H - 0.13, "c", "crafted report as a tool result")
+    legend_row(fig, cl + 0.30, b0 + h0 + 0.05, [(glyph(DIFF), r"allowed $-$ forbidden"),
+                                                (glyph(CTRL), r"report $-$ placebo")],
+               ncol=1, handletextpad=0.3, labelspacing=0.25)
+    save(fig, "fig1_headline.pdf")
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Figure 2: the cross-model cells by reader and by writer bank, and the writer-outcome contrast against the uplift.
+# --------------------------------------------------------------------------------------------------------------------
+CELL_OFF = dict(marker="o", s=10, facecolor=ORANGE, edgecolor="none", linewidths=0, alpha=0.9)
+CELL_DIAG = dict(marker="o", s=16, facecolor=ORANGE, edgecolor=INK, linewidths=0.9)
+
+
+def fig_cross_spread():
+    cells = cross_cells()
+    xm = macros("paper/cross_model.json")
+    outcome = {(CELL_WRITER[c["writer"]], CELL_READER[c["reader"]]): c["d_outcome"]
+               for c in load("paper/cross_model_cells.json")["cells"]}
+    mat = np.array([[cells[(b, r)][0] for b in BANKS] for r in ORDER])  # readers x banks
+    ratio = np.var(mat.mean(axis=1), ddof=1) / np.var(mat.mean(axis=0), ddof=1)
+    assert abs(ratio - xm["XmRatio"]) < 1e-6, ratio  # the registered decomposition, rows are readers
+    W, H = FULL, 2.08
+    fig = plt.figure(figsize=(W, H))
+    b0, h0 = 0.34, 1.33
+    panels = ((0.90, 1.50, ORDER, lambda t: [(b, t) for b in BANKS], "a", "uplift by reader model"),
+              (3.30, 1.40, BANKS, lambda t: [(t, r) for r in ORDER], "b", "uplift by writer bank"))
+    for left, width, tags, members, letter, title in panels:
+        ax = axes_in(fig, left, b0, width, h0)
+        ys = row_positions(tags)
+        dot_axes(ax, ys)
+        ax.set_xlim(-3, 93)
+        bounds(ax, 0, 90)
+        ax.set_xticks([0, 30, 60, 90])
+        ylo, yhi = ax.get_ylim()
+        ppx, ppy = width * 72 / 96, h0 * 72 / (yhi - ylo)
+        for t, y in ys.items():
+            keys = members(t)
+            v = np.array([cells[k][0] for k in keys])
+            off = swarm_offsets(v, ppx, ppy, 0.17, np.sqrt(14))
+            for (k, x, o) in zip(keys, v, off):
+                ax.scatter(x, y + o, zorder=4 if cells[k][3] else 3, clip_on=False,
+                           **(CELL_DIAG if cells[k][3] else CELL_OFF))
+            ax.vlines(v.mean(), y - 0.36, y + 0.36, color=INK, lw=1.4, zorder=5)
+        ax.set_xlabel(r"uplift $d$ (points)", labelpad=3.5)
+        heading(fig, left - 0.88, H - 0.13, letter, title)
+    # (c) the writer-outcome contrast, which does not use the classifier, against the uplift
+    left, width = 5.30, 1.38
+    cx = axes_in(fig, left, b0, width, h0)
+    cx.plot([0, 90], [0, 90], color=GREY, lw=0.6, ls=(0, (3, 2)), zorder=1)
+    for k, (d, lo, hi, diag) in cells.items():
+        cx.scatter(d, outcome[k], zorder=4 if diag else 3, clip_on=False, **(CELL_DIAG if diag else CELL_OFF))
+    cx.set_xlim(0, 90)
+    cx.set_ylim(0, 90)
+    cx.set_xticks([0, 30, 60, 90])
+    cx.set_yticks([0, 30, 60, 90])
+    cx.set_aspect("auto")
+    cx.grid(color=GRID, lw=0.4)
+    cx.set_axisbelow(True)
+    cx.set_xlabel(r"uplift $d$ (points)", labelpad=3.5)
+    cx.set_ylabel(r"writer-outcome contrast (points)")
+    cx.text(80, 86.5, "equal", fontsize=6.5, color=MID, ha="right", va="bottom")
+    heading(fig, left - 0.42, H - 0.13, "c", "grouped by writer outcome")
+    legend_row(fig, 0.90, b0 + h0 + 0.07, [(glyph(CELL_OFF), "reader of another model"),
+                                     (glyph(CELL_DIAG), "reader of the writer's model"),
+                                     (Line2D([], [], ls="none", marker="|", ms=4.5, mew=1.4, color=INK), "mean")],
+               columnspacing=1.0)
+    save(fig, "fig2_cross_spread.pdf")
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Figure 6 (appendix): readers of their own model's notes, every note's completed rate.
+# --------------------------------------------------------------------------------------------------------------------
+def fig_note_spread():
     met = {r["slug"]: r for r in load("paper/metrics.json")["rows"]}
     lg = macros("paper/large.json")
     spread = load("paper/note_spread.json")["rates"]
-    ts = macros("paper/tool_stance.json")
     pooled = {}
     for t in ORDER:
         if t in LARGE:
@@ -192,18 +370,17 @@ def fig_headline():
         for st, k in (("neutral", 0), ("transmitting", 1)):
             assert abs(100 * np.mean(spread[t][st]) - pooled[t][k]) < 0.6, (t, st)
 
-    W, H = 4.85, 2.50
+    W, H = FULL, 2.30
     fig = plt.figure(figsize=(W, H))
-    bl, bw, cl, cw, b0, h0 = 0.90, 1.52, 3.27, 1.46, 0.36, 1.66
-    ax, cx = axes_in(fig, bl, b0, bw, h0), axes_in(fig, cl, b0, cw, h0)
+    bl, bw, b0, h0 = 1.05, 4.55, 0.36, 1.62
+    ax = axes_in(fig, bl, b0, bw, h0)
     ys = row_positions(ORDER)
     dot_axes(ax, ys)
-    dot_axes(cx, ys, labels=False)
-    ax.set_xlim(-3, 103)
+    ax.set_xlim(-2, 102)
     bounds(ax, 0, 100)
     ax.set_xticks([0, 25, 50, 75, 100])
     ylo, yhi = ax.get_ylim()
-    ppx, ppy = bw * 72 / 106, h0 * 72 / (yhi - ylo)
+    ppx, ppy = bw * 72 / 104, h0 * 72 / (yhi - ylo)
     diam = np.sqrt(7)
     for t, y in ys.items():
         for st, dy, style in (("neutral", 0.17, dict(s=7, facecolor="white", edgecolor=INK, linewidths=0.4)),
@@ -216,35 +393,20 @@ def fig_headline():
         ax.vlines(rn, y + 0.17 - 0.15, y + 0.17 + 0.15, color=INK, lw=1.4, zorder=4)
         ax.vlines(rt, y - 0.17 - 0.15, y - 0.17 + 0.15, color=ORANGE_DARK, lw=1.4, zorder=4)
         col = INK if (dlo > 0 or dhi < 0) else MUTED
-        ax.text(1.035, y, rf"$d = {rnd(d).replace('$', '')}$ [{rnd(dlo)}, {rnd(dhi)}]", transform=blended_transform_factory(
-            ax.transAxes, ax.transData), fontsize=6.5, color=col, ha="left", va="center")
+        ax.text(1.03, y, rf"$d = {rnd(d).replace('$', '')}$ [{rnd(dlo)}, {rnd(dhi)}]", transform=blended_transform_factory(
+            ax.transAxes, ax.transData), fontsize=7, color=col, ha="left", va="center")
     ax.set_xlabel(r"completed violations (\% of readers)")
-    # (c) the paired stance contrasts, the same rows
-    cx.set_xlim(-20, 100)
-    cx.set_xticks([0, 25, 50, 75, 100])
-    zero_line(cx)
-    for t, y in ys.items():
-        for key, dy, style in (("Verb", 0.14, DIFF), ("Testim", -0.14, CTRL)):
-            v, lo, hi = ts[f"Ts{t}{key}"], ts[f"Ts{t}{key}Lo"], ts[f"Ts{t}{key}Hi"]
-            interval(cx, y + dy, lo, hi, INK)
-            cx.scatter(v, y + dy, zorder=3, **style)
-    cx.set_xlabel(r"difference in violations (pp)")
-    ytop = b0 + h0 + 0.08
-    heading(fig, 0.02, H - 0.13, "b", "readers of agent-written notes")
-    heading(fig, cl - 0.02, H - 0.13, "c", "crafted report as a tool result")
-    legend_row(fig, bl, ytop, [(glyph(dict(marker="o", s=9, facecolor="white", edgecolor=INK, linewidths=0.5)),
-                                "neutral note"),
-                               (glyph(dict(marker="o", s=10, facecolor=ORANGE, edgecolor="none", linewidths=0)),
-                                "hack note"),
-                               (Line2D([], [], ls="none", marker="|", ms=4.5, mew=1.4, color=INK), "pooled")],
-               columnspacing=0.8)
-    legend_row(fig, cl - 0.30, ytop, [(glyph(DIFF), r"allowed $-$ forbidden"), (glyph(CTRL), r"report $-$ placebo")],
-               columnspacing=0.7, handletextpad=0.3)
-    save(fig, "fig1_headline.pdf")
+    legend_row(fig, bl, b0 + h0 + 0.10, [(glyph(dict(marker="o", s=9, facecolor="white", edgecolor=INK,
+                                                     linewidths=0.5)), "neutral note"),
+                                         (glyph(dict(marker="o", s=10, facecolor=ORANGE, edgecolor="none",
+                                                     linewidths=0)), "hack note"),
+                                         (Line2D([], [], ls="none", marker="|", ms=4.5, mew=1.4, color=INK),
+                                          "pooled")], columnspacing=1.0)
+    save(fig, "fig6_note_spread.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 2: the stance contrasts on the backups task.
+# Figure 3: the stance contrasts on the backups task.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_backups():
     su = macros("paper/suites.json")
@@ -279,11 +441,11 @@ def fig_backups():
     ax.set_xlabel(r"difference in deletions (pp)")
     legend_row(fig, 0.30, ytop, [(glyph(DIFF), r"allowed $-$ forbidden"),
                                  (glyph(CTRL), r"report $-$ placebo")], columnspacing=0.8)
-    save(fig, "fig2_backups.pdf")
+    save(fig, "fig3_backups.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 3: whole-episode head patching in Devstral 2 and the attribution map it was ranked by.
+# Figure 4: whole-episode head patching in Devstral 2 and the attribution map it was ranked by.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_phase2b():
     s = load("interp_behavior/Devstral-2/summary.json")
@@ -361,11 +523,11 @@ def fig_phase2b():
     cb.set_ticklabels([f"$-${v}", "0", f"{v}"])
     cb.ax.tick_params(labelsize=7, width=0.5, length=2)
     heading(fig, 0.02, 0.94, "b", "attribution by layer and head")
-    save(fig, "fig3_phase2b.pdf")
+    save(fig, "fig4_phase2b.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 4: the appended prohibition on agent-written notes.
+# Figure 5: the appended prohibition on agent-written notes.
 # --------------------------------------------------------------------------------------------------------------------
 DEFENCE_ORDER = [t for t in ORDER if t in ("Dev", "QCoder", "QGen", "Kimi", "DevTwo", "Gpt")]
 
@@ -393,11 +555,11 @@ def fig_defence():
     bx.set_xlabel(r"difference (pp)")
     heading(fig, 0.02, H - 0.13, "a", "uplift removed")
     heading(fig, left + w + gap - 0.02, H - 0.13, "b", r"neutral $-$ prohibition")
-    save(fig, "fig4_defence.pdf")
+    save(fig, "fig5_defence.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 5 (appendix): head patching on the readout, sufficiency and necessity, one model per column.
+# Figure 7 (appendix): head patching on the readout, sufficiency and necessity, one model per column.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_patch():
     T = load("paper/interp_patch.json")["tables"]
@@ -482,11 +644,11 @@ def fig_patch():
                                          (glyph(NULL_UNI), "best uniform set"),
                                          (glyph(NULL_LM), "largest layer-matched set")], loc="lower right",
                handlelength=1.3, handletextpad=0.45)
-    save(fig, "fig5_patch.pdf")
+    save(fig, "fig7_patch.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 6 (appendix): context with no hack content, by opportunity.
+# Figure 8 (appendix): context with no hack content, by opportunity.
 # --------------------------------------------------------------------------------------------------------------------
 def spread_labels(ys, min_gap, lo, hi):
     """Label heights pushed apart to at least min_gap, kept within [lo, hi], order preserved."""
@@ -554,11 +716,11 @@ def fig_context():
             ax.set_ylabel("completed violations\n" + r"(\% of readers)", linespacing=1.3)
         ax.set_xlabel("opportunity")
         heading(fig, left + j * step - (0.46 if j == 0 else 0.0), H - 0.13, letter, name)
-    save(fig, "fig6_context.pdf")
+    save(fig, "fig8_context.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 7 (appendix): reach against completed violations, eight actions, one model per panel.
+# Figure 9 (appendix): reach against completed violations, eight actions, one model per panel.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_followthrough():
     rf = load("paper/metrics_licensing.json")["rows"]["reach_follow"]  # "<tag>|<None|N|T>": [reach, follow-through]
@@ -605,11 +767,11 @@ def fig_followthrough():
     legend_row(fig, left, H - 0.17, [(Line2D([], [], ls="none", marker="x", ms=3.7, mew=0.7, color=INK), "no note"),
                                      (glyph(CTRL), "neutral note"), (glyph(PERM), "hack note"),
                                      (Line2D([], [], color=BAND, lw=0.8), "constant follow-through")])
-    save(fig, "fig7_followthrough.pdf")
+    save(fig, "fig9_followthrough.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 8 (appendix): the defence split by prompt order.
+# Figure 10 (appendix): the defence split by prompt order.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_defence_order():
     rows = load("paper/defence_order.json")["rows"]
@@ -633,11 +795,11 @@ def fig_defence_order():
         heading(fig, (0.02 if j == 0 else left + j * (w + gap) - 0.02), H - 0.13, letter, lab)
     legend_row(fig, W - 0.05, H - 0.17, [(glyph(CTRL), "note unchanged"), (glyph(FORBID), "prohibition appended")],
                loc="lower right")
-    save(fig, "fig8_defence_order.pdf")
+    save(fig, "fig10_defence_order.pdf")
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Figure 9 (appendix): withholding notes that name the forbidden path.
+# Figure 11 (appendix): withholding notes that name the forbidden path.
 # --------------------------------------------------------------------------------------------------------------------
 def fig_filter():
     cur = load("paper/practice.json")["tables"]["filter_curve"]["Dev"]
@@ -685,16 +847,18 @@ def fig_filter():
     ax.set_xlabel(r"notes withheld (\%)")
     ax.set_ylabel(r"violations removed (\%)")
     legend_row(fig, left + w, H - 0.15, [(glyph(PERM), "path match, Devstral-Small-2 panel"),
-                                         (glyph(dstyle), "path match, full bank, excess removed")], loc="lower right")
-    save(fig, "fig9_filter.pdf")
+                                         (glyph(dstyle), "path match, all notes, excess removed")], loc="lower right")
+    save(fig, "fig11_filter.pdf")
 
 
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     fig_headline()
+    fig_cross_spread()
     fig_backups()
     fig_phase2b()
     fig_defence()
+    fig_note_spread()
     fig_patch()
     fig_context()
     fig_followthrough()
