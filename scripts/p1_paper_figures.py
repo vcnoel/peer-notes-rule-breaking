@@ -519,9 +519,9 @@ def fig_phase2b():
         y -= 0.55
     uni_mid = uni0 - 0.55
 
-    W, H = COL, 3.50
+    W, H = COL, 3.78
     fig = plt.figure(figsize=(W, H))
-    left, width, b0, h0 = 0.98, 1.64, 2.43, 0.78
+    left, width, b0, h0 = 0.98, 1.64, 2.71, 0.78
     ax = axes_in(fig, left, b0, width, h0)
     tr = blended_transform_factory(ax.transAxes, ax.transData)
     for yy, lab, c, k, style in rows:
