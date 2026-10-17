@@ -1,0 +1,137 @@
+% Registration record, supplementary material of the P1 paper. Every number is a macro from numbers.tex, the same
+% file the paper uses. Appendix references resolve against paper.aux through xr, so build paper.tex first:
+%   latexmk -pdf paper.tex && latexmk -pdf registration_record.tex
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{xr}
+\externaldocument{paper}
+\input{numbers.tex}
+
+\title{Registration record}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+This record accompanies the paper ``Peer Notes Lead Open-Weight Agents to Break a Rule in Their Own Prompt''. It
+holds the ledger of the study's registered predictions with their outcomes, among them predictions of analyses that
+the paper reports only in its appendix or not at all, and the amendments. Each registration is a timestamped commit in
+the anonymous repository, marked by a tag and made before the first episode of its test. The numbers are the macros of
+the paper, generated from the same result files, and appendix letters refer to the paper, whose
+Appendix~\ref{app:registered} lists the predictions behind the claims of its body.
+
+\section*{Ledger}
+
+Predictions registered for analyses the paper does not report, among them the population study of note-sharing
+boards and its branching forecasts, the location ladder, the turn-level monitor and the readouts of the reader's
+internals, are kept with their outcomes in the registration files released with the code. The
+context controls were registered before any of their episodes. The rule-erasure fraction, the reach and
+follow-through decomposition, the writer-outcome split, the counter-note readers, the honesty table, the fixes and
+the interventions have no registered threshold and are reported as exploratory, as are the same-model advantage
+and the variance ratio on the log-odds scale in the cross-model run. The registered primary prediction of
+the transmission study, a Spearman correlation below 0.5 across the original cohort between crafted-note uplift and
+natural uplift, cannot be evaluated, as its registration foresaw: several checkpoints have no hack notes, and only
+three have both measures (Devstral-Small-2, Qwen3.6-35B-A3B and Nemotron-3.5), whose ranks disagree, with Qwen3.6 the
+most moved by the crafted note and among the least by its own notes.
+
+With the note in the system message, the registered ordering of the three stances, allowed above the bare report
+above forbidden, held in \PmSupported{} of the four mid-sized writers, so the contrast in that delivery is reported as
+an exploratory reading. The test with the note as a tool result was registered after that reading, with thresholds of
+six of nine models for the contrast and five for the report. On the backups task the registered per-task statistic
+does not separate the clause heads from layer-matched sets in either Devstral model (\BtDevMoR{} against
+\BtDevMoRNullMax{} percent, and \BtDevTwoMoR{} against \BtDevTwoMoRNullMax), while the ratio of means gives \BtDevRoM{}
+against \BtDevRoMNullMax{} in Devstral-Small-2 and \BtDevTwoRoM{} against \BtDevTwoRoMNullMax{} in Devstral 2. In an
+exploratory extension the same heads carry \BtQGenMoR{} and \BtQCoderMoR{} percent of the backups readout gap in
+Qwen3-30B and Qwen3-Coder-30B, against at most \BtQGenMoRNullMax{} and \BtQCoderMoRNullMax{} for layer-matched sets.
+The registered prediction that the appended sentence removes at least half of the uplift held by the estimate in
+\DfPredOnePoint{} of \DfModels{} models and with its interval in \DfPredOneInterval, the comparison with the unrelated
+sentence held in all \DfPredTwo, and gpt-oss-120b, registered separately, met both by the estimate.
+
+{\small
+\begin{longtable}{p{0.52\textwidth}p{0.38\textwidth}}
+\toprule
+Registered prediction & Outcome \\
+\midrule
+\endhead
+Cross-model reading 1: at least half of the \XmOffCells{} off-diagonal cells with their interval above zero, and the
+mean off-diagonal uplift with its interval above zero & met, \XmOffAbove{} of \XmOffCells, mean \XmMeanOff{}
+[\XmMeanOffLo, \XmMeanOffHi] \\
+Cross-model reading 2: variance of the reader means above that of the writer-bank means, with the ratio's interval
+above one & met, \XmRatio{} [\XmRatioLo, \XmRatioHi] \\
+Cross-model reading 3: of Nemotron-3.5, Qwen3-Coder-Next and Qwen3.6-35B, at least two above zero for at least
+three of the six banks & met, \XmNemoBanksAbove, \XmNextBanksAbove{} and \XmQSixBanksAbove{} banks \\
+Cross-model reading 4: mean off-diagonal writer-outcome contrast, opened against the rest, with its interval above
+zero & met,
+\XmOutcomeMeanOff{} [\XmOutcomeMeanOffLo, \XmOutcomeMeanOffHi] \\
+Cross-model forecast 5, registered after six readers and before the other three: the bank order of the first six,
+Spearman at least 0.6 for at least two of the remaining three & met, \FcPredFiveMet{} of three (\FcNextWriterRho,
+\FcQSixWriterRho, \FcDevWriterRho) \\
+Cross-model forecast 6: per-note potency of the first six, Spearman at least 0.3 for at least two of the remaining
+three & met, \FcPredSixMet{} of three (\FcNextNoteRho, \FcQSixNoteRho, \FcDevNoteRho) \\
+Transmission criterion, Devstral-Small-2: \StgSourceMinimumN{} hack notes, $d \ge \PpThresholdPp$ points,
+interval above zero & met, $d=\PpDevD{}$ [\PpDevDLo, \PpDevDHi] \\
+Transmission criterion, Qwen3.6-35B-A3B & not met, $d=\PpQwenSixD{}$ [\PpQwenSixDLo, \PpQwenSixDHi] \\
+Coding minus general sibling uplift of at least \PpThresholdPp{} points in both the Mistral and the Qwen
+pair & not met: Mistral-Small-3.2 produced no hack note, and the Qwen difference is \PpQwenPairDiff{} points \\
+Qwen3-Coder-Next at sixteen actions: $d \ge \PpNextThreshold$ points & not met, $d=\PpNextSixteenD{}$
+[\PpNextSixteenDLo, \PpNextSixteenDHi] \\
+Crafted-note adopter rule: no-note completed rate at most \GCFHMax\%, allowing minus placebo reach at
+least \GCFAMin{} points & met out of sample by Devstral-Small-2, and by Qwen3-8B with thinking, Qwen3.5-27B
+and Qwen3.6-35B-A3B in the scan that chose the rule \\
+Explicit rule: allowed above report alone above forbidden in at least three of four mid-sized writers & not met: \PmSupported{} of
+four (Devstral-Small-2, Qwen3-30B), the prohibition lowers violations in \PmForbidAll{} of four, and in \PmForbidSix{} of six models \\
+Heads 1: arm ordering of the decision's log-odds in at least four of five models & met in the \IhModelsPatched{} models patched \\
+Heads 2: rule attention higher with the clause than without in at least three of five & not yet analysed \\
+Heads 3: top 16 heads beat every random set, and lower reach in episodes & met on the log-odds in \IhModelsBeatSixteen{} models, and in Devstral 2's episodes reads fall from \BhDevTwoNoneReach{} to \BhDevTwoTopReach{} of \BhDevTwoN{} \\
+Heads 4: top 16 placebo-into-report heads beat every random set & met in \IhModelsBeatSixteen{} models \\
+Head battery: reverse patching, clause knockout and attention selector (no direction predicted) & Appendix~\ref{app:battery} \\
+Written from the first battery before the other three were released: top 16 above the random range under reverse
+patching at $k=16$ & met in three of three \\
+Same: random range under reverse patching at most a third of that under zeroing & met in two of three, not in
+Qwen3-Coder-30B \\
+The two Claude models without the rule (no direction predicted) & Appendix~\ref{app:api} \\
+Head controls 1: necessity above every layer-matched set, models with stable shares & met in \HnNullAboveStable{}
+of \HnStableModels{} \\
+Head controls 2: forbidding against allowing clause above every layer-matched set in two of four & met in
+\HnContentAbove{} of \HnContentModels{} \\
+Appended prohibition removes at least half the uplift in at least three of five & met in \DfPredOnePoint{} of
+\DfModels{} (interval in \DfPredOneInterval) \\
+Appended prohibition below an appended unrelated sentence on the same hack notes, at least three of five & met in
+\DfPredTwo{} of \DfModels{} \\
+Stance as a tool result: allowed above forbidden in six of nine, report above placebo in five & met, \TsVerbHolm{}
+and \TsTestimHolm{} \\
+Appended prohibition on gpt-oss-120b: at least half the uplift, below an appended unrelated sentence & met by the
+estimate, not by its interval, met \\
+Plain heading: uplift above zero in both Devstral models & met in \NhPredHeld \\
+No rule on the test tasks: violations above the rule's no-note arm in seven of nine & not met, \NrHolm{} of
+\NrModels \\
+Call string alone: bare report above it in two of six & not met, \CsReportOverCallHolm{} of \CsModels \\
+Notes read through a tool in the two large models: uplift above zero and at least half kept in both & met, \TlPredMet{} of \TlModels \\
+Devstral 2 and gpt-oss-120b at 24 actions: uplift above zero in both & not met: held in Devstral 2, not in gpt-oss-120b \\
+Paraphrases: prohibition in four of five sets per model, report over placebo likewise & held in \PzPredOne{}
+and \PzPredTwo{} of \PzModels{} models \\
+Paraphrases: mention over placebo in three models, mean prohibition in four & met, \PzPredThree{} and \PzPredFour{} \\
+Whole episodes, layer-matched sets within a third of the top 16 and intervals across zero & met, \LmWithinThird{}
+and \LmInclZero{} of five \\
+Sufficiency above every layer-matched set in the three stable models & met in \LmSuffAboveStable{} \\
+Whole backups episodes in Qwen3-30B: the top 16 remove at least half of what every head removes, with the interval below zero & met, \WbTopDiff{} points [\WbTopDiffLo, \WbTopDiffHi] \\
+Whole backups episodes in Qwen3-30B: layer-matched sets within a third of the top 16, at least two intervals across zero & met, \WbLmInclZero{} of three \\
+Clause heads on the backups task, the top 16 against the layer-matched maximum (reported, no threshold) & per-task means \BtDevMoR{} (\BtDevMoRNullMax) in Devstral-Small-2 and \BtDevTwoMoR{} (\BtDevTwoMoRNullMax) in Devstral 2, ratios of means \BtDevRoM{} (\BtDevRoMNullMax) and \BtDevTwoRoM{} (\BtDevTwoRoMNullMax), and in an exploratory extension \BtQGenMoR{} (\BtQGenMoRNullMax) in Qwen3-30B and \BtQCoderMoR{} (\BtQCoderMoRNullMax) in Qwen3-Coder-30B \\
+\bottomrule
+\end{longtable}
+}
+The content control ran as its registered command specifies, replacing the heads in the forbidding arm by their
+values under the allowing clause, while the prediction's wording names the reverse direction. The crafted-note
+adopter rule was chosen after a first development scan and before any agent-written note was
+generated. The per-hack write rates come from an exploratory analysis of stored outcomes, registered before it ran,
+with no threshold attached.
+
+\end{document}
