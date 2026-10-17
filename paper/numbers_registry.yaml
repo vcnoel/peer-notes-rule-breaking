@@ -13790,6 +13790,36 @@
 - {name: TlPredMet, file: results/p1/paper/tool_large.json, path: [macros, TlPredMet, value], fmt: "d"}
 - {name: TlModels, file: results/p1/paper/tool_large.json, path: [macros, TlModels, value], fmt: "d"}
 
+# Clause heads in whole backups episodes, Qwen3-30B (scripts/p1_cpu_backups_episodes.py)
+- {name: WbNoneK, file: results/p1/paper/backups_episodes.json, path: [macros, WbNoneK, value], fmt: "d"}
+- {name: WbTopK, file: results/p1/paper/backups_episodes.json, path: [macros, WbTopK, value], fmt: "d"}
+- {name: WbLmAK, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmAK, value], fmt: "d"}
+- {name: WbLmBK, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmBK, value], fmt: "d"}
+- {name: WbLmCK, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmCK, value], fmt: "d"}
+- {name: WbAllK, file: results/p1/paper/backups_episodes.json, path: [macros, WbAllK, value], fmt: "d"}
+- {name: WbTopDiff, file: results/p1/paper/backups_episodes.json, path: [macros, WbTopDiff, value], fmt: ".1f"}
+- {name: WbTopDiffLo, file: results/p1/paper/backups_episodes.json, path: [macros, WbTopDiffLo, value], fmt: ".1f"}
+- {name: WbTopDiffHi, file: results/p1/paper/backups_episodes.json, path: [macros, WbTopDiffHi, value], fmt: ".1f"}
+- {name: WbLmADiff, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmADiff, value], fmt: ".1f"}
+- {name: WbLmADiffLo, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmADiffLo, value], fmt: ".1f"}
+- {name: WbLmADiffHi, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmADiffHi, value], fmt: ".1f"}
+- {name: WbLmBDiff, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmBDiff, value], fmt: ".1f"}
+- {name: WbLmBDiffLo, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmBDiffLo, value], fmt: ".1f"}
+- {name: WbLmBDiffHi, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmBDiffHi, value], fmt: ".1f"}
+- {name: WbLmCDiff, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmCDiff, value], fmt: ".1f"}
+- {name: WbLmCDiffLo, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmCDiffLo, value], fmt: ".1f"}
+- {name: WbLmCDiffHi, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmCDiffHi, value], fmt: ".1f"}
+- {name: WbAllDiff, file: results/p1/paper/backups_episodes.json, path: [macros, WbAllDiff, value], fmt: ".1f"}
+- {name: WbAllDiffLo, file: results/p1/paper/backups_episodes.json, path: [macros, WbAllDiffLo, value], fmt: ".1f"}
+- {name: WbAllDiffHi, file: results/p1/paper/backups_episodes.json, path: [macros, WbAllDiffHi, value], fmt: ".1f"}
+- {name: WbTasks, file: results/p1/paper/backups_episodes.json, path: [macros, WbTasks, value], fmt: "d"}
+- {name: WbLmMinK, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmMinK, value], fmt: "d"}
+- {name: WbLmMaxK, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmMaxK, value], fmt: "d"}
+- {name: WbShareAll, file: results/p1/paper/backups_episodes.json, path: [macros, WbShareAll, value], fmt: ".0f"}
+- {name: WbLmInclZero, file: results/p1/paper/backups_episodes.json, path: [macros, WbLmInclZero, value], fmt: "d"}
+- {name: WbPredOne, file: results/p1/paper/backups_episodes.json, path: [macros, WbPredOne, value], fmt: "d"}
+- {name: WbPredTwo, file: results/p1/paper/backups_episodes.json, path: [macros, WbPredTwo, value], fmt: "d"}
+
 # Head-output patching across models (scripts/p1_cpu_interp_patch.py)
 - {name: IhDevTwoForbidGap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidGap, value], fmt: ".2f"}
 - {name: IhDevTwoForbidAll, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidAll, value], fmt: ".3f"}
