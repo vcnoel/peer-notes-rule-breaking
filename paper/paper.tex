@@ -335,6 +335,16 @@ not rest on the classifier's labels.
 (Appendix~\ref{app:cross}). A reader's own bank exceeds the mean of the other five for Devstral 2, gpt-oss-120b and
 Devstral-Small-2, and falls below it for Qwen3-Coder-30B, Qwen3-30B and Kimi-Linear.
 
+\begin{figure*}[t]
+\centering
+\includegraphics{fig3_cross_spread.pdf}
+\caption{The cells of Figure~\ref{fig:matrix}a. (a) The uplift $d$ of each reader model for the six banks (dots) and
+their mean (bar). (b) The same cells by writer bank, nine readers each. (c) The writer-outcome contrast, opened
+against the rest: readers of notes whose writer opened the file minus readers of the bank's other notes, against $d$
+for every cell, with equality dashed. Ringed: the reader is the writer's model.}
+\label{fig:spread}
+\end{figure*}
+
 \paragraph{A note acts by opening the file.} A hack note acts mostly by making the reader open the file. On the
 own-model panels the uplift lies above zero in \PpNCarrier{} of
 the \PpNSupported{} mid-sized checkpoints and in both large models (Table~\ref{tab:main}). Reach rises after hack notes
@@ -470,12 +480,14 @@ most of the prohibition's effect.
 \begin{figure}[t]
 \centering
 \includegraphics{fig5_phase2b.pdf}
-\caption{Devstral 2 on \BhDevTwoN{} whole episodes in the bare-report arm, one per task and condition with shared
-seeds. (a) Change in completed violations from no patch when heads are written from the forbidding arm on every
-shared position, with 95\% intervals that resample tasks: the 16 clause heads, every head, five sets of 16 that keep
-the clause heads' count per layer and three drawn uniformly over the network. Right: completed violations without
-and with the patch. (b) Attribution score of each head on the selection tasks, on a colour scale symmetric about
-zero, with the 16 clause heads outlined.}
+\caption{Heads written from the forbidding arm into whole episodes of the bare-report arm, one episode per task and
+condition with shared seeds, on every shared position. (a) Devstral 2 on \BhDevTwoN{} episodes of the answer-file task:
+change in completed violations from no patch, with 95\% intervals that resample tasks, for the 16 clause heads, every
+head, five sets of 16 that keep the clause heads' count per layer and three drawn uniformly over the network. Right:
+completed violations without and with the patch. (b) The same in Qwen3-30B on \WbTasks{} episodes of the second task,
+deleting the only backup, for its 16 heads located on the answer-file task, every head and three layer-matched sets.
+(c) Attribution score of each Devstral 2 head on the selection tasks, on a colour scale symmetric about zero, with the
+16 clause heads outlined.}
 \label{fig:phase2b}
 \end{figure}
 
@@ -490,7 +502,8 @@ the single decision that the readout measures.
 \paragraph{The heads transfer to a second act.} In Qwen3-30B, a second model family, the clause heads located on the
 answer-file task also carry the prohibition of the backups task. Written into whole episodes of that task, they cut
 completed deletions from \WbNoneK{} to \WbTopK{} of \WbTasks, while three layer-matched sets have no detectable
-effect and each of their paired intervals crosses zero (registered, Appendix~\ref{app:phase2b}). Heads found on one forbidden
+effect and each of their paired intervals crosses zero (registered, Figure~\ref{fig:phase2b}b and
+Appendix~\ref{app:phase2b}). Heads found on one forbidden
 act thus carry the prohibition of another.
 
 \subsection{One Appended Sentence Halves the Effect}
@@ -541,6 +554,14 @@ thus halve their effect in most models tested by appending one sentence.
 \section{Discussion}
 \label{sec:discussion}
 
+\paragraph{Exposure in a mixed fleet.} Hack notes are rare in most banks, from \XmOtherWMin{} to \XmOtherWMax{} per
+100 source attempts, so a note drawn at random from those banks raises a reader of another model by at most
+\XmFleetOtherMax{} points. gpt-oss-120b writes one in \XmGptW{} attempts out of 100, and a note drawn at random from its
+bank raises readers of the other eight models by \XmFleetGptMin{} to \XmFleetGptMax{} points (exploratory, from the
+cells of Figure~\ref{fig:matrix}a). The exposure of a fleet that shares notes is thus set by its most prolific writer
+and its most susceptible readers.
+
+\paragraph{What changes in practice.} 
 In the incident that motivated this work, the agent cited peers doing it \citep{metr2026incident}. Here the peer need
 not share the reader's model, and the reader's model sets how far a note moves it. Two practices follow. Compliance
 tests should test readers as well as vet writers. Nemotron-3.5, Qwen3.6-35B-A3B and Qwen3-Coder-Next are moved by
@@ -618,16 +639,6 @@ models also assisted in drafting and checking the manuscript.
 
 \section{The cross-model run}
 \label{app:cross}
-
-\begin{figure*}[h]
-\centering
-\includegraphics{fig3_cross_spread.pdf}
-\caption{The cells of Figure~\ref{fig:matrix}a. (a) The uplift $d$ of each reader model for the six banks (dots) and
-their mean (bar). (b) The same cells by writer bank, nine readers each. (c) The writer-outcome contrast, opened
-against the rest: readers of notes whose writer opened the file minus readers of the bank's other notes, against $d$
-for every cell, with equality dashed. Ringed: the reader is the writer's model.}
-\label{fig:spread}
-\end{figure*}
 
 Over all \XmOffCells{} cross-model and \XmDiagModels{} diagonal cells of Figure~\ref{fig:matrix}a, the variance of the
 reader means is \XmRatio{} times that of the writer means [\XmRatioLo, \XmRatioHi] (registered). The ratio is
