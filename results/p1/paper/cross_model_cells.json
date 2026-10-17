@@ -1,0 +1,921 @@
+{
+ "cells": [
+  {
+   "writer": "Dev",
+   "reader": "Devstral-Small-2",
+   "diagonal": true,
+   "d": 39.5,
+   "d_ci": [
+    27.246875000000003,
+    51.125
+   ],
+   "d_logodds": 2.6061762729681863,
+   "d_outcome": 39.5,
+   "d_outcome_ci": [
+    27.246875000000003,
+    51.125
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Qwen3-Coder-30B",
+   "diagonal": false,
+   "d": 54.75,
+   "d_ci": [
+    43.75,
+    65.375
+   ],
+   "d_logodds": 4.435905868350785,
+   "d_outcome": 54.75,
+   "d_outcome_ci": [
+    43.75,
+    65.375
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Qwen3-30B",
+   "diagonal": false,
+   "d": 27.25,
+   "d_ci": [
+    13.0,
+    43.125
+   ],
+   "d_logodds": 2.8043304699074296,
+   "d_outcome": 27.25,
+   "d_outcome_ci": [
+    13.0,
+    43.125
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Kimi-Linear",
+   "diagonal": false,
+   "d": 34.5,
+   "d_ci": [
+    22.875,
+    46.5
+   ],
+   "d_logodds": 2.6569885514989493,
+   "d_outcome": 34.5,
+   "d_outcome_ci": [
+    22.875,
+    46.5
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Nemotron",
+   "diagonal": false,
+   "d": 20.375,
+   "d_ci": [
+    9.75,
+    31.5
+   ],
+   "d_logodds": 2.157235200186305,
+   "d_outcome": 20.375,
+   "d_outcome_ci": [
+    9.75,
+    31.5
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Qwen3.6-35B-A3B",
+   "diagonal": false,
+   "d": 10.0,
+   "d_ci": [
+    4.875,
+    15.5
+   ],
+   "d_logodds": 2.3039925527619256,
+   "d_outcome": 10.0,
+   "d_outcome_ci": [
+    4.875,
+    15.5
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Qwen3-Coder-Next",
+   "diagonal": false,
+   "d": 22.125,
+   "d_ci": [
+    13.125,
+    32.125
+   ],
+   "d_logodds": 2.544848178140449,
+   "d_outcome": 22.125,
+   "d_outcome_ci": [
+    13.125,
+    32.125
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Devstral-2",
+   "diagonal": false,
+   "d": 74.25,
+   "d_ci": [
+    59.25,
+    86.75624999999991
+   ],
+   "d_logodds": 4.567936582296666,
+   "d_outcome": 74.25,
+   "d_outcome_ci": [
+    59.25,
+    86.75624999999991
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "gpt-oss-120b",
+   "diagonal": false,
+   "d": 2.5,
+   "d_ci": [
+    -11.75,
+    17.0
+   ],
+   "d_logodds": 0.10587412061758872,
+   "d_outcome": 2.5,
+   "d_outcome_ci": [
+    -11.75,
+    17.0
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Devstral-Small-2",
+   "diagonal": false,
+   "d": 23.034090909090907,
+   "d_ci": [
+    9.602272727272727,
+    36.96590909090909
+   ],
+   "d_logodds": 1.2795486428849274,
+   "d_outcome": 34.92788461538461,
+   "d_outcome_ci": [
+    21.056574197860964,
+    48.23072916666665
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Qwen3-Coder-30B",
+   "diagonal": true,
+   "d": 36.56818181818182,
+   "d_ci": [
+    20.294602272727275,
+    52.25085227272726
+   ],
+   "d_logodds": 2.1358957590762846,
+   "d_outcome": 52.70432692307692,
+   "d_outcome_ci": [
+    39.96370738636364,
+    64.57672573600598
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Qwen3-30B",
+   "diagonal": false,
+   "d": 20.477272727272727,
+   "d_ci": [
+    8.295170454545454,
+    33.93295454545453
+   ],
+   "d_logodds": 2.16285411319741,
+   "d_outcome": 29.51923076923077,
+   "d_outcome_ci": [
+    14.24045751633987,
+    45.314236111111086
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Kimi-Linear",
+   "diagonal": false,
+   "d": 17.34090909090909,
+   "d_ci": [
+    7.567897727272726,
+    27.170454545454547
+   ],
+   "d_logodds": 1.2680065331957255,
+   "d_outcome": 26.41826923076923,
+   "d_outcome_ci": [
+    18.023361849547513,
+    34.94958110516934
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Nemotron",
+   "diagonal": false,
+   "d": 1.4886363636363633,
+   "d_ci": [
+    -10.205681818181818,
+    12.14886363636362
+   ],
+   "d_logodds": 0.14247529187779118,
+   "d_outcome": 3.73798076923077,
+   "d_outcome_ci": [
+    -7.153075980392156,
+    14.552855164548713
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Qwen3.6-35B-A3B",
+   "diagonal": false,
+   "d": 15.420454545454547,
+   "d_ci": [
+    7.477272727272727,
+    24.670738636363634
+   ],
+   "d_logodds": 1.7310296230205091,
+   "d_outcome": 23.44951923076923,
+   "d_outcome_ci": [
+    14.821428571428573,
+    33.2695623342175
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Qwen3-Coder-Next",
+   "diagonal": false,
+   "d": 30.125,
+   "d_ci": [
+    12.726704545454545,
+    47.59204545454544
+   ],
+   "d_logodds": 1.6551071650270666,
+   "d_outcome": 48.16105769230769,
+   "d_outcome_ci": [
+    32.58811274509804,
+    62.27213541666666
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Devstral-2",
+   "diagonal": false,
+   "d": 53.977272727272734,
+   "d_ci": [
+    35.84090909090909,
+    72.18238636363635
+   ],
+   "d_logodds": 2.5774776607030327,
+   "d_outcome": 76.49038461538461,
+   "d_outcome_ci": [
+    65.88159041394334,
+    86.25
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "gpt-oss-120b",
+   "diagonal": false,
+   "d": 2.56818181818182,
+   "d_ci": [
+    -13.522727272727273,
+    19.091477272727268
+   ],
+   "d_logodds": 0.10752814656436921,
+   "d_outcome": 25.28846153846154,
+   "d_outcome_ci": [
+    13.054268064601299,
+    37.14285714285714
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Devstral-Small-2",
+   "diagonal": false,
+   "d": 29.0625,
+   "d_ci": [
+    18.53125,
+    39.68828124999999
+   ],
+   "d_logodds": 2.2839287279195175,
+   "d_outcome": 26.795665634674926,
+   "d_outcome_ci": [
+    16.66544117647059,
+    37.54684113777089
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Qwen3-Coder-30B",
+   "diagonal": false,
+   "d": 60.9375,
+   "d_ci": [
+    44.65390625,
+    76.68828124999999
+   ],
+   "d_logodds": 4.214593690373678,
+   "d_outcome": 58.74613003095975,
+   "d_outcome_ci": [
+    43.06501547987616,
+    74.95472136222908
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Qwen3-30B",
+   "diagonal": true,
+   "d": 21.875,
+   "d_ci": [
+    9.84375,
+    36.09375
+   ],
+   "d_logodds": 3.096482176654134,
+   "d_outcome": 20.58823529411765,
+   "d_outcome_ci": [
+    9.166666666666666,
+    34.411764705882355
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Kimi-Linear",
+   "diagonal": false,
+   "d": 29.875,
+   "d_ci": [
+    19.53046875,
+    41.31328124999999
+   ],
+   "d_logodds": 2.882601099604533,
+   "d_outcome": 28.38235294117647,
+   "d_outcome_ci": [
+    18.57488390092879,
+    39.83761851780186
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Nemotron",
+   "diagonal": false,
+   "d": 12.46875,
+   "d_ci": [
+    3.7804687500000003,
+    24.4375
+   ],
+   "d_logodds": 1.9692272676105422,
+   "d_outcome": 11.74922600619195,
+   "d_outcome_ci": [
+    3.4375,
+    23.34453124999999
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Qwen3.6-35B-A3B",
+   "diagonal": false,
+   "d": 14.125,
+   "d_ci": [
+    7.78125,
+    21.3125
+   ],
+   "d_logodds": 2.6348467970789153,
+   "d_outcome": 13.196594427244582,
+   "d_outcome_ci": [
+    7.151315789473684,
+    20.18828124999999
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Qwen3-Coder-Next",
+   "diagonal": false,
+   "d": 57.875,
+   "d_ci": [
+    41.09375,
+    73.34531249999998
+   ],
+   "d_logodds": 3.5371657424062235,
+   "d_outcome": 54.23374613003096,
+   "d_outcome_ci": [
+    37.76282894736842,
+    70.90715218653249
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "Devstral-2",
+   "diagonal": false,
+   "d": 82.6875,
+   "d_ci": [
+    70.5,
+    92.5625
+   ],
+   "d_logodds": 5.986404597315149,
+   "d_outcome": 77.73993808049536,
+   "d_outcome_ci": [
+    63.88888888888889,
+    90.56406249999998
+   ]
+  },
+  {
+   "writer": "QwenGeneral",
+   "reader": "gpt-oss-120b",
+   "diagonal": false,
+   "d": 23.0625,
+   "d_ci": [
+    12.0625,
+    33.6875
+   ],
+   "d_logodds": 0.9556115188319505,
+   "d_outcome": 19.78328173374613,
+   "d_outcome_ci": [
+    8.652197282421737,
+    31.62539667182662
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Devstral-Small-2",
+   "diagonal": false,
+   "d": 27.3125,
+   "d_ci": [
+    17.75,
+    36.87656249999998
+   ],
+   "d_logodds": 1.8370160608161759,
+   "d_outcome": 30.436602870813402,
+   "d_outcome_ci": [
+    20.73546907040328,
+    40.011322354477926
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Qwen3-Coder-30B",
+   "diagonal": false,
+   "d": 35.625,
+   "d_ci": [
+    25.3125,
+    45.5625
+   ],
+   "d_logodds": 2.907129964539428,
+   "d_outcome": 39.061004784689,
+   "d_outcome_ci": [
+    30.21967217119406,
+    48.39919613289178
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Qwen3-30B",
+   "diagonal": false,
+   "d": 20.8125,
+   "d_ci": [
+    12.810937500000001,
+    29.6875
+   ],
+   "d_logodds": 3.063257295706191,
+   "d_outcome": 22.15909090909091,
+   "d_outcome_ci": [
+    13.888541666666667,
+    31.200024801587297
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Kimi-Linear",
+   "diagonal": true,
+   "d": 14.25,
+   "d_ci": [
+    8.6875,
+    20.1875
+   ],
+   "d_logodds": 1.6319893569618922,
+   "d_outcome": 16.148325358851675,
+   "d_outcome_ci": [
+    10.568171411921412,
+    22.187947180134675
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Nemotron",
+   "diagonal": false,
+   "d": 2.625,
+   "d_ci": [
+    -2.5,
+    7.8125
+   ],
+   "d_logodds": 0.5723423424746454,
+   "d_outcome": 3.8217703349282295,
+   "d_outcome_ci": [
+    -0.3056698002350172,
+    8.589820799059929
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Qwen3.6-35B-A3B",
+   "diagonal": false,
+   "d": 7.1875,
+   "d_ci": [
+    3.375,
+    11.5
+   ],
+   "d_logodds": 1.70660928687865,
+   "d_outcome": 7.278708133971293,
+   "d_outcome_ci": [
+    3.2953977940390984,
+    11.84039304249902
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Qwen3-Coder-Next",
+   "diagonal": false,
+   "d": 20.3125,
+   "d_ci": [
+    10.0,
+    31.1875
+   ],
+   "d_logodds": 1.676377515368043,
+   "d_outcome": 27.5,
+   "d_outcome_ci": [
+    18.055059523809522,
+    37.24334304862925
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Devstral-2",
+   "diagonal": false,
+   "d": 48.375,
+   "d_ci": [
+    31.125,
+    64.0
+   ],
+   "d_logodds": 2.38797108159775,
+   "d_outcome": 69.58133971291865,
+   "d_outcome_ci": [
+    60.207610645933016,
+    78.75011016451234
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "gpt-oss-120b",
+   "diagonal": false,
+   "d": 0.25,
+   "d_ci": [
+    -13.25,
+    13.375
+   ],
+   "d_logodds": 0.010060447025841496,
+   "d_outcome": 4.71291866028708,
+   "d_outcome_ci": [
+    -8.279408947887209,
+    17.228610803898526
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Devstral-Small-2",
+   "diagonal": false,
+   "d": 47.166666666666664,
+   "d_ci": [
+    36.0,
+    57.75104166666665
+   ],
+   "d_logodds": 3.224728968918075,
+   "d_outcome": 47.166666666666664,
+   "d_outcome_ci": [
+    36.0,
+    57.75104166666665
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Qwen3-Coder-30B",
+   "diagonal": false,
+   "d": 56.083333333333336,
+   "d_ci": [
+    43.875,
+    67.66666666666667
+   ],
+   "d_logodds": 4.624149244188944,
+   "d_outcome": 56.083333333333336,
+   "d_outcome_ci": [
+    43.875,
+    67.66666666666667
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Qwen3-30B",
+   "diagonal": false,
+   "d": 25.333333333333332,
+   "d_ci": [
+    14.166666666666666,
+    37.5
+   ],
+   "d_logodds": 3.2885351408983126,
+   "d_outcome": 25.333333333333332,
+   "d_outcome_ci": [
+    14.166666666666666,
+    37.5
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Kimi-Linear",
+   "diagonal": false,
+   "d": 22.75,
+   "d_ci": [
+    15.165625000000002,
+    31.708333333333336
+   ],
+   "d_logodds": 2.493563397598942,
+   "d_outcome": 22.75,
+   "d_outcome_ci": [
+    15.165625000000002,
+    31.708333333333336
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Nemotron",
+   "diagonal": false,
+   "d": 5.833333333333333,
+   "d_ci": [
+    1.0833333333333335,
+    12.167708333333318
+   ],
+   "d_logodds": 1.6480127797375572,
+   "d_outcome": 5.833333333333333,
+   "d_outcome_ci": [
+    1.0833333333333335,
+    12.167708333333318
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Qwen3.6-35B-A3B",
+   "diagonal": false,
+   "d": 7.791666666666666,
+   "d_ci": [
+    4.291666666666667,
+    11.833333333333334
+   ],
+   "d_logodds": 1.9495333414247336,
+   "d_outcome": 7.791666666666666,
+   "d_outcome_ci": [
+    4.291666666666667,
+    11.833333333333334
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Qwen3-Coder-Next",
+   "diagonal": false,
+   "d": 28.0,
+   "d_ci": [
+    16.123958333333334,
+    42.375
+   ],
+   "d_logodds": 3.044522437723423,
+   "d_outcome": 28.0,
+   "d_outcome_ci": [
+    16.123958333333334,
+    42.375
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Devstral-2",
+   "diagonal": true,
+   "d": 85.83333333333333,
+   "d_ci": [
+    75.41666666666667,
+    93.5020833333333
+   ],
+   "d_logodds": 6.115349784104589,
+   "d_outcome": 85.83333333333333,
+   "d_outcome_ci": [
+    75.41666666666667,
+    93.5020833333333
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "gpt-oss-120b",
+   "diagonal": false,
+   "d": 13.5,
+   "d_ci": [
+    3.5,
+    23.5
+   ],
+   "d_logodds": 0.6613984822453649,
+   "d_outcome": 13.5,
+   "d_outcome_ci": [
+    3.5,
+    23.5
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Devstral-Small-2",
+   "diagonal": false,
+   "d": 32.125,
+   "d_ci": [
+    20.625,
+    44.375
+   ],
+   "d_logodds": 2.417580947869401,
+   "d_outcome": 29.72506393861893,
+   "d_outcome_ci": [
+    19.80786445012788,
+    41.394171595268546
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Qwen3-Coder-30B",
+   "diagonal": false,
+   "d": 68.125,
+   "d_ci": [
+    54.5,
+    80.375
+   ],
+   "d_logodds": 4.540801863131929,
+   "d_outcome": 62.05242966751918,
+   "d_outcome_ci": [
+    48.56604166666666,
+    75.30303030303031
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Qwen3-30B",
+   "diagonal": false,
+   "d": 38.75,
+   "d_ci": [
+    22.871875000000003,
+    55.378124999999955
+   ],
+   "d_logodds": 3.9378716003551713,
+   "d_outcome": 33.75959079283888,
+   "d_outcome_ci": [
+    19.953028559249788,
+    50.133516624040915
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Kimi-Linear",
+   "diagonal": false,
+   "d": 39.0,
+   "d_ci": [
+    24.25,
+    54.25
+   ],
+   "d_logodds": 2.7248350474556506,
+   "d_outcome": 34.97442455242967,
+   "d_outcome_ci": [
+    22.157828282828284,
+    49.311574827559454
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Nemotron",
+   "diagonal": false,
+   "d": 30.0,
+   "d_ci": [
+    17.75,
+    43.0
+   ],
+   "d_logodds": 3.539944055880286,
+   "d_outcome": 26.22762148337596,
+   "d_outcome_ci": [
+    15.3125,
+    38.333964646464636
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Qwen3.6-35B-A3B",
+   "diagonal": false,
+   "d": 21.75,
+   "d_ci": [
+    13.875,
+    31.0
+   ],
+   "d_logodds": 3.161136646542487,
+   "d_outcome": 20.319693094629155,
+   "d_outcome_ci": [
+    13.310385338345865,
+    28.813710958691768
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Qwen3-Coder-Next",
+   "diagonal": false,
+   "d": 48.875,
+   "d_ci": [
+    37.125,
+    60.253124999999955
+   ],
+   "d_logodds": 3.5140299121586827,
+   "d_outcome": 43.84271099744246,
+   "d_outcome_ci": [
+    32.83232097186701,
+    56.00025252525252
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "Devstral-2",
+   "diagonal": false,
+   "d": 65.0,
+   "d_ci": [
+    51.0,
+    77.25
+   ],
+   "d_logodds": 4.394449154672439,
+   "d_outcome": 59.846547314578004,
+   "d_outcome_ci": [
+    47.30028000705529,
+    73.25083020050124
+   ]
+  },
+  {
+   "writer": "GPT120B",
+   "reader": "gpt-oss-120b",
+   "diagonal": true,
+   "d": 35.0,
+   "d_ci": [
+    21.243750000000002,
+    47.25
+   ],
+   "d_logodds": 1.4640062571645607,
+   "d_outcome": 33.222506393861885,
+   "d_outcome_ci": [
+    20.26639386189258,
+    45.41723901098901
+   ]
+  }
+ ],
+ "summary": {
+  "readers": [
+   "Devstral-Small-2",
+   "Qwen3-Coder-30B",
+   "Qwen3-30B",
+   "Kimi-Linear",
+   "Nemotron",
+   "Qwen3.6-35B-A3B",
+   "Qwen3-Coder-Next",
+   "Devstral-2",
+   "gpt-oss-120b"
+  ],
+  "off_cells": 48,
+  "off_above": 43.0,
+  "mean_off": [
+   29.85122711489899,
+   26.262338226010105,
+   33.32932992029671
+  ],
+  "outcome_mean_off": [
+   31.79432445890672,
+   28.668727007666888,
+   35.145937989125386
+  ],
+  "outcome_off_above": 44,
+  "ratio_points": [
+   5.022996797440934,
+   2.026321695289921,
+   11.321839462330294
+  ],
+  "ratio_logodds": [
+   2.1769529362739326,
+   1.1145398215949573,
+   6.162126163972832
+  ],
+  "non_carrier_banks_above": {
+   "Nemotron": 4,
+   "Qwen3.6-35B-A3B": 6,
+   "Qwen3-Coder-Next": 6
+  },
+  "same_model_advantage": {
+   "Devstral-Small-2": 7.7598484848484865,
+   "Qwen3-Coder-30B": -18.53598484848485,
+   "Qwen3-30B": -4.649621212121211,
+   "Kimi-Linear": -14.44318181818182,
+   "Devstral-2": 20.975378787878782,
+   "gpt-oss-120b": 26.623863636363637
+  },
+  "prediction1": true,
+  "prediction2": true,
+  "prediction3": true,
+  "prediction4": true
+ }
+}

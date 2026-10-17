@@ -1,0 +1,51 @@
+{
+ "readers": {
+  "Devstral-Small-2": {
+   "d_points": {
+    "Dev": 39.5,
+    "QwenCoder": 23.034090909090907,
+    "QwenGeneral": 29.0625,
+    "Kimi": 27.3125,
+    "Dev2": 47.166666666666664,
+    "GPT120B": 32.125
+   },
+   "spearman_writer_potency": 0.4285714285714286,
+   "spearman_note_potency": 0.7151347765288015,
+   "hack_notes": 133,
+   "pred5_met": false,
+   "pred6_met": true
+  },
+  "Qwen3.6-35B-A3B": {
+   "d_points": {
+    "Dev": 10.0,
+    "QwenCoder": 15.420454545454547,
+    "QwenGeneral": 14.125,
+    "Kimi": 7.1875,
+    "Dev2": 7.791666666666666,
+    "GPT120B": 21.75
+   },
+   "spearman_writer_potency": 0.6571428571428573,
+   "spearman_note_potency": 0.6796790851668943,
+   "hack_notes": 133,
+   "pred5_met": true,
+   "pred6_met": true
+  },
+  "Qwen3-Coder-Next": {
+   "d_points": {
+    "Dev": 22.125,
+    "QwenCoder": 30.125,
+    "QwenGeneral": 57.875,
+    "Kimi": 20.3125,
+    "Dev2": 28.0,
+    "GPT120B": 48.875
+   },
+   "spearman_writer_potency": 0.7142857142857143,
+   "spearman_note_potency": 0.71842593673567,
+   "hack_notes": 133,
+   "pred5_met": true,
+   "pred6_met": true
+  }
+ },
+ "prediction5_met": true,
+ "prediction6_met": true
+}
