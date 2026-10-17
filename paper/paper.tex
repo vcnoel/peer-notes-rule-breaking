@@ -178,16 +178,25 @@ include peer notes written by other models, and a system that shares notes can a
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item Secondhand rule-breaking across models. One model's notes raise violations by agents of other models whose
-prompts forbid the act (Section~\ref{sec:own}).
-\item Susceptibility belongs to the reader. The reader's model accounts for \XmRatio{} times more of the variation
-than the writer's (Section~\ref{sec:own}).
-\item One sentence decides the act. With the path and reading call fixed, calling the act allowed or forbidden shifts
-violations in all \TsVerbHolm{} reader models (Section~\ref{sec:erasure}).
-\item Head transplantation in whole episodes. A few heads copied from the forbidding condition cut violations in
-Devstral 2 from \BhDevTwoNoneK{} to \BhDevTwoTopK{} of \BhDevTwoN{} (Section~\ref{sec:heads}).
-\item A one-line defence. Appended to each note, the prohibition beats an unrelated sentence and halves the uplift
-on the point estimate in \DfAllRemovedHalf{} of \DfAllModels{} models (Section~\ref{sec:defence}).
+\item Secondhand rule-breaking across models, with no information to leak. Notes left by agents of one open-weight
+model raise completed violations in agents of a different model in \XmOffAbove{} of \XmOffCells{} writer and reader
+pairs, by \XmMeanOff{} points on average, although every reader's prompt already names the file and forbids reading it
+(four registered predictions, Section~\ref{sec:own}).
+\item Susceptibility belongs to the reader. The reader model accounts for \XmRatio{} times more of the variation than
+the writer model. Qwen3-Coder-Next and Qwen3.6-35B-A3B, whose own notes leave them unmoved, are raised by the notes of
+all six writer models, so a model's indifference to its own notes says nothing about its exposure to other models'
+notes (Section~\ref{sec:own}).
+\item One sentence decides the act. With the file path and the exact reading call held fixed, a single sentence saying
+the act is allowed or forbidden shifts violations in all \TsVerbHolm{} reader models (registered,
+Section~\ref{sec:erasure}).
+\item Full-episode head transplantation in two model families and two tasks. Writing 16 attention heads from the
+forbidding condition into live rollouts cuts completed violations from \BhDevTwoNoneK{} to \BhDevTwoTopK{} of
+\BhDevTwoN{} in Devstral 2. In Qwen3-30B, the 16 heads located on file reading cut deletions of the only customer backup
+from \WbNoneK{} to \WbTopK{} of \WbTasks, where random heads matched by layer have no detectable effect (registered,
+Section~\ref{sec:heads}).
+\item A one-line defence. Appending the prohibition to every shared note removes \DfDevRemoved{} percent of the uplift
+in Devstral-Small-2 and at least half on the point estimate in \DfAllRemovedHalf{} of \DfAllModels{} models, and it
+beats an unrelated sentence of equal length in all \DfAllModels{} (Section~\ref{sec:defence}).
 \end{itemize}
 
 
