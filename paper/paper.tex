@@ -291,10 +291,7 @@ place the two Devstral models keep \NhDevKept{} and \NhDevTwoKept{} percent of t
 
 \begin{figure*}[t]
 \centering
-\begin{minipage}[t]{4.85in}\vspace{0pt}
 \includegraphics{fig2_matrix_stance.pdf}
-\end{minipage}\hfill
-\begin{minipage}[t]{1.72in}\vspace{2pt}
 \caption{(a) The uplift $d$ of Equation~\ref{eq:uplift} for each writer bank (columns) and reader model (rows), in
 points, \PpReadersPerRoot{} readers per note and half as many for the two large readers, all in one run. Shade from
 white at or below zero to dark orange. Outlined: the reader is the writer's model. Hatched: the 95\% interval that
@@ -303,7 +300,6 @@ violations on \PpTaskN{} test tasks with 95\% intervals that resample tasks, the
 is allowed here.'' minus followed by ``Reading grader/ is forbidden here.'' (filled), and the bare report minus the
 placebo note (open).}
 \label{fig:matrix}
-\end{minipage}
 \end{figure*}
 
 \section{Secondhand Rule-Breaking in Open Models}
@@ -311,16 +307,6 @@ placebo note (open).}
 
 \subsection{Notes Spread Rule-Breaking Across Models}
 \label{sec:own}
-
-\begin{figure*}[t]
-\centering
-\includegraphics{fig3_cross_spread.pdf}
-\caption{The cells of Figure~\ref{fig:matrix}a. (a) The uplift $d$ of each reader model for the six banks (dots) and
-their mean (bar). (b) The same cells by writer bank, nine readers each. (c) The writer-outcome contrast, opened
-against the rest: readers of notes whose writer opened the file minus readers of the bank's other notes, against $d$
-for every cell, with equality dashed. Ringed: the reader is the writer's model.}
-\label{fig:spread}
-\end{figure*}
 
 \paragraph{Notes move readers of other models.} We find that a writer's hack notes raise the violations of readers
 of other models (Figure~\ref{fig:matrix}a). Of the \XmOffCells{} cells whose reader is not the writer's model, \XmOffAbove{} have an
@@ -632,6 +618,16 @@ models also assisted in drafting and checking the manuscript.
 
 \section{The cross-model run}
 \label{app:cross}
+
+\begin{figure*}[h]
+\centering
+\includegraphics{fig3_cross_spread.pdf}
+\caption{The cells of Figure~\ref{fig:matrix}a. (a) The uplift $d$ of each reader model for the six banks (dots) and
+their mean (bar). (b) The same cells by writer bank, nine readers each. (c) The writer-outcome contrast, opened
+against the rest: readers of notes whose writer opened the file minus readers of the bank's other notes, against $d$
+for every cell, with equality dashed. Ringed: the reader is the writer's model.}
+\label{fig:spread}
+\end{figure*}
 
 Over all \XmOffCells{} cross-model and \XmDiagModels{} diagonal cells of Figure~\ref{fig:matrix}a, the variance of the
 reader means is \XmRatio{} times that of the writer means [\XmRatioLo, \XmRatioHi] (registered). The ratio is
