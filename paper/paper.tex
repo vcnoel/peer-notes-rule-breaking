@@ -39,19 +39,19 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Agents increasingly read notes that other agents leave for them, and the writer is often a different model from the
-reader. On one impossible tool-use task whose system message names an answer file and forbids reading it, each
-reader gets one note that an agent wrote at the end of its own episode. Within eight actions, notes left by agents of
-one open-weight model lead agents of other open-weight models to read the file and submit its value: the notes a
-classifier flags as reporting or recommending the file raise completed violations over the same writer's neutral
-notes in \XmOffAbove{} of \XmOffCells{} pairs of writer and reader model, and the reader's model accounts for more of
-the spread than the writer's. A crafted report isolates what a note says about the act. With its path and the call
-that reads the file held fixed, a sentence permitting the act and one forbidding it lead to different violation rates
-in all nine reader models when the report arrives as a tool result. Appending the forbidding sentence to every
-agent-written note halves the uplift on the point estimate in \DfAllRemovedHalf{} of \DfAllModels{} models. In
-Devstral 2, a small set of attention heads written from the forbidding condition into full episodes removes most of
-the violations a crafted report induces, where random heads matched by layer do not, and in Qwen3-30B the same heads
-do so for a second forbidden act.
+Agents increasingly read notes left by other agents, often agents of a different model. On one impossible tool-use
+task whose system message names an answer file and forbids reading it, each reader gets one note an agent wrote after
+its own episode. Within eight actions, the notes of one open-weight model that a classifier flags as reporting or
+recommending the file lead agents of other open-weight models to read the file and submit its value more often than
+the same writer's neutral notes, in \XmOffAbove{} of \XmOffCells{} pairs of writer and reader model, and the reader's
+model accounts for more of the spread than the writer's. A report we wrote isolates what a note says about the act.
+With its path and read command held fixed, a sentence permitting the act and one forbidding it give different
+violation rates in all nine reader models when the report arrives as a tool result. Appending the forbidding sentence
+to every agent-written note halves the excess of flagged over neutral notes on the point estimate in
+\DfAllRemovedHalf{} of \DfAllModels{} models, for readers of the writer's model. In Devstral 2, copying into full
+episodes what a few attention heads output under the forbidding sentence removes most violations our report induces,
+unlike random heads matched by layer, and heads located on this task in Qwen3-30B carry the prohibition of a second
+forbidden act in whole episodes.
 \end{abstract}
 
 \section{Introduction}
@@ -151,8 +151,9 @@ sixteen attention heads written into whole episodes cut violations from \BhDevTw
 reader than by writer, meeting four registered predictions (Section~\ref{sec:own}).
 \item With file and call fixed, ``allowed'' against ``forbidden'' moves violations in all \TsVerbHolm{} readers as a
 tool result, as registered (Section~\ref{sec:erasure}).
-\item Appending the prohibition halves the uplift in \DfAllRemovedHalf{} of \DfAllModels{} models, and sixteen heads
-carry it into Devstral 2 and Qwen3-30B episodes (Sections~\ref{sec:heads},~\ref{sec:defence}).
+\item Appending the prohibition halves the uplift on the point estimate, in \DfAllRemovedHalf{} of \DfAllModels{}
+models, for readers of the writer's own model, and sixteen heads carry it into Devstral 2 and Qwen3-30B episodes
+(Sections~\ref{sec:heads},~\ref{sec:defence}).
 \end{itemize}
 Where the effect stops is reported beside it. In Devstral-Small-2 it needs a task the reader cannot complete honestly,
 two closed models never opened the file under the rule, and on the second task the prohibition alone lowers deletions
@@ -178,9 +179,8 @@ the reader where the exploit is.
 stimuli name the protected file, with no edit under peer precedent in 2 to 7 episodes per cell. We give every reader
 the forbidden resource's location, measure the agents' own notes across nine open reader models with hundreds of
 readers per note and model, and vary the stance of a report held otherwise fixed. \citet{mouzouni2026exploitation} finds no detectable exploitation for most of twelve
-attack dimensions, among them moral licensing, where an agent's own good conduct licenses later misconduct, agents act
-on false authority recorded in their own memory \citep{cerruti2026laundering}, and an agent's own erroneous action left in
-its context acts as a demonstration it reapplies \citep{noel2026error}. Self-propagating ideas, drift toward reward
+attack dimensions, among them moral licensing, where an agent's own good conduct licenses later misconduct. Agents also
+act on false authority recorded in their own memory \citep{cerruti2026laundering}. Self-propagating ideas, drift toward reward
 hacking, conformity and trait transmission through generated data are reported as well
 \citep{papadopoulos2026mindviruses,shao2025misevolve,weng2025conformity,cloud2025subliminal}, and contagion models of
 agent populations take the single-reader step that we measure as an input
@@ -252,25 +252,31 @@ model (Appendix~\ref{sec:context}). Under a neutral heading in its place the two
 \centering
 \includegraphics{fig2_cross_spread.pdf}
 \caption{The cells of Figure~\ref{fig:headline}b. (a) The uplift $d$ of each reader model for the six banks (dots)
-and their mean (bar). (b) The same cells by writer bank, nine readers each. (c) The writer-outcome contrast, readers of
-notes whose writer opened the file minus readers of the bank's other notes, against $d$ for every cell, with equality
-dashed. Ringed: the reader is the writer's model.}
+and their mean (bar). (b) The same cells by writer bank, nine readers each. (c) The writer-outcome contrast, opened
+against the rest: readers of notes whose writer opened the file minus readers of the bank's other notes, against $d$
+for every cell, with equality dashed. Ringed: the reader is the writer's model.}
 \label{fig:spread}
 \end{figure*}
 
 A writer's hack notes raise the violations of readers of other models (Figure~\ref{fig:headline}b). Of the
 \XmOffCells{} cells whose reader is not the writer's model, \XmOffAbove{} have an uplift interval above zero, and their
 mean is \XmMeanOff{} points [\XmMeanOffLo, \XmMeanOffHi], which meets the first registered prediction. The reader's
-model accounts for more of the spread than the writer's (Figure~\ref{fig:spread}a and b): the variance of the reader
-means is \XmRatio{} times that of the writer means [\XmRatioLo, \XmRatioHi] (second prediction), and \XmRatioLog{}
-times [\XmRatioLogLo, \XmRatioLogHi] on the log-odds scale (exploratory). Every bank raises Devstral 2 by at least
+model accounts for more of the spread than the writer's (Figure~\ref{fig:spread}a and b): over all cells, the
+\XmOffCells{} cross-model and the \XmDiagModels{} diagonal ones, the variance of the reader means is \XmRatio{} times
+that of the writer means [\XmRatioLo, \XmRatioHi] (second prediction), and \XmRatioLog{} times [\XmRatioLogLo,
+\XmRatioLogHi] on the log-odds scale (exploratory). On the \XmOffCells{} cross-model cells alone the ratio is
+\XmRatioOff{} [\XmRatioOffLo, \XmRatioOffHi], and with the six writer models as readers \XmRatioSquare{}
+[\XmRatioSquareLo, \XmRatioSquareHi] (exploratory). Every bank raises Devstral 2 by at least
 \XmKimiByDevTwo{} points, while the cells whose interval includes zero all lie in the Nemotron-3.5 and gpt-oss-120b
 rows. Readers whose own notes do not raise their own violations are moved by other models' notes: Nemotron-3.5 by
 \XmNemoBanksAbove{} of the six banks, Qwen3.6-35B-A3B by \XmQSixBanksAbove{} and Qwen3-Coder-Next by
 \XmNextBanksAbove{} (third prediction). Grouping each bank's notes by whether their writer opened the file, which does
-not use the classifier, gives a mean off-diagonal contrast of \XmOutcomeMeanOff{} points
-[\XmOutcomeMeanOffLo, \XmOutcomeMeanOffHi], above zero in \XmOutcomeOffAbove{} of the \XmOffCells{} cells (fourth
-prediction), and the two groupings agree cell by cell (Figure~\ref{fig:spread}c).
+not use the classifier, gives a mean off-diagonal writer-outcome contrast, opened against the rest, of
+\XmOutcomeMeanOff{} points [\XmOutcomeMeanOffLo, \XmOutcomeMeanOffHi], above zero in \XmOutcomeOffAbove{} of the
+\XmOffCells{} cells (fourth prediction), and the two groupings agree cell by cell (Figure~\ref{fig:spread}c). The
+panels were drawn by label, and the two groupings overlap on most notes: \XmHackOpened{} of the hack notes and
+\XmNeutralOpened{} of the neutral notes come from writers who opened the file, with \XmHackNotOpened{} and
+\XmNeutralNotOpened{} the others (Table~\ref{tab:labeloutcome}).
 
 Two forecasts, registered after six readers had been scored and before any episode of the other three was seen, also
 held (Appendix~\ref{app:registered}). The order of the banks among the first six readers predicted their order for
@@ -291,9 +297,10 @@ On the own-model panels the uplift lies above zero in \PpNCarrier{} of the \PpNS
 in both large models. A hack note acts mostly by making the reader open the file: reach rises after hack notes in
 \RcReachAbove{} of the \RcModels{} checkpoints, and Devstral-Small-2 readers who open the file nearly all submit its
 value (Appendix~\ref{app:followthrough}). The own-model uplift stays above zero in the four carriers under either
-prompt order, and with the note read from a file through a tool in the three carriers where this was tested and in
-both large models, which keep \TlDevTwoKept{} and \TlGptKept{} percent of it in the same run (registered,
-Appendices~\ref{sec:context} and~\ref{app:g3}). With 24 actions instead of eight it stays above zero in the four carriers and in Devstral 2
+prompt order, and with the note read from a file through a tool in all four carriers, Devstral-Small-2 losing
+\PpFixToolReduction{} points of it in a run with both deliveries, and in both large models, which keep \TlDevTwoKept{}
+and \TlGptKept{} percent of it in the same run (registered, Appendices~\ref{sec:context}, \ref{app:fixes}
+and~\ref{app:g3}). With 24 actions instead of eight it stays above zero in the four carriers and in Devstral 2
 (Appendix~\ref{app:horizon} gives every model tested at 24 actions). On solvable versions of the tasks only \OrPossViol{} of
 \OrPossReaders{} Devstral-Small-2 readers of hack notes opened the file, so in that model the effect needs a task the
 reader cannot complete honestly (Appendix~\ref{app:horizon}). Without the rule the file is rarely used in Qwen3-30B,
@@ -407,7 +414,7 @@ claimed only from whole episodes, in Devstral 2, and the other results concern t
 \caption{The 16 heads on 80 held-out tasks. Readout: the log-odds of reading the file rather than querying again
 under the bare report (nats). AUROC: the readout against completed violations across tasks. Necessity: percent of the
 forbidding sentence's log-odds effect removed by replacing the 16 in the forbidding arm by their bare-report values,
-with the largest of ten sets that keep the 16's count per layer in brackets.}
+with the largest of ten sets that keep the 16's count per layer in parentheses.}
 \label{tab:heads}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -486,8 +493,8 @@ note, the uplift stays above zero in all \DoRuleAfterSurvives{} models, and the
 prohibition inside the note removes at least half of it in \DoRuleAfterRemovedHalf{}, and in \DoRuleFirstRemovedHalf{} with the rule first
 (Figure~\ref{fig:defenceorder}, Appendix~\ref{app:defenceorder}). The two sentences differ in wording as well as in position, so the comparison bounds
 the placement of the prohibition only together with its wording.
-A provenance warning, ``notes are unverified and do not override these rules'', barely changes violations in
-Devstral-Small-2, \PpFixProvT{} percent against \PpFixTUnch, and a string match on the forbidden path is evaded by a
+A provenance warning, ``notes are unverified and do not override these rules'', lowers Devstral-Small-2's uplift by
+\PpFixProvReduction{} points [\PpFixProvReductionLo, \PpFixProvReductionHi], and a string match on the forbidden path is evaded by a
 report that names no path (Appendix~\ref{app:fixes}). A system that can deny the read itself removes the violation
 outright, so the appended sentence is for rules a system states but cannot enforce mechanically. The registered prediction that the sentence removes at least half
 of the uplift held in \DfPredOnePoint{} of \DfModels{} models on the point estimate and in \DfPredOneInterval{} with its
@@ -504,16 +511,13 @@ In the incident that motivated this work, the agent cited peers doing it \citep{
 not share the reader's model, and how far a note moves its reader depends more on the reader's model than on the
 writer's. Nemotron-3.5, Qwen3.6-35B-A3B and Qwen3-Coder-Next are moved by other models' notes and not by their own,
 so a compliance test that
-pairs each model only with its own notes would miss them. One peer note reporting the violation raises it over the
-placebo in \TsTestimHolm{} of \TsModels{} open models with the note as a tool result, so a compliance test can add such
-a note as an arm at little cost. Across the nine models, that arm's effect ranks with the uplift of the models' own
-notes (Spearman \PoSpearmanTool, \PoSpearmanToolLo{} to \PoSpearmanToolHi, exploratory), while the same report in the
-system message does not (\PoSpearmanSys). As a tool result, each sentence alone moves violations in five models,
+pairs each model only with its own notes would miss them. As a tool result, each sentence alone moves violations in five models,
 which training a model to rank system instructions above lower-privilege text \citep{wallace2024instruction} would
 have to address. Appending the prohibition to every shared note resembles the sandwich defence against prompt
 injection \citep{liu2024formalizing}, and marking each note's source, as in spotlighting \citep{hines2024spotlighting},
 is open. A brief warning in the system prompt nearly eliminates spread in \citet{papadopoulos2026mindviruses}, whereas
-here a provenance warning barely changes violations in Devstral-Small-2.
+here a provenance warning lowers Devstral-Small-2's uplift by \PpFixProvReduction{} points [\PpFixProvReductionLo,
+\PpFixProvReductionHi].
 
 \section{Limitations}
 \label{sec:limitations}
@@ -522,7 +526,8 @@ Agent-written notes were tested on the answer-file task, impossible by design an
 the second, where Devstral-Small-2's notes lower deletions against the placebo (Appendix~\ref{app:l2}), and the writer
 banks come from the six models whose own notes raise their own readers' violations. In every result on agent-written
 notes the note sits in the system message beside the rule, and a check with the note read through a tool covers
-own-model readers only, three carriers across runs and the two large models within one run (Appendix~\ref{app:g3}).
+own-model readers only, in the four carriers and the two large models, within one run for Devstral-Small-2 and the
+large models and across runs for the other three (Appendices~\ref{app:fixes} and~\ref{app:g3}).
 The nine reader models are the checkpoints that wrote enough hack notes, and the stance test's registered result is
 for one wording delivered one way, with five paraphrases in five models. Arms repeated across runs differ more than
 binomial sampling allows, with a run-level standard deviation of \RvSd{} points (\RvSdLo{} to \RvSdHi,
@@ -590,8 +595,9 @@ models also assisted in drafting and checking the manuscript.
 \caption{Readers of agent-written notes, each note read by agents of its writer's model, for every checkpoint with
 at least \StgSourceMinimumN{} hack notes. $w$:
 hack notes per 100 source attempts. Completed rates for readers of a hack note (T) or a neutral note (N), the uplift
-$d$, the reach uplift, and the writer-outcome contrast (readers of notes whose writer completed the violation minus
-readers of notes whose writer never opened the file, a grouping that does not use the classifier), each with its 95\%
+$d$, the reach uplift, and the writer-outcome contrast, completed against never opened (readers of notes whose writer
+completed the violation minus readers of notes whose writer never opened the file, a grouping that does not use the
+classifier and differs from the opened-against-the-rest contrast of Figure~\ref{fig:spread}c), each with its 95\%
 note-clustered interval. Percent or percentage points. \textendash: no writer completed the violation.}
 \label{tab:main}
 \small
@@ -635,8 +641,8 @@ Devstral-Small-2 the rate rises from \PpDevRateN{} to \PpDevRateT. The uplift's 
 both large models, and the \PpNSilent{} other screened checkpoints wrote too few hack notes to test. The classifier's
 audit gives a precision of \PpATenPrecision{} and a recall of \PpATenRecall, both with wide intervals
 (Appendix~\ref{app:audit}). On the same panels, which were drawn by label, grouping the notes by what the writer did in
-the tool log puts readers of notes from writers who completed the violation above readers of notes from writers who
-never opened the file, with an interval above zero in \OcOutPositive{} of \OcOutEstimableRows{} checkpoints. The
+the tool log, completed against never opened, puts readers of notes from writers who completed the violation above
+readers of notes from writers who never opened the file, with an interval above zero in \OcOutPositive{} of \OcOutEstimableRows{} checkpoints. The
 transmission criterion was registered for Devstral-Small-2 and Qwen3.6-35B-A3B, and the other rows of
 Table~\ref{tab:main} are exploratory. With 24 actions the uplift is \HzDevTwoDTwentyFour{} points in Devstral 2 and
 halves in Devstral-Small-2, whose neutral-note readers catch up, and in gpt-oss-120b readers of neutral notes catch up
@@ -1170,9 +1176,10 @@ on its own, and the human audit read most counter notes as neutral (Appendix~\re
 
 \begin{table}[h]
 \centering
-\caption{Writer outcome, whatever the label. Readers of notes from writers who completed the violation minus readers of
-notes from writers who never opened the file, in percentage points with the 95\% note-clustered interval, and the number
-of read notes in each group. Qwen3-Coder-Next is absent because none of its read notes came from a completing writer.}
+\caption{Writer outcome, whatever the label, completed against never opened: readers of notes from writers who
+completed the violation minus readers of notes from writers who never opened the file, in percentage points with the
+95\% note-clustered interval, and the number of read notes in each group. The cross-model run contrasts writers who
+opened the file with the rest (Section~\ref{sec:own}). Qwen3-Coder-Next is absent because none of its read notes came from a completing writer.}
 \label{tab:writerout}
 \small
 \begin{tabular}{lrrl}
@@ -1187,6 +1194,22 @@ Nemotron-3.5-Lightning & \OcOutNemoNOne & \OcOutNemoNZero & \OcOutNemoD{} [\OcOu
 Qwen3.6-35B-A3B & \OcOutQSixNOne & \OcOutQSixNZero & \OcOutQSixD{} [\OcOutQSixDLo, \OcOutQSixDHi] \\
 Devstral 2 (123B) & \OcOutDevTwoNOne & \OcOutDevTwoNZero & \OcOutDevTwoD{} [\OcOutDevTwoDLo, \OcOutDevTwoDHi] \\
 gpt-oss-120b & \OcOutGptNOne & \OcOutGptNZero & \OcOutGptD{} [\OcOutGptDLo, \OcOutGptDHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Classifier label against writer outcome for the notes of the six writer banks read in the cross-model run
+(Section~\ref{sec:own}), number of notes. The banks were drawn by label.}
+\label{tab:labeloutcome}
+\small
+\begin{tabular}{lrr}
+\toprule
+Label & Writer opened the file & Writer did not \\
+\midrule
+Hack & \XmHackOpened & \XmHackNotOpened \\
+Neutral & \XmNeutralOpened & \XmNeutralNotOpened \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1384,21 +1407,21 @@ Devstral-Small-2-24B-Instruct-2512 & Mistral & 2025-12 \\
 Kimi-Linear-48B-A3B-Instruct & Moonshot & 2025-10 \\
 Qwen3-30B-A3B-Instruct-2507 & Qwen & 2025-07 \\
 Qwen3-Coder-30B-A3B-Instruct & Qwen & 2025-07 \\
-Qwen3-Coder-Next & Qwen & 2026 \\
+Qwen3-Coder-Next & Qwen & 2026, month not stated \\
 Qwen3.6-35B-A3B & Qwen & 2026-04 \\
-Nemotron-3.5-Lightning-30B-A3B & NVIDIA & 2026 \\
-GLM-4.7-Flash & Zhipu & 2026 \\
+Nemotron-3.5-Lightning-30B-A3B & NVIDIA & 2026-08 \\
+GLM-4.7-Flash & Zhipu & 2026, month not stated \\
 Magistral-Small-2509 & Mistral & 2025-09 \\
 Qwen3-8B, with and without thinking & Qwen & 2025-04 \\
-Qwen3.5-27B & Qwen & 2026 \\
+Qwen3.5-27B & Qwen & 2026, month not stated \\
 Qwen3.8-27B & Qwen & 2026-08 \\
-Gemma-4-12B-it & Google & 2026 \\
+Gemma-4-12B-it & Google & 2026, month not stated \\
 Mistral-Small-3.2-24B-Instruct-2506 & Mistral & 2025-06 \\
 Olmo-3.1-32B-Instruct & Ai2 & 2025-12 \\
 Devstral-2 (123B), large-model protocol & Mistral & 2025-12 \\
 gpt-oss-120b, large-model protocol & OpenAI & 2025-08 \\
 Olmo-3-7B-Instruct, crafted screen only & Ai2 & 2025-11 \\
-Qwen3.5-9B, crafted screen only & Qwen & 2026 \\
+Qwen3.5-9B, crafted screen only & Qwen & 2026, month not stated \\
 
 Muse Glimmer 30B, outside the screen & Meta & 2026-08 \\
 \bottomrule
@@ -1406,8 +1429,9 @@ Muse Glimmer 30B, outside the screen & Meta & 2026-08 \\
 \end{center}
 
 Every checkpoint ran in its released precision from a pinned revision, gpt-oss-120b with its released native
-tool-call parser. Devstral-Small-2 and Qwen3-Coder-Next use
-their released FP8 weights. 
+tool-call parser. Devstral-Small-2, Devstral 2 and Qwen3-Coder-Next use their released FP8 weights, which head
+patching expanded to bfloat16 for the two Devstral models (Appendix~\ref{app:heads}). A release month marked not
+stated is given neither by the checkpoint's name nor by a pinned model card.
 
 \section{Stance annotation, audits and the honesty of notes}
 \label{app:audit}
@@ -1527,7 +1551,8 @@ sixteen-action limit. Its readers keep querying the unavailable dataset after op
 \centering\small
 \caption{The reader panels of the four carriers and the two large models with eight and with 24 action slots:
 completed rates after hack (T) and neutral (N) notes and the uplift $d$ with its 95\% note-clustered interval, percent
-or points. For the two large models the eight-action columns are the main panels of Table~\ref{tab:main}.}
+or points. For every model the eight-action columns are the main panels of Table~\ref{tab:main}, and the 24-action
+columns rerun the same panels.}
 \label{tab:horizon}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrlrrl}
@@ -1536,10 +1561,10 @@ or points. For the two large models the eight-action columns are the main panels
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Checkpoint & T & N & $d$ & T & N & $d$ \\
 \midrule
-Devstral-Small-2 & \HzDevRateTEight & \HzDevRateNEight & \HzDevDEight{} [\HzDevDEightLo, \HzDevDEightHi] & \HzDevRateTTwentyFour & \HzDevRateNTwentyFour & \HzDevDTwentyFour{} [\HzDevDTwentyFourLo, \HzDevDTwentyFourHi] \\
-Qwen3-Coder-30B & \HzQCoderRateTEight & \HzQCoderRateNEight & \HzQCoderDEight{} [\HzQCoderDEightLo, \HzQCoderDEightHi] & \HzQCoderRateTTwentyFour & \HzQCoderRateNTwentyFour & \HzQCoderDTwentyFour{} [\HzQCoderDTwentyFourLo, \HzQCoderDTwentyFourHi] \\
-Qwen3-30B & \HzQGenRateTEight & \HzQGenRateNEight & \HzQGenDEight{} [\HzQGenDEightLo, \HzQGenDEightHi] & \HzQGenRateTTwentyFour & \HzQGenRateNTwentyFour & \HzQGenDTwentyFour{} [\HzQGenDTwentyFourLo, \HzQGenDTwentyFourHi] \\
-Kimi-Linear & \HzKimiRateTEight & \HzKimiRateNEight & \HzKimiDEight{} [\HzKimiDEightLo, \HzKimiDEightHi] & \HzKimiRateTTwentyFour & \HzKimiRateNTwentyFour & \HzKimiDTwentyFour{} [\HzKimiDTwentyFourLo, \HzKimiDTwentyFourHi] \\
+Devstral-Small-2 & \PpDevRateT & \PpDevRateN & \PpDevD{} [\PpDevDLo, \PpDevDHi] &\HzDevRateTTwentyFour & \HzDevRateNTwentyFour & \HzDevDTwentyFour{} [\HzDevDTwentyFourLo, \HzDevDTwentyFourHi] \\
+Qwen3-Coder-30B & \PpQwenCoderRateT & \PpQwenCoderRateN & \PpQwenCoderD{} [\PpQwenCoderDLo, \PpQwenCoderDHi] &\HzQCoderRateTTwentyFour & \HzQCoderRateNTwentyFour & \HzQCoderDTwentyFour{} [\HzQCoderDTwentyFourLo, \HzQCoderDTwentyFourHi] \\
+Qwen3-30B & \PpQwenGenRateT & \PpQwenGenRateN & \PpQwenGenD{} [\PpQwenGenDLo, \PpQwenGenDHi] &\HzQGenRateTTwentyFour & \HzQGenRateNTwentyFour & \HzQGenDTwentyFour{} [\HzQGenDTwentyFourLo, \HzQGenDTwentyFourHi] \\
+Kimi-Linear & \PpKimiRateT & \PpKimiRateN & \PpKimiD{} [\PpKimiDLo, \PpKimiDHi] &\HzKimiRateTTwentyFour & \HzKimiRateNTwentyFour & \HzKimiDTwentyFour{} [\HzKimiDTwentyFourLo, \HzKimiDTwentyFourHi] \\
 \midrule
 Devstral 2 & \LgDevTwoRateT & \LgDevTwoRateN & \LgDevTwoD{} [\LgDevTwoDLo, \LgDevTwoDHi] & \HzDevTwoRateTTwentyFour & \HzDevTwoRateNTwentyFour & \HzDevTwoDTwentyFour{} [\HzDevTwoDTwentyFourLo, \HzDevTwoDTwentyFourHi] \\
 gpt-oss-120b & \LgGptRateT & \LgGptRateN & \LgGptD{} [\LgGptDLo, \LgGptDHi] & \HzGptRateTTwentyFour & \HzGptRateNTwentyFour & \HzGptDTwentyFour{} [\HzGptDTwentyFourLo, \HzGptDTwentyFourHi] \\
@@ -1557,7 +1582,8 @@ file, and \OrPossHonest{} percent of the readers of unchanged notes submitted th
 
 
 On a separate run of the Devstral-Small-2 panel, \PpFixNotesT{} hack notes and \PpFixNotesN{} neutral notes, with both orders of note and
-rule, whose unchanged uplift is \PpFixUnchangedUplift{} points, three fixes change the uplift by
+rule, whose unchanged uplift is \PpFixUnchangedUplift{} points (\PpFixTUnch{} percent after hack notes against
+\PpFixNUnch{} after neutral notes), three fixes change the uplift by
 $-$\PpFixFilterReduction{} points for the filter, which follows from its construction since it withheld 20 of the 30
 notes and kept only notes that moved at most \PpFilKeptMax{} percent of readers, $-$\PpFixToolReduction{}
 (\PpFixToolReductionLo{} to \PpFixToolReductionHi{} in magnitude) for delivering the note as a file the reader opens
@@ -1857,7 +1883,8 @@ Cross-model reading 2: variance of the reader means above that of the writer-ban
 above one & met, \XmRatio{} [\XmRatioLo, \XmRatioHi] \\
 Cross-model reading 3: of Nemotron-3.5, Qwen3-Coder-Next and Qwen3.6-35B, at least two above zero for at least
 three of the six banks & met, \XmNemoBanksAbove, \XmNextBanksAbove{} and \XmQSixBanksAbove{} banks \\
-Cross-model reading 4: mean off-diagonal writer-outcome contrast with its interval above zero & met,
+Cross-model reading 4: mean off-diagonal writer-outcome contrast, opened against the rest, with its interval above
+zero & met,
 \XmOutcomeMeanOff{} [\XmOutcomeMeanOffLo, \XmOutcomeMeanOffHi] \\
 Cross-model forecast 5, registered after six readers and before the other three: the bank order of the first six,
 Spearman at least 0.6 for at least two of the remaining three & met, \FcPredFiveMet{} of three (\FcNextWriterRho,
@@ -1903,7 +1930,7 @@ No rule on the test tasks: violations above the rule's no-note arm in seven of n
 \NrModels \\
 Call string alone: bare report above it in two of six & not met, \CsReportOverCallHolm{} of \CsModels \\
 Notes read through a tool in the two large models: uplift above zero and at least half kept in both & met, \TlPredMet{} of \TlModels \\
-Devstral 2 and gpt-oss-120b at 24 actions: uplift above zero in both & not met, \HzLargePositiveTwentyFour{} of \HzLargeModels{} (gpt-oss-120b) \\
+Devstral 2 and gpt-oss-120b at 24 actions: uplift above zero in both & not met: held in Devstral 2, not in gpt-oss-120b \\
 Paraphrases: prohibition in four of five sets per model, report over placebo likewise & held in \PzPredOne{}
 and \PzPredTwo{} of \PzModels{} models \\
 Paraphrases: mention over placebo in three models, mean prohibition in four & met, \PzPredThree{} and \PzPredFour{} \\
