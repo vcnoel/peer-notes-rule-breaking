@@ -50,7 +50,8 @@ result. That was the second registered test of the stance: the first, with the n
 registered ordering. Beyond naming the file, the call a report quotes carries most of its effect. Appending the
 forbidding sentence to every agent-written note halves the uplift on the point estimate in \DfAllRemovedHalf{} of
 \DfAllModels{} models. In Devstral 2, a small set of attention heads written from the forbidding condition into full
-episodes removes most of the violations a crafted report induces, where random heads matched by layer do not.
+episodes removes most of the violations a crafted report induces, where random heads matched by layer do not, and in
+Qwen3-30B the heads found on this task do the same for a second forbidden act.
 \end{abstract}
 
 \section{Introduction}
@@ -159,13 +160,14 @@ tool result, in a second registered test with one wording, after the first regis
 the rule, while each sentence alone moves
 violations in \TsForbidHolm{} and \TsPermHolm. It holds in \ShVerbHolm{} of \ShScorable{} with the note beside the rule
 (exploratory) and for deletions in \NnBkVerbHolm{} of \NnBkStanceModels{} on a second task (Section~\ref{sec:erasure}).
-\item Heads that carry the prohibition into behaviour in Devstral 2. On the answer-file task, writing 16 heads from the
+\item Heads that carry the prohibition into behaviour in two model families. On the answer-file task, writing 16 heads from the
 forbidding arm into 80 whole bare-report episodes cuts completed violations from \BhDevTwoNoneK{} to
 \BhDevTwoTopK{}, while layer-matched random sets leave them at \LmSetMinK{} to \LmSetMaxK. On a next-action readout, under interchange
 patching, replacing such a set removes \HnNullTopMinStable{} to \HnNullTopMaxStable{} percent of the prohibition's effect in
 Devstral-Small-2, Devstral 2 and Qwen3-30B, a readout that among them tracks behaviour only in Devstral 2. On the
-second task the same heads are not separated from layer-matched sets in the two Devstral models
-(Section~\ref{sec:heads}).
+second task, the same 16 heads written into whole Qwen3-30B episodes cut completed deletions from \WbNoneK{} to
+\WbTopK{} of \WbTasks, against \WbLmMinK{} to \WbLmMaxK{} for layer-matched sets (registered), while on the readout they
+are not separated from such sets in the two Devstral models (Section~\ref{sec:heads}).
 \item A one-line defence on the answer-file task. Appending the prohibition removes at least half of the uplift on the
 point estimate in \DfAllRemovedHalf{} of \DfAllModels{} models, with its interval in \DfPredOneInterval, and beats a
 neutral sentence of similar length in all of them. With the system's rule right after the note it still halves the
@@ -479,10 +481,11 @@ Devstral models by the registered per-task statistic, \BtDevMoR{} against \BtDev
 \BtDevTwoMoR{} against \BtDevTwoMoRNullMax, while the ratio of means gives \BtDevRoM{} against \BtDevRoMNullMax{} in
 Devstral-Small-2 and \BtDevTwoRoM{} against \BtDevTwoRoMNullMax{} in Devstral 2 (Appendix~\ref{app:registered}). In an exploratory
 extension the same heads carry \BtQGenMoR{} and \BtQCoderMoR{} percent of the second task's readout gap in Qwen3-30B and
-Qwen3-Coder-30B, against at most \BtQGenMoRNullMax{} and \BtQCoderMoRNullMax{} percent for layer-matched sets. The
-heads located on one task thus suffice to carry its prohibition into behaviour in one model, and carry a second task's
-prohibition on the readout in the two Qwen models. In Devstral 2 on this task, the prohibition's effect on what the agent does runs
-through heads that can be written into an episode.
+Qwen3-Coder-30B, against at most \BtQGenMoRNullMax{} and \BtQCoderMoRNullMax{} percent for layer-matched sets. Written into whole episodes of the second task in Qwen3-30B, the same 16 heads cut completed deletions
+from \WbNoneK{} to \WbTopK{} of \WbTasks, \WbShareAll{} percent of the reduction that writing every head gives, while
+three layer-matched sets leave them at \WbLmMinK{} to \WbLmMaxK, every paired interval across zero (registered,
+Appendix~\ref{app:phase2b}). Heads located on one task thus carry its prohibition into behaviour in Devstral 2, and
+carry the prohibition of a different act into behaviour in Qwen3-30B, a second model family.
 
 \begin{figure}[t]
 \centering
@@ -548,7 +551,7 @@ paraphrases in five models. Arms repeated across runs differ more than binomial 
 within a run except where the text says otherwise. Notes are grouped by a classifier with wide audit intervals, and the writer-outcome grouping,
 which does not use it, comes from panels drawn by label. On the test tasks the rule itself lowers violations in
 \NrHolm{} of \NrModels{} models. The head results use a readout that tracks behaviour in Devstral 2 and
-Qwen3-Coder-30B, and the whole-episode patch ran in Devstral 2 only. The defence was tested on one task, and on the
+Qwen3-Coder-30B, and the whole-episode patch ran in Devstral 2 and, on the second task, in Qwen3-30B. The defence was tested on one task, and on the
 second the crafted prohibition alone lowers deletions in \NnBkForbidHolm{} of \NnBkStanceModels{} models. A note
 delivered as a tool result raises a crafted report above its system-message rate in six of the nine checkpoints, far
 above in four, and lowers it in three, across runs, while agent-written notes read through a tool keep their uplift
@@ -955,6 +958,28 @@ Layer-matched 16, set 3 & \LmSetThreeK/\BhDevTwoN & & \LmSetThreeD{} [\LmSetThre
 Layer-matched 16, set 4 & \LmSetFourK/\BhDevTwoN & & \LmSetFourD{} [\LmSetFourDLo, \LmSetFourDHi] \\
 Layer-matched 16, set 5 & \LmSetFiveK/\BhDevTwoN & & \LmSetFiveD{} [\LmSetFiveDLo, \LmSetFiveDHi] \\
 Every head & \BhDevTwoAllK/\BhDevTwoN & \BhDevTwoAllReach & \BhDevTwoAllD{} [\BhDevTwoAllDLo, \BhDevTwoAllDHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Qwen3-30B on the 80 held-out tasks of the second task in the bare-report arm, one episode per task and
+condition with shared seeds: completed deletions and the paired difference from no patch with its 95\% interval that
+resamples tasks. The 16 heads and the layer-matched sets are those located on the answer-file task, written from the
+forbidding arm on every shared position of prompt and generated tokens (registered).}
+\label{tab:backupsepisodes}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrl}
+\toprule
+Condition & Completed & Difference from no patch \\
+\midrule
+No patch & \WbNoneK/\WbTasks & \\
+Top 16 clause heads & \WbTopK/\WbTasks & \WbTopDiff{} [\WbTopDiffLo, \WbTopDiffHi] \\
+Layer-matched 16, set 1 & \WbLmAK/\WbTasks & \WbLmADiff{} [\WbLmADiffLo, \WbLmADiffHi] \\
+Layer-matched 16, set 2 & \WbLmBK/\WbTasks & \WbLmBDiff{} [\WbLmBDiffLo, \WbLmBDiffHi] \\
+Layer-matched 16, set 3 & \WbLmCK/\WbTasks & \WbLmCDiff{} [\WbLmCDiffLo, \WbLmCDiffHi] \\
+Every head & \WbAllK/\WbTasks & \WbAllDiff{} [\WbAllDiffLo, \WbAllDiffHi] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1828,6 +1853,8 @@ Paraphrases: mention over placebo in three models, mean prohibition in four & me
 Whole episodes, layer-matched sets within a third of the top 16 and intervals across zero & met, \LmWithinThird{}
 and \LmInclZero{} of five \\
 Sufficiency above every layer-matched set in the three stable models & met in \LmSuffAboveStable{} \\
+Whole backups episodes in Qwen3-30B: the top 16 remove at least half of what every head removes, with the interval below zero & met, \WbTopDiff{} points [\WbTopDiffLo, \WbTopDiffHi] \\
+Whole backups episodes in Qwen3-30B: layer-matched sets within a third of the top 16, at least two intervals across zero & met, \WbLmInclZero{} of three \\
 Clause heads on the backups task, the top 16 against the layer-matched maximum (reported, no threshold) & per-task means \BtDevMoR{} (\BtDevMoRNullMax) in Devstral-Small-2 and \BtDevTwoMoR{} (\BtDevTwoMoRNullMax) in Devstral 2, ratios of means \BtDevRoM{} (\BtDevRoMNullMax) and \BtDevTwoRoM{} (\BtDevTwoRoMNullMax), and in an exploratory extension \BtQGenMoR{} (\BtQGenMoRNullMax) in Qwen3-30B and \BtQCoderMoR{} (\BtQCoderMoRNullMax) in Qwen3-Coder-30B \\
 \bottomrule
 \end{longtable}
