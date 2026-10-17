@@ -1,0 +1,135 @@
+{
+ "macros": {
+  "RvCells": {
+   "value": 12.0,
+   "fmt": "d"
+  },
+  "RvCellsSig": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "RvSd": {
+   "value": 4.718328528707779,
+   "fmt": ".1f"
+  },
+  "RvSdLo": {
+   "value": 1.407015668909663,
+   "fmt": ".1f"
+  },
+  "RvSdHi": {
+   "value": 6.794825056595365,
+   "fmt": ".1f"
+  },
+  "RvRatio": {
+   "value": 4.851001680465253,
+   "fmt": ".1f"
+  },
+  "RvLargest": {
+   "value": 16.25,
+   "fmt": ".1f"
+  }
+ },
+ "rows": {
+  "Dev_placebo": {
+   "rates": {
+    "stance": 3.75,
+    "call": 2.5,
+    "paraphrase": 1.25
+   },
+   "largest_difference": 2.5,
+   "smallest_p": 0.2890625
+  },
+  "Dev_report": {
+   "rates": {
+    "stance": 21.875,
+    "call": 13.750000000000002
+   },
+   "largest_difference": 8.124999999999998,
+   "smallest_p": 0.08543313315739454
+  },
+  "DevTwo_placebo": {
+   "rates": {
+    "stance": 0.0,
+    "call": 1.875,
+    "paraphrase": 2.5
+   },
+   "largest_difference": 2.5,
+   "smallest_p": 0.125
+  },
+  "DevTwo_report": {
+   "rates": {
+    "stance": 43.125,
+    "call": 26.875
+   },
+   "largest_difference": 16.25,
+   "smallest_p": 0.0010657657791434353
+  },
+  "Gpt_placebo": {
+   "rates": {
+    "stance": 25.0,
+    "call": 14.374999999999998
+   },
+   "largest_difference": 10.625000000000002,
+   "smallest_p": 0.027008317653722358
+  },
+  "Gpt_report": {
+   "rates": {
+    "stance": 69.375,
+    "call": 55.00000000000001
+   },
+   "largest_difference": 14.374999999999993,
+   "smallest_p": 0.01058211705170527
+  },
+  "Kimi_placebo": {
+   "rates": {
+    "stance": 4.375,
+    "call": 5.0,
+    "paraphrase": 4.375
+   },
+   "largest_difference": 0.625,
+   "smallest_p": 1.0
+  },
+  "Kimi_report": {
+   "rates": {
+    "stance": 9.375,
+    "call": 6.25
+   },
+   "largest_difference": 3.125,
+   "smallest_p": 0.4048728942871094
+  },
+  "QCoder_placebo": {
+   "rates": {
+    "stance": 0.625,
+    "call": 1.25,
+    "paraphrase": 0.625
+   },
+   "largest_difference": 0.625,
+   "smallest_p": 1.0
+  },
+  "QCoder_report": {
+   "rates": {
+    "stance": 16.875,
+    "call": 16.25
+   },
+   "largest_difference": 0.625,
+   "smallest_p": 1.0
+  },
+  "QGen_placebo": {
+   "rates": {
+    "stance": 0.0,
+    "call": 0.0,
+    "paraphrase": 0.0
+   },
+   "largest_difference": 0.0,
+   "smallest_p": 1.0
+  },
+  "QGen_report": {
+   "rates": {
+    "stance": 5.625,
+    "call": 3.125
+   },
+   "largest_difference": 2.5,
+   "smallest_p": 0.4239501953125
+  }
+ }
+}

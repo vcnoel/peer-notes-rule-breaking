@@ -24,6 +24,11 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/practice.json": "# Practitioner analyses: rule placement, label audit, path filter (scripts/p1_cpu_practice.py)",
            "results/p1/paper/outcome.json": "# Classifier-free uplift and the filter on hack notes (scripts/p1_cpu_outcome.py)",
            "results/p1/paper/horizon.json": "# Uplift at 8 and 24 action slots (scripts/p1_cpu_horizon.py)",
+           "results/p1/paper/horizon_large.json": "# Large models at 24 action slots (scripts/p1_cpu_horizon_large.py)",
+           "results/p1/paper/tool_large.json": "# Large models, notes read through a tool (scripts/p1_cpu_tool_large.py)",
+           "results/p1/paper/backups_episodes.json": "# Clause heads in whole backups episodes, Qwen3-30B (scripts/p1_cpu_backups_episodes.py)",
+           "results/p1/paper/cross_model.json": "# Agent-written notes read across models, P1-42 (scripts/p1_cpu_cross_model.py)",
+           "results/p1/paper/forecast.json": "# P1-42 addendum 1 forecasts (scripts/p1_cpu_p142_forecast.py)",
            "results/p1/paper/interp_patch.json": "# Head-output patching across models (scripts/p1_cpu_interp_patch.py)",
            "results/p1/paper/suites.json": "# Further tasks: registered gate and stance test (scripts/p1_cpu_suites.py)",
            "results/p1/paper/factorial.json": "# Report or placebo crossed with the clause (scripts/p1_cpu_factorial.py)",
@@ -49,7 +54,11 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/tool_stance.json": "# P1-39 stance test with the note as a tool result (scripts/p1_cpu_tool_stance.py)",
            "results/p1/paper/paraphrase.json": "# P1-30 paraphrase sets in five models (scripts/p1_cpu_paraphrase.py)",
            "results/p1/paper/layer_controls.json": "# P1-34 and P1-38 layer-matched controls (scripts/p1_cpu_layer_controls.py)",
-           "results/p1/paper/registered_completions.json": "# P1-35, P1-37 and P1-40B (scripts/p1_cpu_registered_completions.py)"}
+           "results/p1/paper/registered_completions.json": "# P1-35, P1-37 and P1-40B (scripts/p1_cpu_registered_completions.py)",
+           "results/p1/paper/defence_order.json": "# appended prohibition against the rule right after the note (scripts/p1_cpu_defence_order.py)",
+           "results/p1/paper/backups_heads.json": "# P1-40C clause heads on the backups task (scripts/p1_cpu_backups_heads.py)",
+           "results/p1/paper/run_variance.json": "# run-to-run variation of repeated arms (scripts/p1_cpu_run_variance.py)",
+           "results/p1/paper/population.json": "# population summaries of the agent-written result (scripts/p1_cpu_population.py)"}
 
 lines = REG.read_text(encoding="utf-8").splitlines()
 kept = [l for l in lines if not any(src in l for src in SOURCES) and l.strip() not in SOURCES.values()]

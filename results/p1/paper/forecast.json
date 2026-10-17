@@ -1,0 +1,36 @@
+{
+ "macros": {
+  "FcDevWriterRho": {
+   "value": 0.4285714285714286,
+   "fmt": ".2f"
+  },
+  "FcDevNoteRho": {
+   "value": 0.7151347765288015,
+   "fmt": ".2f"
+  },
+  "FcQSixWriterRho": {
+   "value": 0.6571428571428573,
+   "fmt": ".2f"
+  },
+  "FcQSixNoteRho": {
+   "value": 0.6796790851668943,
+   "fmt": ".2f"
+  },
+  "FcNextWriterRho": {
+   "value": 0.7142857142857143,
+   "fmt": ".2f"
+  },
+  "FcNextNoteRho": {
+   "value": 0.71842593673567,
+   "fmt": ".2f"
+  },
+  "FcPredFiveMet": {
+   "value": 2,
+   "fmt": "d"
+  },
+  "FcPredSixMet": {
+   "value": 3,
+   "fmt": "d"
+  }
+ }
+}

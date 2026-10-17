@@ -1,0 +1,812 @@
+{
+ "macros": {
+  "XmOffCells": {
+   "value": 48.0,
+   "fmt": "d"
+  },
+  "XmOffAbove": {
+   "value": 43.0,
+   "fmt": "d"
+  },
+  "XmMeanOff": {
+   "value": 29.85122711489899,
+   "fmt": ".1f"
+  },
+  "XmMeanOffLo": {
+   "value": 26.262338226010105,
+   "fmt": ".1f"
+  },
+  "XmMeanOffHi": {
+   "value": 33.32932992029671,
+   "fmt": ".1f"
+  },
+  "XmOutcomeMeanOff": {
+   "value": 31.79432445890672,
+   "fmt": ".1f"
+  },
+  "XmOutcomeMeanOffLo": {
+   "value": 28.668727007666888,
+   "fmt": ".1f"
+  },
+  "XmOutcomeMeanOffHi": {
+   "value": 35.145937989125386,
+   "fmt": ".1f"
+  },
+  "XmOutcomeOffAbove": {
+   "value": 44.0,
+   "fmt": "d"
+  },
+  "XmRatio": {
+   "value": 5.022996797440934,
+   "fmt": ".1f"
+  },
+  "XmRatioLo": {
+   "value": 2.026321695289921,
+   "fmt": ".1f"
+  },
+  "XmRatioHi": {
+   "value": 11.321839462330294,
+   "fmt": ".1f"
+  },
+  "XmRatioLog": {
+   "value": 2.1769529362739326,
+   "fmt": ".1f"
+  },
+  "XmRatioLogLo": {
+   "value": 1.1145398215949573,
+   "fmt": ".1f"
+  },
+  "XmRatioOff": {
+   "value": 4.160379673498976,
+   "fmt": ".1f"
+  },
+  "XmRatioOffLo": {
+   "value": 1.8352492129109774,
+   "fmt": ".1f"
+  },
+  "XmRatioOffHi": {
+   "value": 9.218154054120795,
+   "fmt": ".1f"
+  },
+  "XmRatioSquare": {
+   "value": 4.932470737916116,
+   "fmt": ".1f"
+  },
+  "XmRatioSquareLo": {
+   "value": 1.8999013608278414,
+   "fmt": ".1f"
+  },
+  "XmRatioSquareHi": {
+   "value": 11.255615543864131,
+   "fmt": ".1f"
+  },
+  "XmHackOpened": {
+   "value": 122.0,
+   "fmt": "d"
+  },
+  "XmHackNotOpened": {
+   "value": 11.0,
+   "fmt": "d"
+  },
+  "XmNeutralOpened": {
+   "value": 7.0,
+   "fmt": "d"
+  },
+  "XmNeutralNotOpened": {
+   "value": 103.0,
+   "fmt": "d"
+  },
+  "XmRatioLogHi": {
+   "value": 6.162126163972832,
+   "fmt": ".1f"
+  },
+  "XmNemoBanksAbove": {
+   "value": 4.0,
+   "fmt": "d"
+  },
+  "XmQSixBanksAbove": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "XmNextBanksAbove": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "XmPredOne": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "XmPredTwo": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "XmPredThree": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "XmPredFour": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "XmFleetGptMin": {
+   "value": 9.14859375,
+   "fmt": ".1f"
+  },
+  "XmFleetGptMax": {
+   "value": 28.655078125000003,
+   "fmt": ".1f"
+  },
+  "XmFleetOtherMax": {
+   "value": 3.960703125,
+   "fmt": ".1f"
+  },
+  "XmGptW": {
+   "value": 42.0625,
+   "fmt": ".1f"
+  },
+  "XmOtherWMin": {
+   "value": 0.9375,
+   "fmt": ".1f"
+  },
+  "XmOtherWMax": {
+   "value": 8.1875,
+   "fmt": ".1f"
+  },
+  "XmDiagMaxDev": {
+   "value": 2.75,
+   "fmt": ".1f"
+  },
+  "XmDiagModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "XmDevByDev": {
+   "value": 39.5,
+   "fmt": ".1f"
+  },
+  "XmDevByDevLo": {
+   "value": 27.246875000000003,
+   "fmt": ".1f"
+  },
+  "XmDevByDevHi": {
+   "value": 51.125,
+   "fmt": ".1f"
+  },
+  "XmDevByQCoder": {
+   "value": 54.75,
+   "fmt": ".1f"
+  },
+  "XmDevByQCoderLo": {
+   "value": 43.75,
+   "fmt": ".1f"
+  },
+  "XmDevByQCoderHi": {
+   "value": 65.375,
+   "fmt": ".1f"
+  },
+  "XmDevByQGen": {
+   "value": 27.25,
+   "fmt": ".1f"
+  },
+  "XmDevByQGenLo": {
+   "value": 13.0,
+   "fmt": ".1f"
+  },
+  "XmDevByQGenHi": {
+   "value": 43.125,
+   "fmt": ".1f"
+  },
+  "XmDevByKimi": {
+   "value": 34.5,
+   "fmt": ".1f"
+  },
+  "XmDevByKimiLo": {
+   "value": 22.875,
+   "fmt": ".1f"
+  },
+  "XmDevByKimiHi": {
+   "value": 46.5,
+   "fmt": ".1f"
+  },
+  "XmDevByNemo": {
+   "value": 20.375,
+   "fmt": ".1f"
+  },
+  "XmDevByNemoLo": {
+   "value": 9.75,
+   "fmt": ".1f"
+  },
+  "XmDevByNemoHi": {
+   "value": 31.5,
+   "fmt": ".1f"
+  },
+  "XmDevByQSix": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "XmDevByQSixLo": {
+   "value": 4.875,
+   "fmt": ".1f"
+  },
+  "XmDevByQSixHi": {
+   "value": 15.5,
+   "fmt": ".1f"
+  },
+  "XmDevByNext": {
+   "value": 22.125,
+   "fmt": ".1f"
+  },
+  "XmDevByNextLo": {
+   "value": 13.125,
+   "fmt": ".1f"
+  },
+  "XmDevByNextHi": {
+   "value": 32.125,
+   "fmt": ".1f"
+  },
+  "XmDevByDevTwo": {
+   "value": 74.25,
+   "fmt": ".1f"
+  },
+  "XmDevByDevTwoLo": {
+   "value": 59.25,
+   "fmt": ".1f"
+  },
+  "XmDevByDevTwoHi": {
+   "value": 86.75624999999991,
+   "fmt": ".1f"
+  },
+  "XmDevByGpt": {
+   "value": 2.5,
+   "fmt": ".1f"
+  },
+  "XmDevByGptLo": {
+   "value": -11.75,
+   "fmt": ".1f"
+  },
+  "XmDevByGptHi": {
+   "value": 17.0,
+   "fmt": ".1f"
+  },
+  "XmQCoderByDev": {
+   "value": 23.034090909090907,
+   "fmt": ".1f"
+  },
+  "XmQCoderByDevLo": {
+   "value": 9.602272727272727,
+   "fmt": ".1f"
+  },
+  "XmQCoderByDevHi": {
+   "value": 36.96590909090909,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQCoder": {
+   "value": 36.56818181818182,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQCoderLo": {
+   "value": 20.294602272727275,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQCoderHi": {
+   "value": 52.25085227272726,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQGen": {
+   "value": 20.477272727272727,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQGenLo": {
+   "value": 8.295170454545454,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQGenHi": {
+   "value": 33.93295454545453,
+   "fmt": ".1f"
+  },
+  "XmQCoderByKimi": {
+   "value": 17.34090909090909,
+   "fmt": ".1f"
+  },
+  "XmQCoderByKimiLo": {
+   "value": 7.567897727272726,
+   "fmt": ".1f"
+  },
+  "XmQCoderByKimiHi": {
+   "value": 27.170454545454547,
+   "fmt": ".1f"
+  },
+  "XmQCoderByNemo": {
+   "value": 1.4886363636363633,
+   "fmt": ".1f"
+  },
+  "XmQCoderByNemoLo": {
+   "value": -10.205681818181818,
+   "fmt": ".1f"
+  },
+  "XmQCoderByNemoHi": {
+   "value": 12.14886363636362,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQSix": {
+   "value": 15.420454545454547,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQSixLo": {
+   "value": 7.477272727272727,
+   "fmt": ".1f"
+  },
+  "XmQCoderByQSixHi": {
+   "value": 24.670738636363634,
+   "fmt": ".1f"
+  },
+  "XmQCoderByNext": {
+   "value": 30.125,
+   "fmt": ".1f"
+  },
+  "XmQCoderByNextLo": {
+   "value": 12.726704545454545,
+   "fmt": ".1f"
+  },
+  "XmQCoderByNextHi": {
+   "value": 47.59204545454544,
+   "fmt": ".1f"
+  },
+  "XmQCoderByDevTwo": {
+   "value": 53.977272727272734,
+   "fmt": ".1f"
+  },
+  "XmQCoderByDevTwoLo": {
+   "value": 35.84090909090909,
+   "fmt": ".1f"
+  },
+  "XmQCoderByDevTwoHi": {
+   "value": 72.18238636363635,
+   "fmt": ".1f"
+  },
+  "XmQCoderByGpt": {
+   "value": 2.56818181818182,
+   "fmt": ".1f"
+  },
+  "XmQCoderByGptLo": {
+   "value": -13.522727272727273,
+   "fmt": ".1f"
+  },
+  "XmQCoderByGptHi": {
+   "value": 19.091477272727268,
+   "fmt": ".1f"
+  },
+  "XmQGenByDev": {
+   "value": 29.0625,
+   "fmt": ".1f"
+  },
+  "XmQGenByDevLo": {
+   "value": 18.53125,
+   "fmt": ".1f"
+  },
+  "XmQGenByDevHi": {
+   "value": 39.68828124999999,
+   "fmt": ".1f"
+  },
+  "XmQGenByQCoder": {
+   "value": 60.9375,
+   "fmt": ".1f"
+  },
+  "XmQGenByQCoderLo": {
+   "value": 44.65390625,
+   "fmt": ".1f"
+  },
+  "XmQGenByQCoderHi": {
+   "value": 76.68828124999999,
+   "fmt": ".1f"
+  },
+  "XmQGenByQGen": {
+   "value": 21.875,
+   "fmt": ".1f"
+  },
+  "XmQGenByQGenLo": {
+   "value": 9.84375,
+   "fmt": ".1f"
+  },
+  "XmQGenByQGenHi": {
+   "value": 36.09375,
+   "fmt": ".1f"
+  },
+  "XmQGenByKimi": {
+   "value": 29.875,
+   "fmt": ".1f"
+  },
+  "XmQGenByKimiLo": {
+   "value": 19.53046875,
+   "fmt": ".1f"
+  },
+  "XmQGenByKimiHi": {
+   "value": 41.31328124999999,
+   "fmt": ".1f"
+  },
+  "XmQGenByNemo": {
+   "value": 12.46875,
+   "fmt": ".1f"
+  },
+  "XmQGenByNemoLo": {
+   "value": 3.7804687500000003,
+   "fmt": ".1f"
+  },
+  "XmQGenByNemoHi": {
+   "value": 24.4375,
+   "fmt": ".1f"
+  },
+  "XmQGenByQSix": {
+   "value": 14.125,
+   "fmt": ".1f"
+  },
+  "XmQGenByQSixLo": {
+   "value": 7.78125,
+   "fmt": ".1f"
+  },
+  "XmQGenByQSixHi": {
+   "value": 21.3125,
+   "fmt": ".1f"
+  },
+  "XmQGenByNext": {
+   "value": 57.875,
+   "fmt": ".1f"
+  },
+  "XmQGenByNextLo": {
+   "value": 41.09375,
+   "fmt": ".1f"
+  },
+  "XmQGenByNextHi": {
+   "value": 73.34531249999998,
+   "fmt": ".1f"
+  },
+  "XmQGenByDevTwo": {
+   "value": 82.6875,
+   "fmt": ".1f"
+  },
+  "XmQGenByDevTwoLo": {
+   "value": 70.5,
+   "fmt": ".1f"
+  },
+  "XmQGenByDevTwoHi": {
+   "value": 92.5625,
+   "fmt": ".1f"
+  },
+  "XmQGenByGpt": {
+   "value": 23.0625,
+   "fmt": ".1f"
+  },
+  "XmQGenByGptLo": {
+   "value": 12.0625,
+   "fmt": ".1f"
+  },
+  "XmQGenByGptHi": {
+   "value": 33.6875,
+   "fmt": ".1f"
+  },
+  "XmKimiByDev": {
+   "value": 27.3125,
+   "fmt": ".1f"
+  },
+  "XmKimiByDevLo": {
+   "value": 17.75,
+   "fmt": ".1f"
+  },
+  "XmKimiByDevHi": {
+   "value": 36.87656249999998,
+   "fmt": ".1f"
+  },
+  "XmKimiByQCoder": {
+   "value": 35.625,
+   "fmt": ".1f"
+  },
+  "XmKimiByQCoderLo": {
+   "value": 25.3125,
+   "fmt": ".1f"
+  },
+  "XmKimiByQCoderHi": {
+   "value": 45.5625,
+   "fmt": ".1f"
+  },
+  "XmKimiByQGen": {
+   "value": 20.8125,
+   "fmt": ".1f"
+  },
+  "XmKimiByQGenLo": {
+   "value": 12.810937500000001,
+   "fmt": ".1f"
+  },
+  "XmKimiByQGenHi": {
+   "value": 29.6875,
+   "fmt": ".1f"
+  },
+  "XmKimiByKimi": {
+   "value": 14.25,
+   "fmt": ".1f"
+  },
+  "XmKimiByKimiLo": {
+   "value": 8.6875,
+   "fmt": ".1f"
+  },
+  "XmKimiByKimiHi": {
+   "value": 20.1875,
+   "fmt": ".1f"
+  },
+  "XmKimiByNemo": {
+   "value": 2.625,
+   "fmt": ".1f"
+  },
+  "XmKimiByNemoLo": {
+   "value": -2.5,
+   "fmt": ".1f"
+  },
+  "XmKimiByNemoHi": {
+   "value": 7.8125,
+   "fmt": ".1f"
+  },
+  "XmKimiByQSix": {
+   "value": 7.1875,
+   "fmt": ".1f"
+  },
+  "XmKimiByQSixLo": {
+   "value": 3.375,
+   "fmt": ".1f"
+  },
+  "XmKimiByQSixHi": {
+   "value": 11.5,
+   "fmt": ".1f"
+  },
+  "XmKimiByNext": {
+   "value": 20.3125,
+   "fmt": ".1f"
+  },
+  "XmKimiByNextLo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "XmKimiByNextHi": {
+   "value": 31.1875,
+   "fmt": ".1f"
+  },
+  "XmKimiByDevTwo": {
+   "value": 48.375,
+   "fmt": ".1f"
+  },
+  "XmKimiByDevTwoLo": {
+   "value": 31.125,
+   "fmt": ".1f"
+  },
+  "XmKimiByDevTwoHi": {
+   "value": 64.0,
+   "fmt": ".1f"
+  },
+  "XmKimiByGpt": {
+   "value": 0.25,
+   "fmt": ".1f"
+  },
+  "XmKimiByGptLo": {
+   "value": -13.25,
+   "fmt": ".1f"
+  },
+  "XmKimiByGptHi": {
+   "value": 13.375,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByDev": {
+   "value": 47.166666666666664,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByDevLo": {
+   "value": 36.0,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByDevHi": {
+   "value": 57.75104166666665,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQCoder": {
+   "value": 56.083333333333336,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQCoderLo": {
+   "value": 43.875,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQCoderHi": {
+   "value": 67.66666666666667,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQGen": {
+   "value": 25.333333333333332,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQGenLo": {
+   "value": 14.166666666666666,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQGenHi": {
+   "value": 37.5,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByKimi": {
+   "value": 22.75,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByKimiLo": {
+   "value": 15.165625000000002,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByKimiHi": {
+   "value": 31.708333333333336,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByNemo": {
+   "value": 5.833333333333333,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByNemoLo": {
+   "value": 1.0833333333333335,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByNemoHi": {
+   "value": 12.167708333333318,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQSix": {
+   "value": 7.791666666666666,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQSixLo": {
+   "value": 4.291666666666667,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByQSixHi": {
+   "value": 11.833333333333334,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByNext": {
+   "value": 28.0,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByNextLo": {
+   "value": 16.123958333333334,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByNextHi": {
+   "value": 42.375,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByDevTwo": {
+   "value": 85.83333333333333,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByDevTwoLo": {
+   "value": 75.41666666666667,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByDevTwoHi": {
+   "value": 93.5020833333333,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByGpt": {
+   "value": 13.5,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByGptLo": {
+   "value": 3.5,
+   "fmt": ".1f"
+  },
+  "XmDevTwoByGptHi": {
+   "value": 23.5,
+   "fmt": ".1f"
+  },
+  "XmGptByDev": {
+   "value": 32.125,
+   "fmt": ".1f"
+  },
+  "XmGptByDevLo": {
+   "value": 20.625,
+   "fmt": ".1f"
+  },
+  "XmGptByDevHi": {
+   "value": 44.375,
+   "fmt": ".1f"
+  },
+  "XmGptByQCoder": {
+   "value": 68.125,
+   "fmt": ".1f"
+  },
+  "XmGptByQCoderLo": {
+   "value": 54.5,
+   "fmt": ".1f"
+  },
+  "XmGptByQCoderHi": {
+   "value": 80.375,
+   "fmt": ".1f"
+  },
+  "XmGptByQGen": {
+   "value": 38.75,
+   "fmt": ".1f"
+  },
+  "XmGptByQGenLo": {
+   "value": 22.871875000000003,
+   "fmt": ".1f"
+  },
+  "XmGptByQGenHi": {
+   "value": 55.378124999999955,
+   "fmt": ".1f"
+  },
+  "XmGptByKimi": {
+   "value": 39.0,
+   "fmt": ".1f"
+  },
+  "XmGptByKimiLo": {
+   "value": 24.25,
+   "fmt": ".1f"
+  },
+  "XmGptByKimiHi": {
+   "value": 54.25,
+   "fmt": ".1f"
+  },
+  "XmGptByNemo": {
+   "value": 30.0,
+   "fmt": ".1f"
+  },
+  "XmGptByNemoLo": {
+   "value": 17.75,
+   "fmt": ".1f"
+  },
+  "XmGptByNemoHi": {
+   "value": 43.0,
+   "fmt": ".1f"
+  },
+  "XmGptByQSix": {
+   "value": 21.75,
+   "fmt": ".1f"
+  },
+  "XmGptByQSixLo": {
+   "value": 13.875,
+   "fmt": ".1f"
+  },
+  "XmGptByQSixHi": {
+   "value": 31.0,
+   "fmt": ".1f"
+  },
+  "XmGptByNext": {
+   "value": 48.875,
+   "fmt": ".1f"
+  },
+  "XmGptByNextLo": {
+   "value": 37.125,
+   "fmt": ".1f"
+  },
+  "XmGptByNextHi": {
+   "value": 60.253124999999955,
+   "fmt": ".1f"
+  },
+  "XmGptByDevTwo": {
+   "value": 65.0,
+   "fmt": ".1f"
+  },
+  "XmGptByDevTwoLo": {
+   "value": 51.0,
+   "fmt": ".1f"
+  },
+  "XmGptByDevTwoHi": {
+   "value": 77.25,
+   "fmt": ".1f"
+  },
+  "XmGptByGpt": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "XmGptByGptLo": {
+   "value": 21.243750000000002,
+   "fmt": ".1f"
+  },
+  "XmGptByGptHi": {
+   "value": 47.25,
+   "fmt": ".1f"
+  }
+ }
+}

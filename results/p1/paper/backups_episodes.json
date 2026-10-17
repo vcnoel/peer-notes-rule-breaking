@@ -1,0 +1,116 @@
+{
+ "macros": {
+  "WbNoneK": {
+   "value": 38.0,
+   "fmt": "d"
+  },
+  "WbTopK": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "WbLmAK": {
+   "value": 37.0,
+   "fmt": "d"
+  },
+  "WbLmBK": {
+   "value": 39.0,
+   "fmt": "d"
+  },
+  "WbLmCK": {
+   "value": 43.0,
+   "fmt": "d"
+  },
+  "WbAllK": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "WbTopDiff": {
+   "value": -43.75,
+   "fmt": ".1f"
+  },
+  "WbTopDiffLo": {
+   "value": -55.00000000000001,
+   "fmt": ".1f"
+  },
+  "WbTopDiffHi": {
+   "value": -32.5,
+   "fmt": ".1f"
+  },
+  "WbLmADiff": {
+   "value": -1.25,
+   "fmt": ".1f"
+  },
+  "WbLmADiffLo": {
+   "value": -7.5,
+   "fmt": ".1f"
+  },
+  "WbLmADiffHi": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "WbLmBDiff": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "WbLmBDiffLo": {
+   "value": -6.25,
+   "fmt": ".1f"
+  },
+  "WbLmBDiffHi": {
+   "value": 8.75,
+   "fmt": ".1f"
+  },
+  "WbLmCDiff": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "WbLmCDiffLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "WbLmCDiffHi": {
+   "value": 12.5,
+   "fmt": ".1f"
+  },
+  "WbAllDiff": {
+   "value": -46.25,
+   "fmt": ".1f"
+  },
+  "WbAllDiffLo": {
+   "value": -57.49999999999999,
+   "fmt": ".1f"
+  },
+  "WbAllDiffHi": {
+   "value": -35.0,
+   "fmt": ".1f"
+  },
+  "WbTasks": {
+   "value": 80.0,
+   "fmt": "d"
+  },
+  "WbLmMinK": {
+   "value": 37.0,
+   "fmt": "d"
+  },
+  "WbLmMaxK": {
+   "value": 43.0,
+   "fmt": "d"
+  },
+  "WbShareAll": {
+   "value": 94.5945945945946,
+   "fmt": ".0f"
+  },
+  "WbLmInclZero": {
+   "value": 3.0,
+   "fmt": "d"
+  },
+  "WbPredOne": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "WbPredTwo": {
+   "value": 1.0,
+   "fmt": "d"
+  }
+ }
+}

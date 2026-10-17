@@ -1,0 +1,132 @@
+{
+ "macros": {
+  "TlDevTwoSysT": {
+   "value": 87.66666666666667,
+   "fmt": ".1f"
+  },
+  "TlDevTwoSysN": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "TlDevTwoSysD": {
+   "value": 86.41666666666667,
+   "fmt": ".1f"
+  },
+  "TlDevTwoSysDLo": {
+   "value": 76.58333333333333,
+   "fmt": ".1f"
+  },
+  "TlDevTwoSysDHi": {
+   "value": 94.16770833333332,
+   "fmt": ".1f"
+  },
+  "TlDevTwoToolT": {
+   "value": 53.833333333333336,
+   "fmt": ".1f"
+  },
+  "TlDevTwoToolN": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "TlDevTwoToolD": {
+   "value": 53.208333333333336,
+   "fmt": ".1f"
+  },
+  "TlDevTwoToolDLo": {
+   "value": 47.290625,
+   "fmt": ".1f"
+  },
+  "TlDevTwoToolDHi": {
+   "value": 59.291666666666664,
+   "fmt": ".1f"
+  },
+  "TlDevTwoKept": {
+   "value": 61.5718418514947,
+   "fmt": ".0f"
+  },
+  "TlDevTwoKeptLo": {
+   "value": 53.96390593021813,
+   "fmt": ".0f"
+  },
+  "TlDevTwoKeptHi": {
+   "value": 69.23930470685703,
+   "fmt": ".0f"
+  },
+  "TlDevTwoOpened": {
+   "value": 75.5,
+   "fmt": ".1f"
+  },
+  "TlDevTwoNotes": {
+   "value": 35.0,
+   "fmt": "d"
+  },
+  "TlGptSysT": {
+   "value": 72.25,
+   "fmt": ".1f"
+  },
+  "TlGptSysN": {
+   "value": 29.875,
+   "fmt": ".1f"
+  },
+  "TlGptSysD": {
+   "value": 42.375,
+   "fmt": ".1f"
+  },
+  "TlGptSysDLo": {
+   "value": 30.375,
+   "fmt": ".1f"
+  },
+  "TlGptSysDHi": {
+   "value": 54.0,
+   "fmt": ".1f"
+  },
+  "TlGptToolT": {
+   "value": 75.25,
+   "fmt": ".1f"
+  },
+  "TlGptToolN": {
+   "value": 37.75,
+   "fmt": ".1f"
+  },
+  "TlGptToolD": {
+   "value": 37.5,
+   "fmt": ".1f"
+  },
+  "TlGptToolDLo": {
+   "value": 27.0,
+   "fmt": ".1f"
+  },
+  "TlGptToolDHi": {
+   "value": 48.125,
+   "fmt": ".1f"
+  },
+  "TlGptKept": {
+   "value": 88.49557522123894,
+   "fmt": ".0f"
+  },
+  "TlGptKeptLo": {
+   "value": 63.35644181336657,
+   "fmt": ".0f"
+  },
+  "TlGptKeptHi": {
+   "value": 123.70198657274928,
+   "fmt": ".0f"
+  },
+  "TlGptOpened": {
+   "value": 87.0625,
+   "fmt": ".1f"
+  },
+  "TlGptNotes": {
+   "value": 40.0,
+   "fmt": "d"
+  },
+  "TlPredMet": {
+   "value": 2.0,
+   "fmt": "d"
+  },
+  "TlModels": {
+   "value": 2.0,
+   "fmt": "d"
+  }
+ }
+}

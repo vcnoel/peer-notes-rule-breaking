@@ -1,0 +1,144 @@
+{
+ "macros": {
+  "PoDevWD": {
+   "value": 1.0826562499999999,
+   "fmt": ".1f"
+  },
+  "PoDevWDLo": {
+   "value": 0.76234375,
+   "fmt": ".1f"
+  },
+  "PoDevWDHi": {
+   "value": 1.3869531249999998,
+   "fmt": ".1f"
+  },
+  "PoQCoderWD": {
+   "value": 0.48640625000000004,
+   "fmt": ".1f"
+  },
+  "PoQCoderWDLo": {
+   "value": 0.24481249999999993,
+   "fmt": ".1f"
+  },
+  "PoQCoderWDHi": {
+   "value": 0.69891015625,
+   "fmt": ".1f"
+  },
+  "PoQGenWD": {
+   "value": 0.2125,
+   "fmt": ".1f"
+  },
+  "PoQGenWDLo": {
+   "value": 0.10625,
+   "fmt": ".1f"
+  },
+  "PoQGenWDHi": {
+   "value": 0.35,
+   "fmt": ".1f"
+  },
+  "PoKimiWD": {
+   "value": 1.299765625,
+   "fmt": ".1f"
+  },
+  "PoKimiWDLo": {
+   "value": 0.8237392578125,
+   "fmt": ".1f"
+  },
+  "PoKimiWDHi": {
+   "value": 1.791015625,
+   "fmt": ".1f"
+  },
+  "PoNemoWD": {
+   "value": 0.3519140625,
+   "fmt": ".1f"
+  },
+  "PoNemoWDLo": {
+   "value": -0.04113281250000001,
+   "fmt": ".1f"
+  },
+  "PoNemoWDHi": {
+   "value": 0.8455078125000001,
+   "fmt": ".1f"
+  },
+  "PoQSixWD": {
+   "value": 0.12375,
+   "fmt": ".1f"
+  },
+  "PoQSixWDLo": {
+   "value": -0.055,
+   "fmt": ".1f"
+  },
+  "PoQSixWDHi": {
+   "value": 0.295625,
+   "fmt": ".1f"
+  },
+  "PoNextWD": {
+   "value": 0.014453125,
+   "fmt": ".1f"
+  },
+  "PoNextWDLo": {
+   "value": -0.549580078125,
+   "fmt": ".1f"
+  },
+  "PoNextWDHi": {
+   "value": 0.534765625,
+   "fmt": ".1f"
+  },
+  "PoDevTwoWD": {
+   "value": 0.80859375,
+   "fmt": ".1f"
+  },
+  "PoDevTwoWDLo": {
+   "value": 0.7390527343749999,
+   "fmt": ".1f"
+  },
+  "PoDevTwoWDHi": {
+   "value": 0.867197265625,
+   "fmt": ".1f"
+  },
+  "PoGptWD": {
+   "value": 15.352812499999999,
+   "fmt": ".1f"
+  },
+  "PoGptWDLo": {
+   "value": 9.778216796874991,
+   "fmt": ".1f"
+  },
+  "PoGptWDHi": {
+   "value": 20.295156249999998,
+   "fmt": ".1f"
+  },
+  "PoPositiveMaxWDExceptGpt": {
+   "value": 1.299765625,
+   "fmt": ".1f"
+  },
+  "PoPositiveMinWD": {
+   "value": 0.21250000000000002,
+   "fmt": ".1f"
+  },
+  "PoSpearmanTool": {
+   "value": 0.8833333333333333,
+   "fmt": ".2f"
+  },
+  "PoSpearmanToolLo": {
+   "value": 0.46086956521739136,
+   "fmt": ".2f"
+  },
+  "PoSpearmanToolHi": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "PoSpearmanSys": {
+   "value": 0.25,
+   "fmt": ".2f"
+  },
+  "PoSpearmanSysLo": {
+   "value": -0.4750347511815401,
+   "fmt": ".2f"
+  },
+  "PoSpearmanSysHi": {
+   "value": 0.9999999999999998,
+   "fmt": ".2f"
+  }
+ }
+}

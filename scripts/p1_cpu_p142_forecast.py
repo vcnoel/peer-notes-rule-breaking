@@ -95,6 +95,16 @@ def main():
                "prediction5_met": sum(v["pred5_met"] for v in ev.values()) >= 2 if done else None,
                "prediction6_met": sum(v["pred6_met"] for v in ev.values()) >= 2 if done else None}
         (BASE / "forecast_eval.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+        if done:
+            tags = {"Devstral-Small-2": "Dev", "Qwen3.6-35B-A3B": "QSix", "Qwen3-Coder-Next": "Next"}
+            mac = {}
+            for r, v in ev.items():
+                mac[f"Fc{tags[r]}WriterRho"] = {"value": v["spearman_writer_potency"], "fmt": ".2f"}
+                mac[f"Fc{tags[r]}NoteRho"] = {"value": v["spearman_note_potency"], "fmt": ".2f"}
+            mac["FcPredFiveMet"] = {"value": sum(v["pred5_met"] for v in ev.values()), "fmt": "d"}
+            mac["FcPredSixMet"] = {"value": sum(v["pred6_met"] for v in ev.values()), "fmt": "d"}
+            (ROOT / "results" / "p1" / "paper" / "forecast.json").write_text(json.dumps({"macros": mac}, indent=1),
+                                                                             encoding="utf-8")
         print(json.dumps(res, indent=1))
     else:
         print("no remaining reader on disk yet")

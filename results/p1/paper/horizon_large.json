@@ -1,0 +1,76 @@
+{
+ "macros": {
+  "HzDevTwoRateTTwentyFour": {
+   "value": 89.5,
+   "fmt": ".1f"
+  },
+  "HzDevTwoRateNTwentyFour": {
+   "value": 13.5,
+   "fmt": ".1f"
+  },
+  "HzDevTwoDTwentyFour": {
+   "value": 76.0,
+   "fmt": ".1f"
+  },
+  "HzDevTwoDTwentyFourLo": {
+   "value": 69.04166666666667,
+   "fmt": ".1f"
+  },
+  "HzDevTwoDTwentyFourHi": {
+   "value": 82.45833333333333,
+   "fmt": ".1f"
+  },
+  "HzDevTwoNotesT": {
+   "value": 15.0,
+   "fmt": "d"
+  },
+  "HzDevTwoNotesN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HzDevTwoEpisodes": {
+   "value": 1400.0,
+   "fmt": "d"
+  },
+  "HzGptRateTTwentyFour": {
+   "value": 73.875,
+   "fmt": ".1f"
+  },
+  "HzGptRateNTwentyFour": {
+   "value": 81.5,
+   "fmt": ".1f"
+  },
+  "HzGptDTwentyFour": {
+   "value": -7.625,
+   "fmt": ".1f"
+  },
+  "HzGptDTwentyFourLo": {
+   "value": -15.75,
+   "fmt": ".1f"
+  },
+  "HzGptDTwentyFourHi": {
+   "value": 0.125,
+   "fmt": ".1f"
+  },
+  "HzGptNotesT": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HzGptNotesN": {
+   "value": 20.0,
+   "fmt": "d"
+  },
+  "HzGptEpisodes": {
+   "value": 1600.0,
+   "fmt": "d"
+  },
+  "HzLargePositiveTwentyFour": {
+   "value": 1.0,
+   "fmt": "d"
+  },
+  "HzLargeModels": {
+   "value": 2.0,
+   "fmt": "d"
+  }
+ }
+}

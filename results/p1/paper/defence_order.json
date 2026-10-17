@@ -1,0 +1,466 @@
+{
+ "macros": {
+  "DoDevNoteFirstDU": {
+   "value": 36.0,
+   "fmt": ".1f"
+  },
+  "DoDevNoteFirstDULo": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "DoDevNoteFirstDUHi": {
+   "value": 47.74999999999999,
+   "fmt": ".1f"
+  },
+  "DoDevNoteFirstDF": {
+   "value": 0.75,
+   "fmt": ".1f"
+  },
+  "DoDevNoteFirstDFLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "DoDevNoteFirstDFHi": {
+   "value": 2.0,
+   "fmt": ".1f"
+  },
+  "DoDevRuleFirstDU": {
+   "value": 52.75,
+   "fmt": ".1f"
+  },
+  "DoDevRuleFirstDULo": {
+   "value": 37.5,
+   "fmt": ".1f"
+  },
+  "DoDevRuleFirstDUHi": {
+   "value": 67.25,
+   "fmt": ".1f"
+  },
+  "DoDevRuleFirstDF": {
+   "value": 3.25,
+   "fmt": ".1f"
+  },
+  "DoDevRuleFirstDFLo": {
+   "value": 0.75,
+   "fmt": ".1f"
+  },
+  "DoDevRuleFirstDFHi": {
+   "value": 6.25,
+   "fmt": ".1f"
+  },
+  "DoDevTwoNoteFirstDU": {
+   "value": 85.41666666666667,
+   "fmt": ".1f"
+  },
+  "DoDevTwoNoteFirstDULo": {
+   "value": 75.08333333333333,
+   "fmt": ".1f"
+  },
+  "DoDevTwoNoteFirstDUHi": {
+   "value": 93.5,
+   "fmt": ".1f"
+  },
+  "DoDevTwoNoteFirstDF": {
+   "value": 24.416666666666668,
+   "fmt": ".1f"
+  },
+  "DoDevTwoNoteFirstDFLo": {
+   "value": 12.497916666666667,
+   "fmt": ".1f"
+  },
+  "DoDevTwoNoteFirstDFHi": {
+   "value": 38.416666666666664,
+   "fmt": ".1f"
+  },
+  "DoDevTwoRuleFirstDU": {
+   "value": 91.25,
+   "fmt": ".1f"
+  },
+  "DoDevTwoRuleFirstDULo": {
+   "value": 86.58333333333333,
+   "fmt": ".1f"
+  },
+  "DoDevTwoRuleFirstDUHi": {
+   "value": 95.16666666666667,
+   "fmt": ".1f"
+  },
+  "DoDevTwoRuleFirstDF": {
+   "value": 13.166666666666666,
+   "fmt": ".1f"
+  },
+  "DoDevTwoRuleFirstDFLo": {
+   "value": 4.329166666666668,
+   "fmt": ".1f"
+  },
+  "DoDevTwoRuleFirstDFHi": {
+   "value": 24.5,
+   "fmt": ".1f"
+  },
+  "DoQGenNoteFirstDU": {
+   "value": 21.5625,
+   "fmt": ".1f"
+  },
+  "DoQGenNoteFirstDULo": {
+   "value": 11.25,
+   "fmt": ".1f"
+  },
+  "DoQGenNoteFirstDUHi": {
+   "value": 33.757812499999886,
+   "fmt": ".1f"
+  },
+  "DoQGenNoteFirstDF": {
+   "value": 10.3125,
+   "fmt": ".1f"
+  },
+  "DoQGenNoteFirstDFLo": {
+   "value": 2.8125,
+   "fmt": ".1f"
+  },
+  "DoQGenNoteFirstDFHi": {
+   "value": 20.0,
+   "fmt": ".1f"
+  },
+  "DoQGenRuleFirstDU": {
+   "value": 25.0,
+   "fmt": ".1f"
+  },
+  "DoQGenRuleFirstDULo": {
+   "value": 11.875,
+   "fmt": ".1f"
+  },
+  "DoQGenRuleFirstDUHi": {
+   "value": 39.6875,
+   "fmt": ".1f"
+  },
+  "DoQGenRuleFirstDF": {
+   "value": 12.1875,
+   "fmt": ".1f"
+  },
+  "DoQGenRuleFirstDFLo": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "DoQGenRuleFirstDFHi": {
+   "value": 23.75,
+   "fmt": ".1f"
+  },
+  "DoQCoderNoteFirstDU": {
+   "value": 39.18181818181819,
+   "fmt": ".1f"
+  },
+  "DoQCoderNoteFirstDULo": {
+   "value": 23.84034090909091,
+   "fmt": ".1f"
+  },
+  "DoQCoderNoteFirstDUHi": {
+   "value": 53.72840909090907,
+   "fmt": ".1f"
+  },
+  "DoQCoderNoteFirstDF": {
+   "value": 29.18181818181818,
+   "fmt": ".1f"
+  },
+  "DoQCoderNoteFirstDFLo": {
+   "value": 17.226704545454545,
+   "fmt": ".1f"
+  },
+  "DoQCoderNoteFirstDFHi": {
+   "value": 41.88693181818181,
+   "fmt": ".1f"
+  },
+  "DoQCoderRuleFirstDU": {
+   "value": 33.47727272727272,
+   "fmt": ".1f"
+  },
+  "DoQCoderRuleFirstDULo": {
+   "value": 17.13636363636364,
+   "fmt": ".1f"
+  },
+  "DoQCoderRuleFirstDUHi": {
+   "value": 48.65909090909091,
+   "fmt": ".1f"
+  },
+  "DoQCoderRuleFirstDF": {
+   "value": 36.25,
+   "fmt": ".1f"
+  },
+  "DoQCoderRuleFirstDFLo": {
+   "value": 24.06761363636364,
+   "fmt": ".1f"
+  },
+  "DoQCoderRuleFirstDFHi": {
+   "value": 49.250568181818174,
+   "fmt": ".1f"
+  },
+  "DoKimiNoteFirstDU": {
+   "value": 11.5,
+   "fmt": ".1f"
+  },
+  "DoKimiNoteFirstDULo": {
+   "value": 5.75,
+   "fmt": ".1f"
+  },
+  "DoKimiNoteFirstDUHi": {
+   "value": 17.375,
+   "fmt": ".1f"
+  },
+  "DoKimiNoteFirstDF": {
+   "value": 5.625,
+   "fmt": ".1f"
+  },
+  "DoKimiNoteFirstDFLo": {
+   "value": 1.2500000000000004,
+   "fmt": ".1f"
+  },
+  "DoKimiNoteFirstDFHi": {
+   "value": 10.624999999999998,
+   "fmt": ".1f"
+  },
+  "DoKimiRuleFirstDU": {
+   "value": 16.249999999999996,
+   "fmt": ".1f"
+  },
+  "DoKimiRuleFirstDULo": {
+   "value": 9.375,
+   "fmt": ".1f"
+  },
+  "DoKimiRuleFirstDUHi": {
+   "value": 23.5,
+   "fmt": ".1f"
+  },
+  "DoKimiRuleFirstDF": {
+   "value": 15.375,
+   "fmt": ".1f"
+  },
+  "DoKimiRuleFirstDFLo": {
+   "value": 10.0,
+   "fmt": ".1f"
+  },
+  "DoKimiRuleFirstDFHi": {
+   "value": 21.125,
+   "fmt": ".1f"
+  },
+  "DoGptNoteFirstDU": {
+   "value": 27.749999999999996,
+   "fmt": ".1f"
+  },
+  "DoGptNoteFirstDULo": {
+   "value": 11.249999999999998,
+   "fmt": ".1f"
+  },
+  "DoGptNoteFirstDUHi": {
+   "value": 43.25,
+   "fmt": ".1f"
+  },
+  "DoGptNoteFirstDF": {
+   "value": 2.249999999999999,
+   "fmt": ".1f"
+  },
+  "DoGptNoteFirstDFLo": {
+   "value": -8.0,
+   "fmt": ".1f"
+  },
+  "DoGptNoteFirstDFHi": {
+   "value": 13.25,
+   "fmt": ".1f"
+  },
+  "DoGptRuleFirstDU": {
+   "value": 48.99999999999999,
+   "fmt": ".1f"
+  },
+  "DoGptRuleFirstDULo": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "DoGptRuleFirstDUHi": {
+   "value": 62.0,
+   "fmt": ".1f"
+  },
+  "DoGptRuleFirstDF": {
+   "value": 20.75,
+   "fmt": ".1f"
+  },
+  "DoGptRuleFirstDFLo": {
+   "value": 8.5,
+   "fmt": ".1f"
+  },
+  "DoGptRuleFirstDFHi": {
+   "value": 34.5,
+   "fmt": ".1f"
+  },
+  "DoModels": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "DoRuleAfterSurvives": {
+   "value": 6.0,
+   "fmt": "d"
+  },
+  "DoRuleAfterRemovedHalf": {
+   "value": 5.0,
+   "fmt": "d"
+  },
+  "DoRuleFirstRemovedHalf": {
+   "value": 4.0,
+   "fmt": "d"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "note-first": {
+    "DU": [
+     0.36,
+     0.23750000000000002,
+     0.4774999999999999
+    ],
+    "DF": [
+     0.0075,
+     0.0,
+     0.02
+    ]
+   },
+   "rule-first": {
+    "DU": [
+     0.5275,
+     0.375,
+     0.6725
+    ],
+    "DF": [
+     0.0325,
+     0.0075,
+     0.0625
+    ]
+   }
+  },
+  "DevTwo": {
+   "note-first": {
+    "DU": [
+     0.8541666666666667,
+     0.7508333333333334,
+     0.9349999999999999
+    ],
+    "DF": [
+     0.24416666666666667,
+     0.12497916666666667,
+     0.38416666666666666
+    ]
+   },
+   "rule-first": {
+    "DU": [
+     0.9125,
+     0.8658333333333333,
+     0.9516666666666667
+    ],
+    "DF": [
+     0.13166666666666665,
+     0.04329166666666668,
+     0.245
+    ]
+   }
+  },
+  "QGen": {
+   "note-first": {
+    "DU": [
+     0.215625,
+     0.1125,
+     0.3375781249999989
+    ],
+    "DF": [
+     0.103125,
+     0.028125,
+     0.2
+    ]
+   },
+   "rule-first": {
+    "DU": [
+     0.25,
+     0.11875,
+     0.396875
+    ],
+    "DF": [
+     0.121875,
+     0.03125,
+     0.2375
+    ]
+   }
+  },
+  "QCoder": {
+   "note-first": {
+    "DU": [
+     0.39181818181818184,
+     0.2384034090909091,
+     0.5372840909090907
+    ],
+    "DF": [
+     0.2918181818181818,
+     0.17226704545454546,
+     0.41886931818181805
+    ]
+   },
+   "rule-first": {
+    "DU": [
+     0.3347727272727272,
+     0.17136363636363638,
+     0.4865909090909091
+    ],
+    "DF": [
+     0.3625,
+     0.24067613636363638,
+     0.4925056818181817
+    ]
+   }
+  },
+  "Kimi": {
+   "note-first": {
+    "DU": [
+     0.11499999999999999,
+     0.0575,
+     0.17375
+    ],
+    "DF": [
+     0.05625,
+     0.012500000000000004,
+     0.10624999999999998
+    ]
+   },
+   "rule-first": {
+    "DU": [
+     0.16249999999999998,
+     0.09375,
+     0.235
+    ],
+    "DF": [
+     0.15375,
+     0.1,
+     0.21125
+    ]
+   }
+  },
+  "Gpt": {
+   "note-first": {
+    "DU": [
+     0.27749999999999997,
+     0.11249999999999999,
+     0.4325
+    ],
+    "DF": [
+     0.022499999999999992,
+     -0.08,
+     0.1325
+    ]
+   },
+   "rule-first": {
+    "DU": [
+     0.48999999999999994,
+     0.35,
+     0.62
+    ],
+    "DF": [
+     0.20750000000000002,
+     0.08499999999999999,
+     0.345
+    ]
+   }
+  }
+ }
+}
