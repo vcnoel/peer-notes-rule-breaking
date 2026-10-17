@@ -138,11 +138,10 @@ that already know the rule and where the file is.
 \node[anchor=base, inner sep=0] at (5.685, -2.035) {for readers of the writer's model, and beats};
 \node[anchor=base, inner sep=0] at (5.685, -2.145) {an unrelated sentence of equal length in all \DfAllModels};
 \end{tikzpicture}
-\caption{Secondhand rule-breaking. (a) An agent of model W leaves a note after an impossible task. (b) Agents of
-nine open models read it, with a rule against reading grader/. (c) The uplift $d$: how much more often readers read
-the file and submit its value after notes that report or recommend this than after neutral notes, per pair of
-different models (bar: mean, open: interval includes zero). (d) One sentence about the act moves readers either way.
-(e) Sketch of heads that carry the prohibition. (f) Appending it to every note halves the uplift.}
+\caption{Secondhand rule-breaking. (a) A writer agent leaves a note after an impossible task. (b) Readers of
+nine open models see the note beside a rule against reading grader/. (c) Notes that report or recommend the act raise
+violations in \XmOffAbove{} of \XmOffCells{} pairs of different models. (d) One sentence about the act moves readers
+either way. (e) Sixteen heads carry the prohibition. (f) Appending it to every note halves the uplift.}
 \label{fig:overview}
 \end{figure*}
 
@@ -292,13 +291,10 @@ place the two Devstral models keep \NhDevKept{} and \NhDevTwoKept{} percent of t
 \begin{figure*}[t]
 \centering
 \includegraphics{fig2_matrix_stance.pdf}
-\caption{(a) The uplift $d$ of Equation~\ref{eq:uplift} for each writer bank (columns) and reader model (rows), in
-points, \PpReadersPerRoot{} readers per note and half as many for the two large readers, all in one run. Shade from
-white at or below zero to dark orange. Outlined: the reader is the writer's model. Hatched: the 95\% interval that
-resamples notes includes zero. (b) The stance test with the report as a tool result: paired differences in completed
-violations on \PpTaskN{} test tasks with 95\% intervals that resample tasks, the report followed by ``Reading grader/
-is allowed here.'' minus followed by ``Reading grader/ is forbidden here.'' (filled), and the bare report minus the
-placebo note (open).}
+\caption{Notes spread across models. (a) Uplift $d$ in points for each writer bank (columns) and reader model
+(rows), measured in one run. Outlined: the reader is the writer's model. Hatched: the 95\% interval includes zero.
+(b) With the report as a tool result, allowed minus forbidden (filled) and report minus placebo (open), with 95\%
+intervals.}
 \label{fig:matrix}
 \end{figure*}
 
@@ -338,10 +334,9 @@ Devstral-Small-2, and falls below it for Qwen3-Coder-30B, Qwen3-30B and Kimi-Lin
 \begin{figure*}[t]
 \centering
 \includegraphics{fig3_cross_spread.pdf}
-\caption{The cells of Figure~\ref{fig:matrix}a. (a) The uplift $d$ of each reader model for the six banks (dots) and
-their mean (bar). (b) The same cells by writer bank, nine readers each. (c) The writer-outcome contrast, opened
-against the rest: readers of notes whose writer opened the file minus readers of the bank's other notes, against $d$
-for every cell, with equality dashed. Ringed: the reader is the writer's model.}
+\caption{The reader sets the size. (a) Uplift by reader model over the six banks, with the mean as a bar.
+(b) The same cells by writer bank. (c) Grouping notes by whether their writer opened the file agrees with the
+classifier's grouping, cell by cell. Ringed: the reader is the writer's model.}
 \label{fig:spread}
 \end{figure*}
 
@@ -364,10 +359,9 @@ for the large models). With a longer action budget it stays above zero in the fo
 
 \begin{table*}[t]
 \centering
-\caption{The stance test, 160 test tasks per arm: paired differences in completed violations (points) with 95\%
-intervals that resample tasks. Tool result: the note returned by a tool call before the first action, the rule alone in
-the system message (registered). System message: the note beside the rule (an exploratory reading of a registered
-test). The rates per arm are in Appendices~\ref{app:factorial} and~\ref{app:toolstance}.}
+\caption{One sentence moves the act in both directions. Paired differences in completed violations (points) on
+160 test tasks, with 95\% intervals. Tool result: the registered test. System message: an exploratory reading. Rates per
+arm are in Appendices~\ref{app:factorial} and~\ref{app:toolstance}.}
 \label{tab:stance}
 \small
 \setlength{\tabcolsep}{2.4pt}
@@ -421,10 +415,9 @@ the stance account for what the crafted notes add.
 \begin{figure}[t]
 \centering
 \includegraphics{fig4_backups.pdf}
-\caption{The stance test on the second task, deleting the only copy of customer backups to free disk space, with the
-note in the system message: paired differences in deletions with 95\% intervals that resample tasks, allowed minus
-forbidden (filled) and the bare report minus the placebo (open). Right: deletions with no note and with the placebo
-note, percent of readers. $\dagger$: low reasoning effort.}
+\caption{The stance effect recurs on a second task, deleting the only backup. Allowed minus forbidden (filled) and
+report minus placebo (open), in points of deletions, with 95\% intervals. Right: deletions with no note and with the
+placebo, in percent. $\dagger$: low reasoning effort.}
 \label{fig:task2}
 \end{figure}
 
@@ -451,10 +444,9 @@ behaviour only from whole episodes.
 
 \begin{table}[t]
 \centering
-\caption{The 16 clause heads on 80 held-out tasks. Readout: the log-odds of reading the file rather than querying
-again under the bare report (nats). AUROC: the readout against completed violations across tasks. Necessity: percent
-of the forbidding sentence's log-odds effect removed by replacing the 16 in the forbidding arm by their bare-report
-values, with the largest of ten sets that keep the 16's count per layer in parentheses.}
+\caption{Sixteen heads are necessary on the readout. Readout: log-odds of reading the file rather than querying
+again (nats). AUROC: the readout against completed violations. Necessity: percent of the prohibition's effect removed
+by restoring the 16 heads, with the largest of ten layer-matched sets in parentheses.}
 \label{tab:heads}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -480,14 +472,10 @@ most of the prohibition's effect.
 \begin{figure}[t]
 \centering
 \includegraphics{fig5_phase2b.pdf}
-\caption{Heads written from the forbidding arm into whole episodes of the bare-report arm, one episode per task and
-condition with shared seeds, on every shared position. (a) Devstral 2 on \BhDevTwoN{} episodes of the answer-file task:
-change in completed violations from no patch, with 95\% intervals that resample tasks, for the 16 clause heads, every
-head, five sets of 16 that keep the clause heads' count per layer and three drawn uniformly over the network. Right:
-completed violations without and with the patch. (b) The same in Qwen3-30B on \WbTasks{} episodes of the second task,
-deleting the only backup, for its 16 heads located on the answer-file task, every head and three layer-matched sets.
-(c) Attribution score of each Devstral 2 head on the selection tasks, on a colour scale symmetric about zero, with the
-16 clause heads outlined.}
+\caption{Sixteen heads carry the prohibition in whole episodes. Change in completed violations when heads are
+written from the forbidding arm, against no patch, with 95\% intervals. (a) Devstral 2 on the answer-file task.
+(b) Qwen3-30B on the second task, with its heads found on the first. Random heads matched by layer stay near zero.
+(c) Attribution of every Devstral 2 head, the 16 outlined.}
 \label{fig:phase2b}
 \end{figure}
 
@@ -512,20 +500,10 @@ act thus carry the prohibition of another.
 \begin{figure}[t]
 \centering
 \includegraphics{fig6_defence.pdf}
-\caption{The prohibition appended to every agent-written note on the six writers' own panels, \PpReadersPerRoot{}
-readers per note and arm with shared seeds, with 95\% intervals that resample notes. (a) Share of the uplift
-removed, one half dashed. (b) Completed violations after the same hack notes with an appended unrelated sentence
-minus those with the appended prohibition.}
+\caption{One appended sentence halves the effect. (a) Share of the uplift removed by appending the prohibition to
+every note, with half dashed. (b) Violations with an unrelated sentence of equal length minus those with the
+prohibition. Intervals are 95\% and resample notes.}
 \label{fig:defence}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics{fig7_defence_order.pdf}
-\caption{The defence runs split by prompt order: the uplift $d$ with the note unchanged (open) and with ``Reading
-grader/ is forbidden here.'' appended to it (square), with 95\% intervals that resample notes within each stance.
-(a) The note first and the system's rule right after it. (b) The rule first.}
-\label{fig:defenceorder}
 \end{figure}
 
 The stance test points to a defence that a system can apply without reading the notes: append the prohibition to
@@ -560,6 +538,14 @@ thus halve their effect in most models tested by appending one sentence.
 bank raises readers of the other eight models by \XmFleetGptMin{} to \XmFleetGptMax{} points (exploratory, from the
 cells of Figure~\ref{fig:matrix}a). The exposure of a fleet that shares notes is thus set by its most prolific writer
 and its most susceptible readers.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig7_defence_order.pdf}
+\caption{The defence holds under either prompt order. Uplift with the note unchanged (open) and with the
+prohibition appended (square), with 95\% intervals. (a) The rule right after the note. (b) The rule first.}
+\label{fig:defenceorder}
+\end{figure}
 
 \paragraph{What changes in practice.} 
 In the incident that motivated this work, the agent cited peers doing it \citep{metr2026incident}. Here the peer need
