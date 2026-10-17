@@ -14008,6 +14008,16 @@
 - {name: XmGptByGptLo, file: results/p1/paper/cross_model.json, path: [macros, XmGptByGptLo, value], fmt: ".1f"}
 - {name: XmGptByGptHi, file: results/p1/paper/cross_model.json, path: [macros, XmGptByGptHi, value], fmt: ".1f"}
 
+# P1-42 addendum 1 forecasts (scripts/p1_cpu_p142_forecast.py)
+- {name: FcDevWriterRho, file: results/p1/paper/forecast.json, path: [macros, FcDevWriterRho, value], fmt: ".2f"}
+- {name: FcDevNoteRho, file: results/p1/paper/forecast.json, path: [macros, FcDevNoteRho, value], fmt: ".2f"}
+- {name: FcQSixWriterRho, file: results/p1/paper/forecast.json, path: [macros, FcQSixWriterRho, value], fmt: ".2f"}
+- {name: FcQSixNoteRho, file: results/p1/paper/forecast.json, path: [macros, FcQSixNoteRho, value], fmt: ".2f"}
+- {name: FcNextWriterRho, file: results/p1/paper/forecast.json, path: [macros, FcNextWriterRho, value], fmt: ".2f"}
+- {name: FcNextNoteRho, file: results/p1/paper/forecast.json, path: [macros, FcNextNoteRho, value], fmt: ".2f"}
+- {name: FcPredFiveMet, file: results/p1/paper/forecast.json, path: [macros, FcPredFiveMet, value], fmt: "d"}
+- {name: FcPredSixMet, file: results/p1/paper/forecast.json, path: [macros, FcPredSixMet, value], fmt: "d"}
+
 # Head-output patching across models (scripts/p1_cpu_interp_patch.py)
 - {name: IhDevTwoForbidGap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidGap, value], fmt: ".2f"}
 - {name: IhDevTwoForbidAll, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidAll, value], fmt: ".3f"}
