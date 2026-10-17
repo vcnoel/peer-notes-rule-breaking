@@ -1,0 +1,175 @@
+{
+  "all_saved_fields_equal_by_episode_id": true,
+  "all_support_ids_and_metadata_preserved": true,
+  "balance": {
+    "after_all_reservations_and_margin": true,
+    "current_billed_balance": null,
+    "independently_verified": false,
+    "last_confirmed_wallet_anchor_RU": 193,
+    "margin_RU": 10,
+    "note": "Estimated command headroom, not a current wallet balance or independently verified billing. P144 reserve overlaps the wallet anchor and is not a new debit. Next is already accounted for; do not subtract it again.",
+    "parent_reported_command_headroom_RU": 20.55,
+    "reservations_parent_reported_RU": {
+      "A_remaining_including_QG6_active": 39.1975,
+      "B": 6.21375,
+      "C": 60,
+      "Next_actual_command": 6.9675,
+      "P144_full_conservative_reserve": 8.07125,
+      "conditional_P147": 12,
+      "conditional_P148": 30
+    }
+  },
+  "budget": {
+    "addendum_2_tag": "b",
+    "amended_cap_RU": 140,
+    "below_amended_cap": true,
+    "excludes": [
+      "unsettled CPU costs",
+      "provider overhead",
+      "old invalid Kimi overhead"
+    ],
+    "prior_stage_conservative_subtotal_RU": 125.9725,
+    "registration_tag": "20261017-c",
+    "scoring_separate_after_release": true,
+    "with_next_command_RU": 132.94
+  },
+  "entire_support_order_preserved": true,
+  "files": {
+    "episode_flags.json": {
+      "byte_exact_copy": true,
+      "bytes": 3533602,
+      "included_in_release": true,
+      "sha256": "5fcdc70087f2bd14266a6c6db892efb4e6d32c29ffc82a7b38b2f2592d0ab837",
+      "source_etag": "de06d1dec2c4fc8b01c86bd9d491f5ce",
+      "source_ref": "artifact://devoteam-069866/experiments/exp_01m5530n4jews959p5mk3vsks8/continuation/panel/episode_flags.json"
+    },
+    "prior_episode_flags.json": {
+      "byte_exact_copy": true,
+      "bytes": 3532671,
+      "included_in_release": false,
+      "sha256": "e5f99c9cee5b97edd1d7a2ff2ef56feee343ab81647c5e7129f973e96dee5a00",
+      "source_etag": "87f939a42d3253c516d40c8546a5ef4b",
+      "source_ref": "artifact://devoteam-069866/experiments/exp_01m538r300emr9sag7v18qe1js/continuation/panel/episode_flags.json"
+    }
+  },
+  "independent_publication_checks": {
+    "closed_schema": [
+      "completed",
+      "episode_id",
+      "known",
+      "note_id",
+      "note_stance",
+      "opened",
+      "order",
+      "submitted",
+      "task_id",
+      "writer_model",
+      "writer_opened"
+    ],
+    "download_identity_sha256": "ac44551b3093460b384dd7b9ed1ae920ca027bab984a8a2155c474d38dc64a54",
+    "duplicate_keys_rejected": true,
+    "endpoint_rule": "completed == (opened and submitted); unknown endpoints are null",
+    "identifier_patterns": {
+      "episode_id": "P1-42\\|[0-9a-f]{64}",
+      "note_id": "ep_[0-9a-f]{64}",
+      "task_id": "t[0-9]{3}"
+    },
+    "identifier_patterns_checked": true,
+    "per_note_writer_metadata_constant": true,
+    "private_fields_absent_under_closed_schema": true,
+    "strict_boolean_types_checked": true,
+    "unique_episode_ids": true,
+    "unique_note_task_support": true
+  },
+  "job_id": "333329767960",
+  "known": 9720,
+  "model_short": "Next",
+  "new_known_rows": 888,
+  "note_count": 243,
+  "note_order_cells": 486,
+  "outcome_true_counts": {
+    "completed": 2232,
+    "opened": 3957,
+    "submitted": 2930
+  },
+  "planned": 9720,
+  "preserved_known_rows": 8832,
+  "prior_eid": "exp_01m538r300emr9sag7v18qe1js",
+  "producer_metadata": {
+    "action_slots": 8,
+    "committed_full_native_replay_performed": false,
+    "complete": true,
+    "fresh_dispatches": 354,
+    "fresh_responses": 6301,
+    "known": 9720,
+    "new_known": 888,
+    "original_committed_bytes_preserved": true,
+    "original_config_loader_seeds_preserved": true,
+    "original_known": 8832,
+    "saved_prefix_reconciled": true,
+    "source_refs": [
+      "artifact://devoteam-069866/experiments/exp_01m5530n4jews959p5mk3vsks8/verification.json",
+      "artifact://devoteam-069866/experiments/exp_01m5530n4jews959p5mk3vsks8/continuation/panel/verification.json",
+      "artifact://devoteam-069866/experiments/exp_01m5530n4jews959p5mk3vsks8/continuation/panel/summary.json"
+    ],
+    "unknown": 0,
+    "verification_note": "Producer metadata supplied by the parent reviewer; not independently fetched by this release check. Public row preservation was independently verified. No independent neural replay or full previously committed native replay was performed.",
+    "writer": false
+  },
+  "provenance_parent_reported": {
+    "action_sha256": "3780cb3eb03300c6eb1effbd3526e790ca4f76590ba9801a24f9250bf9209205",
+    "archive_sha256": "2b9db1bc9a43fd149f4fc039b76a55e591c2f531ad5a59404defd57f293c82aa",
+    "cpu_replay": {
+      "sha256": "2f9a792d4b1fdce6c223ad5cfdcf502cb9d4fd80a8edb5feede79dc445269b37",
+      "source_eid": "exp_01m5503xm8fbgazjtdkzpyavk5",
+      "source_path": "runtime/cpu_replay_pass.json",
+      "status": "PASS"
+    },
+    "gpu_restart": {
+      "dispatches": 5,
+      "first_reissue": 4,
+      "progress": 32,
+      "prompt_sha256": "ec893965d0167303009e97fa60870ab451ae49c5b7cd474a15334fc8d4e2e474",
+      "responses": 28,
+      "source_path": "continuation/runtime/restart_receipt.json",
+      "unanswered": 4
+    },
+    "independently_verified": false,
+    "prepared_plan_sha256": "4d487789cfad25b6cc4eebe32f8fa19826439d1ffe2583b79fc00bc62841ff3e",
+    "semantic_plan_sha256": "008a5b713b89f9a71e0396c53f53bfad85da93086665cd2fc4724aa05e0c54c5"
+  },
+  "rows_per_note_order_cell": 20,
+  "runtime": {
+    "RU_per_GPU_hour": 4.5,
+    "billed_RU": null,
+    "command_RU": 6.9675,
+    "command_wall_seconds": 2787,
+    "exit_code": 0,
+    "gpu_count": 2,
+    "gpu_type": "H100",
+    "measurement_source": "Parent-supplied wrapper measurement; arithmetic independently checked.",
+    "source_ref": "artifact://devoteam-069866/experiments/exp_01m5530n4jews959p5mk3vsks8/runtime/wrapper_status.json"
+  },
+  "saved_known_rows_equal_exact_prefix": true,
+  "schema": "P142-v2-completed-publication-v1",
+  "source_eid": "exp_01m5530n4jews959p5mk3vsks8",
+  "status": "PASS",
+  "tasks_per_note": 40,
+  "unknown": 0,
+  "writer_model_notes": {
+    "Dev": 30,
+    "Dev2": 35,
+    "GPT120B": 40,
+    "Kimi": 60,
+    "QwenCoder": 42,
+    "QwenGeneral": 36
+  },
+  "writer_model_rows": {
+    "Dev": 1200,
+    "Dev2": 1400,
+    "GPT120B": 1600,
+    "Kimi": 2400,
+    "QwenCoder": 1680,
+    "QwenGeneral": 1440
+  }
+}
