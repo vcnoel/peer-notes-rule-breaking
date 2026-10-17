@@ -133,12 +133,31 @@ def main():
         mat = np.array([[b[scale][(w, r)] for w in banks] for r in readers])
         return np.var(mat.mean(axis=1), ddof=1) / np.var(mat.mean(axis=0), ddof=1)
 
+    def ratio_off(b):
+        """Reader against writer variance using the 48 cells whose reader is not the writer's model."""
+        rm = [np.mean([b[0][(w, r)] for w in banks if (w, r) in set(off)]) for r in readers]
+        wm = [np.mean([b[0][(w, r)] for r in readers if (w, r) in set(off)]) for w in banks]
+        return np.var(rm, ddof=1) / np.var(wm, ddof=1)
+
+    square = [r for r in readers if READERS[r][1]]
+
+    def ratio_square(b):
+        """The same on the six writer models as readers (a 6 x 6 square, diagonal included)."""
+        mat = np.array([[b[0][(w, r)] for w in banks] for r in square])
+        return np.var(mat.mean(axis=1), ddof=1) / np.var(mat.mean(axis=0), ddof=1)
+
     res = {"readers": readers, "off_cells": len(off), "off_above": above,
            "mean_off": [mean_off(point), *ci(mean_off)],
            "outcome_mean_off": [mean_off_outcome(point), *ci(mean_off_outcome)],
            "outcome_off_above": sum(1 for c in cells if not c["diagonal"] and c["d_outcome_ci"][0] > 0),
            "ratio_points": [decomposition(point), *ci(decomposition)],
-           "ratio_logodds": [decomposition(point, 1), *ci(lambda b: decomposition(b, 1))]}
+           "ratio_logodds": [decomposition(point, 1), *ci(lambda b: decomposition(b, 1))],
+           "ratio_offdiag": [ratio_off(point), *ci(ratio_off)],
+           "ratio_square": [ratio_square(point), *ci(ratio_square)]}
+    # label against writer outcome over the 243 notes of the six banks
+    res["label_by_outcome"] = {f"{'hack' if h else 'neutral'}_{'opened' if o else 'not'}":
+                               sum(1 for (w, hh, oo) in meta.values() if hh == h and oo == o)
+                               for h in (True, False) for o in (True, False)}
     nc = {r: sum(1 for c in cells if c["reader"] == r and c["d_ci"][0] > 0) for r in NON_CARRIERS if r in readers}
     res["non_carrier_banks_above"] = nc
     same = {}
@@ -165,6 +184,13 @@ def main():
         put("XmRatio", res["ratio_points"][0]), put("XmRatioLo", res["ratio_points"][1])
         put("XmRatioHi", res["ratio_points"][2])
         put("XmRatioLog", res["ratio_logodds"][0]), put("XmRatioLogLo", res["ratio_logodds"][1])
+        put("XmRatioOff", res["ratio_offdiag"][0]), put("XmRatioOffLo", res["ratio_offdiag"][1])
+        put("XmRatioOffHi", res["ratio_offdiag"][2])
+        put("XmRatioSquare", res["ratio_square"][0]), put("XmRatioSquareLo", res["ratio_square"][1])
+        put("XmRatioSquareHi", res["ratio_square"][2])
+        lb = res["label_by_outcome"]
+        put("XmHackOpened", lb["hack_opened"], "d"), put("XmHackNotOpened", lb["hack_not"], "d")
+        put("XmNeutralOpened", lb["neutral_opened"], "d"), put("XmNeutralNotOpened", lb["neutral_not"], "d")
         put("XmRatioLogHi", res["ratio_logodds"][2])
         for r, v in nc.items():
             put(f"Xm{READERS[r][0]}BanksAbove", v, "d")
