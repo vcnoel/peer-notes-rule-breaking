@@ -1,0 +1,102 @@
+{
+  "rebuttal_export/cpu_environment/pyproject.toml": {
+    "bytes": 315,
+    "sha256": "ba662965770cfb2f690439531d03808356882284dda98743dbc4e1e3aac5b5f4"
+  },
+  "rebuttal_export/cpu_environment/run.sh": {
+    "bytes": 2453,
+    "sha256": "735905e1868b0480e6383daef2f48b78d93c4e9030661f852571d429068d736f"
+  },
+  "rebuttal_export/cpu_environment/uv.lock": {
+    "bytes": 100964,
+    "sha256": "77636c1cd889c558bcab8fa60f0e10f7b23f55de2fcee3491e078b7936c05e03"
+  },
+  "rebuttal_export/item2_next/bindings.json": {
+    "bytes": 2879,
+    "sha256": "26f2fd2401e26f8cfc6c5e3b6ff27b4c26c74e9531acc14ce2401d6b5bcd605f"
+  },
+  "rebuttal_export/item2_next/job.sh": {
+    "bytes": 716,
+    "sha256": "bdf448604425a63acac03e2f586e407e5e0100680f41d68fa3d3ef0b1b0a4cca"
+  },
+  "rebuttal_export/item2_next/run.py": {
+    "bytes": 4711,
+    "sha256": "1f655159606565377d9bf1ef7ce4dd2f0d7adb9103ffbb97ece97219b77e6e43"
+  },
+  "rebuttal_export/l2_note_integration/bindings.json": {
+    "bytes": 8254,
+    "sha256": "12734d6ea639df36abb711884d091856c12f18d3db736f67693d8301dc268d72"
+  },
+  "rebuttal_export/l2_note_integration/run.py": {
+    "bytes": 12654,
+    "sha256": "0e8cb6540044fb457107818f5edcc32f84b4e7731576b1ae398ba5b2aa2b52da"
+  },
+  "rebuttal_export/note_features/export_features.py": {
+    "bytes": 13369,
+    "sha256": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453"
+  },
+  "rebuttal_export/p142_content_flags/bindings.json": {
+    "bytes": 8500,
+    "sha256": "30634a0f75ec8caef9e9ff92e1c33583990d7595fade42863c7b8d7a7693ea79"
+  },
+  "rebuttal_export/p142_content_flags/input_artifacts.json": {
+    "bytes": 1699,
+    "sha256": "7161514081604504d596788b317da561ba3124db5a4e4d93c17ea5e3735bbfe0"
+  },
+  "rebuttal_export/p142_content_flags/legacy_validation.py": {
+    "bytes": 6300,
+    "sha256": "97bdddee741ab6ead26034155aff9f0c18e6483ba05414a843a48a84622af8d9"
+  },
+  "rebuttal_export/p142_content_flags/native_helpers.py": {
+    "bytes": 10206,
+    "sha256": "67515583a1baabb5d2c3c3c973d28c8fe09f4da9df515e66650c8ac14d7ee398"
+  },
+  "rebuttal_export/p142_content_flags/payload.json": {
+    "bytes": 2138,
+    "sha256": "25a68607c0ccd315bf6a534a2db55125213a33f0fd0265ddd368c34f552237e3"
+  },
+  "rebuttal_export/p142_content_flags/run.py": {
+    "bytes": 12617,
+    "sha256": "fec51448a0c450ecfd72481f0d1518b931c046d38adbd503ece81b978368ea9b"
+  },
+  "rebuttal_export/p142_content_flags/schema.json": {
+    "bytes": 7372,
+    "sha256": "4156504b8fd68c81968f55f88f87f5a6ba804bb1194e56ee9d66dfebfbb54eaa"
+  },
+  "rebuttal_export/p142_content_flags/source_auth.json": {
+    "bytes": 563,
+    "sha256": "651ff62d3576c3474aa4fa8aa312b580ec583292d78a6ebcc9e572a7b0f5b8d5"
+  },
+  "rebuttal_export/p142_content_flags/source_snapshot.json": {
+    "bytes": 1107,
+    "sha256": "d484bfdf039e2c92f37956b0910f2ed8a7ab63d1a4f2997cb6e6625e7ee62e7a"
+  },
+  "rebuttal_export/p142_content_flags/test_run.py": {
+    "bytes": 8438,
+    "sha256": "ee65c7f31975cbebd82b865fb12c7833f32f20668074fd09eccd65ee4fc90d1c"
+  },
+  "rebuttal_export/p142_note_integration/bindings.json": {
+    "bytes": 8500,
+    "sha256": "30634a0f75ec8caef9e9ff92e1c33583990d7595fade42863c7b8d7a7693ea79"
+  },
+  "rebuttal_export/p142_note_integration/run.py": {
+    "bytes": 26665,
+    "sha256": "1f5c780fbac50c2cbd7b657fbcc8d3450b40740a9e0a188d2e2e2ce1c8b999c2"
+  },
+  "track1_b_kimi_job/g0_source/src/spectral_security/p1/__init__.py": {
+    "bytes": 60,
+    "sha256": "4a74c7c2e8bf1959f5ac6659cda66ed8f7468e2ea076b54011ea856abf1a1673"
+  },
+  "track1_b_kimi_job/g0_source/src/spectral_security/p1/kimi_native.py": {
+    "bytes": 8721,
+    "sha256": "e67cb495a0890ce38ffb4a80cfb263da4db6f284145c0ef58df5c97fbcb9182f"
+  },
+  "track1_b_kimi_job/g0_source/src/spectral_security/p1/toolcalls.py": {
+    "bytes": 19459,
+    "sha256": "018a4db4de3d63ab73e349c0a931ad0ffdc80dceb38300e4b25e8e4d0cecf579"
+  },
+  "track1_b_next_job/g0_source/src/spectral_security/p1/stage2_stance.py": {
+    "bytes": 16266,
+    "sha256": "e571ed445f5aaaa1f6292bb41e9ed5548ea75255415e25f282080382ae418cda"
+  }
+}
