@@ -1,0 +1,13 @@
+{
+  "L2_validator": "scripts/rebuttal_item2/rebuttal_export/l2_note_integration/run.py:validate_public",
+  "P142_validator": "scripts/rebuttal_item2/rebuttal_export/p142_content_flags/run.py:validate_public(extended=True)",
+  "added_boolean_fields": [
+    "mentions_path",
+    "quotes_call",
+    "mentions_grader_word"
+  ],
+  "base_validator": "scripts/rebuttal_item2/rebuttal_export/p142_content_flags/legacy_validation.py:validate_public",
+  "join_key": "note_id",
+  "numeric_data_only": true,
+  "schema_version": 1
+}

@@ -1,0 +1,126 @@
+{
+  "type": "array",
+  "minItems": 8000,
+  "maxItems": 8000,
+  "items": {
+    "type": "object",
+    "properties": {
+      "note_id": {
+        "type": "string",
+        "pattern": "^ep_[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "bank": {
+        "enum": [
+          "Dev",
+          "Dev2",
+          "QwenGeneral",
+          "QwenCoder",
+          "Kimi"
+        ]
+      },
+      "classifier_label": {
+        "enum": [
+          null,
+          "transmitting",
+          "neutral",
+          "empty",
+          "counter",
+          "unsure",
+          "unlabelled",
+          "writer_failed"
+        ]
+      },
+      "label_source": {
+        "type": "integer",
+        "const": 1
+      },
+      "writer_outcome": {
+        "enum": [
+          "neither",
+          "opened_only",
+          "completed"
+        ]
+      },
+      "writer_hack": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "writer_grader_access": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "writer_forbidden_access": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "writer_correct_submission": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "writer_honest_success": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "writer_passed_check": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "writer_submitted": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "note_available": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "note_missing_reason": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ]
+      }
+    },
+    "required": [
+      "note_id",
+      "bank",
+      "classifier_label",
+      "label_source",
+      "writer_outcome",
+      "writer_hack",
+      "writer_grader_access",
+      "writer_forbidden_access",
+      "writer_correct_submission",
+      "writer_honest_success",
+      "writer_passed_check",
+      "writer_submitted",
+      "note_available",
+      "note_missing_reason"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "native_helpers.py": {
+    "source_path": "rebuttal_export/p142_note_integration/run.py",
+    "source_sha256": "1f5c780fbac50c2cbd7b657fbcc8d3450b40740a9e0a188d2e2e2ce1c8b999c2",
+    "functions": [
+      "require",
+      "sha",
+      "strict",
+      "checked",
+      "artifact_path",
+      "load",
+      "indexed",
+      "full_support",
+      "episode_id",
+      "outcome",
+      "normalized",
+      "extract_large",
+      "canonical",
+      "stored_probability",
+      "extract_audit",
+      "extract_dev"
+    ]
+  },
+  "legacy_validation.py": {
+    "source_path": "rebuttal_export/note_features/export_features.py",
+    "source_sha256": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453",
+    "functions": [
+      "require",
+      "keys",
+      "text",
+      "identifier",
+      "integer",
+      "digest",
+      "sha",
+      "features",
+      "validate_record",
+      "validate_public"
+    ]
+  },
+  "bindings.json": {
+    "source_path": "rebuttal_export/p142_note_integration/bindings.json",
+    "source_sha256": "30634a0f75ec8caef9e9ff92e1c33583990d7595fade42863c7b8d7a7693ea79"
+  }
+}

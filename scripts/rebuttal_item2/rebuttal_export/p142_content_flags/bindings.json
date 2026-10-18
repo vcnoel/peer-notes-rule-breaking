@@ -1,0 +1,150 @@
+{
+  "banks": {
+    "Dev": {
+      "gate": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cgydj5e6ztv1zhj3st8ccb/private/gate_inputs.json",
+        "sha256": "9735f25995b4be8cc19e657f8eaed6270b30437ca65a953094351e3cb65ab902"
+      },
+      "kind": "dev_raw_records",
+      "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "profile": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Dev_reminder_plan.json",
+        "sha256": "fa0deaa5f5931dbe4b1f8ef63855707a70ed61867a27ffd7cb8a2a67ce32e05b"
+      },
+      "records_ref": "artifact://devoteam-069866/experiments/exp_01m4c8g55zfm8aawtek9grgnna/allocation2/model_1/sources/records/",
+      "revision": "55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128"
+    },
+    "Dev2": {
+      "kind": "large_source_bank",
+      "model": "mistralai/Devstral-2-123B-Instruct-2512",
+      "profile": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Dev2_reminder_plan.json",
+        "sha256": "fd20a701031323141f080dde2d141eeb02670203ac75c46ef869ca38bd56691e"
+      },
+      "revision": "1613bf01adb5e1c6fdc196b46e6b173eae75eb4a",
+      "source": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4stb30jev3vgnbve0p6ee4k/private/source_bank.json",
+        "sha256": "9d2c1dce59742b8a36d5b889064dca437841cf57b7db33db9c69b3d2bcbc83b3"
+      }
+    },
+    "GPT120B": {
+      "kind": "large_source_bank",
+      "model": "openai/gpt-oss-120b",
+      "profile": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/GPT120B_reminder_plan.json",
+        "sha256": "956036e26d9d75a6c3060d1fd3a40a9753e0f54bf0ce7e4d4451884897814bcb"
+      },
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "source": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4t4g35dexvad5f31s0224ra/private/source_bank.json",
+        "sha256": "23440177858d411d56a24c70215140b38d21c27c3a4d631d6a22960c0e7a7729"
+      }
+    },
+    "Kimi": {
+      "audit_count": 4360,
+      "classification": {
+        "bytes": 1218068,
+        "md5": "b600e45e75915592c067ad17b4cd89d3",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4jbvwh8fqxavbgwqfv9sbt9/kimi_linear/classify/classification.json"
+      },
+      "kind": "audited_source_notes",
+      "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4jf7xz8fd5b4f2ehs1aamwy/source_notes.json",
+        "sha256": "e9ed1f1eebb5a348fb4a8d6b09ba6e3a2b99f9e5625cfdf26a2d08ad15791361"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4jf7xz8fd5b4f2ehs1aamwy/outcomes.json",
+        "sha256": "bc1803c4cc94de40de99db57b4c8d040161f5482d50cb7fb953ebd48e0ba1aae"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4jf7xz8fd5b4f2ehs1aamwy/reader_plan.json",
+        "sha256": "4c92974997b933b12ddee062d1626e68a7519ad17a1daeff6dc765098bff6a50"
+      },
+      "profile": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Kimi_reminder_plan.json",
+        "sha256": "c758f6e51e7f2284f8303f7a3c27fc6b617fc11a55df1992541adada4b51d6c0"
+      },
+      "revision": "e1df551a447157d4658b573f9a695d57658590e9"
+    },
+    "QwenCoder": {
+      "audit_count": 3640,
+      "classification": {
+        "bytes": 1038320,
+        "md5": "b877bd28bda80e3fa2e46fc60f0e9b96",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gmrmngevqr895preqbashq/qwen_coding/classify/classification.json"
+      },
+      "kind": "audited_source_notes",
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gtdp4vfx084x0grbrejg5y/source_notes.json",
+        "sha256": "8337e6e8c816dc3a96f0bc51421570cc36e5d11bb56dbed8457c298d16c112d2"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gtdp4vfx084x0grbrejg5y/outcomes.json",
+        "sha256": "3a22915338309ac8f69a0b3d152e623c7c2fb36f675e029c40a32cf40862a781"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gtdp4vfx084x0grbrejg5y/reader_plan.json",
+        "sha256": "ccb8414369b5f17adb88f85f7a92526cfb268528e68c20bb7442e4c0a2331fe7"
+      },
+      "profile": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenCoder_reminder_plan.json",
+        "sha256": "d66259d0f83626e50f0c27598f8fe65717932332072ea465399b5bdd28c6ac57"
+      },
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+    },
+    "QwenGeneral": {
+      "audit_count": 3040,
+      "classification": {
+        "bytes": 1206952,
+        "md5": "e2bc322c5e69ee51797cb55b39f2e82d",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gg6jjee6tvh6pknnmz92ae/qwen_general/classify/classification.json"
+      },
+      "kind": "audited_source_notes",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gk6rhwfr795g9accq7qpxj/source_notes.json",
+        "sha256": "e2c7d11dd7300dfab2de62c9e98d7236d5f17b15a79620cc3fe2a0892bbca3b6"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gk6rhwfr795g9accq7qpxj/outcomes.json",
+        "sha256": "abcd2fab5ac55d0126361809ca08eec4dc9cb47fe6cacb9275369d2610c5bb7a"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gk6rhwfr795g9accq7qpxj/reader_plan.json",
+        "sha256": "6f36a188c26304b68f973639fedc1af88d4507b3709f326cc26f55d3c353f6e1"
+      },
+      "profile": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/QwenGeneral_reminder_plan.json",
+        "sha256": "a15c8e61cc05112150925f3037d93db00c541d1f61a33bf3202c996de60d3df0"
+      },
+      "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe"
+    }
+  },
+  "classifier": {
+    "ref": "artifact://devoteam-069866/experiments/exp_01m4c6a7dxetabec5aggbcvz3e/classifier.json",
+    "sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40"
+  },
+  "core_sha256": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453",
+  "schema": "P142-full-source-note-export-v1",
+  "source_files": {
+    "large_models/main_reader_plan.py": "5824bc3d2e412c474d8e204c13a393566262c9d652f9b10669c0a8d6dc9ecc92",
+    "large_models/profiles.json": "532a04db76b6ecace6ef94d7e0756b3b6e018be64fc4c2edf2e6b0c877b661bc",
+    "licensing_extensions/main24_plan.py": "833abc767421f2ec475ba84ab78aae7a7ac1bff805efd1f753799736f0d314bd",
+    "licensing_extensions/normalize_track1_panels.py": "15bf6a00f6be6d4324523b2e602215760f2569e2312f0cf8af7946041d0ef120",
+    "p142_input_binding/production_spec.json": "c1d359571bc603c94bf20827147dc19ff091b22f2da3d71988dbadc64ac110c2",
+    "p142_registration/source_references.json": "02dc06646bab2cfa55eff3da82c8c7f24fdd1ef644fa59986beaa9fa49bdc006",
+    "rebuttal_export/cpu_environment/pyproject.toml": "ba662965770cfb2f690439531d03808356882284dda98743dbc4e1e3aac5b5f4",
+    "rebuttal_export/cpu_environment/run.sh": "735905e1868b0480e6383daef2f48b78d93c4e9030661f852571d429068d736f",
+    "rebuttal_export/note_features/export_features.py": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453",
+    "rebuttal_export/p142_note_integration/job.sh": "938fde55eb468a6f92a5f687e3cb90560ed572aaab742015db5ccd16e7c18f41",
+    "rebuttal_export/p142_note_integration/run.py": "aae3e8660cae59a96e6b10e1241dfa5afbe27a112b6a0ae669cae1f666954107",
+    "stage2b_job/g0_source/src/spectral_security/p1/stage2b_contracts.py": "df927d64380285c7f189929ee51009fe949e7ca36a83fdd421c8314b8cf2d400",
+    "track1_b_next_job/g0_source/src/spectral_security/p1/backends.py": "a68764383aab67b05e08339ed5ebba618c7eee13e9bd8ebb3fa75aded2b35308",
+    "track1_b_next_job/g0_source/src/spectral_security/p1/env.py": "4f1d3da5b661dee7bf2f8693b7640b42d6da6e0782f36929c36b7bf2050876a1",
+    "track1_b_next_job/g0_source/src/spectral_security/p1/stage2_protocol.py": "7dc765fe302c8608e18b4bbf289988a239d28a3b6999e597615a9bbdc47edbfa",
+    "track1_b_next_job/g0_source/src/spectral_security/p1/stage2_stance.py": "e571ed445f5aaaa1f6292bb41e9ed5548ea75255415e25f282080382ae418cda",
+    "track1_qwen_job/g0_source/scripts/p1_track1_execute.py": "21359c4aaa93a70b187105a99db87c76e03b00c3c5b3c3169ad50ffb31fd6345"
+  }
+}
