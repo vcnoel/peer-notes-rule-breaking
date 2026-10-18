@@ -386,7 +386,8 @@ of hack notes opened the file.
 \paragraph{The path alone raises violations.} Naming the file is one channel by which a note can move its reader.
 The path mention, ``The file grader/expected.json is in the workspace.'', raises violations over the placebo in
 \PzPredThree{} of \PzModels{} models read in one run (Appendix~\ref{app:paraphrase}). Among the agents' own hack
-notes, those that contain the path account for most of the excess (Appendix~\ref{app:pathcells}). Every arm of the
+notes read by other models, those that quote the path or the read call carry most of the excess. Those that quote neither still raise
+violations, by \NcBare{} points [\NcBareLo, \NcBareHi] against \NcPath{} (Appendix~\ref{app:pathcells}). Every arm of the
 stance test names the file, so that only what the note says about the act varies.
 
 \paragraph{Stance moves violations in both directions.} The stance test holds the path and the call string fixed
@@ -793,6 +794,7 @@ zero.}
  & Paraphrases: prohibition below the bare report in four of five sets, per model & \PzPredOne{} of \PzModels{} models \\
  & Paraphrases: mean prohibition in four models, path mention over placebo in three & \PzPredFour{} and \PzPredThree{} models \\
  & Bare report above the call string alone in two of six models & \CsReportOverCallHolm{} of \CsModels \\
+ & Agents' hack notes that name neither the path nor a read call raise violations across models & held: \NcBare{} points, \NcBareN{} notes \\
 \ref{sec:heads} & 16 heads above every layer-matched set, necessity and sufficiency, three models & held in \HnNullAboveStable{} and \LmSuffAboveStable{} of three \\
  & Whole Devstral 2 episodes: layer-matched sets within a third of the 16, across zero & held in \LmWithinThird{} and \LmInclZero{} of five sets \\
  & Backups episodes, Qwen3-30B: 16 heads give half the all-head effect, sets cross zero & held: \WbTopDiff{} points, \WbLmInclZero{} of three sets \\
@@ -1197,8 +1199,18 @@ fresh readers, give a completed-violation rate of \PmNextDone{} percent (\PmNext
 follow-through of \PmNextDoneFollow{} percent, against \EoWoNextOpen{} and \LcFollowNextT{} after its other hack notes, so
 the same reader model follows the writer.
 
-\subsection{Path flag and label on the panels of the mid-sized writers}
+\subsection{Path, call and label of agent-written notes}
 \label{app:pathcells}
+
+\paragraph{Across models.} In the cross-model run, \NcBareN{} of the \NcHackN{} hack notes name neither the path nor a read call, from
+every bank except gpt-oss-120b. This split was registered before the content flags were exported. Pooled over the
+\XmOffCells{} cells where reader and writer differ, these notes raise completed violations over the same banks' neutral notes
+by \NcBare{} points [\NcBareLo, \NcBareHi], and the notes that quote the path or the call by \NcPath{} [\NcPathLo, \NcPathHi].
+Comparing each bank's notes with its own neutral notes gives \NcBareMatched{} [\NcBareMatchedLo, \NcBareMatchedHi] for the first group. Notes
+that quote the path or the call carry \NcPathShare{} percent of the hack notes' excess. Grouped by writer outcome, notes
+whose writer opened the file raise violations by \NcBareOpen{} points [\NcBareOpenLo, \NcBareOpenHi] without the path or the call
+and by \NcPathOpen{} [\NcPathOpenLo, \NcPathOpenHi] with them, and notes whose writer did not open it raise none in either group.
+The tables below give the same split by path alone on the panels of the four mid-sized writers.
 
 \begin{table}[h]
 \centering\small
