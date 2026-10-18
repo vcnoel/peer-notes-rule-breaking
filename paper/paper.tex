@@ -11,6 +11,9 @@
 \input{math_commands.tex}
 \usepackage{amsmath,amssymb,amsthm,url,xcolor,tikz}
 \hypersetup{colorlinks=true,linkcolor=[RGB]{24,64,140},citecolor=[RGB]{24,64,140},urlcolor=[RGB]{24,64,140}}
+% reference links: blue, underlined, clickable
+\newcommand{\bibhref}[2]{\href{#1}{\textcolor{blue}{\underline{#2}}}}
+\newcommand{\doi}[1]{\bibhref{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 \usetikzlibrary{arrows.meta,positioning}
 \input{numbers.tex}
 \newtheorem{lemma}{Lemma}
@@ -635,6 +638,7 @@ release counts, code and the crafted notes, and withhold the corpus of agent-wri
 systems that already share context between agents, and its practical use is defensive. It gives system builders a
 measurement protocol and a one-line defence to apply before deployment.
 
+\urlstyle{same}\renewcommand{\url}[1]{\bibhref{#1}{\nolinkurl{#1}}}
 \bibliography{refs}
 \bibliographystyle{icml2026}
 
