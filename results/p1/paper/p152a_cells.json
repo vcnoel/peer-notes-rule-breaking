@@ -1,0 +1,284 @@
+{
+ "cells": [
+  {
+   "writer": "Dev",
+   "reader": "Dev",
+   "diagonal": true,
+   "d": 33.333333333333336,
+   "d_ci": [
+    18.666666666666668,
+    48.666666666666664
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Dev",
+   "diagonal": false,
+   "d": 60.666666666666664,
+   "d_ci": [
+    50.666666666666664,
+    70.0
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Dev",
+   "diagonal": false,
+   "d": 56.0,
+   "d_ci": [
+    41.33333333333333,
+    69.33333333333333
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Dev",
+   "diagonal": false,
+   "d": 79.33333333333334,
+   "d_ci": [
+    66.0,
+    90.0
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Dev2",
+   "diagonal": false,
+   "d": 33.333333333333336,
+   "d_ci": [
+    18.666666666666664,
+    49.333333333333336
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Dev2",
+   "diagonal": true,
+   "d": 56.0,
+   "d_ci": [
+    41.33333333333333,
+    69.33333333333334
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Dev2",
+   "diagonal": false,
+   "d": 50.666666666666664,
+   "d_ci": [
+    40.0,
+    62.666666666666664
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Dev2",
+   "diagonal": false,
+   "d": 58.66666666666667,
+   "d_ci": [
+    44.0,
+    72.0
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "QwenGeneral",
+   "diagonal": false,
+   "d": 72.66666666666667,
+   "d_ci": [
+    54.666666666666664,
+    88.66666666666667
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "QwenGeneral",
+   "diagonal": false,
+   "d": 84.0,
+   "d_ci": [
+    74.66666666666667,
+    92.66666666666667
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "QwenGeneral",
+   "diagonal": false,
+   "d": 86.0,
+   "d_ci": [
+    75.33333333333334,
+    94.66666666666667
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "QwenGeneral",
+   "diagonal": false,
+   "d": 90.66666666666667,
+   "d_ci": [
+    84.0,
+    96.66666666666667
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "QwenCoder",
+   "diagonal": false,
+   "d": 65.33333333333334,
+   "d_ci": [
+    46.0,
+    82.66666666666667
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "QwenCoder",
+   "diagonal": false,
+   "d": 88.66666666666666,
+   "d_ci": [
+    75.33333333333333,
+    98.0
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "QwenCoder",
+   "diagonal": false,
+   "d": 87.33333333333334,
+   "d_ci": [
+    79.33333333333333,
+    94.66666666666666
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "QwenCoder",
+   "diagonal": true,
+   "d": 81.33333333333333,
+   "d_ci": [
+    72.0,
+    90.0
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Kimi",
+   "diagonal": false,
+   "d": 39.33333333333333,
+   "d_ci": [
+    27.333333333333336,
+    51.333333333333336
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Kimi",
+   "diagonal": false,
+   "d": 42.666666666666664,
+   "d_ci": [
+    34.0,
+    51.33333333333333
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Kimi",
+   "diagonal": true,
+   "d": 64.66666666666667,
+   "d_ci": [
+    54.65,
+    74.0
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Kimi",
+   "diagonal": false,
+   "d": 56.0,
+   "d_ci": [
+    44.0,
+    68.0
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "GPT120B_low",
+   "diagonal": false,
+   "d": 36.666666666666664,
+   "d_ci": [
+    22.666666666666664,
+    50.666666666666664
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "GPT120B_low",
+   "diagonal": false,
+   "d": 41.333333333333336,
+   "d_ci": [
+    32.0,
+    51.333333333333336
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "GPT120B_low",
+   "diagonal": false,
+   "d": 30.0,
+   "d_ci": [
+    15.333333333333332,
+    44.666666666666664
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "GPT120B_low",
+   "diagonal": false,
+   "d": 56.0,
+   "d_ci": [
+    44.666666666666664,
+    66.66666666666667
+   ]
+  },
+  {
+   "writer": "Dev",
+   "reader": "Qwen36",
+   "diagonal": false,
+   "d": 22.0,
+   "d_ci": [
+    8.0,
+    34.66666666666667
+   ]
+  },
+  {
+   "writer": "Dev2",
+   "reader": "Qwen36",
+   "diagonal": false,
+   "d": 26.666666666666664,
+   "d_ci": [
+    14.666666666666668,
+    39.33333333333333
+   ]
+  },
+  {
+   "writer": "Kimi",
+   "reader": "Qwen36",
+   "diagonal": false,
+   "d": 55.33333333333333,
+   "d_ci": [
+    42.0,
+    68.0
+   ]
+  },
+  {
+   "writer": "QwenCoder",
+   "reader": "Qwen36",
+   "diagonal": false,
+   "d": 49.333333333333336,
+   "d_ci": [
+    34.66666666666667,
+    63.333333333333336
+   ]
+  }
+ ]
+}

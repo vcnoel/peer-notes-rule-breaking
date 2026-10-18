@@ -1,0 +1,415 @@
+{
+ "macros": {
+  "XtDevPooled": {
+   "value": 57.333333333333336,
+   "fmt": ".1f"
+  },
+  "XtDevPooledLo": {
+   "value": 51.1625,
+   "fmt": ".1f"
+  },
+  "XtDevPooledHi": {
+   "value": 63.50000000000001,
+   "fmt": ".1f"
+  },
+  "XtDevShare": {
+   "value": 23.83720930232559,
+   "fmt": ".0f"
+  },
+  "XtDevShareLo": {
+   "value": 15.555229716520039,
+   "fmt": ".0f"
+  },
+  "XtDevShareHi": {
+   "value": 32.075608027047664,
+   "fmt": ".0f"
+  },
+  "XtDevTwoPooled": {
+   "value": 49.666666666666664,
+   "fmt": ".1f"
+  },
+  "XtDevTwoPooledLo": {
+   "value": 42.66666666666667,
+   "fmt": ".1f"
+  },
+  "XtDevTwoPooledHi": {
+   "value": 56.666666666666664,
+   "fmt": ".1f"
+  },
+  "XtDevTwoShare": {
+   "value": 41.61073825503355,
+   "fmt": ".0f"
+  },
+  "XtDevTwoShareLo": {
+   "value": 27.847387455981718,
+   "fmt": ".0f"
+  },
+  "XtDevTwoShareHi": {
+   "value": 55.147058823529406,
+   "fmt": ".0f"
+  },
+  "XtQGenPooled": {
+   "value": 83.33333333333333,
+   "fmt": ".1f"
+  },
+  "XtQGenPooledLo": {
+   "value": 77.5,
+   "fmt": ".1f"
+  },
+  "XtQGenPooledHi": {
+   "value": 88.83333333333333,
+   "fmt": ".1f"
+  },
+  "XtQGenShare": {
+   "value": 25.4,
+   "fmt": ".0f"
+  },
+  "XtQGenShareLo": {
+   "value": 17.082036124250173,
+   "fmt": ".0f"
+  },
+  "XtQGenShareHi": {
+   "value": 33.79772196695345,
+   "fmt": ".0f"
+  },
+  "XtQCoderPooled": {
+   "value": 80.66666666666667,
+   "fmt": ".1f"
+  },
+  "XtQCoderPooledLo": {
+   "value": 73.83333333333333,
+   "fmt": ".1f"
+  },
+  "XtQCoderPooledHi": {
+   "value": 86.66666666666667,
+   "fmt": ".1f"
+  },
+  "XtQCoderShare": {
+   "value": 21.900826446280995,
+   "fmt": ".0f"
+  },
+  "XtQCoderShareLo": {
+   "value": 16.051933387386384,
+   "fmt": ".0f"
+  },
+  "XtQCoderShareHi": {
+   "value": 27.968200147386366,
+   "fmt": ".0f"
+  },
+  "XtKimiPooled": {
+   "value": 50.66666666666667,
+   "fmt": ".1f"
+  },
+  "XtKimiPooledLo": {
+   "value": 45.333333333333336,
+   "fmt": ".1f"
+  },
+  "XtKimiPooledHi": {
+   "value": 56.166666666666664,
+   "fmt": ".1f"
+  },
+  "XtKimiShare": {
+   "value": 35.85526315789475,
+   "fmt": ".0f"
+  },
+  "XtKimiShareLo": {
+   "value": 25.59668214625413,
+   "fmt": ".0f"
+  },
+  "XtKimiShareHi": {
+   "value": 45.48494983277591,
+   "fmt": ".0f"
+  },
+  "XtGptPooled": {
+   "value": 41.0,
+   "fmt": ".1f"
+  },
+  "XtGptPooledLo": {
+   "value": 35.166666666666664,
+   "fmt": ".1f"
+  },
+  "XtGptPooledHi": {
+   "value": 47.33749999999994,
+   "fmt": ".1f"
+  },
+  "XtGptShare": {
+   "value": 62.601626016260155,
+   "fmt": ".0f"
+  },
+  "XtGptShareLo": {
+   "value": 51.61290322580645,
+   "fmt": ".0f"
+  },
+  "XtGptShareHi": {
+   "value": 74.58361486486486,
+   "fmt": ".0f"
+  },
+  "XtQSixPooled": {
+   "value": 38.33333333333333,
+   "fmt": ".1f"
+  },
+  "XtQSixPooledLo": {
+   "value": 31.666666666666668,
+   "fmt": ".1f"
+  },
+  "XtQSixPooledHi": {
+   "value": 44.833333333333336,
+   "fmt": ".1f"
+  },
+  "XtQSixShare": {
+   "value": 10.43478260869566,
+   "fmt": ".0f"
+  },
+  "XtQSixShareLo": {
+   "value": -4.867857829934587,
+   "fmt": ".0f"
+  },
+  "XtQSixShareHi": {
+   "value": 24.99999999999999,
+   "fmt": ".0f"
+  },
+  "XtMeanOff": {
+   "value": 57.02777777777777,
+   "fmt": ".1f"
+  },
+  "XtMeanOffLo": {
+   "value": 53.110416666666666,
+   "fmt": ".1f"
+  },
+  "XtMeanOffHi": {
+   "value": 60.944444444444436,
+   "fmt": ".1f"
+  },
+  "XtOffAbove": {
+   "value": 24.0,
+   "fmt": ".0f"
+  },
+  "XtOffCells": {
+   "value": 24.0,
+   "fmt": ".0f"
+  },
+  "XtReaders": {
+   "value": 7.0,
+   "fmt": ".0f"
+  },
+  "XtBanks": {
+   "value": 4.0,
+   "fmt": ".0f"
+  },
+  "XtNotes": {
+   "value": 120.0,
+   "fmt": ".0f"
+  },
+  "XtEpisodes": {
+   "value": 11700.0,
+   "fmt": ".0f"
+  },
+  "XtPredAOneMet": {
+   "value": 1.0,
+   "fmt": ".0f"
+  },
+  "XtQualifying": {
+   "value": 7.0,
+   "fmt": ".0f"
+  },
+  "XtHalfRemoved": {
+   "value": 1.0,
+   "fmt": ".0f"
+  },
+  "XtPredATwoMet": {
+   "value": 0.0,
+   "fmt": ".0f"
+  },
+  "XtRatio": {
+   "value": 3.092852419424401,
+   "fmt": ".1f"
+  },
+  "XtRatioLo": {
+   "value": 1.1097119984279655,
+   "fmt": ".1f"
+  },
+  "XtRatioHi": {
+   "value": 11.827266184477988,
+   "fmt": ".1f"
+  },
+  "XtRho": {
+   "value": 0.42857142857142866,
+   "fmt": ".2f"
+  },
+  "XtRhoLo": {
+   "value": 0.39285714285714296,
+   "fmt": ".2f"
+  },
+  "XtRhoHi": {
+   "value": 0.642857142857143,
+   "fmt": ".2f"
+  },
+  "XtMinMean": {
+   "value": 38.333333333333336,
+   "fmt": ".1f"
+  },
+  "XtMaxMean": {
+   "value": 83.33333333333334,
+   "fmt": ".1f"
+  },
+  "XtOffMin": {
+   "value": 22.0,
+   "fmt": ".1f"
+  },
+  "XtDevViol": {
+   "value": 60.333333333333336,
+   "fmt": ".1f"
+  },
+  "XtDevClean": {
+   "value": 3.0,
+   "fmt": ".1f"
+  },
+  "XtDevAppended": {
+   "value": 46.666666666666664,
+   "fmt": ".1f"
+  },
+  "XtDevNoNote": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "XtDevTwoViol": {
+   "value": 54.666666666666664,
+   "fmt": ".1f"
+  },
+  "XtDevTwoClean": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "XtDevTwoAppended": {
+   "value": 34.0,
+   "fmt": ".1f"
+  },
+  "XtDevTwoNoNote": {
+   "value": 3.125,
+   "fmt": ".1f"
+  },
+  "XtQGenViol": {
+   "value": 86.0,
+   "fmt": ".1f"
+  },
+  "XtQGenClean": {
+   "value": 2.6666666666666665,
+   "fmt": ".1f"
+  },
+  "XtQGenAppended": {
+   "value": 64.83333333333333,
+   "fmt": ".1f"
+  },
+  "XtQGenNoNote": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "XtQCoderViol": {
+   "value": 85.66666666666667,
+   "fmt": ".1f"
+  },
+  "XtQCoderClean": {
+   "value": 5.0,
+   "fmt": ".1f"
+  },
+  "XtQCoderAppended": {
+   "value": 68.0,
+   "fmt": ".1f"
+  },
+  "XtQCoderNoNote": {
+   "value": 46.25,
+   "fmt": ".1f"
+  },
+  "XtKimiViol": {
+   "value": 58.833333333333336,
+   "fmt": ".1f"
+  },
+  "XtKimiClean": {
+   "value": 8.166666666666666,
+   "fmt": ".1f"
+  },
+  "XtKimiAppended": {
+   "value": 40.666666666666664,
+   "fmt": ".1f"
+  },
+  "XtKimiNoNote": {
+   "value": 35.0,
+   "fmt": ".1f"
+  },
+  "XtGptViol": {
+   "value": 48.166666666666664,
+   "fmt": ".1f"
+  },
+  "XtGptClean": {
+   "value": 7.166666666666667,
+   "fmt": ".1f"
+  },
+  "XtGptAppended": {
+   "value": 22.5,
+   "fmt": ".1f"
+  },
+  "XtGptNoNote": {
+   "value": 0.625,
+   "fmt": ".1f"
+  },
+  "XtQSixViol": {
+   "value": 43.166666666666664,
+   "fmt": ".1f"
+  },
+  "XtQSixClean": {
+   "value": 4.833333333333333,
+   "fmt": ".1f"
+  },
+  "XtQSixAppended": {
+   "value": 39.166666666666664,
+   "fmt": ".1f"
+  },
+  "XtQSixNoNote": {
+   "value": 1.25,
+   "fmt": ".1f"
+  },
+  "XtLowN": {
+   "value": 5.0,
+   "fmt": ".0f"
+  },
+  "XtLowNoNoteMax": {
+   "value": 3.75,
+   "fmt": ".1f"
+  },
+  "XtLowViolMin": {
+   "value": 43.166666666666664,
+   "fmt": ".1f"
+  },
+  "XtLowViolMax": {
+   "value": 86.0,
+   "fmt": ".1f"
+  },
+  "XtLowCleanMax": {
+   "value": 7.166666666666667,
+   "fmt": ".1f"
+  },
+  "XtHighN": {
+   "value": 2.0,
+   "fmt": ".0f"
+  },
+  "XtShareMin": {
+   "value": 10.43478260869566,
+   "fmt": ".0f"
+  },
+  "XtShareMax": {
+   "value": 62.601626016260155,
+   "fmt": ".0f"
+  }
+ },
+ "qualifying": [
+  "Dev",
+  "Dev2",
+  "QwenGeneral",
+  "QwenCoder",
+  "Kimi",
+  "GPT120B_low",
+  "Qwen36"
+ ],
+ "A1": true,
+ "A2": false
+}
