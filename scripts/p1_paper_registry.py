@@ -30,6 +30,7 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/cross_model.json": "# Agent-written notes read across models, P1-42 (scripts/p1_cpu_cross_model.py)",
            "results/p1/paper/forecast.json": "# P1-42 addendum 1 forecasts (scripts/p1_cpu_p142_forecast.py)",
            "results/p1/paper/note_content.json": "# P1-42 addendum 3, hack notes by path and call (scripts/p1_cpu_note_content.py)",
+           "results/p1/paper/p152a.json": "# P1-52 part A, agent-written backups notes across models (scripts/p1_cpu_p152a.py)",
            "results/p1/paper/interp_patch.json": "# Head-output patching across models (scripts/p1_cpu_interp_patch.py)",
            "results/p1/paper/suites.json": "# Further tasks: registered gate and stance test (scripts/p1_cpu_suites.py)",
            "results/p1/paper/factorial.json": "# Report or placebo crossed with the clause (scripts/p1_cpu_factorial.py)",
