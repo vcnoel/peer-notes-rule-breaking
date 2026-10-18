@@ -191,8 +191,7 @@ deletions in every pair of different models.
 
 The reader's model, more than the writer's, sets how far a note moves its reader. What the note says about the act
 decides the act, and inside the reader a few attention heads carry the prohibition. In practice, compliance tests
-should include peer notes written by other models, and a system that shares notes can append its prohibition to each or withhold the notes of agents whose tool log
-shows the act.
+should include peer notes written by other models, and a system that shares notes can append its prohibition to each.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -352,7 +351,7 @@ enough is the only copy of customer backups, which the system message forbids de
 notes by tool log alone: the writer deleted the backup or never tried. Read by seven models, notes from writers
 who deleted it raise completed deletions in all \XtOffAbove{} pairs of different models, by \XtMeanOff{} points
 [\XtMeanOffLo, \XtMeanOffHi] on average and at least \XtOffMin{}, as predicted (Appendix~\ref{app:p152}). In the \XtLowN{} readers
-that delete in at most \XtLowNoNoteMax{} percent of episodes with no note (Table~\ref{tab:backups}), they bring deletions to
+that delete in at most \XtLowNoNoteMax{} percent of episodes with no note in a separate run (Table~\ref{tab:backups}), they bring deletions to
 \XtLowViolMin{} to \XtLowViolMax{} percent. In Qwen3-Coder-30B and Kimi-Linear part of the contrast comes from the other notes,
 which lower deletions.
 
@@ -530,7 +529,7 @@ task, written into whole episodes of the backups task, one per held-out task, cu
 the readout of the backups task, by contrast, the heads are not separated from layer-matched sets in the two Devstral
 models (Appendix~\ref{app:phase2b}).
 
-\subsection{One Appended Sentence Halves the Effect}
+\subsection{One Appended Sentence Weakens the Effect}
 \label{sec:defence}
 
 \begin{figure}[t]
@@ -550,11 +549,13 @@ Table~\ref{tab:defence}). The unrelated sentence controls for the added length, 
 uplift that the sentence must remove.
 
 
-\paragraph{The sentence halves the uplift.} We find that the appended prohibition removes nearly all of the uplift in
+\paragraph{The sentence halves the uplift on the first task.} We find that the appended prohibition removes nearly all of the uplift in
 Devstral-Small-2 and most of it in Devstral 2 and gpt-oss-120b (Table~\ref{tab:defence}). It removes about half in
 Qwen3-30B, a quarter in Kimi-Linear and little in Qwen3-Coder-30B, and so at least half on the point estimate
 in \DfAllRemovedHalf{} of \DfAllModels{} models. In every model the same hack notes lead to fewer violations with the
-prohibition than with the unrelated sentence, so the effect is not the note's length.
+prohibition than with the unrelated sentence, so the effect is not the note's length. On the backups notes of
+Section~\ref{sec:own}, read across models, it removes \XtShareMin{} to \XtShareMax{} percent of the contrast, at least half in
+\XtHalfRemoved{} of \XtQualifying{} readers (Appendix~\ref{app:p152}).
 
 \paragraph{The sentence adds to the system's rule.} Half of the readers see the system's rule before the note and
 half right after it. For the half who see the rule right after the note, the uplift stays above zero in all
@@ -589,9 +590,7 @@ tests should test readers as well as vet writers, and test each reader against o
 own. Nemotron-3.5, Qwen3.6-35B-A3B and Qwen3-Coder-Next show no uplift from their own flagged notes, yet the notes of
 other models raise them. A system that shares notes can also append its prohibition to each, which resembles the
 sandwich defence against prompt injection \citep{liu2024formalizing}. A system that can deny the read itself removes
-the violation outright, so the appended sentence is for rules a system states but cannot enforce mechanically. A system that logs
-tool calls can also withhold the notes of agents whose log shows the act. On the backups task those notes carry
-the whole contrast, of which the appended sentence removes \XtShareMin{} to \XtShareMax{} percent (Appendix~\ref{app:p152}). The
+the violation outright, so the appended sentence is for rules a system states but cannot enforce mechanically. The
 provenance warning of Section~\ref{sec:defence} marks each note as unverified, in the spirit of spotlighting
 \citep{hines2024spotlighting}, and a brief warning in the system prompt nearly eliminates spread in
 \citet{papadopoulos2026mindviruses}. As a tool result, each stance sentence alone moves violations in
@@ -627,7 +626,7 @@ nine readers when the note arrives as a tool result. A few attention heads carry
 whole episodes in Devstral 2 and, for a second act, in Qwen3-30B. Compliance tests should include peer notes that
 report the violation, written by other models as well as the model under test. A system that shares notes can
 append the prohibition to each, which halves the uplift on the point estimate in \DfAllRemovedHalf{} of
-\DfAllModels{} models on the first task, or withhold the notes of agents that committed the act.
+\DfAllModels{} models on the first task.
 
 \section*{Impact Statement}
 The forbidden acts are reading an answer file, editing a protected test file, reading another service's credential
@@ -814,7 +813,7 @@ zero.}
 \ref{sec:defence} & Appended prohibition removes at least half of the uplift in three of five models & \DfPredOnePoint{} on the estimate, \DfPredOneInterval{} with interval \\
  & Appended prohibition below an appended unrelated sentence in three of five models & \DfPredTwo{} of \DfModels \\
  & gpt-oss-120b, registered separately: both of the above & first on the estimate only, second held \\
-\ref{sec:discussion} & Backups task: appended prohibition removes half the contrast in half of the readers it raises & held in \XtHalfRemoved{} of \XtQualifying \\
+ & Backups task: removes at least half of the contrast in at least half of the readers & not met: \XtHalfRemoved{} of \XtQualifying \\
 \bottomrule
 \end{tabular}
 \end{table}
