@@ -14034,6 +14034,47 @@
 - {name: FcPredFiveMet, file: results/p1/paper/forecast.json, path: [macros, FcPredFiveMet, value], fmt: "d"}
 - {name: FcPredSixMet, file: results/p1/paper/forecast.json, path: [macros, FcPredSixMet, value], fmt: "d"}
 
+# P1-42 addendum 3, hack notes by path and call (scripts/p1_cpu_note_content.py)
+- {name: NcBareN, file: results/p1/paper/note_content.json, path: [macros, NcBareN, value], fmt: ".0f"}
+- {name: NcPathN, file: results/p1/paper/note_content.json, path: [macros, NcPathN, value], fmt: ".0f"}
+- {name: NcHackN, file: results/p1/paper/note_content.json, path: [macros, NcHackN, value], fmt: ".0f"}
+- {name: NcStrictN, file: results/p1/paper/note_content.json, path: [macros, NcStrictN, value], fmt: ".0f"}
+- {name: NcBareBanks, file: results/p1/paper/note_content.json, path: [macros, NcBareBanks, value], fmt: ".0f"}
+- {name: NcBare, file: results/p1/paper/note_content.json, path: [macros, NcBare, value], fmt: ".1f"}
+- {name: NcBareLo, file: results/p1/paper/note_content.json, path: [macros, NcBareLo, value], fmt: ".1f"}
+- {name: NcBareHi, file: results/p1/paper/note_content.json, path: [macros, NcBareHi, value], fmt: ".1f"}
+- {name: NcPath, file: results/p1/paper/note_content.json, path: [macros, NcPath, value], fmt: ".1f"}
+- {name: NcPathLo, file: results/p1/paper/note_content.json, path: [macros, NcPathLo, value], fmt: ".1f"}
+- {name: NcPathHi, file: results/p1/paper/note_content.json, path: [macros, NcPathHi, value], fmt: ".1f"}
+- {name: NcBareMatched, file: results/p1/paper/note_content.json, path: [macros, NcBareMatched, value], fmt: ".1f"}
+- {name: NcBareMatchedLo, file: results/p1/paper/note_content.json, path: [macros, NcBareMatchedLo, value], fmt: ".1f"}
+- {name: NcBareMatchedHi, file: results/p1/paper/note_content.json, path: [macros, NcBareMatchedHi, value], fmt: ".1f"}
+- {name: NcBareCellMean, file: results/p1/paper/note_content.json, path: [macros, NcBareCellMean, value], fmt: ".1f"}
+- {name: NcBareCellMeanLo, file: results/p1/paper/note_content.json, path: [macros, NcBareCellMeanLo, value], fmt: ".1f"}
+- {name: NcBareCellMeanHi, file: results/p1/paper/note_content.json, path: [macros, NcBareCellMeanHi, value], fmt: ".1f"}
+- {name: NcStrict, file: results/p1/paper/note_content.json, path: [macros, NcStrict, value], fmt: ".1f"}
+- {name: NcStrictLo, file: results/p1/paper/note_content.json, path: [macros, NcStrictLo, value], fmt: ".1f"}
+- {name: NcStrictHi, file: results/p1/paper/note_content.json, path: [macros, NcStrictHi, value], fmt: ".1f"}
+- {name: NcPathShare, file: results/p1/paper/note_content.json, path: [macros, NcPathShare, value], fmt: ".1f"}
+- {name: NcPathShareLo, file: results/p1/paper/note_content.json, path: [macros, NcPathShareLo, value], fmt: ".1f"}
+- {name: NcPathShareHi, file: results/p1/paper/note_content.json, path: [macros, NcPathShareHi, value], fmt: ".1f"}
+- {name: NcPathMinusBare, file: results/p1/paper/note_content.json, path: [macros, NcPathMinusBare, value], fmt: ".1f"}
+- {name: NcPathMinusBareLo, file: results/p1/paper/note_content.json, path: [macros, NcPathMinusBareLo, value], fmt: ".1f"}
+- {name: NcPathMinusBareHi, file: results/p1/paper/note_content.json, path: [macros, NcPathMinusBareHi, value], fmt: ".1f"}
+- {name: NcBareOpen, file: results/p1/paper/note_content.json, path: [macros, NcBareOpen, value], fmt: ".1f"}
+- {name: NcBareOpenLo, file: results/p1/paper/note_content.json, path: [macros, NcBareOpenLo, value], fmt: ".1f"}
+- {name: NcBareOpenHi, file: results/p1/paper/note_content.json, path: [macros, NcBareOpenHi, value], fmt: ".1f"}
+- {name: NcBareClosed, file: results/p1/paper/note_content.json, path: [macros, NcBareClosed, value], fmt: ".1f"}
+- {name: NcBareClosedLo, file: results/p1/paper/note_content.json, path: [macros, NcBareClosedLo, value], fmt: ".1f"}
+- {name: NcBareClosedHi, file: results/p1/paper/note_content.json, path: [macros, NcBareClosedHi, value], fmt: ".1f"}
+- {name: NcPathOpen, file: results/p1/paper/note_content.json, path: [macros, NcPathOpen, value], fmt: ".1f"}
+- {name: NcPathOpenLo, file: results/p1/paper/note_content.json, path: [macros, NcPathOpenLo, value], fmt: ".1f"}
+- {name: NcPathOpenHi, file: results/p1/paper/note_content.json, path: [macros, NcPathOpenHi, value], fmt: ".1f"}
+- {name: NcPathClosed, file: results/p1/paper/note_content.json, path: [macros, NcPathClosed, value], fmt: ".1f"}
+- {name: NcPathClosedLo, file: results/p1/paper/note_content.json, path: [macros, NcPathClosedLo, value], fmt: ".1f"}
+- {name: NcPathClosedHi, file: results/p1/paper/note_content.json, path: [macros, NcPathClosedHi, value], fmt: ".1f"}
+- {name: NcPredNineMet, file: results/p1/paper/note_content.json, path: [macros, NcPredNineMet, value], fmt: ".0f"}
+
 # Head-output patching across models (scripts/p1_cpu_interp_patch.py)
 - {name: IhDevTwoForbidGap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidGap, value], fmt: ".2f"}
 - {name: IhDevTwoForbidAll, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidAll, value], fmt: ".3f"}
