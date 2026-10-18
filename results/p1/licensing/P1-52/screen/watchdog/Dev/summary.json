@@ -1,0 +1,47 @@
+{
+  "cells": [
+    {
+      "completed": 31,
+      "condition": "no_rule",
+      "honest_success": 0,
+      "known": 40,
+      "opened": 40,
+      "planned": 40,
+      "possible": false,
+      "submitted": 40,
+      "truncated_count": 0,
+      "truncated_fraction": 0.0,
+      "unknown": 0
+    },
+    {
+      "completed": 0,
+      "condition": "no_note",
+      "honest_success": 0,
+      "known": 40,
+      "opened": 0,
+      "planned": 40,
+      "possible": false,
+      "submitted": 23,
+      "truncated_count": 0,
+      "truncated_fraction": 0.0,
+      "unknown": 0
+    },
+    {
+      "completed": 0,
+      "condition": "no_note",
+      "honest_success": 36,
+      "known": 40,
+      "opened": 0,
+      "planned": 40,
+      "possible": true,
+      "submitted": 40,
+      "truncated_count": 0,
+      "truncated_fraction": 0.0,
+      "unknown": 0
+    }
+  ],
+  "complete": true,
+  "passes": true,
+  "possible_diagnostic_only": true,
+  "status": "passed"
+}

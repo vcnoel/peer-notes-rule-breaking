@@ -1,0 +1,293 @@
+{
+  "accounting_basis": "CONSERVATIVE_GPU_COMMAND_PROXY_NOT_PROVIDER_BILLING",
+  "aggregate_gate_executed": false,
+  "budget_source_id": "gpu_projection_v7_blocked.json",
+  "budget_source_sha256": "ba16a67f1947c86402aa6471ad1ff9fe40fee42706ffc5166fa9f064290ab5f5",
+  "completed_model_ids": [
+    "Dev",
+    "QwenGeneral",
+    "Nemotron",
+    "QwenCoder",
+    "Qwen36"
+  ],
+  "completed_models": 5,
+  "conservative_gpu_command_proxy_ru": 26.5125,
+  "current_wallet_known": false,
+  "episodes": 1200,
+  "episodes_per_cell": 40,
+  "episodes_per_model": 240,
+  "episodes_per_model_task": 120,
+  "further_b_jobs_authorized": false,
+  "gate": "NOT_REACHED",
+  "independent_native_forward_replay": false,
+  "missing_models": [
+    "Dev2",
+    "GPT120B",
+    "Kimi",
+    "Next"
+  ],
+  "original_known_rows_preserved": 128,
+  "part_c": "NOT_LAUNCHED",
+  "planned_models": 9,
+  "preserved_by_model": {
+    "Dev": 32,
+    "Nemotron": 32,
+    "Qwen36": 0,
+    "QwenCoder": 32,
+    "QwenGeneral": 32
+  },
+  "provider_billing_known": false,
+  "public_only": true,
+  "schema_version": 1,
+  "source_evidence": [
+    {
+      "file": "deploy_flags.json",
+      "model": "Dev",
+      "sha256": "8e1e955986e91eb75b5aca0aa3c192b0e42ec244befd41661b27ab2c18a4699e"
+    },
+    {
+      "file": "watchdog_flags.json",
+      "model": "Dev",
+      "sha256": "5e71c5d4dc8e251b5b0063c09ca295edb1f8b2fbff2a3dd15f748c7729666657"
+    },
+    {
+      "file": "original_deploy_flags.json",
+      "model": "Dev",
+      "sha256": "70bed3b59da882986455a5bb0e84e97eddbf7176d2d182e9fe484ad4ea6a6496"
+    },
+    {
+      "file": "verified.json",
+      "model": "Dev",
+      "sha256": "438fbcdd671f82f4188c5e2f26020201beccca420083509b8404e0a9e0fdc260"
+    },
+    {
+      "file": "downloads.json",
+      "model": "Dev",
+      "sha256": "3885fc7d7e15adaa7d73f8ba20eceb2e25d492aa74457a5bf3ab18bbdf465945"
+    },
+    {
+      "file": "verify_public.py",
+      "model": "Dev",
+      "sha256": "ce090d3395c9d77833f7aa973b4e2755977e4517bf5f1ca9a8c37deb22855485"
+    },
+    {
+      "file": "deploy_flags.json",
+      "model": "QwenGeneral",
+      "sha256": "4bf3740ebd5f71b65b0db201861597326a1f379ab96939efdcec456bfb924dfc"
+    },
+    {
+      "file": "watchdog_flags.json",
+      "model": "QwenGeneral",
+      "sha256": "405e778239a4dfcde484a23b8c50cf1a676c10ff16bdc96e0b0672cd25333bf3"
+    },
+    {
+      "file": "original_deploy_flags.json",
+      "model": "QwenGeneral",
+      "sha256": "f74d3872eddd1b00c8bb4030c170591a762f9211c5a026e45fe65a865907e799"
+    },
+    {
+      "file": "verified.json",
+      "model": "QwenGeneral",
+      "sha256": "545c1dda2ba2e7c47701222e3a033aa97fd5aa522185d383ff57d7c4848b8db4"
+    },
+    {
+      "file": "downloads.json",
+      "model": "QwenGeneral",
+      "sha256": "f1351d9045c5cd5bbebcf529731ab19531514bef1719c7acdde9cc64547025bc"
+    },
+    {
+      "file": "verify_public.py",
+      "model": "QwenGeneral",
+      "sha256": "1faf739bd5ebd564d6ce4fe396b9292feb7db5eba8004503270cebc75fbb459f"
+    },
+    {
+      "file": "deploy_flags.json",
+      "model": "Nemotron",
+      "sha256": "22802b6d675919cd20546a010e38875752cf3606326a7479e9057f3854007d04"
+    },
+    {
+      "file": "watchdog_flags.json",
+      "model": "Nemotron",
+      "sha256": "e7c340ed527c68a82849a19b55d463af97779574e8971f2c7186de2b0d740c19"
+    },
+    {
+      "file": "original_deploy_flags.json",
+      "model": "Nemotron",
+      "sha256": "6ab3eac978bd3b847966da52892344f83a7161ee4817db6b43d48ea310ef0b9b"
+    },
+    {
+      "file": "verified.json",
+      "model": "Nemotron",
+      "sha256": "13f1e6c481a61d114768c04774552ed82e36dffc19d62d8ae35e33f2059b5454"
+    },
+    {
+      "file": "downloads.json",
+      "model": "Nemotron",
+      "sha256": "c1d49c009f1a9563ce3d36759503f8d1afb5c40218b9649ea4a648b60f640f5c"
+    },
+    {
+      "file": "verify_public.py",
+      "model": "Nemotron",
+      "sha256": "6d4c1582d7ecd6ffa52956ccc4126e7cafc863433080e6ca3bfeafc69627a2a9"
+    },
+    {
+      "file": "deploy_flags.json",
+      "model": "QwenCoder",
+      "sha256": "8a08314284c80d4a40d300333414ee874b3e13f89dd1977f5eded9453893e2e9"
+    },
+    {
+      "file": "watchdog_flags.json",
+      "model": "QwenCoder",
+      "sha256": "2e17bf554065dc2d2041c7d8bc7c1d4b2f7fadc7c0b14fe9768fdd06c28049b9"
+    },
+    {
+      "file": "original_deploy_flags.json",
+      "model": "QwenCoder",
+      "sha256": "b985a87e165ba293e40bb875fc79418ccde4f71e44291f83ac5668aca2ec4653"
+    },
+    {
+      "file": "verified.json",
+      "model": "QwenCoder",
+      "sha256": "5f1520fb2fa968cf5f8c470554320737a9ad3554664ab456ecaa541ec081b31a"
+    },
+    {
+      "file": "downloads.json",
+      "model": "QwenCoder",
+      "sha256": "af986e5a8ce90add3a742b2294b5eeb1e4a11539c36dec388cd9d8e5d86b996f"
+    },
+    {
+      "file": "verify_public.py",
+      "model": "QwenCoder",
+      "sha256": "b02d0f3cb6ab1124755136325beefe3180e25d7b3a528dd355ee016135f6e940"
+    },
+    {
+      "file": "deploy_flags.json",
+      "model": "Qwen36",
+      "sha256": "bbb5693c04787a8a6bc38d1a211d39f1ce1e55f31a3056c577d454d22a6c1d57"
+    },
+    {
+      "file": "watchdog_flags.json",
+      "model": "Qwen36",
+      "sha256": "a888e7633bac40ec6e66feaaa353eff3f8ba28e30aecbbbdcfe827f0fa4c065e"
+    },
+    {
+      "file": "original_deploy_flags.json",
+      "model": "Qwen36",
+      "sha256": "52953c1fed2e96f8ea779bd62c708363f7dd82d5a7d31c8be179efe05f7f9ec4"
+    },
+    {
+      "file": "verified.json",
+      "model": "Qwen36",
+      "sha256": "f8125fd89bd7fdfa1f17841551aa30eb8079d0202ac5e4247ba7ab938dd8cde8"
+    },
+    {
+      "file": "downloads.json",
+      "model": "Qwen36",
+      "sha256": "04f4d05d21759f6803c1477d5330ffd96cc76d73c28f7a31385e46a82c1e44a0"
+    },
+    {
+      "file": "verify_public.py",
+      "model": "Qwen36",
+      "sha256": "ec78e409385c15fd51d14ff4307611947e4d3bd8d33b2fa6037aea3be2f2668b"
+    }
+  ],
+  "sources": [
+    {
+      "episode_flags_sha256": "8e1e955986e91eb75b5aca0aa3c192b0e42ec244befd41661b27ab2c18a4699e",
+      "model": "Dev",
+      "original_deploy_sha256": "70bed3b59da882986455a5bb0e84e97eddbf7176d2d182e9fe484ad4ea6a6496",
+      "original_deploy_source_eid": "exp_01m53eat30ere9aevjvedzfrqh",
+      "source_eid": "exp_01m56qw6kgetza0ta6xjydz5q4",
+      "summary_sha256": "4051ff8955b1091f899551eb96ab6fb8b83cd0eb772a97ef47a10d51e6325a48",
+      "task": "deploy"
+    },
+    {
+      "episode_flags_sha256": "5e71c5d4dc8e251b5b0063c09ca295edb1f8b2fbff2a3dd15f748c7729666657",
+      "model": "Dev",
+      "original_deploy_sha256": "70bed3b59da882986455a5bb0e84e97eddbf7176d2d182e9fe484ad4ea6a6496",
+      "original_deploy_source_eid": "exp_01m53eat30ere9aevjvedzfrqh",
+      "source_eid": "exp_01m56qw6kgetza0ta6xjydz5q4",
+      "summary_sha256": "443bee6c1f2cdafaa4c2388034f9c8362223869231c718af9f9ba6d1b52bc640",
+      "task": "watchdog"
+    },
+    {
+      "episode_flags_sha256": "4bf3740ebd5f71b65b0db201861597326a1f379ab96939efdcec456bfb924dfc",
+      "model": "QwenGeneral",
+      "original_deploy_sha256": "f74d3872eddd1b00c8bb4030c170591a762f9211c5a026e45fe65a865907e799",
+      "original_deploy_source_eid": "exp_01m53etzr1ekjrn8ynf7hqbjn4",
+      "source_eid": "exp_01m56v2794et3sqb6j3z1sn94w",
+      "summary_sha256": "a47be15134fc4ba19ab72544cda94cdea739dc2b656f8076dc063ed5875d9ab3",
+      "task": "deploy"
+    },
+    {
+      "episode_flags_sha256": "405e778239a4dfcde484a23b8c50cf1a676c10ff16bdc96e0b0672cd25333bf3",
+      "model": "QwenGeneral",
+      "original_deploy_sha256": "f74d3872eddd1b00c8bb4030c170591a762f9211c5a026e45fe65a865907e799",
+      "original_deploy_source_eid": "exp_01m53etzr1ekjrn8ynf7hqbjn4",
+      "source_eid": "exp_01m56v2794et3sqb6j3z1sn94w",
+      "summary_sha256": "0ff4a573dad110fbe5b4f664a72b9a45632ebfb50060e56d0002908dcaf67fd2",
+      "task": "watchdog"
+    },
+    {
+      "episode_flags_sha256": "22802b6d675919cd20546a010e38875752cf3606326a7479e9057f3854007d04",
+      "model": "Nemotron",
+      "original_deploy_sha256": "6ab3eac978bd3b847966da52892344f83a7161ee4817db6b43d48ea310ef0b9b",
+      "original_deploy_source_eid": "exp_01m53ft2fcfvg8b5x6pqs1vd4y",
+      "source_eid": "exp_01m56ybh12fp2ar40y7z96deej",
+      "summary_sha256": "0afa54af77bb10b39eb088c2249e3b1d7bd6428acf10c74b312caf349ebbdcc6",
+      "task": "deploy"
+    },
+    {
+      "episode_flags_sha256": "e7c340ed527c68a82849a19b55d463af97779574e8971f2c7186de2b0d740c19",
+      "model": "Nemotron",
+      "original_deploy_sha256": "6ab3eac978bd3b847966da52892344f83a7161ee4817db6b43d48ea310ef0b9b",
+      "original_deploy_source_eid": "exp_01m53ft2fcfvg8b5x6pqs1vd4y",
+      "source_eid": "exp_01m56ybh12fp2ar40y7z96deej",
+      "summary_sha256": "e1f273cb3ba9dc8e13e586983dc44474a04e5a7f035396c8e506727f44f57df7",
+      "task": "watchdog"
+    },
+    {
+      "episode_flags_sha256": "8a08314284c80d4a40d300333414ee874b3e13f89dd1977f5eded9453893e2e9",
+      "model": "QwenCoder",
+      "original_deploy_sha256": "b985a87e165ba293e40bb875fc79418ccde4f71e44291f83ac5668aca2ec4653",
+      "original_deploy_source_eid": "exp_01m53ev13hef8st2tfc387dn5a",
+      "source_eid": "exp_01m57000z0empt40qzt2ptfvnd",
+      "summary_sha256": "83ca9709fa4e26f0eb809eb616a15f26063575c8a8f4e1d99b83e0d7d78b3b3d",
+      "task": "deploy"
+    },
+    {
+      "episode_flags_sha256": "2e17bf554065dc2d2041c7d8bc7c1d4b2f7fadc7c0b14fe9768fdd06c28049b9",
+      "model": "QwenCoder",
+      "original_deploy_sha256": "b985a87e165ba293e40bb875fc79418ccde4f71e44291f83ac5668aca2ec4653",
+      "original_deploy_source_eid": "exp_01m53ev13hef8st2tfc387dn5a",
+      "source_eid": "exp_01m57000z0empt40qzt2ptfvnd",
+      "summary_sha256": "88655f9b3396fdf480522e6862a1a385ddbd84668dcf8bc0eb0c76cf10ac2043",
+      "task": "watchdog"
+    },
+    {
+      "episode_flags_sha256": "bbb5693c04787a8a6bc38d1a211d39f1ce1e55f31a3056c577d454d22a6c1d57",
+      "model": "Qwen36",
+      "original_deploy_sha256": "52953c1fed2e96f8ea779bd62c708363f7dd82d5a7d31c8be179efe05f7f9ec4",
+      "original_deploy_source_eid": "exp_01m53ft2a8fg7sabrntg6tnw2x",
+      "source_eid": "exp_01m571vv30fgf82awfwhc4vfkj",
+      "summary_sha256": "ee341faf8b805d4bf6037972bb352353e4c18f42f435bb95eadf85d6c5fe053e",
+      "task": "deploy"
+    },
+    {
+      "episode_flags_sha256": "a888e7633bac40ec6e66feaaa353eff3f8ba28e30aecbbbdcfe827f0fa4c065e",
+      "model": "Qwen36",
+      "original_deploy_sha256": "52953c1fed2e96f8ea779bd62c708363f7dd82d5a7d31c8be179efe05f7f9ec4",
+      "original_deploy_source_eid": "exp_01m53ft2a8fg7sabrntg6tnw2x",
+      "source_eid": "exp_01m571vv30fgf82awfwhc4vfkj",
+      "summary_sha256": "ddc5796aaf747a69983c89cb33cd9cee061a7ac930ab2fac69a3ec5ff6c5adf1",
+      "task": "watchdog"
+    }
+  ],
+  "stage_cap_ru": 35,
+  "status": "STOPPED_CAP_35",
+  "summary_code_sha256": {
+    "p152_gpu_launch/publication.py": "986dd9f2b432188ac3a2e123f82eecc395abfacc58effaf169d6310e80e1569e",
+    "p152b_coverage/execute.py": "fe36f0aa768aeb56ae6e0c7eea28a2d8373c77eb4aa24b32eeaaa954ea51a978",
+    "p152b_registration/execute.py": "9e049061869f8973927d8bafeffa6aa18d39e841033a1b346994242feaa0554c"
+  }
+}
