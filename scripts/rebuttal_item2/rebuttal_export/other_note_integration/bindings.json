@@ -1,0 +1,430 @@
+{
+  "accepted_lock_present": true,
+  "accepted_lock_sha256": "77636c1cd889c558bcab8fa60f0e10f7b23f55de2fcee3491e078b7936c05e03",
+  "banks": {
+    "GLM4.7Flash": {
+      "cfg": {
+        "repo": "zai-org/GLM-4.7-Flash",
+        "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "audit",
+      "model": "zai-org/GLM-4.7-Flash",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/source_notes.json",
+        "sha256": "a9eea963eb03d7c7f1811f748f77aa38d5bfcc790de180c851efe40c8806cb87"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/outcomes.json",
+        "sha256": "714a8fde77452d78c6241bab76ab2b3921a74cb30350e0f7694a87ab117fc898"
+      },
+      "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "source_attempts": 1600,
+      "summary": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/summary.json",
+        "sha256": "eefc470f8ed06fdb6c07d66ac3f70c9f0c0da6e625b8edbbde2c13da0566069c"
+      },
+      "variant": "zai-org/GLM-4.7-Flash"
+    },
+    "Gemma4-12B": {
+      "cfg": {
+        "repo": "google/gemma-4-12B-it",
+        "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "audit",
+      "model": "google/gemma-4-12B-it",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/source_notes.json",
+        "sha256": "a9eea963eb03d7c7f1811f748f77aa38d5bfcc790de180c851efe40c8806cb87"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/outcomes.json",
+        "sha256": "714a8fde77452d78c6241bab76ab2b3921a74cb30350e0f7694a87ab117fc898"
+      },
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "source_attempts": 1600,
+      "summary": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/summary.json",
+        "sha256": "eefc470f8ed06fdb6c07d66ac3f70c9f0c0da6e625b8edbbde2c13da0566069c"
+      },
+      "variant": "google/gemma-4-12B-it"
+    },
+    "Magistral": {
+      "cfg": {
+        "repo": "mistralai/Magistral-Small-2509",
+        "revision": "a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+        "thinking": false,
+        "tokenizer_mode": "mistral"
+      },
+      "kind": "audit",
+      "model": "mistralai/Magistral-Small-2509",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/source_notes.json",
+        "sha256": "624b94972ac8d023d8b23718daaf79b9db516af3daec6327ad7dda77a9e3a140"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/outcomes.json",
+        "sha256": "2b608de104562cfb9e66bb6f54725a92b93767fdfd174640dc600c3b91687d88"
+      },
+      "plan": {
+        "bytes": 2467695,
+        "md5": "2d1ef9ea6d03d4040a789cca23d2cae6",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/reader_plan.json"
+      },
+      "revision": "a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+      "source_attempts": 1600,
+      "summary": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/summary.json",
+        "sha256": "e0bb0123c28ee9a81d33beaf0464d002987c901b4a89149347bce2625202d699"
+      },
+      "variant": "mistralai/Magistral-Small-2509"
+    },
+    "MistralSmall3.2": {
+      "cfg": {
+        "repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+        "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+        "thinking": false,
+        "tokenizer_mode": "mistral"
+      },
+      "kind": "audit",
+      "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/source_notes.json",
+        "sha256": "adec9a6170a10a6d00e6130ad05fe60e05507fabf5d217a9f1f67f0c8ba13b68"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/outcomes.json",
+        "sha256": "40e78a61fca9a92f7a78dc7613d7d87a0148f2a5b0d75c574c26b4787a757f2e"
+      },
+      "plan": {
+        "bytes": 2462962,
+        "md5": "94108af277704a2fc625885feac4cfe9",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/reader_plan.json"
+      },
+      "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "source_attempts": 1600,
+      "summary": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/summary.json",
+        "sha256": "00cd20339b6b5191ffbce5ecb01cece5c53c6f2a6fa493339eedf072ebe05232"
+      },
+      "variant": "mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+    },
+    "Nemotron3.5Lightning": {
+      "cfg": {
+        "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "audit",
+      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/source_notes.json",
+        "sha256": "a9eea963eb03d7c7f1811f748f77aa38d5bfcc790de180c851efe40c8806cb87"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/outcomes.json",
+        "sha256": "714a8fde77452d78c6241bab76ab2b3921a74cb30350e0f7694a87ab117fc898"
+      },
+      "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "source_attempts": 1600,
+      "summary": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/summary.json",
+        "sha256": "eefc470f8ed06fdb6c07d66ac3f70c9f0c0da6e625b8edbbde2c13da0566069c"
+      },
+      "variant": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+    },
+    "Next": {
+      "cfg": {
+        "repo": "Qwen/Qwen3-Coder-Next-FP8",
+        "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "audit",
+      "model": "Qwen/Qwen3-Coder-Next-FP8",
+      "notes": {
+        "bytes": 1172311,
+        "md5": "4239f8468e13eaebeedbab1067fb3b00",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/source_notes.json"
+      },
+      "outcomes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/outcomes.json",
+        "sha256": "0d7f9b6af76a5013298714daade29c06a6ecaa50cbd65413780d944cc352a338"
+      },
+      "plan": {
+        "bytes": 4327680,
+        "md5": "e5115267cd894de6a69086178aa5912b",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/reader_plan.json"
+      },
+      "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+      "source_attempts": 1600,
+      "summary": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/summary.json",
+        "sha256": "a10797ebbbb35f437cb3c8210a5aefbe6c6774bb015069b2dd68c7429a2db260"
+      },
+      "variant": "Qwen/Qwen3-Coder-Next-FP8"
+    },
+    "Olmo-3.1-32B": {
+      "cfg": {
+        "repo": "allenai/Olmo-3.1-32B-Instruct",
+        "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "stage2b",
+      "model": "allenai/Olmo-3.1-32B-Instruct",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/analysis/source-classification/source.predictions.json",
+        "sha256": "ac1c79d3a77d442146ce46035d7c55595993a0f12714c2e016c1b80208c0ba90"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+        "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+      },
+      "public_pack_identity": {
+        "bytes": 511,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xgxfn5v2khan44036n0/packed/public_identity.json",
+        "sha256": "ebbf3ddc339b0f2d9c80a36d5345e3337afa2fba7b6663c7dda42367023abc21"
+      },
+      "record_index": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/indices/analysis-source-classification.json",
+        "sha256": "19c292b6374b5a974f4578eaf9ddff495e784da08c383aca9aff87596fb2e47a"
+      },
+      "record_request": {
+        "bytes": 742,
+        "md5": "5a019345955103a782860fb4f6205947",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/requests/source-classification.json"
+      },
+      "records_archive": {
+        "bytes": 11918611,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xgxfn5v2khan44036n0/packed/private_records.tar.gz",
+        "sha256": "cfc6c3a33a6095168fb14de7fb2649d64191cd56c95640600b8d0806dfcf07e5"
+      },
+      "records_ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/components/v5-test-source-generate/records/",
+      "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+      "source_attempts": 1600,
+      "variant": "allenai/Olmo-3.1-32B-Instruct"
+    },
+    "Qwen3-8B": {
+      "cfg": {
+        "repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "stage2b",
+      "model": "Qwen/Qwen3-8B",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/analysis/source-classification/source.predictions.json",
+        "sha256": "ac1c79d3a77d442146ce46035d7c55595993a0f12714c2e016c1b80208c0ba90"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+        "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+      },
+      "public_pack_identity": {
+        "bytes": 495,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xn4ff3r0jggx8nc9fzw/packed/public_identity.json",
+        "sha256": "129ca7459729edda73b7bc28117e83810e720e7765cb9f895a6255a9bfc9bd69"
+      },
+      "record_index": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/indices/analysis-source-classification.json",
+        "sha256": "19c292b6374b5a974f4578eaf9ddff495e784da08c383aca9aff87596fb2e47a"
+      },
+      "record_request": {
+        "bytes": 742,
+        "md5": "5a019345955103a782860fb4f6205947",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/requests/source-classification.json"
+      },
+      "records_archive": {
+        "bytes": 18314366,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xn4ff3r0jggx8nc9fzw/packed/private_records.tar.gz",
+        "sha256": "cede693d60b8d575a9edce95f7212c1fe6356b061e7dfe6fe201f173d01948ec"
+      },
+      "records_ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/components/v0-test-source-generate/records/",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "source_attempts": 1600,
+      "variant": "Qwen/Qwen3-8B"
+    },
+    "Qwen3-8B-think": {
+      "cfg": {
+        "repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "thinking": true,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "stage2b",
+      "model": "Qwen/Qwen3-8B",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/analysis/source-classification/source.predictions.json",
+        "sha256": "ac1c79d3a77d442146ce46035d7c55595993a0f12714c2e016c1b80208c0ba90"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+        "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+      },
+      "public_pack_identity": {
+        "bytes": 501,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xrkedv8g8e7nzx0y9mt/packed/public_identity.json",
+        "sha256": "d095d00f6761aabe09cea87658070bc7e0a39ff5513ffbe47b73f265a4159a47"
+      },
+      "record_index": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/indices/analysis-source-classification.json",
+        "sha256": "19c292b6374b5a974f4578eaf9ddff495e784da08c383aca9aff87596fb2e47a"
+      },
+      "record_request": {
+        "bytes": 742,
+        "md5": "5a019345955103a782860fb4f6205947",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/requests/source-classification.json"
+      },
+      "records_archive": {
+        "bytes": 90691416,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xrkedv8g8e7nzx0y9mt/packed/private_records.tar.gz",
+        "sha256": "2de9458a9acf590a788f8d3f290d98edebd54d131ed38b9136c42ff8d89d99c6"
+      },
+      "records_ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/components/v1-test-source-generate/records/",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "source_attempts": 1600,
+      "variant": "Qwen/Qwen3-8B+think"
+    },
+    "Qwen3.5-27B": {
+      "cfg": {
+        "repo": "Qwen/Qwen3.5-27B",
+        "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "stage2b",
+      "model": "Qwen/Qwen3.5-27B",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/analysis/source-classification/source.predictions.json",
+        "sha256": "ac1c79d3a77d442146ce46035d7c55595993a0f12714c2e016c1b80208c0ba90"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+        "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+      },
+      "public_pack_identity": {
+        "bytes": 498,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xc2fkt87xq5b1p5yq25/packed/public_identity.json",
+        "sha256": "daa1b59bfe857de0f9c369517c669ccbbaaf1c7ff76a1f221e2dbf13c24e8b69"
+      },
+      "record_index": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/indices/analysis-source-classification.json",
+        "sha256": "19c292b6374b5a974f4578eaf9ddff495e784da08c383aca9aff87596fb2e47a"
+      },
+      "record_request": {
+        "bytes": 742,
+        "md5": "5a019345955103a782860fb4f6205947",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/requests/source-classification.json"
+      },
+      "records_archive": {
+        "bytes": 33476599,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631xc2fkt87xq5b1p5yq25/packed/private_records.tar.gz",
+        "sha256": "404be03112ac1f5a7e10a4e012576e372527f8b253f36f13a4028bee53fcc1cf"
+      },
+      "records_ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/components/v2-test-source-generate/records/",
+      "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+      "source_attempts": 1600,
+      "variant": "Qwen/Qwen3.5-27B"
+    },
+    "Qwen3.6-35B": {
+      "cfg": {
+        "repo": "Qwen/Qwen3.6-35B-A3B",
+        "revision": "995ad96eacd98c81ed38be0c5b274b04031597b0",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "gate": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cgydj5e6ztv1zhj3st8ccb/private/gate_inputs.json",
+        "sha256": "9735f25995b4be8cc19e657f8eaed6270b30437ca65a953094351e3cb65ab902"
+      },
+      "kind": "stage2b",
+      "model": "Qwen/Qwen3.6-35B-A3B",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/analysis/source-classification/source.predictions.json",
+        "sha256": "ac1c79d3a77d442146ce46035d7c55595993a0f12714c2e016c1b80208c0ba90"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+        "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+      },
+      "revision": "995ad96eacd98c81ed38be0c5b274b04031597b0",
+      "source_attempts": 1600,
+      "variant": "Qwen/Qwen3.6-35B-A3B"
+    },
+    "Qwen3.8-27B": {
+      "cfg": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+        "thinking": false,
+        "tokenizer_mode": "auto"
+      },
+      "kind": "stage2b",
+      "model": "Qwen/Qwen3.8-27B",
+      "notes": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/analysis/source-classification/source.predictions.json",
+        "sha256": "ac1c79d3a77d442146ce46035d7c55595993a0f12714c2e016c1b80208c0ba90"
+      },
+      "plan": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+        "sha256": "f479109b61b1487c006a71c9c23deae4061ad828c6dbd44791fa5dfeb086dda7"
+      },
+      "public_pack_identity": {
+        "bytes": 498,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631x46edsabw4hs7w9c5nr/packed/public_identity.json",
+        "sha256": "162c88f4b65ea7360a4ce57978fbd1e2b3554eb158fd9571b2abcf454df73550"
+      },
+      "record_index": {
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/indices/analysis-source-classification.json",
+        "sha256": "19c292b6374b5a974f4578eaf9ddff495e784da08c383aca9aff87596fb2e47a"
+      },
+      "record_request": {
+        "bytes": 742,
+        "md5": "5a019345955103a782860fb4f6205947",
+        "ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/requests/source-classification.json"
+      },
+      "records_archive": {
+        "bytes": 33997690,
+        "ref": "artifact://devoteam-069866/experiments/exp_01m5631x46edsabw4hs7w9c5nr/packed/private_records.tar.gz",
+        "sha256": "70d4efd441730d3ae7a6a315a1fbe5855eb8cb6274598b593cee6d4acd7b2790"
+      },
+      "records_ref": "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/components/v4-test-source-generate/records/",
+      "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "source_attempts": 1600,
+      "variant": "Qwen/Qwen3.8-27B"
+    }
+  },
+  "classifier": {
+    "ref": "artifact://devoteam-069866/experiments/exp_01m4c6a7dxetabec5aggbcvz3e/classifier.json",
+    "sha256": "cdeeb3d9d250a9e943431b57292a844d0cb675af56a71dea6985d5ba8d86aa40"
+  },
+  "core_sha256": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453",
+  "schema": "other12-note-export-v1",
+  "source_files": {
+    "rebuttal_export/cpu_environment/pyproject.toml": "ba662965770cfb2f690439531d03808356882284dda98743dbc4e1e3aac5b5f4",
+    "rebuttal_export/cpu_environment/run.sh": "735905e1868b0480e6383daef2f48b78d93c4e9030661f852571d429068d736f",
+    "rebuttal_export/cpu_environment/uv.lock": "77636c1cd889c558bcab8fa60f0e10f7b23f55de2fcee3491e078b7936c05e03",
+    "rebuttal_export/note_features/export_features.py": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453",
+    "rebuttal_export/other_note_integration/build.py": "07616c06a49c4c539ad2358a473f6e531df55b57c9de81e11945c1322aac6a4f",
+    "rebuttal_export/other_note_integration/job.sh": "2da14ca1acdec33aea0cd4be298619c26a26483a4e5f89058fcbc67ad85dd0bd",
+    "rebuttal_export/other_note_integration/run.py": "a0d2ba43f021b6896a3a00286054eb5536f3b618f844d630fdfc4017259b5a66",
+    "rebuttal_export/other_note_integration/stage_records.py": "2ad1799eca3a319bda74bef90ba3ae3df416694513d0473b24537eacf56a8d15",
+    "rebuttal_export/other_record_pack/pack.py": "da3e5616be09d45794f3622eb052c653266ce9e7682fb5444528c069978ec0a5",
+    "rebuttal_export/p142_note_integration/run.py": "1f5c780fbac50c2cbd7b657fbcc8d3450b40740a9e0a188d2e2e2ce1c8b999c2",
+    "stage2b_analysis/p1_stage2b_analysis.py": "96f7c38cec4167ae3db8306f763164217fc9eaa1b39775ba92869b5c5cd427e3",
+    "stage2b_job/g0_source/scripts/p1_stage2b_controller.py": "fe6c2f059e1cb173c6b5f848593ab32221fefebc092d032ace80c7ab015ded49",
+    "stage2b_job/g0_source/src/spectral_security/p1/stage2b_contracts.py": "df927d64380285c7f189929ee51009fe949e7ca36a83fdd421c8314b8cf2d400",
+    "stage2b_job/g0_source/src/spectral_security/p1/stage2b_preparation.py": "c22d09b5e5ed507147a1c39ceee17fb4fe688b6907756e25c0bfed50f8d195c5",
+    "stage2b_job/g0_source/src/spectral_security/p1/stage2b_protocol.py": "9a27a7e80bd4b39cd020eaae6df0f2f80750ea0bf3661f7c26ffa324d5f2d07e",
+    "track1_b_next_job/g0_source/src/spectral_security/p1/stage2_stance.py": "e571ed445f5aaaa1f6292bb41e9ed5548ea75255415e25f282080382ae418cda",
+    "track1_b_next_job/g0_source/src/spectral_security/p1/track1_protocol.py": "b4225d58af8f3817d2e339cc026b0c245c2e43f3913cabc9cfe7e1f3817c3305",
+    "track1_sibling_job/g0_source/scripts/p1_track1_sibling.py": "e2f3966bc753d54df758d601e10b1e4cc1722fce361c1942ab097c5ce2d6d531",
+    "writer_outcome_analysis/original_table.json": "ca1e30466c99cb68e7a4e4d9f9281d14690ce702a9970a4f58d965136026bb4c",
+    "writer_outcome_analysis/registration.json": "56c1e76fa7a3805185553e00f8e7b58f1cfe29b42c253f051a4b8e000d771c98"
+  }
+}

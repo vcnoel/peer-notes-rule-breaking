@@ -1,0 +1,57 @@
+{
+  "image": {
+    "public_ref": "python:3.12.10-slim"
+  },
+  "cpu": 2,
+  "memory_mib": 4096,
+  "max_runtime_seconds": 900,
+  "command": [
+    "python3",
+    "-E",
+    "-S",
+    "-B",
+    "rebuttal_export/other_content_flags/run.py",
+    "--spec",
+    "rebuttal_export/other_content_flags/actual_v1/spec.json",
+    "--sha256",
+    "52bfe0bbdb2594814aa7ff4ac60b19d7673dcaa2545fabef208829c349f69733"
+  ],
+  "input_artifacts": [
+    "artifact://devoteam-069866/experiments/exp_01m4cnxr56e7a82bk859s81epq/source_plan.json",
+    "artifact://devoteam-069866/experiments/exp_01m4cw3xrtfmstx9a0c5amg1zz/stage2b/analysis/source-classification/source.predictions.json",
+    "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/outcomes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/source_notes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4ed46bkfmht1cb5nrf8mnt6/summary.json",
+    "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/outcomes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/reader_plan.json",
+    "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/source_notes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4g7pw98f6yvnjg532wm5etz/summary.json",
+    "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/outcomes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/reader_plan.json",
+    "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/source_notes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4gfr15gfrzs93wrg86aky45/summary.json",
+    "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/outcomes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/reader_plan.json",
+    "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/source_notes.json",
+    "artifact://devoteam-069866/experiments/exp_01m4hv2trtewcav0z9pszxffcf/summary.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/GLM4.7Flash.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Gemma4-12B.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Magistral.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/MistralSmall3.2.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Nemotron3.5Lightning.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Next.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Olmo-3.1-32B.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Qwen3-8B-think.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Qwen3-8B.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Qwen3.5-27B.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Qwen3.6-35B.json",
+    "artifact://devoteam-069866/experiments/exp_01m567ebyzfmvafx82dr84fxr0/other_note_features/banks/Qwen3.8-27B.json"
+  ],
+  "environment": {
+    "values": {},
+    "from_settings": []
+  },
+  "outputs": {
+    "artifact_directory": true
+  }
+}
