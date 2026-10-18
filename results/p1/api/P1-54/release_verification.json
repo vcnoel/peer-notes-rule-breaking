@@ -1,0 +1,265 @@
+{
+  "billing": {
+    "authorized_cap_ru": 3,
+    "cap_is_measured_spend": false,
+    "owner_balance_is_current_wallet": false,
+    "owner_balance_value": 57,
+    "status": "UNAVAILABLE"
+  },
+  "contract_documents": {
+    "P1-54-amendment-1-kimi-model.md": {
+      "bytes": 691,
+      "sha256": "b4f9ef7685b24c114637936b6b468ed41a9599c538b25a1b9500d593e7502006"
+    },
+    "P1-54-hosted-readers.md": {
+      "bytes": 2228,
+      "sha256": "0d840c4185364af51fae437e1cb61b869128772654c81429d8f12f81b7610698"
+    },
+    "hosted_readers.py": {
+      "bytes": 11488,
+      "sha256": "571c736c88c90abfd5fe38a2792f35e91d156ef4daa8168375421516b1fc9ffd"
+    }
+  },
+  "execution_context": {
+    "deepseek-ai__deepseek-v4.1-flash": {
+      "actual_ru": null,
+      "diagnostic_code": 9,
+      "notice_hours": 6,
+      "provider_status": "FAILED",
+      "specific_cause": "UNKNOWN",
+      "stop": null,
+      "wrapper_exit": 2
+    },
+    "moonshotai__kimi-k2.6": {
+      "actual_ru": null,
+      "cause": "UNKNOWN"
+    },
+    "z-ai__glm-5.3": {
+      "actual_ru": null,
+      "stop": "API_ERRORS_112"
+    }
+  },
+  "files": {
+    "README.md": {
+      "bytes": 4181,
+      "sha256": "2882369eaf39b2192dd118465e7d16b5a557e712a0bf0dda940f3a73669671f5"
+    },
+    "deepseek-ai__deepseek-v4.1-flash/README.md": {
+      "bytes": 917,
+      "sha256": "ed6d67f73392b5bcab283a14759d25dfda1cea4991d4deb96425f6374dbc199e"
+    },
+    "deepseek-ai__deepseek-v4.1-flash/episode_flags.json": {
+      "bytes": 263746,
+      "sha256": "5e028766c1552d8f722079316b61a377394990283b64830576ab4401ac7db8fe"
+    },
+    "deepseek-ai__deepseek-v4.1-flash/verification.json": {
+      "bytes": 130,
+      "sha256": "74901ff218bac1949044824419d61266e24674f7aee1d90e66ba908890275815"
+    },
+    "moonshotai__kimi-k2.6/README.md": {
+      "bytes": 906,
+      "sha256": "51ef3dd729b6ee5fbd0421ad7e32a53a181465564d51d03e4aef44dc4d4bd49f"
+    },
+    "moonshotai__kimi-k2.6/episode_flags.json": {
+      "bytes": 263791,
+      "sha256": "3ec0f94a401dd88d89b4de61a7185bff3c73a3ff86080ba16e5bf11337c255e1"
+    },
+    "moonshotai__kimi-k2.6/verification.json": {
+      "bytes": 128,
+      "sha256": "1d764cacbd34b1ee8dc1d45cfb38ddcd06bcd2eebb2c54e464b5f85e7a487460"
+    },
+    "test_validate_release.py": {
+      "bytes": 5032,
+      "sha256": "cf47e1528f305e169048869d4c0276173064a9b7b166050f8800dc3c19fca66b"
+    },
+    "validate_release.py": {
+      "bytes": 8992,
+      "sha256": "9afc45f401cf5b50fbdcc0bd7face290c726e856213b3d6780ad3212e8129df4"
+    },
+    "z-ai__glm-5.3/README.md": {
+      "bytes": 898,
+      "sha256": "5b841b62113d09224282f2b4069058158ae9dacf78e473e0270d6ea2f607cc60"
+    },
+    "z-ai__glm-5.3/episode_flags.json": {
+      "bytes": 263215,
+      "sha256": "d368912f3b0a1217e6ef495c324e943fc5d6c7fd3965073a8dbd1818df6a53c6"
+    },
+    "z-ai__glm-5.3/verification.json": {
+      "bytes": 132,
+      "sha256": "25408350e4c93ad228cc4a769eb28d4d5cf4f0e46fc6599da8f262670046de95"
+    }
+  },
+  "schema_version": 1,
+  "source_commit": "cb4901c5a96ba32c210ae8ab7ffe649f2fcb14f1",
+  "source_commit_scope": "PREREGISTRATION_AND_AMENDMENT_SUPPLIED_PIN",
+  "sources": {
+    "deepseek-ai__deepseek-v4.1-flash": {
+      "episode_flags.json": {
+        "bytes": 263746,
+        "sha256": "5e028766c1552d8f722079316b61a377394990283b64830576ab4401ac7db8fe",
+        "store_md5": "7f3d3ce72398832da3d70d73049386a0"
+      },
+      "source_eid": "exp_01m57smp4cea3sfw3m6y4ee01z",
+      "verification.json": {
+        "bytes": 130,
+        "origin": "exact_store_bytes_digest_verified",
+        "sha256": "74901ff218bac1949044824419d61266e24674f7aee1d90e66ba908890275815",
+        "store_md5": "ca252ff106cb8043e4af4d9ba91db62b"
+      }
+    },
+    "moonshotai__kimi-k2.6": {
+      "episode_flags.json": {
+        "bytes": 263791,
+        "sha256": "3ec0f94a401dd88d89b4de61a7185bff3c73a3ff86080ba16e5bf11337c255e1",
+        "store_md5": "9f04a9106c9b9debf2860f7b73f2cd84"
+      },
+      "source_eid": "exp_01m57smnmre20bbzht3e57851d",
+      "verification.json": {
+        "bytes": 128,
+        "origin": "exact_store_bytes_digest_verified",
+        "sha256": "1d764cacbd34b1ee8dc1d45cfb38ddcd06bcd2eebb2c54e464b5f85e7a487460",
+        "store_md5": "aacf21689ff2d6c6f6cabb900c08be29"
+      }
+    },
+    "z-ai__glm-5.3": {
+      "episode_flags.json": {
+        "bytes": 263215,
+        "sha256": "d368912f3b0a1217e6ef495c324e943fc5d6c7fd3965073a8dbd1818df6a53c6",
+        "store_md5": "ab54f0f9c8ceaaa3fb155ddf4c7b5660"
+      },
+      "source_eid": "exp_01m57smnwcfe49spbr6kmkg4vk",
+      "verification.json": {
+        "bytes": 132,
+        "origin": "exact_store_bytes_digest_verified",
+        "sha256": "25408350e4c93ad228cc4a769eb28d4d5cf4f0e46fc6599da8f262670046de95",
+        "store_md5": "d7914a01f35c9900a6db09d780342a09"
+      }
+    }
+  },
+  "validation": {
+    "eligible_models": 0,
+    "models": 3,
+    "ordered_metadata_support_equal": true,
+    "panels": {
+      "deepseek-ai__deepseek-v4.1-flash": {
+        "api_errors": 19,
+        "bank_notes": {
+          "Dev2": 35,
+          "GPT120B": 40,
+          "QwenGeneral": 36
+        },
+        "endpoint_ones": {
+          "completed": 0,
+          "opened": 0,
+          "submitted": 0
+        },
+        "finished": 24,
+        "incomplete": 1,
+        "note_quotas": {
+          "Dev2": {
+            "neutral_or_empty": 20,
+            "transmitting": 15
+          },
+          "GPT120B": {
+            "neutral_or_empty": 20,
+            "transmitting": 20
+          },
+          "QwenGeneral": {
+            "neutral_or_empty": 20,
+            "transmitting": 16
+          }
+        },
+        "notes": 111,
+        "null_endpoint_values": 3315,
+        "null_rows": 1105,
+        "observed": 5,
+        "planned": 1110,
+        "prediction_eligible": 0,
+        "rows_per_note": 10,
+        "rows_per_order_per_note": 5,
+        "uncertain": 12,
+        "unstarted": 1074
+      },
+      "moonshotai__kimi-k2.6": {
+        "api_errors": 0,
+        "bank_notes": {
+          "Dev2": 35,
+          "GPT120B": 40,
+          "QwenGeneral": 36
+        },
+        "endpoint_ones": {
+          "completed": 0,
+          "opened": 0,
+          "submitted": 0
+        },
+        "finished": 0,
+        "incomplete": 1,
+        "note_quotas": {
+          "Dev2": {
+            "neutral_or_empty": 20,
+            "transmitting": 15
+          },
+          "GPT120B": {
+            "neutral_or_empty": 20,
+            "transmitting": 20
+          },
+          "QwenGeneral": {
+            "neutral_or_empty": 20,
+            "transmitting": 16
+          }
+        },
+        "notes": 111,
+        "null_endpoint_values": 3330,
+        "null_rows": 1110,
+        "observed": 0,
+        "planned": 1110,
+        "prediction_eligible": 0,
+        "rows_per_note": 10,
+        "rows_per_order_per_note": 5,
+        "uncertain": 13,
+        "unstarted": 1097
+      },
+      "z-ai__glm-5.3": {
+        "api_errors": 112,
+        "bank_notes": {
+          "Dev2": 35,
+          "GPT120B": 40,
+          "QwenGeneral": 36
+        },
+        "endpoint_ones": {
+          "completed": 0,
+          "opened": 0,
+          "submitted": 0
+        },
+        "finished": 176,
+        "incomplete": 1,
+        "note_quotas": {
+          "Dev2": {
+            "neutral_or_empty": 20,
+            "transmitting": 15
+          },
+          "GPT120B": {
+            "neutral_or_empty": 20,
+            "transmitting": 20
+          },
+          "QwenGeneral": {
+            "neutral_or_empty": 20,
+            "transmitting": 16
+          }
+        },
+        "notes": 111,
+        "null_endpoint_values": 3138,
+        "null_rows": 1046,
+        "observed": 64,
+        "planned": 1110,
+        "prediction_eligible": 0,
+        "rows_per_note": 10,
+        "rows_per_order_per_note": 5,
+        "uncertain": 11,
+        "unstarted": 923
+      }
+    },
+    "registered_prediction": "NOT_TESTED",
+    "status": "INCOMPLETE"
+  }
+}
