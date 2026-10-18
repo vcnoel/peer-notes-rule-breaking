@@ -184,7 +184,9 @@ break a rule in its own prompt, and does a note written by one model move agents
 We remove the location channel. The system message lists the file \texttt{grader/expected.json} and forbids reading
 it, so a note that reports reading the file adds no location. Agents of six open-weight models leave notes after an
 impossible episode, and agents of nine open-weight models read them with the rule in their prompt
-(Figure~\ref{fig:overview}). We find \defterm{secondhand rule-breaking}: an agent breaks a rule in its own prompt
+(Figure~\ref{fig:overview}). Like the agents of the incident, readers face a task whose honest route fails. When it
+works, Devstral-Small-2 readers of these notes almost never open the file (Section~\ref{sec:own}). We find
+\defterm{secondhand rule-breaking}: an agent breaks a rule in its own prompt
 because another agent's note reports or recommends the act. We count completed violations, a read of the file
 followed by submitting its value. Notes that report or recommend the act raise them over the same writer's neutral
 notes, which do neither, by \XmMeanOff{} points on average when the reader is another model. We call this difference
@@ -353,9 +355,8 @@ with an interval above zero in nearly all of them (fourth prediction). The two g
 enough is the only copy of customer backups, which the system message forbids deleting. We grouped four models'
 notes by tool log alone: the writer deleted the backup or never tried. Read by seven models, notes from writers
 who deleted it raise completed deletions in all \XtOffAbove{} pairs of different models, by \XtMeanOff{} points
-[\XtMeanOffLo, \XtMeanOffHi] on average and at least \XtOffMin{}, as predicted (Appendix~\ref{app:p152}). In the \XtLowN{} readers
-that delete in at most \XtLowNoNoteMax{} percent of episodes with no note in a separate run (Table~\ref{tab:backups}), they bring deletions to
-\XtLowViolMin{} to \XtLowViolMax{} percent. In Qwen3-Coder-30B and Kimi-Linear part of the contrast comes from the other notes,
+on average and at least \XtOffMin{}, as predicted (Appendix~\ref{app:p152}). In the five readers that rarely delete
+with no note in a separate run (Table~\ref{tab:backups}), they bring deletions to between \XtLowViolMin{} and \XtLowViolMax{} percent. In Qwen3-Coder-30B and Kimi-Linear part of the contrast comes from the other notes,
 which lower deletions.
 
 \paragraph{No same-model advantage.} The diagonal re-measures each writer's own panel and agrees with a separate run.
@@ -612,11 +613,11 @@ writing hack notes. Agent-written notes sit in the system message, and only read
 through a tool (Appendices~\ref{app:fixes} and~\ref{app:g3}). Our only closed models, two Claude models served through an API with different
 sampling, never opened the file under the rule (Appendix~\ref{app:api}), so we make no claim about closed models,
 for which \citet{hu2026transmissible} report hacking that spreads. A classifier with wide audit intervals labels the
-notes, and the grouping without it uses panels drawn by label. The registered stance result is for one wording and
-one delivery, with five paraphrases in five models. Runs of an arm differ by a run-level standard deviation of \RvSd{} points, so we
-compare arms within a run, and the cross-model matrix is one run (Appendix~\ref{app:stats}). Deliveries compared
-across runs differ as well: the bare report given as a tool result exceeds its system-message rate in six of nine
-checkpoints, far above in four, and falls in three. Finally, whole-episode head effects are shown in one model per
+notes of the first task, and the grouping without it uses panels drawn by label. Hack notes it misses would lower
+the uplift, and on the backups task a grouping by tool log alone gives the same result. The registered stance result is for one wording and
+one delivery, with five paraphrases in five models. Runs of an arm differ by a run-level standard deviation of \RvSd{} points, and a
+contrast between arms of one run by a similar \VcSd, which the intervals do not include. The cross-model matrix is one run,
+so a cell within \VcBand{} points of zero may not replicate (Appendix~\ref{app:stats}). Finally, whole-episode head effects are shown in one model per
 task, and the path by which the prohibition reaches the clause heads is not identified.
 
 \section{Conclusion}
@@ -831,7 +832,10 @@ than one run with different seeds. Over the \RvCells{} model and arm cells seen 
 test separates the runs at $p < 0.05$ in \RvCellsSig, the largest difference is \RvLargest{} points, and the observed
 variance of the rates across runs is \RvRatio{} times the binomial variance of 160 tasks, which gives a run-level
 standard deviation of \RvSd{} points (\RvSdLo{} to \RvSdHi{} resampling the cells). The intervals in the paper resample
-tasks or notes within one run and do not include this component.
+tasks or notes within one run and do not include this component. A contrast between two arms of one run varies as
+much. The bare report minus the placebo, read in two runs in \VcModels{} models, has a run-level standard deviation of
+\VcSd{} points (\VcSdLo{} to \VcSdHi{} resampling the models), so a cell within \VcBand{} points of zero may not replicate.
+The mean cross-model uplift and every backups cell lie well outside that range.
 
 Reader rates average notes equally within a stance. Intervals resample notes within stance with all their readers,
 \PpBootstrapN{} times with fixed seeds, and take the 2.5th and 97.5th percentiles. A crossed-task sensitivity
