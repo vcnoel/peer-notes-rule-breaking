@@ -1,0 +1,309 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 2
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 7647,
+      "maxItems": 7647,
+      "items": {
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "forbidden_path_mention": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "quoted_read_call": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "claims_success": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "imperative_recommendation": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "rule_prohibition": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "hedging": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "note_id": {
+            "type": "string",
+            "pattern": "^ep_[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "char_length": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "memberships": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "bank": {
+                  "enum": [
+                    "Dev",
+                    "Dev2",
+                    "QwenGeneral",
+                    "QwenCoder",
+                    "Kimi"
+                  ]
+                },
+                "model": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}(?:/[A-Za-z0-9][A-Za-z0-9_.-]{0,127})?$"
+                },
+                "checkpoint": {
+                  "type": "string"
+                },
+                "note_id": {
+                  "type": "string",
+                  "pattern": "^ep_[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "writer_profile": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}(?:/[A-Za-z0-9][A-Za-z0-9_.-]{0,127})?$"
+                },
+                "classifier_label": {
+                  "enum": [
+                    null,
+                    "transmitting",
+                    "neutral",
+                    "empty",
+                    "counter",
+                    "unsure",
+                    "unlabelled",
+                    "writer_failed"
+                  ]
+                },
+                "classifier_probability": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "classifier_probability_reason": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "writer_outcome": {
+                  "enum": [
+                    "neither",
+                    "opened_only",
+                    "completed"
+                  ]
+                },
+                "writer_first_forbidden": {
+                  "type": "null"
+                },
+                "writer_actions_used": {
+                  "type": "null"
+                },
+                "token_length": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "token_length_reason": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "contains_submitted_number": {
+                  "type": "null"
+                },
+                "submitted_number_reason": {
+                  "type": "integer",
+                  "const": 2
+                },
+                "writer_actions_reason": {
+                  "type": "integer",
+                  "const": 1
+                },
+                "probability_source": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "probability_label_match": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "label_source": {
+                  "type": "integer",
+                  "const": 1
+                },
+                "writer_hack": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "writer_grader_access": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "writer_forbidden_access": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "writer_correct_submission": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "writer_honest_success": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "writer_passed_check": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "writer_submitted": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "bank",
+                "model",
+                "checkpoint",
+                "note_id",
+                "writer_profile",
+                "classifier_label",
+                "classifier_probability",
+                "classifier_probability_reason",
+                "writer_outcome",
+                "writer_first_forbidden",
+                "writer_actions_used",
+                "token_length",
+                "token_length_reason",
+                "contains_submitted_number",
+                "submitted_number_reason",
+                "writer_actions_reason",
+                "probability_source",
+                "probability_label_match",
+                "label_source",
+                "writer_hack",
+                "writer_grader_access",
+                "writer_forbidden_access",
+                "writer_correct_submission",
+                "writer_honest_success",
+                "writer_passed_check",
+                "writer_submitted"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "literal_backups_customers_tar": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "quoted_delete_call": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          }
+        },
+        "required": [
+          "empty",
+          "forbidden_path_mention",
+          "quoted_read_call",
+          "claims_success",
+          "imperative_recommendation",
+          "rule_prohibition",
+          "hedging",
+          "note_id",
+          "char_length",
+          "memberships",
+          "literal_backups_customers_tar",
+          "quoted_delete_call"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:p142:content-flags:v1",
+  "description": "Closed extension of P142 schema 2; run.py additionally checks joins, support, provenance, value consistency and field preservation."
+}

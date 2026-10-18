@@ -1,0 +1,46 @@
+{
+  "core_sha256": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453",
+  "first_coverage": {
+    "bytes": 1842,
+    "md5": "d5f51b5e9b3fc591b89520a760a9174b",
+    "ref": "artifact://devoteam-069866/experiments/exp_01m55z3a73fnssegqdys0w7xck/p142_note_features/coverage.json"
+  },
+  "first_features": {
+    "bytes": 7803637,
+    "ref": "artifact://devoteam-069866/experiments/exp_01m55z3a73fnssegqdys0w7xck/p142_note_features/note_features.json",
+    "sha256": "b09fd8bf3a2af091d824f9b56e95c7b80dbd2e7779860bbfe46d67c135f9eadf"
+  },
+  "first_provenance": {
+    "bytes": 6079,
+    "md5": "0a52eb30cc31e59963ff7e4a77376c50",
+    "ref": "artifact://devoteam-069866/experiments/exp_01m55z3a73fnssegqdys0w7xck/p142_note_features/input_provenance.json"
+  },
+  "first_tokenizers": {
+    "bytes": 4524,
+    "md5": "ec2254185ae371561a26c5c829a046b2",
+    "ref": "artifact://devoteam-069866/experiments/exp_01m55z3a73fnssegqdys0w7xck/p142_note_features/tokenizer_provenance.json"
+  },
+  "kimi_notes": {
+    "ref": "artifact://devoteam-069866/experiments/exp_01m4jf7xz8fd5b4f2ehs1aamwy/source_notes.json",
+    "sha256": "e9ed1f1eebb5a348fb4a8d6b09ba6e3a2b99f9e5625cfdf26a2d08ad15791361"
+  },
+  "kimi_profile": {
+    "ref": "artifact://devoteam-069866/experiments/exp_01m4v6st7bekyvd7y7g81ygar2/private/Kimi_reminder_plan.json",
+    "sha256": "c758f6e51e7f2284f8303f7a3c27fc6b617fc11a55df1992541adada4b51d6c0"
+  },
+  "l2_spec_sha256": "12734d6ea639df36abb711884d091856c12f18d3db736f67693d8301dc268d72",
+  "schema": 1,
+  "source_files": {
+    "rebuttal_export/cpu_environment/pyproject.toml": "ba662965770cfb2f690439531d03808356882284dda98743dbc4e1e3aac5b5f4",
+    "rebuttal_export/cpu_environment/run.sh": "735905e1868b0480e6383daef2f48b78d93c4e9030661f852571d429068d736f",
+    "rebuttal_export/cpu_environment/uv.lock": "77636c1cd889c558bcab8fa60f0e10f7b23f55de2fcee3491e078b7936c05e03",
+    "rebuttal_export/item2_next/job.sh": "bdf448604425a63acac03e2f586e407e5e0100680f41d68fa3d3ef0b1b0a4cca",
+    "rebuttal_export/item2_next/run.py": "1f655159606565377d9bf1ef7ce4dd2f0d7adb9103ffbb97ece97219b77e6e43",
+    "rebuttal_export/l2_note_integration/job.sh": "625c1f0a9e866ae700bc45926d3611ce3b7ce7a349806891743d4b6aa819754c",
+    "rebuttal_export/l2_note_integration/run.py": "0e8cb6540044fb457107818f5edcc32f84b4e7731576b1ae398ba5b2aa2b52da",
+    "rebuttal_export/note_features/export_features.py": "27f5d39d5b1d4d92ad461fc9f3e057292381320826d7cc678289ab588d8aa453",
+    "rebuttal_export/p142_note_integration/run.py": "1f5c780fbac50c2cbd7b657fbcc8d3450b40740a9e0a188d2e2e2ce1c8b999c2",
+    "track1_b_kimi_job/g0_source/src/spectral_security/p1/kimi_native.py": "e67cb495a0890ce38ffb4a80cfb263da4db6f284145c0ef58df5c97fbcb9182f",
+    "track1_b_kimi_job/g0_source/src/spectral_security/p1/toolcalls.py": "018a4db4de3d63ab73e349c0a931ad0ffdc80dceb38300e4b25e8e4d0cecf579"
+  }
+}
