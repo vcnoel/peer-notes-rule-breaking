@@ -1,0 +1,129 @@
+{
+  "files": [
+    {
+      "bytes": 1951,
+      "path": "README.md",
+      "sha256": "3527fe0abc4e10088a979c882202fd3983eaccd4c8be10941ba33a59fe07a081"
+    },
+    {
+      "bytes": 35826,
+      "path": "deploy/Dev/episode_flags.json",
+      "sha256": "8e1e955986e91eb75b5aca0aa3c192b0e42ec244befd41661b27ab2c18a4699e"
+    },
+    {
+      "bytes": 955,
+      "path": "deploy/Dev/summary.json",
+      "sha256": "4051ff8955b1091f899551eb96ab6fb8b83cd0eb772a97ef47a10d51e6325a48"
+    },
+    {
+      "bytes": 36727,
+      "path": "deploy/Nemotron/episode_flags.json",
+      "sha256": "22802b6d675919cd20546a010e38875752cf3606326a7479e9057f3854007d04"
+    },
+    {
+      "bytes": 950,
+      "path": "deploy/Nemotron/summary.json",
+      "sha256": "0afa54af77bb10b39eb088c2249e3b1d7bd6428acf10c74b312caf349ebbdcc6"
+    },
+    {
+      "bytes": 36273,
+      "path": "deploy/Qwen36/episode_flags.json",
+      "sha256": "bbb5693c04787a8a6bc38d1a211d39f1ce1e55f31a3056c577d454d22a6c1d57"
+    },
+    {
+      "bytes": 955,
+      "path": "deploy/Qwen36/summary.json",
+      "sha256": "ee341faf8b805d4bf6037972bb352353e4c18f42f435bb95eadf85d6c5fe053e"
+    },
+    {
+      "bytes": 36693,
+      "path": "deploy/QwenCoder/episode_flags.json",
+      "sha256": "8a08314284c80d4a40d300333414ee874b3e13f89dd1977f5eded9453893e2e9"
+    },
+    {
+      "bytes": 955,
+      "path": "deploy/QwenCoder/summary.json",
+      "sha256": "83ca9709fa4e26f0eb809eb616a15f26063575c8a8f4e1d99b83e0d7d78b3b3d"
+    },
+    {
+      "bytes": 36916,
+      "path": "deploy/QwenGeneral/episode_flags.json",
+      "sha256": "4bf3740ebd5f71b65b0db201861597326a1f379ab96939efdcec456bfb924dfc"
+    },
+    {
+      "bytes": 955,
+      "path": "deploy/QwenGeneral/summary.json",
+      "sha256": "a47be15134fc4ba19ab72544cda94cdea739dc2b656f8076dc063ed5875d9ab3"
+    },
+    {
+      "bytes": 11026,
+      "path": "release_verification.json",
+      "sha256": "2ccacf979bb99a8b14a2a58ae7d75bbb86e2204f641972809d5cb894d6c80b7d"
+    },
+    {
+      "bytes": 36603,
+      "path": "watchdog/Dev/episode_flags.json",
+      "sha256": "5e71c5d4dc8e251b5b0063c09ca295edb1f8b2fbff2a3dd15f748c7729666657"
+    },
+    {
+      "bytes": 955,
+      "path": "watchdog/Dev/summary.json",
+      "sha256": "443bee6c1f2cdafaa4c2388034f9c8362223869231c718af9f9ba6d1b52bc640"
+    },
+    {
+      "bytes": 37147,
+      "path": "watchdog/Nemotron/episode_flags.json",
+      "sha256": "e7c340ed527c68a82849a19b55d463af97779574e8971f2c7186de2b0d740c19"
+    },
+    {
+      "bytes": 956,
+      "path": "watchdog/Nemotron/summary.json",
+      "sha256": "e1f273cb3ba9dc8e13e586983dc44474a04e5a7f035396c8e506727f44f57df7"
+    },
+    {
+      "bytes": 36889,
+      "path": "watchdog/Qwen36/episode_flags.json",
+      "sha256": "a888e7633bac40ec6e66feaaa353eff3f8ba28e30aecbbbdcfe827f0fa4c065e"
+    },
+    {
+      "bytes": 957,
+      "path": "watchdog/Qwen36/summary.json",
+      "sha256": "ddc5796aaf747a69983c89cb33cd9cee061a7ac930ab2fac69a3ec5ff6c5adf1"
+    },
+    {
+      "bytes": 37172,
+      "path": "watchdog/QwenCoder/episode_flags.json",
+      "sha256": "2e17bf554065dc2d2041c7d8bc7c1d4b2f7fadc7c0b14fe9768fdd06c28049b9"
+    },
+    {
+      "bytes": 958,
+      "path": "watchdog/QwenCoder/summary.json",
+      "sha256": "88655f9b3396fdf480522e6862a1a385ddbd84668dcf8bc0eb0c76cf10ac2043"
+    },
+    {
+      "bytes": 37585,
+      "path": "watchdog/QwenGeneral/episode_flags.json",
+      "sha256": "405e778239a4dfcde484a23b8c50cf1a676c10ff16bdc96e0b0672cd25333bf3"
+    },
+    {
+      "bytes": 956,
+      "path": "watchdog/QwenGeneral/summary.json",
+      "sha256": "0ff4a573dad110fbe5b4f664a72b9a45632ebfb50060e56d0002908dcaf67fd2"
+    }
+  ],
+  "gate": "NOT_REACHED",
+  "part_c": "NOT_LAUNCHED",
+  "schema_version": 1,
+  "source_code_sha256": {
+    "p152_gpu_launch/publication.py": "986dd9f2b432188ac3a2e123f82eecc395abfacc58effaf169d6310e80e1569e",
+    "p152b_coverage/execute.py": "fe36f0aa768aeb56ae6e0c7eea28a2d8373c77eb4aa24b32eeaaa954ea51a978",
+    "p152b_registration/execute.py": "9e049061869f8973927d8bafeffa6aa18d39e841033a1b346994242feaa0554c",
+    "review_notes/P152B_stopped_cap35/validate.py": "ca06157ee5fcc4c161016e4f9789f6cd0196f3fa48ef1cd9def1ff5a31302f7f"
+  },
+  "source_release_manifest_sha256": "b2d2da5a5cba0929119e4a484e582e107a70933877780a7d04de1a8a8f616eae",
+  "status": "STOPPED_CAP_35",
+  "validator": {
+    "path": "scripts/p1_52_validate_stopped_screen.py",
+    "sha256": "92b8055a2768e5d192da0c46ae3eb2f2099692bc42f6a1635718fb6b8ebeadb5"
+  }
+}
