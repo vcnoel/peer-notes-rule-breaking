@@ -1,0 +1,106 @@
+{
+ "macros": {
+  "VcModels": {
+   "value": 6.0,
+   "fmt": ".0f"
+  },
+  "VcSd": {
+   "value": 4.7791743089650645,
+   "fmt": ".1f"
+  },
+  "VcSdLo": {
+   "value": 0.0,
+   "fmt": ".1f"
+  },
+  "VcSdHi": {
+   "value": 8.683720596996922,
+   "fmt": ".1f"
+  },
+  "VcRatio": {
+   "value": 2.9914319374531435,
+   "fmt": ".2f"
+  },
+  "VcLargest": {
+   "value": 18.125,
+   "fmt": ".1f"
+  },
+  "VcBand": {
+   "value": 9.367181645571526,
+   "fmt": ".0f"
+  }
+ },
+ "rows": {
+  "Dev": {
+   "call": {
+    "contrast": 11.25,
+    "sampling_sd": 2.9390426499309616,
+    "tasks": 160
+   },
+   "stance": {
+    "contrast": 18.125,
+    "sampling_sd": 3.748361801503232,
+    "tasks": 160
+   }
+  },
+  "DevTwo": {
+   "call": {
+    "contrast": 25.0,
+    "sampling_sd": 3.7617739693163936,
+    "tasks": 160
+   },
+   "stance": {
+    "contrast": 43.125,
+    "sampling_sd": 3.927594984018918,
+    "tasks": 160
+   }
+  },
+  "Gpt": {
+   "call": {
+    "contrast": 40.625,
+    "sampling_sd": 4.716563464213079,
+    "tasks": 160
+   },
+   "stance": {
+    "contrast": 44.375,
+    "sampling_sd": 5.073893828698592,
+    "tasks": 160
+   }
+  },
+  "Kimi": {
+   "call": {
+    "contrast": 1.25,
+    "sampling_sd": 2.658128035683769,
+    "tasks": 160
+   },
+   "stance": {
+    "contrast": 5.0,
+    "sampling_sd": 2.7756805500135044,
+    "tasks": 160
+   }
+  },
+  "QCoder": {
+   "call": {
+    "contrast": 15.0,
+    "sampling_sd": 2.83176056977427,
+    "tasks": 160
+   },
+   "stance": {
+    "contrast": 16.25,
+    "sampling_sd": 3.0570441390213077,
+    "tasks": 160
+   }
+  },
+  "QGen": {
+   "call": {
+    "contrast": 3.125,
+    "sampling_sd": 1.3798513615147878,
+    "tasks": 160
+   },
+   "stance": {
+    "contrast": 5.625,
+    "sampling_sd": 1.8272214445838713,
+    "tasks": 160
+   }
+  }
+ }
+}

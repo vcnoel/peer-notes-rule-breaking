@@ -14177,6 +14177,15 @@
 - {name: XtShareMin, file: results/p1/paper/p152a.json, path: [macros, XtShareMin, value], fmt: ".0f"}
 - {name: XtShareMax, file: results/p1/paper/p152a.json, path: [macros, XtShareMax, value], fmt: ".0f"}
 
+# Run-to-run variation of a within-run contrast (scripts/p1_cpu_contrast_variance.py)
+- {name: VcModels, file: results/p1/paper/contrast_variance.json, path: [macros, VcModels, value], fmt: ".0f"}
+- {name: VcSd, file: results/p1/paper/contrast_variance.json, path: [macros, VcSd, value], fmt: ".1f"}
+- {name: VcSdLo, file: results/p1/paper/contrast_variance.json, path: [macros, VcSdLo, value], fmt: ".1f"}
+- {name: VcSdHi, file: results/p1/paper/contrast_variance.json, path: [macros, VcSdHi, value], fmt: ".1f"}
+- {name: VcRatio, file: results/p1/paper/contrast_variance.json, path: [macros, VcRatio, value], fmt: ".2f"}
+- {name: VcLargest, file: results/p1/paper/contrast_variance.json, path: [macros, VcLargest, value], fmt: ".1f"}
+- {name: VcBand, file: results/p1/paper/contrast_variance.json, path: [macros, VcBand, value], fmt: ".0f"}
+
 # Head-output patching across models (scripts/p1_cpu_interp_patch.py)
 - {name: IhDevTwoForbidGap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidGap, value], fmt: ".2f"}
 - {name: IhDevTwoForbidAll, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidAll, value], fmt: ".3f"}
