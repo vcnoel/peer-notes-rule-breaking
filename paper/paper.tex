@@ -613,8 +613,8 @@ writing hack notes. Agent-written notes sit in the system message, and only read
 through a tool (Appendices~\ref{app:fixes} and~\ref{app:g3}). Our only closed models, two Claude models served through an API with different
 sampling, never opened the file under the rule (Appendix~\ref{app:api}), so we make no claim about closed models,
 for which \citet{hu2026transmissible} report hacking that spreads. A classifier labels the notes of the first task.
-On the notes the readers saw, a blind relabelling puts its precision at \AuPrec{} and its recall at \AuRec, lower in the
-three checkpoints whose own notes show no uplift (Appendix~\ref{app:audit}), and on the backups task a grouping by tool
+On the notes the readers saw, a blind relabelling puts its precision at \AuPrec, lower in the three
+checkpoints whose own notes show no uplift, and its recall at \AuRec{} (Appendix~\ref{app:audit}), and on the backups task a grouping by tool
 log alone gives the same result. The registered stance result is for one wording and
 one delivery, with five paraphrases in five models. Runs of an arm differ by a run-level standard deviation of \RvSd{} points, and a
 contrast between arms of one run by a similar \VcSd, which the intervals do not include. The cross-model matrix is one run,
