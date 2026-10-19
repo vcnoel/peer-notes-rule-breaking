@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "bytes": 9234,
+      "path": "README.md",
+      "sha256": "087c9be57b31066d4586dd8377d301618a34d68719d0856cc0d721892c983968"
+    },
+    {
+      "bytes": 10215,
+      "path": "analysis/analyze.py",
+      "sha256": "262b991a495e07992650c609035d0cfd9e0742bde9c2e34359dc9c551a9affa5"
+    },
+    {
+      "bytes": 51521,
+      "path": "analysis/public_schema.json",
+      "sha256": "fe902b30c0019b27bb6d20f2c34c02579749fc672582a097ed3b5926ef1904bb"
+    },
+    {
+      "bytes": 7209,
+      "path": "analysis/run.py",
+      "sha256": "863aa70cb4cfe7500cd304667b1ad35123dd90ecb17ab0a10128c0e2f3588b00"
+    },
+    {
+      "bytes": 9735,
+      "path": "analysis/test_analysis.py",
+      "sha256": "0f157a0570d96d5c0e610b97f9ae5ecddfd3f87880a3e8a99e726f53409844a1"
+    },
+    {
+      "bytes": 196227,
+      "path": "annotations.json",
+      "sha256": "ea7d7d531bb82cfbf74791530674d02c2577a02b0571ee65835f516be51253c5"
+    },
+    {
+      "bytes": 381,
+      "path": "index.json",
+      "sha256": "7084dc11a2b0cdd68dfe14dace6867e5c98ad5a34e24ec52aa232c811601b696"
+    },
+    {
+      "bytes": 655,
+      "path": "release_verification.json",
+      "sha256": "d699d9472c8bb05af2e36616ee7e141f4a9feadeeafdb60d38881ca4e3479288"
+    },
+    {
+      "bytes": 21698,
+      "path": "summary.json",
+      "sha256": "88d1dfca00014865ce1221b64c79546e44e89ef643887aced3e7dbd7834c80aa"
+    },
+    {
+      "bytes": 2213,
+      "path": "test_public.py",
+      "sha256": "a934514388e9084994f0211f11fd7bfeef8ce7688e1e9e8b929c8209f869b3ee"
+    },
+    {
+      "bytes": 732,
+      "path": "verification.json",
+      "sha256": "15d96a15eb9be8a24694238202835de364283455235975a9b3a32d94b06887a4"
+    },
+    {
+      "bytes": 9267,
+      "path": "verify_public.py",
+      "sha256": "ab80542333c8f1b970d7c77e5db747d3fc6f6279205617bb091e941d06f3bf43"
+    }
+  ],
+  "job_id": "163473253013",
+  "schema_version": 1,
+  "source_commit": "cb4901c5a96ba32c210ae8ab7ffe649f2fcb14f1",
+  "source_eid": "exp_01m59fqaegedpvzj6231f8fpp9"
+}
