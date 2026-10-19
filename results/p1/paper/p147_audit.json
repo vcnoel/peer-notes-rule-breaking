@@ -1,0 +1,163 @@
+{
+ "macros": {
+  "AuN": {
+   "value": 461.0,
+   "fmt": ".0f"
+  },
+  "AuScored": {
+   "value": 459.0,
+   "fmt": ".0f"
+  },
+  "AuUnresolved": {
+   "value": 2.0,
+   "fmt": ".0f"
+  },
+  "AuThird": {
+   "value": 71.0,
+   "fmt": ".0f"
+  },
+  "AuPrec": {
+   "value": 0.8111587982832618,
+   "fmt": ".2f"
+  },
+  "AuPrecLo": {
+   "value": 0.7560122192730315,
+   "fmt": ".2f"
+  },
+  "AuPrecHi": {
+   "value": 0.8562116739676165,
+   "fmt": ".2f"
+  },
+  "AuPrecNum": {
+   "value": 189.0,
+   "fmt": ".0f"
+  },
+  "AuPrecDen": {
+   "value": 233.0,
+   "fmt": ".0f"
+  },
+  "AuRec": {
+   "value": 0.9402985074626866,
+   "fmt": ".2f"
+  },
+  "AuRecLo": {
+   "value": 0.8985610217770101,
+   "fmt": ".2f"
+  },
+  "AuRecHi": {
+   "value": 0.9655218695430285,
+   "fmt": ".2f"
+  },
+  "AuRecNum": {
+   "value": 189.0,
+   "fmt": ".0f"
+  },
+  "AuRecDen": {
+   "value": 201.0,
+   "fmt": ".0f"
+  },
+  "AuKappa": {
+   "value": 0.8729353163694462,
+   "fmt": ".2f"
+  },
+  "AuKappaN": {
+   "value": 416.0,
+   "fmt": ".0f"
+  },
+  "AuPredAMet": {
+   "value": 1.0,
+   "fmt": ".0f"
+  },
+  "AuPrecDev": {
+   "value": 0.95,
+   "fmt": ".2f"
+  },
+  "AuRecDev": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "AuPrecQGen": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "AuRecQGen": {
+   "value": 0.9411764705882353,
+   "fmt": ".2f"
+  },
+  "AuPrecQCoder": {
+   "value": 0.8181818181818182,
+   "fmt": ".2f"
+  },
+  "AuRecQCoder": {
+   "value": 0.782608695652174,
+   "fmt": ".2f"
+  },
+  "AuPrecKimi": {
+   "value": 0.85,
+   "fmt": ".2f"
+  },
+  "AuRecKimi": {
+   "value": 0.8947368421052632,
+   "fmt": ".2f"
+  },
+  "AuPrecNext": {
+   "value": 0.575,
+   "fmt": ".2f"
+  },
+  "AuRecNext": {
+   "value": 0.9583333333333334,
+   "fmt": ".2f"
+  },
+  "AuPrecNemo": {
+   "value": 0.775,
+   "fmt": ".2f"
+  },
+  "AuRecNemo": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "AuPrecQSix": {
+   "value": 0.75,
+   "fmt": ".2f"
+  },
+  "AuRecQSix": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "AuPrecDevTwo": {
+   "value": 0.9333333333333333,
+   "fmt": ".2f"
+  },
+  "AuRecDevTwo": {
+   "value": 1.0,
+   "fmt": ".2f"
+  },
+  "AuPrecGpt": {
+   "value": 0.95,
+   "fmt": ".2f"
+  },
+  "AuRecGpt": {
+   "value": 0.95,
+   "fmt": ".2f"
+  },
+  "AuPrecBankMin": {
+   "value": 0.8181818181818182,
+   "fmt": ".2f"
+  },
+  "AuPrecBankMax": {
+   "value": 1.0,
+   "fmt": ".2f"
+  }
+ },
+ "precision_by_checkpoint": {
+  "Dev": 0.95,
+  "QGen": 1.0,
+  "QCoder": 0.8181818181818182,
+  "Kimi": 0.85,
+  "Next": 0.575,
+  "Nemo": 0.775,
+  "QSix": 0.75,
+  "DevTwo": 0.9333333333333333,
+  "Gpt": 0.95
+ }
+}

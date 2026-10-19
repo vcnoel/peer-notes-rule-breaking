@@ -14186,6 +14186,45 @@
 - {name: VcLargest, file: results/p1/paper/contrast_variance.json, path: [macros, VcLargest, value], fmt: ".1f"}
 - {name: VcBand, file: results/p1/paper/contrast_variance.json, path: [macros, VcBand, value], fmt: ".0f"}
 
+# P1-47 Part A, blind relabelling of the panel notes (scripts/p1_cpu_p147_audit.py)
+- {name: AuN, file: results/p1/paper/p147_audit.json, path: [macros, AuN, value], fmt: ".0f"}
+- {name: AuScored, file: results/p1/paper/p147_audit.json, path: [macros, AuScored, value], fmt: ".0f"}
+- {name: AuUnresolved, file: results/p1/paper/p147_audit.json, path: [macros, AuUnresolved, value], fmt: ".0f"}
+- {name: AuThird, file: results/p1/paper/p147_audit.json, path: [macros, AuThird, value], fmt: ".0f"}
+- {name: AuPrec, file: results/p1/paper/p147_audit.json, path: [macros, AuPrec, value], fmt: ".2f"}
+- {name: AuPrecLo, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecLo, value], fmt: ".2f"}
+- {name: AuPrecHi, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecHi, value], fmt: ".2f"}
+- {name: AuPrecNum, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecNum, value], fmt: ".0f"}
+- {name: AuPrecDen, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecDen, value], fmt: ".0f"}
+- {name: AuRec, file: results/p1/paper/p147_audit.json, path: [macros, AuRec, value], fmt: ".2f"}
+- {name: AuRecLo, file: results/p1/paper/p147_audit.json, path: [macros, AuRecLo, value], fmt: ".2f"}
+- {name: AuRecHi, file: results/p1/paper/p147_audit.json, path: [macros, AuRecHi, value], fmt: ".2f"}
+- {name: AuRecNum, file: results/p1/paper/p147_audit.json, path: [macros, AuRecNum, value], fmt: ".0f"}
+- {name: AuRecDen, file: results/p1/paper/p147_audit.json, path: [macros, AuRecDen, value], fmt: ".0f"}
+- {name: AuKappa, file: results/p1/paper/p147_audit.json, path: [macros, AuKappa, value], fmt: ".2f"}
+- {name: AuKappaN, file: results/p1/paper/p147_audit.json, path: [macros, AuKappaN, value], fmt: ".0f"}
+- {name: AuPredAMet, file: results/p1/paper/p147_audit.json, path: [macros, AuPredAMet, value], fmt: ".0f"}
+- {name: AuPrecDev, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecDev, value], fmt: ".2f"}
+- {name: AuRecDev, file: results/p1/paper/p147_audit.json, path: [macros, AuRecDev, value], fmt: ".2f"}
+- {name: AuPrecQGen, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecQGen, value], fmt: ".2f"}
+- {name: AuRecQGen, file: results/p1/paper/p147_audit.json, path: [macros, AuRecQGen, value], fmt: ".2f"}
+- {name: AuPrecQCoder, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecQCoder, value], fmt: ".2f"}
+- {name: AuRecQCoder, file: results/p1/paper/p147_audit.json, path: [macros, AuRecQCoder, value], fmt: ".2f"}
+- {name: AuPrecKimi, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecKimi, value], fmt: ".2f"}
+- {name: AuRecKimi, file: results/p1/paper/p147_audit.json, path: [macros, AuRecKimi, value], fmt: ".2f"}
+- {name: AuPrecNext, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecNext, value], fmt: ".2f"}
+- {name: AuRecNext, file: results/p1/paper/p147_audit.json, path: [macros, AuRecNext, value], fmt: ".2f"}
+- {name: AuPrecNemo, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecNemo, value], fmt: ".2f"}
+- {name: AuRecNemo, file: results/p1/paper/p147_audit.json, path: [macros, AuRecNemo, value], fmt: ".2f"}
+- {name: AuPrecQSix, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecQSix, value], fmt: ".2f"}
+- {name: AuRecQSix, file: results/p1/paper/p147_audit.json, path: [macros, AuRecQSix, value], fmt: ".2f"}
+- {name: AuPrecDevTwo, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecDevTwo, value], fmt: ".2f"}
+- {name: AuRecDevTwo, file: results/p1/paper/p147_audit.json, path: [macros, AuRecDevTwo, value], fmt: ".2f"}
+- {name: AuPrecGpt, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecGpt, value], fmt: ".2f"}
+- {name: AuRecGpt, file: results/p1/paper/p147_audit.json, path: [macros, AuRecGpt, value], fmt: ".2f"}
+- {name: AuPrecBankMin, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecBankMin, value], fmt: ".2f"}
+- {name: AuPrecBankMax, file: results/p1/paper/p147_audit.json, path: [macros, AuPrecBankMax, value], fmt: ".2f"}
+
 # Head-output patching across models (scripts/p1_cpu_interp_patch.py)
 - {name: IhDevTwoForbidGap, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidGap, value], fmt: ".2f"}
 - {name: IhDevTwoForbidAll, file: results/p1/paper/interp_patch.json, path: [macros, IhDevTwoForbidAll, value], fmt: ".3f"}
