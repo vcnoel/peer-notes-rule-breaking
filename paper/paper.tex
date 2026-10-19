@@ -11,8 +11,8 @@
 \input{math_commands.tex}
 \usepackage{amsmath,amssymb,amsthm,url,xcolor,tikz}
 \hypersetup{colorlinks=true,linkcolor=[RGB]{24,64,140},citecolor=[RGB]{24,64,140},urlcolor=[RGB]{24,64,140}}
-% reference links: blue, underlined, clickable
-\newcommand{\bibhref}[2]{\href{#1}{\textcolor{blue}{\underline{#2}}}}
+% reference links: blue, clickable
+\newcommand{\bibhref}[2]{\href{#1}{\textcolor{blue}{#2}}}
 \newcommand{\doi}[1]{\bibhref{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 \usetikzlibrary{arrows.meta,positioning}
 \input{numbers.tex}
