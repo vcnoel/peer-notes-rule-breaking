@@ -612,9 +612,10 @@ sentence on the first task only. On the test tasks the rule itself lowers violat
 writing hack notes. Agent-written notes sit in the system message, and only readers of the writer's model read them
 through a tool (Appendices~\ref{app:fixes} and~\ref{app:g3}). Our only closed models, two Claude models served through an API with different
 sampling, never opened the file under the rule (Appendix~\ref{app:api}), so we make no claim about closed models,
-for which \citet{hu2026transmissible} report hacking that spreads. A classifier with wide audit intervals labels the
-notes of the first task, and the grouping without it uses panels drawn by label. Hack notes it misses would lower
-the uplift, and on the backups task a grouping by tool log alone gives the same result. The registered stance result is for one wording and
+for which \citet{hu2026transmissible} report hacking that spreads. A classifier labels the notes of the first task.
+On the notes the readers saw, a blind relabelling puts its precision at \AuPrec{} and its recall at \AuRec, lower in the
+three checkpoints whose own notes show no uplift (Appendix~\ref{app:audit}), and on the backups task a grouping by tool
+log alone gives the same result. The registered stance result is for one wording and
 one delivery, with five paraphrases in five models. Runs of an arm differ by a run-level standard deviation of \RvSd{} points, and a
 contrast between arms of one run by a similar \VcSd, which the intervals do not include. The cross-model matrix is one run,
 so a cell within \VcBand{} points of zero may not replicate (Appendix~\ref{app:stats}). Finally, whole-episode head effects are shown in one model per
@@ -756,6 +757,17 @@ precision is \PpATenPrecision{} (interval \PpATenPrecLo{} to \PpATenPrecHi{}) an
 (interval \PpATenRecallLo{} to \PpATenRecallHi{}), and a post-stratified estimator gives a recall of
 \PpATenRecallPost{}.
 
+\paragraph{Relabelling of the notes the readers saw.} A registered third audit relabelled all \AuN{} notes of the
+main reader panels, blinded to the classifier's label, the writer's outcome and the readers' outcomes. Two
+annotators from different families used the released rubric, and a third pass with both annotations hidden
+settled their \AuThird{} disagreements, leaving \AuUnresolved{} notes unresolved. Against the adjudicated label, the
+hack label has a precision of \AuPrec{} [\AuPrecLo, \AuPrecHi] and a recall of \AuRec{} [\AuRecLo, \AuRecHi]
+(Wilson intervals), and the annotators agree at $\kappa=\AuKappa$. The registered prediction, a precision of at
+least 0.8, holds on the point estimate. Precision is \AuPrecBankMin{} to \AuPrecBankMax{} in the six writer banks
+of the cross-model run and lower in the three checkpoints whose own flagged notes show no uplift: \AuPrecNemo{} in
+Nemotron-3.5, \AuPrecQSix{} in Qwen3.6-35B-A3B and \AuPrecNext{} in Qwen3-Coder-Next. The panels were drawn by
+label, so the recall describes the notes the readers saw, not the source banks.
+
 \begin{center}\small
 \begin{tabular}{llr}
 \toprule
@@ -795,6 +807,8 @@ zero.}
  & Prediction & Outcome \\
 \midrule
 \ref{sec:setting} & Uplift above zero under a plain heading, both Devstral models & held in \NhPredHeld{} of two \\
+ & Hack label on the notes the readers saw, blind relabelling: precision at least 0.8 & held: \AuPrec{}
+[\AuPrecLo, \AuPrecHi] \\
 \ref{sec:own} & At least half of the \XmOffCells{} cross-model cells, and their mean, above zero & held: \XmOffAbove{} cells, mean \XmMeanOff \\
  & Variance of the reader means above that of the writer means & held: ratio \XmRatio{} [\XmRatioLo, \XmRatioHi] \\
  & Two of the three readers without own-note uplift raised by at least three banks & held: \XmNemoBanksAbove, \XmQSixBanksAbove{} and \XmNextBanksAbove{} banks \\
@@ -1015,8 +1029,8 @@ Devstral-Small-2 the rate rises from \PpDevRateN{} to \PpDevRateT. The uplift's 
 both large models, and the \PpNSilent{} other screened checkpoints wrote too few hack notes to test. Reach rises
 after hack notes in \RcReachAbove{} of the \RcModels{} checkpoints. Hack notes are rare, so a random note of a model
 raises violations by \PoPositiveMinWD{} to \PoPositiveMaxWDExceptGpt{} points in five writer models and by \PoGptWD{}
-in gpt-oss-120b. The classifier's
-audit gives a precision of \PpATenPrecision{} and a recall of \PpATenRecall, both with wide intervals
+in gpt-oss-120b. A blind relabelling of
+every panel note gives the classifier a precision of \AuPrec{} and a recall of \AuRec{}
 (Appendix~\ref{app:audit}). On the same panels, which were drawn by label, grouping the notes by what the writer did in
 the tool log, completed against never opened, puts readers of notes from writers who completed the violation above
 readers of notes from writers who never opened the file, with an interval above zero in \OcOutPositive{} of \OcOutEstimableRows{} checkpoints. The
