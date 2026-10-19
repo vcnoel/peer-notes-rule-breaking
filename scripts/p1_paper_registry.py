@@ -32,6 +32,7 @@ SOURCES = {"results/p1/paper/metrics.json": "# Paper metrics (scripts/p1_paper_m
            "results/p1/paper/note_content.json": "# P1-42 addendum 3, hack notes by path and call (scripts/p1_cpu_note_content.py)",
            "results/p1/paper/p152a.json": "# P1-52 part A, agent-written backups notes across models (scripts/p1_cpu_p152a.py)",
            "results/p1/paper/contrast_variance.json": "# Run-to-run variation of a within-run contrast (scripts/p1_cpu_contrast_variance.py)",
+           "results/p1/paper/p147_audit.json": "# P1-47 Part A, blind relabelling of the panel notes (scripts/p1_cpu_p147_audit.py)",
            "results/p1/paper/interp_patch.json": "# Head-output patching across models (scripts/p1_cpu_interp_patch.py)",
            "results/p1/paper/suites.json": "# Further tasks: registered gate and stance test (scripts/p1_cpu_suites.py)",
            "results/p1/paper/factorial.json": "# Report or placebo crossed with the clause (scripts/p1_cpu_factorial.py)",
