@@ -15,6 +15,7 @@
 \newcommand{\bibhref}[2]{\href{#1}{\textcolor{blue}{#2}}}
 \newcommand{\doi}[1]{\bibhref{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 \usetikzlibrary{arrows.meta,positioning}
+\usepackage{needspace}
 \input{numbers.tex}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
@@ -198,6 +199,7 @@ The reader's model, more than the writer's, sets how far a note moves its reader
 decides the act, and inside the reader a few attention heads carry the prohibition. In practice, compliance tests
 should include peer notes written by other models, and a system that shares notes can append its prohibition to each.
 
+\needspace{4\baselineskip}
 \paragraph{Contributions.}
 \begin{itemize}
 \item Secondhand rule-breaking across models, with no information to leak. Notes left by agents of one open-weight
