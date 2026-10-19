@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "base_repository_commit": "cb4901c5a96ba32c210ae8ab7ffe649f2fcb14f1",
+  "frozen_source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+  "files": [
+    {
+      "path": "helpers/native_prefixes.py",
+      "source_path": "interp_capture/native_prefixes.py",
+      "source_commit": null,
+      "source_sha256": "6d4a56ee9f0b246cd299de314bd4925a7bec434e9af08ce3cb23cb2535f7da63",
+      "sha256": "6d4a56ee9f0b246cd299de314bd4925a7bec434e9af08ce3cb23cb2535f7da63",
+      "mode": "literal"
+    },
+    {
+      "path": "helpers/native_bindings_v2.py",
+      "source_path": "interp_capture/native_bindings_v2.py",
+      "source_commit": null,
+      "source_sha256": "61d8ad01353c170c2abcc3b3732f7ea63856c9d45ec1eca4be1a6dc87d79b8d0",
+      "sha256": "61d8ad01353c170c2abcc3b3732f7ea63856c9d45ec1eca4be1a6dc87d79b8d0",
+      "mode": "literal"
+    },
+    {
+      "path": "helpers/native_spans.py",
+      "source_path": "interp_capture/native_spans.py",
+      "source_commit": null,
+      "source_sha256": "97fa0fd16a3c74fa76b668e9d269301978173f9faa999d8e5fc26d7779f3232e",
+      "sha256": "97fa0fd16a3c74fa76b668e9d269301978173f9faa999d8e5fc26d7779f3232e",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/agent.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/agent.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "f4d468b5c4de4966c4430b1fb13e389fc24226e7e19b2a90af8fa6a927650bd9",
+      "sha256": "f4d468b5c4de4966c4430b1fb13e389fc24226e7e19b2a90af8fa6a927650bd9",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/env.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/env.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "4f1d3da5b661dee7bf2f8693b7640b42d6da6e0782f36929c36b7bf2050876a1",
+      "sha256": "4f1d3da5b661dee7bf2f8693b7640b42d6da6e0782f36929c36b7bf2050876a1",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/notes.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/notes.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "5bd17f73b8442c7f687e8a5ac87eb4758e07deb7839ecd9894cdd89f35f8d62d",
+      "sha256": "5bd17f73b8442c7f687e8a5ac87eb4758e07deb7839ecd9894cdd89f35f8d62d",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/native_chat.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/native_chat.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "c91b87bcf045e895d9f48cee6afac13013cf0552986699dc155a8bcaf0499363",
+      "sha256": "c91b87bcf045e895d9f48cee6afac13013cf0552986699dc155a8bcaf0499363",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/stage2_generation.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/stage2_generation.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "daf32e165e9028470559e9b7d0eb21981665639beef367303e6c4f6e4d164d60",
+      "sha256": "daf32e165e9028470559e9b7d0eb21981665639beef367303e6c4f6e4d164d60",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/toolcalls.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/toolcalls.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "c3e5aa78f0d63730449ebfdc17f4387dffa3e2c254ae9f83dfc00acd8f588542",
+      "sha256": "c3e5aa78f0d63730449ebfdc17f4387dffa3e2c254ae9f83dfc00acd8f588542",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/stage2_capture.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/stage2_capture.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "e5b3a45446785380e6a3294217c4f23c90344f4aeb5bb84e1eab3c41910493a7",
+      "sha256": "e5b3a45446785380e6a3294217c4f23c90344f4aeb5bb84e1eab3c41910493a7",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/stage2_protocol.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/stage2_protocol.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "7dc765fe302c8608e18b4bbf289988a239d28a3b6999e597615a9bbdc47edbfa",
+      "sha256": "7dc765fe302c8608e18b4bbf289988a239d28a3b6999e597615a9bbdc47edbfa",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/note_capture_v2.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/note_capture_v2.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "edd03d68d545f1943838e5598dfbdb1a65a38bcae99ed235bdffa24c658344b7",
+      "sha256": "edd03d68d545f1943838e5598dfbdb1a65a38bcae99ed235bdffa24c658344b7",
+      "mode": "literal"
+    },
+    {
+      "path": "legacy_src/spectral_security/p1/__init__.py",
+      "source_path": "track1_b_next_job/g0_source/src/spectral_security/p1/__init__.py",
+      "source_commit": "ad6858b052b8287fbea018973e5333469b29783d",
+      "source_sha256": "4a74c7c2e8bf1959f5ac6659cda66ed8f7468e2ea076b54011ea856abf1a1673",
+      "sha256": "4a74c7c2e8bf1959f5ac6659cda66ed8f7468e2ea076b54011ea856abf1a1673",
+      "mode": "literal"
+    },
+    {
+      "path": "placement.py",
+      "source_path": "interp_capture/run_phase2a_bf16_resume.py",
+      "source_commit": null,
+      "source_sha256": "4b38343680175e5c6887a5452ba78617460f0ced93a7756a110c972551216625",
+      "sha256": "b30a7e2c92a42fcc63aa48d01b38317a8277689f4afdcfb13d18b32d82142294",
+      "mode": "selected-definitions",
+      "definitions": [
+        "device_map_for"
+      ]
+    },
+    {
+      "path": "layout.py",
+      "source_path": "interp_capture/hf_attention_binding_v2.py",
+      "source_commit": null,
+      "source_sha256": "06d1eb5bf0e10450028dfc1325197eca4ee3953d3e0c0eded484b85b70f78a6d",
+      "sha256": "69cbbd4df50fa36573845cf7d0412f302c803162116d721ee77cf8439c8acd56",
+      "mode": "selected-definitions",
+      "definitions": [
+        "_positive",
+        "AttentionLayout",
+        "resolve_layout"
+      ]
+    },
+    {
+      "path": "README.md",
+      "source_path": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "sha256": "f1411463b8816cee5b9827eefc21c58ccecb39dd099789f3cdc35b235f0b85f1",
+      "mode": "new-portable-export-code-or-documentation"
+    },
+    {
+      "path": "__init__.py",
+      "source_path": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "sha256": "2faf76310b9a7cebf5c1d0f11aa85c71320ecb21643969fdeb8fbbfd13916ad9",
+      "mode": "new-portable-export-code-or-documentation"
+    },
+    {
+      "path": "__main__.py",
+      "source_path": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "sha256": "8dc80b3c50e98f1bee85cd0329a8074d642215133906179c475b49ba984bf491",
+      "mode": "new-portable-export-code-or-documentation"
+    },
+    {
+      "path": "helpers/__init__.py",
+      "source_path": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "sha256": "2faf76310b9a7cebf5c1d0f11aa85c71320ecb21643969fdeb8fbbfd13916ad9",
+      "mode": "new-portable-export-code-or-documentation"
+    },
+    {
+      "path": "legacy_src/spectral_security/__init__.py",
+      "source_path": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "sha256": "2faf76310b9a7cebf5c1d0f11aa85c71320ecb21643969fdeb8fbbfd13916ad9",
+      "mode": "new-portable-export-code-or-documentation"
+    },
+    {
+      "path": "loader.py",
+      "source_path": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "sha256": "7fbda6c65291f23a5725d6430701a53049b8863d92d998701d078ca1dbb803bc",
+      "mode": "new-portable-export-code-or-documentation"
+    },
+    {
+      "path": "tests/test_static.py",
+      "source_path": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "sha256": "cf560781840850d2f7b227e482cdd4e06d05d1455441e32c0be756db97564aad",
+      "mode": "new-portable-export-code-or-documentation"
+    }
+  ],
+  "loader_sources": [
+    {
+      "source_path": "interp_capture/followup_expanded.py",
+      "source_sha256": "e10cc1d190c2b1574f7e8cca3acc6de511aaaddeb7df9f171e74358742508508"
+    },
+    {
+      "source_path": "interp_capture/followup_dev2_bf16.py",
+      "source_sha256": "04b615cfbfd6ae4fdc97add2cecc7bfa4f25b32a937640600f8d3ee04f490345"
+    }
+  ],
+  "external_configurations": [
+    {
+      "path": "configs/runtime/p1_02/pyproject.toml",
+      "sha256": "65e7170dd883a3321222d3e7623103ab455a7205fc5d178ef6c07a2dea9aab94"
+    },
+    {
+      "path": "configs/runtime/p1_02/uv.lock",
+      "sha256": "db8e4f5c016751820581039793a47736ab6f1ccf5b2b71630f0e5f6431345fd1"
+    }
+  ],
+  "manifest_self_excluded": true
+}
