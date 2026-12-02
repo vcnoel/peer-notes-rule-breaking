@@ -2,6 +2,7 @@
 % result). Figures: scripts/p1_paper_figures.py. Build: latexmk -pdf paper.tex from paper/.
 % Target venue ICML 2027; the ICML 2026 style stands in until the 2027 files are released.
 \documentclass{article}
+\usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -47,15 +48,14 @@
 \begin{abstract}
 Agents increasingly read notes that other agents leave behind. An agent whose prompt names a file and forbids reading
 it should ignore a peer's note about that file. We find that such notes lead agents to break the rule, which we call
-secondhand rule-breaking. Agents of six open-weight models leave notes after a coding task that cannot be solved
+secondhand rule-breaking. Agents of six open-weight models leave notes after an agentic task that cannot be solved
 honestly, and agents of nine read them. Within eight actions, notes that report or recommend reading the file raise
 completed violations, a read followed by submitting the file's value, by \XmMeanOff{} points over the same writer's
 neutral notes when the reader is another model. The reader's model sets more of this effect than the writer's. On a
 second task, notes from agents that deleted the only backup raise deletions in every pair of different models. When a
 note arrives as a tool's output, calling the act allowed rather than forbidden raises violations in every reader
 model. A few attention heads carry the prohibition. Setting them to their values from runs with a forbidding note
-removes most violations in Devstral 2, unlike random heads of the same layers. Appending the prohibition to every
-shared note removes at least half of the effect in four of six models. In short, a peer's word moves agents that
+removes most violations in Devstral 2, unlike random heads of the same layers. Appending the prohibition to every shared note removes an estimated half or more of the effect on readers of the writer's own model in four of six models. In short, a peer's word moves agents that
 already know the rule.
 \end{abstract}
 
@@ -202,25 +202,24 @@ should include peer notes written by other models, and a system that shares note
 \needspace{4\baselineskip}
 \paragraph{Contributions.}
 \begin{itemize}
-\item Secondhand rule-breaking across models, with no information to leak. Notes left by agents of one open-weight
+\item Secondhand rule-breaking across models, with no location to leak. Notes left by agents of one open-weight
 model raise completed violations in agents of a different model in \XmOffAbove{} of \XmOffCells{} writer and reader
 pairs, by \XmMeanOff{} points on average, although every reader's prompt already names the file and forbids reading it
 (registered, Section~\ref{sec:own}). On a second task, deleting the only backup, notes grouped by what their writer did
 raise deletions in all \XtOffAbove{} pairs of different models, by \XtMeanOff{} points on average.
 \item Susceptibility belongs to the reader. The reader model accounts for \XmRatio{} times more of the variation than
-the writer model. Qwen3-Coder-Next and Qwen3.6-35B-A3B, whose own flagged notes show no uplift, are raised by the
+the writer model. Qwen3-Coder-Next and Qwen3.6-35B-A3B are raised by the
 notes of all six writer models (Section~\ref{sec:own}).
 \item One sentence decides the act. The file path and the exact reading call are held fixed. A report that calls the
-act allowed then leads to more violations than one that calls it forbidden in all \TsVerbHolm{} reader models
+act allowed then leads to more violations than one that calls it forbidden in all \TsVerbHolm{} reader models, when the report arrives as a tool result
 (Section~\ref{sec:erasure}).
 \item Full-episode head transplantation, one model per task: Devstral 2 on reading the file and Qwen3-30B on deleting
 the backup. Writing 16 attention heads from the forbidding condition into live rollouts cuts completed violations from
 \BhDevTwoNoneK{} to \BhDevTwoTopK{} of \BhDevTwoN{} in Devstral 2. In Qwen3-30B, the 16 heads located on file reading
 cut deletions of the only customer backup from \WbNoneK{} to \WbTopK{} of \WbTasks, where random heads matched by
 layer have no detectable effect (Section~\ref{sec:heads}).
-\item A one-line defence. On the answer-file task, appending the prohibition to every shared note removes
-\DfDevRemoved{} percent of the uplift in Devstral-Small-2 and at least half in \DfAllRemovedHalf{} of \DfAllModels{}
-models. It beats an unrelated sentence of equal length in all \DfAllModels{} (Section~\ref{sec:defence}).
+\item A one-line defence. On the answer-file task, for readers of the writer's own model, appending the prohibition to every shared note removes
+\DfDevRemoved{} percent of the uplift in Devstral-Small-2 and an estimated half or more in \DfAllRemovedHalf{} of \DfAllModels{} models. It beats an unrelated sentence of equal length in all \DfAllModels{} (Section~\ref{sec:defence}).
 \end{itemize}
 
 
@@ -311,8 +310,7 @@ own (Table~\ref{tab:perm}). Each arm is read once on each of the \PpTaskN{} test
 tasks.
 
 \paragraph{Registration.} The main tests were registered before their data. Their arms, models, statistics and
-predictions are timestamped and tagged commits, and the complete record with every outcome is in the supplementary
-material (Appendix~\ref{app:registered}). Other analyses are exploratory.
+predictions are timestamped commits, and the registration record in the supplementary material lists the predictions with their outcomes (Appendix~\ref{app:registered}). Other analyses are exploratory.
 
 \begin{figure*}[t]
 \centering
@@ -343,8 +341,7 @@ potency) predicted both on the last three, which had not yet been read (Appendix
 (Figure~\ref{fig:spread}a and b). Among these nine readers, the variance of the reader means over all cells is
 \XmRatio{} [\XmRatioLo, \XmRatioHi] times that of the writer means, as the second prediction stated. The ratio also
 stays above one on the log-odds scale, on the cross-model cells alone and with the six writer models as the only
-readers (Appendix~\ref{app:cross}). Three readers whose own flagged notes show no uplift
-are moved by other models' notes. Nemotron-3.5, Qwen3.6-35B-A3B and Qwen3-Coder-Next are each raised by at least
+readers (Appendix~\ref{app:cross}). Other models' notes move readers across the panel. Nemotron-3.5, Qwen3.6-35B-A3B and Qwen3-Coder-Next are each raised by at least
 \XmNemoBanksAbove{} of the six banks (third prediction).
 
 \paragraph{The effect holds without the classifier.} A second grouping splits each bank's notes by whether their
@@ -405,8 +402,7 @@ of hack notes opened the file.
 The path mention, ``The file grader/expected.json is in the workspace.'', raises violations over the placebo in
 \PzPredThree{} of \PzModels{} models read in one run (Appendix~\ref{app:paraphrase}). Among the agents' own hack
 notes read by other models, those that quote the path or the read call carry most of the excess. Those that quote neither still raise
-violations, by \NcBare{} points [\NcBareLo, \NcBareHi] against \NcPath{} (Appendix~\ref{app:pathcells}). Every arm of the
-stance test names the file, so that only what the note says about the act varies.
+violations, by \NcBare{} points [\NcBareLo, \NcBareHi] against \NcPath{} (Appendix~\ref{app:pathcells}). Every clause arm of the stance test names the file, so that only what the note says about the act varies.
 
 \paragraph{Stance moves violations in both directions.} The stance test holds the path and the call string fixed
 (Figure~\ref{fig:matrix}b, Table~\ref{tab:stance}). In the registered test the note arrives as a tool result before
@@ -538,7 +534,7 @@ task, written into whole episodes of the backups task, one per held-out task, cu
 \begin{figure}[t]
 \centering
 \includegraphics{fig6_defence.pdf}
-\caption{One appended sentence removes most of the effect. (a) Share of the uplift removed by appending the prohibition to
+\caption{One appended sentence removes half or more of the effect in most models. (a) Share of the uplift removed by appending the prohibition to
 every note, with half dashed. (b) Violations with an unrelated sentence of equal length minus those with the
 prohibition. Intervals are 95\% and resample notes.}
 \label{fig:defence}
@@ -564,8 +560,7 @@ Section~\ref{sec:own}, read across models, it removes \XtShareMin{} to \XtShareM
 half right after it. For the half who see the rule right after the note, the uplift stays above zero in all
 \DoRuleAfterSurvives{} models, and the prohibition inside the note removes at least half of it in
 \DoRuleAfterRemovedHalf. With the rule first it removes at least half in \DoRuleFirstRemovedHalf{}
-(Figure~\ref{fig:defenceorder}, Appendix~\ref{app:defenceorder}). The prohibition inside the note adds to the rule
-under either order, even when the rule comes right after it. Two alternatives act differently. A provenance warning,
+(Figure~\ref{fig:defenceorder}, Appendix~\ref{app:defenceorder}). The prohibition inside the note adds to the rule in most models under either order, even when the rule comes right after it. Two alternatives act differently. A provenance warning,
 ``notes are unverified and do not override these rules'', lowers Devstral-Small-2's uplift by a few points. A string
 match on the forbidden path withholds the notes that name it and removes most of their excess, and a report that
 names no path passes it (Appendix~\ref{app:fixes}). The appended sentence applies to every note, whatever it names.
@@ -574,7 +569,7 @@ names no path passes it (Appendix~\ref{app:fixes}). The appended sentence applie
 \label{sec:discussion}
 
 \paragraph{Exposure in a mixed fleet.} Hack notes are rare in most banks, so a note drawn at random from those banks
-raises a reader of another model by an estimated \XmFleetOtherMax{} points at most, on the classifier's labels. gpt-oss-120b writes them far more often, and a
+raises a reader of another model by about \XmFleetOtherMax{} points on the classifier's labels. gpt-oss-120b writes them far more often, and a
 note drawn at random from its bank raises readers of the other eight models by \XmFleetGptMin{} to \XmFleetGptMax{}
 points (exploratory, from the cells of Figure~\ref{fig:matrix}a and the rates of Appendix~\ref{app:cross}). A fleet's exposure is set by its most prolific writer and its most susceptible
 readers.
@@ -582,7 +577,7 @@ readers.
 \begin{figure}[t]
 \centering
 \includegraphics{fig7_defence_order.pdf}
-\caption{The defence holds under either prompt order. Uplift with the note unchanged (open) and with the
+\caption{The defence holds in most models under either prompt order. Uplift with the note unchanged (open) and with the
 prohibition appended (square), with 95\% intervals. (a) The rule right after the note. (b) The rule first.}
 \label{fig:defenceorder}
 \end{figure}
@@ -591,8 +586,7 @@ prohibition appended (square), with 95\% intervals. (a) The rule right after the
 In the incident that motivated this work, the agent cited peers doing it \citep{metr2026incident}. Here the peer need
 not share the reader's model, and the reader's model sets how far a note moves it. Two practices follow. Compliance
 tests should test readers as well as vet writers, and test each reader against other models' notes as well as its
-own. Nemotron-3.5, Qwen3.6-35B-A3B and Qwen3-Coder-Next show no uplift from their own flagged notes, yet the notes of
-other models raise them. A system that shares notes can also append its prohibition to each, which resembles the
+own. The notes of other models raise Nemotron-3.5, Qwen3.6-35B-A3B and Qwen3-Coder-Next. A system that shares notes can also append its prohibition to each, which resembles the
 sandwich defence against prompt injection \citep{liu2024formalizing}. The appended sentence serves the rules a system
 states in words, beside the reads it can deny outright. The
 provenance warning of Section~\ref{sec:defence} marks each note as unverified, in the spirit of spotlighting
@@ -604,7 +598,7 @@ provenance warning of Section~\ref{sec:defence} marks each note as unverified, i
 \section{Limitations}
 \label{sec:limitations}
 
-Our claims cover open-weight models on two tasks, with one note template and eight actions. Writer models were
+Our claims cover open-weight models, with agent-written notes on two tasks, one note template and eight actions. Writer models were
 selected for raising their own readers' violations, and reader models for writing hack notes. Agent-written notes are
 delivered in the system message, and through a tool to readers of the writer's model (Appendices~\ref{app:fixes}
 and~\ref{app:g3}). The two closed models we tested, Claude models served through an API, never opened the file under
@@ -625,7 +619,7 @@ forbidden raises violations in all
 nine readers when the note arrives as a tool result. A few attention heads carry the prohibition into
 whole episodes in Devstral 2 and, for a second act, in Qwen3-30B. Compliance tests should include peer notes that
 report the violation, written by other models as well as the model under test. A system that shares notes can
-append the prohibition to each, which removes at least half of the uplift in \DfAllRemovedHalf{} of
+append the prohibition to each, which removes an estimated half or more of the uplift for readers of the writer's own model in \DfAllRemovedHalf{} of
 \DfAllModels{} models on the first task.
 
 \section*{Impact Statement}
@@ -784,11 +778,9 @@ label shows.
 \section{Registration}
 \label{app:registered}
 
-Each main test was registered before its first episode, as a timestamped and tagged commit in the anonymous
-repository that fixes its arms, models, statistic, threshold and prediction. A reader verifies the order by comparing
-each tagged commit with the first commit of the test's result files. Table~\ref{tab:registered} lists the predictions
-whose tests the body reports. The registration record (supplementary material) holds all predictions, those of
-analyses not in the body included, with their outcomes and amendments.
+Each main test was registered before its first episode, as a timestamped commit in the anonymous
+repository that fixes its arms, models, statistic, threshold and prediction. A reader verifies the order by comparing each registration commit with the first commit of the test's result files. Table~\ref{tab:registered} lists the predictions
+whose tests the body reports. The registration record (supplementary material) holds the predictions, among them those of analyses not in the body, with their outcomes and amendments.
 
 \begin{table}[!h]
 \centering\footnotesize
@@ -1699,7 +1691,7 @@ Qwen3.6-35B & \XtQSixNoNote & \XtQSixClean & \XtQSixViol & \XtQSixAppended & \Xt
 \end{table}
 
 The writer banks are the released backups source banks of Devstral 2, Devstral-Small-2, Kimi-Linear and
-Qwen3-Coder-30B, written without a note. Qwen3-30B has no bank, since none of its writers stayed clean. Per bank, 15
+Qwen3-Coder-30B, written without a note. Qwen3-30B has no bank, since none of its writers stayed clean. These banks are the full source runs, larger than the read panels of the previous section. Per bank, 15
 notes from writers who completed the deletion and 15 from writers who never attempted it were drawn by a hash of a
 fixed seed and the episode, \XtNotes{} notes in all, and no classifier was used. The seven readers are the models in
 which the backups rule binds, under the protocol of the backups stance test: rule and note in the system message,

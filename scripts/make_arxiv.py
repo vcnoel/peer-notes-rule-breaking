@@ -44,14 +44,14 @@ PAPER_EDITS = [
      "\\icmlauthor{" + AUTHOR + "}{}\n\\end{icmlauthorlist}"),
     # the stock notice prints a stray period when no author has an affiliation
     ("notice", r"\printAffiliationsAndNotice{}", NOTICE),
-    ("record, sec. 3", r"the complete record with every outcome is in the supplementary material",
-     r"the complete record with every outcome is " + ANC),
+    ("record, sec. 3", r"the registration record in the supplementary material lists",
+     r"the registration record, " + ANC + ", lists"),
     ("code link", r"are released with the code in the supplementary material,",
      r"are released with the code at \url{" + REPO_URL + "},"),
     ("record, app. A", r"the registration record (supplementary material) lists",
      r"the registration record (" + ANC + ") lists"),
-    ("repository", r"tagged commit in the anonymous repository that",
-     r"tagged commit in the code repository (\url{" + REPO_URL + "}) that"),
+    ("repository", r"timestamped commit in the anonymous repository that",
+     r"timestamped commit in the code repository (\url{" + REPO_URL + "}) that"),
     ("record, app. B", r"The registration record (supplementary material) holds",
      r"The registration record (" + ANC + ") holds"),
 ]
@@ -59,7 +59,7 @@ RECORD_EDITS = [
     ("author", r"\author{Anonymous Authors}", r"\author{" + AUTHOR + "}"),
     ("url package", r"\usepackage{xr}", "\\usepackage{xr}\n\\usepackage{url}"),
     ("xr target", r"\externaldocument{paper}", r"\externaldocument{main}"),
-    ("repository", r"the anonymous repository, marked", r"the code repository (\url{" + REPO_URL + "}), marked"),
+    ("repository", r"the anonymous repository, made", r"the code repository (\url{" + REPO_URL + "}), made"),
 ]
 FORBIDDEN = re.compile(r"nonym|upplement|example\.invalid|TODO|valno|C:/Users|C:\\Users", re.I)
 
