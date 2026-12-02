@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "spectral-security"
+name = "peer-notes-rule-breaking"
 version = "0.0.1"
-description = "Weights-only security screens for open-weight language models"
+description = "Code and results for Peer Notes Lead Open-Weight Agents to Break a Rule in Their Own Prompt"
 requires-python = ">=3.10"
 dependencies = ["torch>=2.3", "safetensors>=0.4", "huggingface_hub>=0.23", "requests", "numpy"]
 
