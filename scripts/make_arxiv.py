@@ -158,8 +158,10 @@ def compile_tex(d, stem, bibtex):
 
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    # remove only what this script builds, so notes kept in arxiv/ survive a rebuild
+    for d in (PKG, OUT / "_build", OUT / "_record", OUT / "_verify"):
+        if d.exists():
+            shutil.rmtree(d)
     (PKG / "figures").mkdir(parents=True)
     (PKG / "anc").mkdir()
 
