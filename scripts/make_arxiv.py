@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "paper"
 OUT = ROOT / "arxiv"
 PKG = OUT / "p1"
-REPO_URL = "https://github.com/vcnoel/spectral-security"
+REPO_URL = "https://github.com/vcnoel/peer-notes-rule-breaking"
 AUTHOR = r'Valentin No\"el'
 EMAIL = "val.noel@proton.me"
 STYLE_FILES = ["icml2026.sty", "icml2026.bst", "fancyhdr.sty", "natbib.sty"]
@@ -38,6 +38,10 @@ PAPER_EDITS = [
     ("preprint mode", r"\usepackage{icml2026}", r"\usepackage[preprint]{icml2026}"),
     # icml2026.sty sets the PDF subject to the ICML proceedings even in preprint mode
     ("pdf subject", r"\begin{document}", "\\begin{document}\n\\hypersetup{pdfsubject={Preprint}}"),
+    # acknowledgement as in the attributed version of the Probe Direction paper
+    ("acknowledgements", r"\section*{Impact Statement}",
+     "\\section*{Acknowledgements}\nThis work was carried out while on a Goodfire Research Grant, and used Silico, "
+     "Goodfire's research agent, throughout the analysis.\n\n\\section*{Impact Statement}"),
     ("author", r"""\icmlauthor{Anonymous Authors}{anon} \end{icmlauthorlist}
                    \icmlaffiliation{anon}{Anonymous Institution}
                    \icmlcorrespondingauthor{Anonymous}{anon@example.invalid}""",
